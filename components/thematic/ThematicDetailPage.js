@@ -62,6 +62,7 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
   const description = L('description_en', 'description_fr')
   const history = L('history_en', 'history_fr')
   const summary = L('summary_en', 'summary_fr')
+  const variants = L('variants_en', 'variants_fr')
   const media = (row.fiction_media || []).map(m => pick(MEDIA[m], locale)).filter(Boolean)
   const sources = Array.isArray(row.sources) ? row.sources.filter(s => s && s.url) : []
 
@@ -94,6 +95,7 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
   const chapters = [
     { key: 'about', label: t('About', 'Présentation') },
     history && { key: 'history', label: isFiction ? t('Origin', 'Origine') : t('History', 'Histoire') },
+    variants && { key: 'variants', label: t('Variants', 'Variantes') },
     { key: 'classification', label: t('Classification', 'Classification') },
     sources.length > 0 && { key: 'sources', label: t('Sources', 'Sources') },
     related.length > 0 && { key: 'more', label: t('More', 'Plus') },
@@ -164,6 +166,14 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
             <ChapterAnchor id="history">
               <Section title={isFiction ? t('Origin', 'Origine') : (row.category === 'movements' || row.category === 'identity') ? t('History of the movement', 'Histoire du mouvement') : t('History', 'Histoire')}>
                 <Prose text={history} />
+              </Section>
+            </ChapterAnchor>
+          )}
+
+          {variants && (
+            <ChapterAnchor id="variants">
+              <Section title={t('Variants', 'Variantes')} subtitle={t('Versions you may see elsewhere, and why they differ.', 'Les versions que l’on peut croiser ailleurs, et pourquoi elles diffèrent.')}>
+                <Prose text={variants} />
               </Section>
             </ChapterAnchor>
           )}

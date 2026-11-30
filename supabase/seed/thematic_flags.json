@@ -117,8 +117,8 @@
   "subtype": "peace",
   "name_en": "Rainbow peace flag",
   "name_fr": "Drapeau arc-en-ciel de la paix",
-  "summary_en": "Seven rainbow stripes with the word PACE (\"peace\" in Italian), the emblem of the peace movement.",
-  "summary_fr": "Sept bandes arc-en-ciel et le mot PACE (« paix » en italien), emblème du mouvement pacifiste.",
+  "summary_en": "Seven rainbow stripes with the word PACE, Italian for \"peace\": the emblem of the peace movement.",
+  "summary_fr": "Sept bandes arc-en-ciel et le mot PACE, « paix » en italien : l’emblème du mouvement pacifiste.",
   "description_en": "Unlike the Pride flag, it has seven stripes and starts with violet at the top. It is widely hung from balconies in Italy and appears at anti-war demonstrations across Europe.",
   "description_fr": "Contrairement au drapeau des fiertés, il compte sept bandes et commence par le violet en haut. Il est très présent aux balcons en Italie et lors des manifestations contre la guerre en Europe.",
   "history_en": "The flag first appeared at the Perugia-Assisi peace march organised in 1961 by the Italian philosopher Aldo Capitini. It became massively popular in 2002 and 2003 with the \"Pace da tutti i balconi\" (peace from every balcony) campaign against the war in Iraq.",
@@ -147,7 +147,9 @@
   ],
   "image_url": "/flags/thematic/peace-flag.svg",
   "image_credit": "Knowflags drawing of a public-domain design",
-  "sort_order": 40
+  "sort_order": 40,
+  "variants_en": "Why PACE? The flag was born in Italy, and most peace flags still carry the Italian word, even in other countries. Versions reading PEACE in English exist too and are the most common in the United States. Around Trieste, some flags add MIR, the word for peace in Slovene and Croatian. The stripes are not fixed either: some flags swap the purple and light blue stripes, others put dark blue at the top, and some versions of the 1990s added a white stripe.",
+  "variants_fr": "Pourquoi PACE ? Le drapeau est né en Italie, et la plupart des drapeaux de la paix portent encore le mot italien, même dans d’autres pays. Il existe aussi des versions avec PEACE en anglais, les plus courantes aux États-Unis. Autour de Trieste, certains drapeaux ajoutent MIR, « paix » en slovène et en croate. Les bandes ne sont pas fixes non plus : certains drapeaux inversent le violet et le bleu clair, d’autres placent le bleu foncé en haut, et des versions des années 1990 ajoutaient une bande blanche."
  },
  {
   "slug": "red-flag",

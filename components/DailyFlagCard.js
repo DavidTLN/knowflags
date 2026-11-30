@@ -18,7 +18,7 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
     setNumber(dayNumber(key))
     const day = readLocal().days[key]
     setStatus({
-      done: !!day?.done, won: !!day?.won, guesses: day?.guesses?.length || 0,
+      done: !!day?.done, won: !!day?.won, guesses: day?.guesses?.length || 0, iso: day?.iso || null,
       started: !!day?.guesses?.length, hours: Math.floor(secondsToNextDay() / 3600),
     })
   }, [])
@@ -46,7 +46,19 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
           </span>
         </span>
         <span className="kf-daily-art" style={{ borderRadius: '14px', backgroundColor: 'rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <svg viewBox="0 0 300 200" width="240" height="160" role="img" aria-label={t('Mystery flag', 'Drapeau mystère')} style={{ height: '80%', width: 'auto', maxWidth: '86%' }}>
+          {status?.done && status.iso ? (
+            <span style={{ position: 'relative', height: '80%', maxWidth: '86%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <img src={`https://flagcdn.com/w640/${status.iso}.png`} alt={t('Today’s flag', 'Le drapeau du jour')}
+                style={{ height: '100%', width: 'auto', maxWidth: '100%', objectFit: 'contain', display: 'block', borderRadius: '3px', boxShadow: '0 8px 24px rgba(0,0,0,0.35)' }} />
+              <span aria-label={status.won ? t('Found', 'Trouvé') : t('Missed', 'Raté')} role="img"
+                style={{ position: 'absolute', top: '-16px', right: '-16px', width: '52px', height: '52px', borderRadius: '9999px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: status.won ? '#12804A' : '#D62828', border: '4px solid #FFFFFF', boxShadow: '0 8px 24px rgba(0,0,0,0.35)' }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={status.won ? 'M5 12.5l4.5 4.5L19 7.5' : 'M6 6l12 12M18 6L6 18'} />
+                </svg>
+              </span>
+            </span>
+          ) : (
+            <svg viewBox="0 0 300 200" width="240" height="160" role="img" aria-label={t('Mystery flag', 'Drapeau mystère')} style={{ height: '80%', width: 'auto', maxWidth: '86%' }}>
             <defs>
               <pattern id="kf-daily-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <rect width="14" height="14" fill="#1B2638" /><rect width="7" height="14" fill="#151E2E" />
@@ -55,6 +67,7 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
             <rect x="1" y="1" width="298" height="198" rx="6" fill="url(#kf-daily-hatch)" stroke="rgba(255,255,255,0.25)" strokeWidth="2" strokeDasharray="8 6" />
             <text x="150" y="128" textAnchor="middle" fontFamily="var(--font-display), Inter, sans-serif" fontSize="96" fontWeight="800" fill="#F4B400">?</text>
           </svg>
+          )}
         </span>
         <span style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <span style={{ fontFamily: 'var(--font-display), Inter, sans-serif', fontSize: '26px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.15 }}>{head}</span>
@@ -62,7 +75,7 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
         </span>
         <span aria-hidden="true" style={{ display: 'flex', gap: '6px' }}>
           {[0, 1, 2, 3, 4].map(i => (
-            <span key={i} style={{ flex: 1, height: '8px', borderRadius: '9999px', backgroundColor: i < used ? (status?.won && i === used - 1 ? '#4ADE80' : '#F4B400') : 'rgba(255,255,255,0.18)' }} />
+            <span key={i} style={{ flex: 1, height: '8px', borderRadius: '9999px', backgroundColor: i < used ? (status?.done && i === used - 1 ? (status.won ? '#4ADE80' : '#F87171') : '#F4B400') : 'rgba(255,255,255,0.18)' }} />
           ))}
         </span>
         <span style={{ height: '52px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px', backgroundColor: '#F4B400', color: '#0E1726', fontSize: '16px', fontWeight: 800 }}>{cta}</span>

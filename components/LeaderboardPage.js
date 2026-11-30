@@ -251,11 +251,13 @@ export default function LeaderboardPage() {
   return (
     <>
     <div style={{ minHeight: '100vh', backgroundColor: '#F6F7F9', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
-      <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
+      <style>{`@keyframes spin { to { transform: rotate(360deg) } }
+.lb-chips-row { flex-wrap: wrap }
+@media (max-width: 767px) { .lb-chips { overflow-x: auto; padding-bottom: 4px } .lb-chips-row { flex-wrap: nowrap; min-width: max-content } }`}</style>
 
       {/* Hero */}
       <div style={{ backgroundColor: '#0E1726', padding: '48px 24px 32px' }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           <h1 style={{ margin: '0 0 8px', fontSize: '36px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px' }}>
             {t('Leaderboard', 'Classement')}
           </h1>
@@ -265,7 +267,7 @@ export default function LeaderboardPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth: '720px', margin: '0 auto', padding: '24px 16px' }}>
+      <div style={{ maxWidth: '960px', margin: '0 auto', padding: '24px 16px' }}>
 
         {/* Period tabs */}
         <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '6px', display: 'flex', gap: '4px', marginBottom: '16px', border: '1px solid #E3E7ED' }}>
@@ -374,11 +376,12 @@ export default function LeaderboardPage() {
         )}
 
         {/* Game filter pills */}
-        <div style={{ marginBottom: '16px', overflowX: 'auto', paddingBottom: '4px' }}>
-          <div style={{ display: 'flex', gap: '8px', minWidth: 'max-content' }}>
+        {/* Desktop: chips wrap, no slider. Phone: one scrollable row. */}
+        <div className="lb-chips" style={{ marginBottom: '16px' }}>
+          <div className="lb-chips-row" style={{ display: 'flex', gap: '8px' }}>
             {VISIBLE_GAMES.map(g => (
               <button key={g.key} onClick={() => setGame(g.key)}
-                style={{ padding: '6px 14px', borderRadius: '99px', border: `1.5px solid ${game === g.key ? '#0E1726' : '#E3E7ED'}`, backgroundColor: game === g.key ? '#0E1726' : 'white', color: game === g.key ? 'white' : '#566173', fontSize: '12px', fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.15s' }}>
+                style={{ minHeight: '36px', padding: '0 14px', borderRadius: '9999px', border: 'none', backgroundColor: game === g.key ? '#0E1726' : '#EEF1F5', color: game === g.key ? '#FFFFFF' : '#0E1726', fontSize: '13px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.15s' }}>
                 {t(g.en, g.fr)}
               </button>
             ))}

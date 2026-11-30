@@ -73,7 +73,9 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
     row.founded_year && { label: t('Founded', 'Fondation'), value: <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace' }}>{row.founded_year}</span> },
     row.member_count && { label: t('Members', 'Membres'), value: row.member_count },
     (row.headquarters_en || row.headquarters_fr) && { label: t('Headquarters', 'Siège'), value: L('headquarters_en', 'headquarters_fr') },
-    isFiction && row.fiction_universe && { label: t('Universe', 'Univers'), value: row.fiction_universe },
+    isFiction && row.fiction_universe && { label: t('Universe', 'Univers'), value: (
+      <Link prefetch={false} href={`/${locale}/flags/${g?.key}?category=fictional&franchise=${encodeURIComponent(row.fiction_universe)}`} style={{ color: BRAND, textDecoration: 'none' }}>{row.fiction_universe}</Link>
+    ) },
     isFiction && media.length > 0 && { label: t('Source', 'Source'), value: media.join(' | ') },
     isFiction && row.first_appearance && { label: t('First appearance', 'Première apparition'), value: row.first_appearance },
     !isFiction && row.official_status && { label: t('Status', 'Statut'), value: pick(STATUS.official_status[row.official_status], locale) },

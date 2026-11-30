@@ -276,7 +276,7 @@ function RotationDial({ rotation, color, onChange }) {
 // D-pad button style
 const dpadBtnStyle = {
   width: 40, height: 40, borderRadius: 10,
-  backgroundColor: 'rgba(11,31,59,0.88)',
+  backgroundColor: 'rgba(14,23,38,0.88)',
   border: '1px solid rgba(255,255,255,0.25)',
   color: 'white', fontSize: 18, fontWeight: 700,
   cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -781,8 +781,8 @@ export default function TrueSizeMap() {
       <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', overflow: 'hidden' }}>
 
         {/* ── Top bar ── */}
-        <div style={{ flexShrink: 0, backgroundColor: 'white', borderBottom: '1px solid #E2DDD5', padding: '8px 16px', display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', zIndex: 1000, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
-          <span style={{ fontSize: '16px', fontWeight: '900', color: '#0B1F3B', flexShrink: 0 }}>
+        <div style={{ flexShrink: 0, backgroundColor: 'white', borderBottom: '1px solid #E3E7ED', padding: '8px 16px', display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', zIndex: 1000, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
+          <span style={{ fontSize: '16px', fontWeight: '900', color: '#0E1726', flexShrink: 0 }}>
             🌍 {t('True Size Map', 'Vraie Taille des Pays')}
           </span>
 
@@ -802,24 +802,24 @@ export default function TrueSizeMap() {
                 if (e.key === 'Enter') { e.preventDefault(); if (suggestions.length > 0) addCountry(suggestions[0]); else e.currentTarget.blur() }
                 if (e.key === 'Escape') { setShowDropdown(false); e.currentTarget.blur() }
               }}
-              style={{ width: '100%', padding: '7px 12px', borderRadius: '8px', border: '2px solid #E2DDD5', fontSize: '16px', outline: 'none', boxSizing: 'border-box', backgroundColor: '#F8F7F4' }}
-              onMouseEnter={e => e.target.style.borderColor = '#9EB7E5'}
-              onMouseLeave={e => { if (document.activeElement !== e.target) e.target.style.borderColor = '#E2DDD5' }}
+              style={{ width: '100%', padding: '7px 12px', borderRadius: '8px', border: '2px solid #E3E7ED', fontSize: '16px', outline: 'none', boxSizing: 'border-box', backgroundColor: '#F8F7F4' }}
+              onMouseEnter={e => e.target.style.borderColor = '#A9B4C6'}
+              onMouseLeave={e => { if (document.activeElement !== e.target) e.target.style.borderColor = '#E3E7ED' }}
             />
             {showDropdown && suggestions.length > 0 && (
-              <div style={{ position: 'absolute', top: '110%', left: 0, right: 0, backgroundColor: 'white', borderRadius: '10px', border: '1px solid #E2DDD5', boxShadow: '0 8px 24px rgba(0,0,0,0.12)', overflow: 'hidden', zIndex: 2000, maxHeight: '320px', overflowY: 'auto' }}>
+              <div style={{ position: 'absolute', top: '110%', left: 0, right: 0, backgroundColor: 'white', borderRadius: '10px', border: '1px solid #E3E7ED', boxShadow: '0 8px 24px rgba(0,0,0,0.12)', overflow: 'hidden', zIndex: 2000, maxHeight: '320px', overflowY: 'auto' }}>
                 {suggestions.map(s => (
                   <button key={s.id}
                     onMouseDown={e => { e.preventDefault(); addCountry(s) }}
-                    style={{ width: '100%', padding: '8px 12px', textAlign: 'left', border: 'none', borderBottom: '1px solid #F4F1E6', backgroundColor: 'transparent', fontSize: '13px', fontWeight: '600', color: '#0B1F3B', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
-                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#F4F1E6'}
+                    style={{ width: '100%', padding: '8px 12px', textAlign: 'left', border: 'none', borderBottom: '1px solid #F6F7F9', backgroundColor: 'transparent', fontSize: '13px', fontWeight: '600', color: '#0E1726', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+                    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#F6F7F9'}
                     onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
                     {s._isContinent
                       ? <span style={{ fontSize: '16px', flexShrink: 0 }}>🌍</span>
                       : <img src={`https://flagcdn.com/w40/${s.code}.png`} width="18" height="12" style={{ borderRadius: '2px', objectFit: 'cover', flexShrink: 0 }} alt="" />
                     }
                     {locale === 'fr' ? s.fr : s.en}
-                    <span style={{ fontSize: '10px', color: '#8A8278', marginLeft: 'auto' }}>{formatArea(s.area)}</span>
+                    <span style={{ fontSize: '10px', color: '#6B7587', marginLeft: 'auto' }}>{formatArea(s.area)}</span>
                   </button>
                 ))}
               </div>
@@ -827,7 +827,7 @@ export default function TrueSizeMap() {
           </div>
 
           <button onClick={() => { setTutStep(0); setShowTutorial(true) }}
-            style={{ flexShrink: 0, background: 'none', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#9EB7E5', padding: '0', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
+            style={{ flexShrink: 0, background: 'none', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#A9B4C6', padding: '0', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
             {t('How to use?', 'Comment ça marche ?')}
           </button>
 
@@ -842,20 +842,20 @@ export default function TrueSizeMap() {
                     ? <span style={{ fontSize: '14px' }}>🌍</span>
                     : <img src={`https://flagcdn.com/w40/${o.meta.code}.png`} width="16" height="11" style={{ borderRadius: '2px', objectFit: 'cover' }} alt="" />
                   }
-                  <span style={{ fontSize: '12px', fontWeight: '700', color: '#0B1F3B' }}>{locale === 'fr' ? o.meta.fr : o.meta.en}</span>
-                  <span style={{ fontSize: '10px', color: '#8A8278' }}>{formatArea(o.meta.area)}</span>
+                  <span style={{ fontSize: '12px', fontWeight: '700', color: '#0E1726' }}>{locale === 'fr' ? o.meta.fr : o.meta.en}</span>
+                  <span style={{ fontSize: '10px', color: '#6B7587' }}>{formatArea(o.meta.area)}</span>
                   {pct !== 0 && <span style={{ fontSize: '10px', fontWeight: '700', color: pct > 0 ? '#4CAF50' : '#E63946' }}>{pct > 0 ? `+${pct}%` : `${pct}%`}</span>}
                   <button onClick={() => setSelectedId(selectedId === o.id ? null : o.id)}
-                    style={{ background: selectedId === o.id ? o.color + '30' : 'none', border: selectedId === o.id ? `1px solid ${o.color}60` : 'none', borderRadius: 5, cursor: 'pointer', color: selectedId === o.id ? o.color : '#94a3b8', fontSize: '12px', padding: '1px 4px', lineHeight: 1, display: 'flex', alignItems: 'center', gap: 2 }}>
+                    style={{ background: selectedId === o.id ? o.color + '30' : 'none', border: selectedId === o.id ? `1px solid ${o.color}60` : 'none', borderRadius: 5, cursor: 'pointer', color: selectedId === o.id ? o.color : '#8A94A6', fontSize: '12px', padding: '1px 4px', lineHeight: 1, display: 'flex', alignItems: 'center', gap: 2 }}>
                     ⟳{o.rotation ? ` ${Math.round(o.rotation)}°` : ''}
                   </button>
-                  <button onClick={() => resetOverlay(o.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9EB7E5', fontSize: '13px', padding: '0 1px', lineHeight: 1 }}>↺</button>
-                  <button onClick={() => removeOverlay(o.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', fontSize: '14px', padding: '0', lineHeight: 1 }}>×</button>
+                  <button onClick={() => resetOverlay(o.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#A9B4C6', fontSize: '13px', padding: '0 1px', lineHeight: 1 }}>↺</button>
+                  <button onClick={() => removeOverlay(o.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#8A94A6', fontSize: '14px', padding: '0', lineHeight: 1 }}>×</button>
                 </div>
               )
             })}
             {overlays.length > 1 && (
-              <button onClick={() => setOverlays([])} style={{ padding: '3px 10px', backgroundColor: '#F4F1E6', border: '1px solid #E2DDD5', borderRadius: '99px', fontSize: '11px', fontWeight: '600', color: '#8A8278', cursor: 'pointer' }}>
+              <button onClick={() => setOverlays([])} style={{ padding: '3px 10px', backgroundColor: '#F6F7F9', border: '1px solid #E3E7ED', borderRadius: '99px', fontSize: '11px', fontWeight: '600', color: '#6B7587', cursor: 'pointer' }}>
                 {t('Clear all', 'Tout effacer')}
               </button>
             )}
@@ -870,7 +870,7 @@ export default function TrueSizeMap() {
           {/* Zoom buttons */}
           <div style={{ position: 'absolute', top: 12, right: 12, zIndex: 999, display: 'flex', flexDirection: 'column', gap: 4 }}>
             {[{l:'+',a:()=>mapRef.current?.zoomIn()},{l:'−',a:()=>mapRef.current?.zoomOut()},{l:'⌂',a:()=>mapRef.current?.setView([20,0],2)}].map(({l,a}) => (
-              <button key={l} onClick={a} style={{ width: 34, height: 34, backgroundColor: 'white', border: '1px solid #E2DDD5', borderRadius: 8, fontSize: l==='⌂'?16:20, fontWeight: 700, cursor: 'pointer', color: '#0B1F3B', boxShadow: '0 2px 6px rgba(0,0,0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{l}</button>
+              <button key={l} onClick={a} style={{ width: 34, height: 34, backgroundColor: 'white', border: '1px solid #E3E7ED', borderRadius: 8, fontSize: l==='⌂'?16:20, fontWeight: 700, cursor: 'pointer', color: '#0E1726', boxShadow: '0 2px 6px rgba(0,0,0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{l}</button>
             ))}
           </div>
 
@@ -898,7 +898,7 @@ export default function TrueSizeMap() {
           )}
 
           {loaded && overlays.length === 0 && (
-            <div style={{ position: 'absolute', bottom: 32, left: '50%', transform: 'translateX(-50%)', backgroundColor: 'rgba(11,31,59,0.85)', backdropFilter: 'blur(8px)', borderRadius: 12, padding: '10px 18px', color: 'white', fontSize: 13, zIndex: 999, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+            <div style={{ position: 'absolute', bottom: 32, left: '50%', transform: 'translateX(-50%)', backgroundColor: 'rgba(14,23,38,0.85)', backdropFilter: 'blur(8px)', borderRadius: 12, padding: '10px 18px', color: 'white', fontSize: 13, zIndex: 999, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
               {isMobile
                 ? t('Search a country → tap to add → use arrows to move', 'Cherche un pays → ajoute-le → utilise les flèches pour déplacer')
                 : t('Click the search bar → pick a country → drag to compare', 'Cliquez la recherche → choisissez un pays → glissez pour comparer')}
@@ -911,7 +911,7 @@ export default function TrueSizeMap() {
             const rot = ov.rotation || 0
             return (
               <div style={{ position: 'absolute', bottom: 20, left: '50%', transform: 'translateX(-50%)', zIndex: 999, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-                <div style={{ backgroundColor: 'rgba(11,31,59,0.92)', backdropFilter: 'blur(12px)', borderRadius: 16, padding: '12px 16px', border: `1.5px solid ${ov.color}40`, display: 'flex', alignItems: 'center', gap: 12, boxShadow: `0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px ${ov.color}30` }}>
+                <div style={{ backgroundColor: 'rgba(14,23,38,0.92)', backdropFilter: 'blur(12px)', borderRadius: 16, padding: '12px 16px', border: `1.5px solid ${ov.color}40`, display: 'flex', alignItems: 'center', gap: 12, boxShadow: `0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px ${ov.color}30` }}>
                   {/* Flag + name */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 7, paddingRight: 12, borderRight: '1px solid rgba(255,255,255,0.12)' }}>
                     {ov.meta._isContinent
@@ -989,29 +989,29 @@ export default function TrueSizeMap() {
       {showTutorial && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div style={{ backgroundColor: 'white', borderRadius: 20, width: '100%', maxWidth: 440, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.3)' }}>
-            <div style={{ backgroundColor: '#0B1F3B', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ backgroundColor: '#0E1726', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontSize: 18, fontWeight: 900, color: 'white' }}>🌍 {t('True Size Map', 'Vraie Taille des Pays')}</span>
               <button onClick={() => setShowTutorial(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', fontSize: 22, lineHeight: 1 }}>×</button>
             </div>
             <div style={{ padding: '28px 28px 20px', minHeight: 280, display: 'flex', flexDirection: 'column' }}>
               {tutStep === 0 && (<>
-                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0B1F3B', textAlign: 'center' }}>{t('Browse or search countries', 'Parcourez ou cherchez un pays')}</h2>
-                <p style={{ margin: '0 0 16px', fontSize: 14, color: '#64748b', textAlign: 'center', lineHeight: 1.6 }}>{t('Click the search bar to see all countries, or type to filter.', 'Cliquez la barre de recherche pour voir tous les pays.')}</p>
+                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0E1726', textAlign: 'center' }}>{t('Browse or search countries', 'Parcourez ou cherchez un pays')}</h2>
+                <p style={{ margin: '0 0 16px', fontSize: 14, color: '#566173', textAlign: 'center', lineHeight: 1.6 }}>{t('Click the search bar to see all countries, or type to filter.', 'Cliquez la barre de recherche pour voir tous les pays.')}</p>
                 <div style={{ flex: 1, backgroundColor: '#F8F7F4', borderRadius: 14, padding: 16 }}>
-                  <div style={{ backgroundColor: 'white', borderRadius: 10, padding: '10px 14px', border: '2px solid #9EB7E5', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                    <span style={{ color: '#94a3b8' }}>🔍</span><span style={{ fontSize: 14, color: '#94a3b8' }}>{t('Search or browse...', 'Rechercher ou parcourir...')}</span>
+                  <div style={{ backgroundColor: 'white', borderRadius: 10, padding: '10px 14px', border: '2px solid #A9B4C6', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+                    <span style={{ color: '#8A94A6' }}>🔍</span><span style={{ fontSize: 14, color: '#8A94A6' }}>{t('Search or browse...', 'Rechercher ou parcourir...')}</span>
                   </div>
                   {[{code:'gl',name:t('Greenland','Groenland')},{code:'fr',name:t('France','France')},{code:'in',name:t('India','Inde')}].map((item,i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', borderRadius: 8, backgroundColor: i===0?'#EEF4FF':'transparent' }}>
                       <img src={`https://flagcdn.com/w40/${item.code}.png`} width="22" height="15" style={{ borderRadius: 3, objectFit: 'cover' }} alt="" />
-                      <span style={{ fontSize: 13, fontWeight: 600, color: '#0B1F3B' }}>{item.name}</span>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: '#0E1726' }}>{item.name}</span>
                     </div>
                   ))}
                 </div>
               </>)}
               {tutStep === 1 && (<>
-                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0B1F3B', textAlign: 'center' }}>{t('Drag and compare', 'Glissez et comparez')}</h2>
-                <p style={{ margin: '0 0 16px', fontSize: 14, color: '#64748b', textAlign: 'center', lineHeight: 1.6 }}>
+                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0E1726', textAlign: 'center' }}>{t('Drag and compare', 'Glissez et comparez')}</h2>
+                <p style={{ margin: '0 0 16px', fontSize: 14, color: '#566173', textAlign: 'center', lineHeight: 1.6 }}>
                   {isMobile
                     ? t('Tap the ⟳ chip to select a country, then use the ↑↓←→ arrows to move it.', 'Tapez le chip ⟳ pour sélectionner un pays, puis utilisez les flèches ↑↓←→ pour le déplacer.')
                     : t('Hover a country shape, then drag it anywhere. Moving toward the equator reveals its true size!', 'Survolez une forme, puis glissez-la. Vers l\'équateur = vraie taille !')}
@@ -1025,14 +1025,14 @@ export default function TrueSizeMap() {
                 </div>
               </>)}
               {tutStep === 2 && (<>
-                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0B1F3B', textAlign: 'center' }}>{t('The Mercator effect', 'L\'effet Mercator')}</h2>
-                <p style={{ margin: '0 0 16px', fontSize: 14, color: '#64748b', textAlign: 'center', lineHeight: 1.6 }}>{t('Countries near the poles look much bigger than they really are. The chip shows the % difference!', 'Les pays proches des pôles semblent plus grands. Le badge montre la différence en % !')}</p>
+                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0E1726', textAlign: 'center' }}>{t('The Mercator effect', 'L\'effet Mercator')}</h2>
+                <p style={{ margin: '0 0 16px', fontSize: 14, color: '#566173', textAlign: 'center', lineHeight: 1.6 }}>{t('Countries near the poles look much bigger than they really are. The chip shows the % difference!', 'Les pays proches des pôles semblent plus grands. Le badge montre la différence en % !')}</p>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center' }}>
                   {[{flag:'ru',name:t('Russia at 60°N','Russie à 60°N'),size:'100%',label:t('On map','Sur la carte'),color:'#E63946'},{flag:'ru',name:t('Russia at equator','Russie à l\'équateur'),size:'52%',label:t('True size','Vraie taille'),color:'#4CAF50'}].map((item,i) => (
                     <div key={i} style={{ backgroundColor: '#F8F7F4', borderRadius: 10, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 12 }}>
                       <img src={`https://flagcdn.com/w40/${item.flag}.png`} width="28" height="19" style={{ borderRadius: 3, objectFit: 'cover', flexShrink: 0 }} alt="" />
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 12, fontWeight: 700, color: '#0B1F3B', marginBottom: 4 }}>{item.name}</div>
+                        <div style={{ fontSize: 12, fontWeight: 700, color: '#0E1726', marginBottom: 4 }}>{item.name}</div>
                         <div style={{ height: 8, borderRadius: 99, backgroundColor: item.color, width: item.size, opacity: 0.7 }} />
                       </div>
                       <span style={{ fontSize: 11, fontWeight: 700, color: item.color }}>{item.label}</span>
@@ -1043,13 +1043,13 @@ export default function TrueSizeMap() {
             </div>
             <div style={{ padding: '12px 20px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #F0EEE8' }}>
               <button onClick={() => tutStep > 0 && setTutStep(s => s-1)} disabled={tutStep===0}
-                style={{ padding: '10px 18px', backgroundColor: tutStep===0?'#F0EEE8':'#0B1F3B', color: tutStep===0?'#94a3b8':'white', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 13, cursor: tutStep===0?'default':'pointer' }}>
+                style={{ padding: '10px 18px', backgroundColor: tutStep===0?'#F0EEE8':'#0E1726', color: tutStep===0?'#8A94A6':'white', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 13, cursor: tutStep===0?'default':'pointer' }}>
                 {t('Previous','Précédent')}
               </button>
-              <span style={{ fontSize: 13, color: '#94a3b8', fontWeight: 600 }}>{tutStep+1} / 3</span>
+              <span style={{ fontSize: 13, color: '#8A94A6', fontWeight: 600 }}>{tutStep+1} / 3</span>
               {tutStep < 2
-                ? <button onClick={() => setTutStep(s=>s+1)} style={{ padding: '10px 18px', backgroundColor: '#0B1F3B', color: 'white', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>{t('Next','Suivant')}</button>
-                : <button onClick={() => setShowTutorial(false)} style={{ padding: '10px 18px', backgroundColor: '#9EB7E5', color: '#0B1F3B', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>{t('Start!','Explorer !')}</button>}
+                ? <button onClick={() => setTutStep(s=>s+1)} style={{ padding: '10px 18px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>{t('Next','Suivant')}</button>
+                : <button onClick={() => setShowTutorial(false)} style={{ padding: '10px 18px', backgroundColor: '#A9B4C6', color: '#0E1726', border: 'none', borderRadius: 10, fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>{t('Start!','Explorer !')}</button>}
             </div>
           </div>
         </div>

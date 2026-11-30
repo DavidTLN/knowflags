@@ -27,11 +27,11 @@ const TIME_PER_ROUND = 20
 const PERIOD_BONUS = 5
 
 const C = {
-  navy: '#16324F', navyLight: '#1E4976', gold: '#F4B400', goldDark: '#92400E',
-  green: '#16A34A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF', steel: '#9EB7E5',
+  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldDark: '#92400E',
+  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
 }
 
 const DIFFICULTIES = [
@@ -292,7 +292,7 @@ export default function PastFlagGame() {
             const active = difficulty === d.key
             return (
               <button key={d.key} type="button" onClick={() => { setDifficulty(d.key); if (d.key === 'easy' && period === 'p1') setPeriod('all') }}
-                style={{ textAlign: 'left', padding: '16px', borderRadius: '12px', border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`, backgroundColor: C.surface, boxShadow: active ? '0 0 0 3px rgba(22,50,79,0.12)' : 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '4px', fontFamily: 'inherit', transition: 'all 0.12s ease' }}>
+                style={{ textAlign: 'left', padding: '16px', borderRadius: '12px', border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`, backgroundColor: C.surface, boxShadow: active ? '0 0 0 3px rgba(14,23,38,0.12)' : 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '4px', fontFamily: 'inherit', transition: 'all 0.12s ease' }}>
                 <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '16px', fontWeight: 800, color: C.navy }}>
                   {t(d.en, d.fr)}
                   {active && <GameIcon name="check" size={18} color={C.navy} />}

@@ -18,8 +18,8 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
 
 const C = {
-  navy: '#16324F', sea: '#DCE8F2', land: '#F4F1E6', stroke: '#CFC6B8', gold: '#F4B400', goldLight: '#FEF3C7',
-  border: '#E2DDD5', muted: '#6B7280', light: '#9CA3AF', surface: '#FFFFFF', bg: '#F4F1E6', secondary: '#EEF2F7',
+  navy: '#0E1726', sea: '#DCE8F2', land: '#F6F7F9', stroke: '#CFC6B8', gold: '#F4B400', goldLight: '#FEF3C7',
+  border: '#E3E7ED', muted: '#566173', light: '#8A94A6', surface: '#FFFFFF', bg: '#F6F7F9', secondary: '#EEF1F5',
 }
 const WORLD_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json'
 
@@ -286,7 +286,7 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
     coast != null && { k: t('Coastline', 'Littoral'), v: Number(coast) > 0 ? fmtKm(coast, locale) : t('Landlocked', 'Enclavé') },
   ].filter(Boolean)
 
-  const ctrlBtn = { width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px', border: '1px solid rgba(22,50,79,0.12)', backgroundColor: C.surface, color: C.navy, cursor: 'pointer', boxShadow: '0 2px 8px rgba(22,50,79,0.12)', fontSize: '20px', fontWeight: 600, padding: 0 }
+  const ctrlBtn = { width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px', border: '1px solid rgba(14,23,38,0.12)', backgroundColor: C.surface, color: C.navy, cursor: 'pointer', boxShadow: '0 2px 8px rgba(14,23,38,0.12)', fontSize: '20px', fontWeight: 600, padding: 0 }
   const mobileBtn = { ...ctrlBtn, width: '44px', height: '44px' }
 
   const mapBox = (
@@ -302,7 +302,7 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
       {ready && (
         <div style={{ position: 'absolute', right: '10px', top: full ? 'calc(10px + env(safe-area-inset-top))' : '10px', zIndex: 500, display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {!isMobile && (
-            <div style={{ display: 'flex', flexDirection: 'column', borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(22,50,79,0.12)', boxShadow: '0 2px 8px rgba(22,50,79,0.12)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(14,23,38,0.12)', boxShadow: '0 2px 8px rgba(14,23,38,0.12)' }}>
               <button type="button" onClick={() => api.current.zoom?.(1)} aria-label={t('Zoom in', 'Zoom avant')} style={{ ...ctrlBtn, borderRadius: 0, border: 'none', borderBottom: `1px solid ${C.border}`, boxShadow: 'none' }}>+</button>
               <button type="button" onClick={() => api.current.zoom?.(-1)} aria-label={t('Zoom out', 'Zoom arrière')} style={{ ...ctrlBtn, borderRadius: 0, border: 'none', boxShadow: 'none' }}>−</button>
             </div>
@@ -312,12 +312,12 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
         </div>
       )}
       {ready && isMobile && !full && !sel && (
-        <div style={{ position: 'absolute', left: '8px', bottom: '8px', zIndex: 500, padding: '7px 12px', borderRadius: '9999px', backgroundColor: hint ? 'rgba(15,25,35,0.85)' : 'rgba(15,25,35,0.6)', color: 'white', fontSize: '12px', fontWeight: 600, transition: 'background-color 0.2s', pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', left: '8px', bottom: '8px', zIndex: 500, padding: '7px 12px', borderRadius: '9999px', backgroundColor: hint ? 'rgba(14,23,38,0.85)' : 'rgba(14,23,38,0.6)', color: 'white', fontSize: '12px', fontWeight: 600, transition: 'background-color 0.2s', pointerEvents: 'none' }}>
           {t('Use two fingers to move the map', 'Utilisez deux doigts pour déplacer la carte')}
         </div>
       )}
       {ready && isMobile && sel && (
-        <div style={{ position: 'absolute', left: '8px', right: '8px', bottom: 'calc(8px + env(safe-area-inset-bottom))', zIndex: 500, backgroundColor: C.surface, borderRadius: '12px', boxShadow: '0 8px 32px rgba(22,50,79,0.22)', padding: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div style={{ position: 'absolute', left: '8px', right: '8px', bottom: 'calc(8px + env(safe-area-inset-bottom))', zIndex: 500, backgroundColor: C.surface, borderRadius: '12px', boxShadow: '0 8px 32px rgba(14,23,38,0.22)', padding: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <img src={flagSrc(selected)} alt="" style={{ width: '54px', height: '36px', objectFit: 'cover', borderRadius: '4px', border: `1px solid ${C.border}`, flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
             <span style={{ fontSize: '15px', fontWeight: 800, color: C.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label(sel)}</span>
@@ -400,7 +400,7 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       <style>{`
         .kf-flagpin-wrap{background:none;border:none}
-        .kf-flagpin{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 4px 5px;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(22,50,79,.28);width:max-content;margin:0 auto}
+        .kf-flagpin{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 4px 5px;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(14,23,38,.28);width:max-content;margin:0 auto}
         .kf-flagpin img{width:64px;height:43px;object-fit:cover;border-radius:4px;display:block}
         .kf-flagpin span{font:800 11px Inter,system-ui,sans-serif;color:${C.navy};max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .kf-small .kf-flagpin img{width:46px;height:31px}.kf-small .kf-flagpin span{font-size:10px}
@@ -408,7 +408,7 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
         .kf-flagpin-tip{display:block;width:12px;height:12px;background:#fff;transform:rotate(45deg);margin:-7px auto 0}
         .leaflet-tooltip.kf-map-label{background:none;border:none;box-shadow:none;padding:0;font:600 12px Inter,system-ui,sans-serif;color:${C.muted};text-shadow:0 0 3px ${C.land},0 0 3px ${C.land}}
         .leaflet-tooltip.kf-map-label:before{display:none}
-        .kf-map-popup .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 16px 48px rgba(22,50,79,.22);padding:0;overflow:hidden;border-top:4px solid ${C.gold}}
+        .kf-map-popup .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 16px 48px rgba(14,23,38,.22);padding:0;overflow:hidden;border-top:4px solid ${C.gold}}
         .kf-map-popup .leaflet-popup-content{margin:12px;width:216px!important}
         .kf-pop{display:flex;flex-direction:column;gap:6px;font-family:Inter,system-ui,sans-serif}
         .kf-pop-top{display:flex;justify-content:space-between;align-items:flex-start}

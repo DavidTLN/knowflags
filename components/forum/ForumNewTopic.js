@@ -7,10 +7,10 @@ import { createClient } from '@/lib/supabase-client'
 import RichTextEditor from '@/components/forum/RichTextEditor'
 
 const C = {
-  navy: '#16324F', gold: '#F4B400', green: '#16A34A',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF', red: '#D62828',
+  navy: '#0E1726', gold: '#F4B400', green: '#12804A',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6', red: '#D62828',
 }
 
 // Vrai vide d'un contenu HTML (ignore <br>, <div> vides)
@@ -106,7 +106,7 @@ export default function ForumNewTopic({ category, parent, locale }) {
             </Link>
           </div>
         ) : (
-          <div style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', padding: '20px', boxShadow: '0 2px 8px rgba(22,50,79,0.06)' }}>
+          <div style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', padding: '20px', boxShadow: '0 2px 8px rgba(14,23,38,0.06)' }}>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: C.navy, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>{t('Title', 'Titre')}</label>
             <input
               value={title} onChange={e => setTitle(e.target.value)} maxLength={140}
@@ -129,7 +129,7 @@ export default function ForumNewTopic({ category, parent, locale }) {
                 {t('Cancel', 'Annuler')}
               </Link>
               <button onClick={submit} disabled={submitting || !title.trim() || isEmptyHtml(body)}
-                style={{ padding: '10px 22px', borderRadius: '10px', backgroundColor: (submitting || !title.trim() || isEmptyHtml(body)) ? '#9CA3AF' : C.navy, color: 'white', fontSize: '14px', fontWeight: 600, border: 'none', cursor: (submitting || !title.trim() || isEmptyHtml(body)) ? 'default' : 'pointer', boxShadow: '0 2px 8px rgba(22,50,79,0.08)' }}>
+                style={{ padding: '10px 22px', borderRadius: '10px', backgroundColor: (submitting || !title.trim() || isEmptyHtml(body)) ? '#8A94A6' : C.navy, color: 'white', fontSize: '14px', fontWeight: 600, border: 'none', cursor: (submitting || !title.trim() || isEmptyHtml(body)) ? 'default' : 'pointer', boxShadow: '0 2px 8px rgba(14,23,38,0.08)' }}>
                 {submitting ? t('Publishing…', 'Publication…') : t('Publish topic', 'Publier le sujet')}
               </button>
             </div>

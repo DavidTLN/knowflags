@@ -3,10 +3,10 @@
 import Link from 'next/link'
 
 const C = {
-  navy: '#16324F', gold: '#F4B400', green: '#16A34A', red: '#D62828', blue: '#2563EB',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', gold: '#F4B400', green: '#12804A', red: '#D62828', blue: '#2448D8',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 function initials(n) { return n ? n.trim().slice(0, 2).toUpperCase() : '?' }
@@ -19,7 +19,7 @@ function roleBadge(role, isAdminFallback, locale) {
   const t = (en, fr) => locale === 'fr' ? fr : en
   if (role === 'admin' || isAdminFallback) return { text: t('Admin', 'Admin'), bg: '#FEE2E2', color: C.red }
   if (role === 'moderator') return { text: t('Moderator', 'Modérateur'), bg: '#DCFCE7', color: C.green }
-  return { text: t('Member', 'Membre'), bg: '#EEF2F7', color: C.navy }
+  return { text: t('Member', 'Membre'), bg: '#EEF1F5', color: C.navy }
 }
 
 export default function ForumMemberProfile({ stats, badges, topics, locale }) {
@@ -34,7 +34,7 @@ export default function ForumMemberProfile({ stats, badges, topics, locale }) {
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <nav style={{ display: 'flex', gap: '8px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', alignItems: 'center', marginBottom: '18px' }}>
             <Link prefetch={false} href={`/${locale}/forum`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>Forum</Link>
-            <span>›</span><span style={{ color: '#9EB7E5' }}>{stats.username}</span>
+            <span>›</span><span style={{ color: '#A9B4C6' }}>{stats.username}</span>
           </nav>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>

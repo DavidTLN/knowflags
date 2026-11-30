@@ -10,9 +10,9 @@ import { useMemo, useState, useEffect, useId, useRef } from 'react'
 
 const W = 300, H = 200
 const NEUTRAL = '#E8E6DF'
-const STROKE = 'rgba(22,50,79,0.28)'
-const DS = { navy: '#16324F', border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5', muted: '#6B7280', gold: '#F4B400', bg: '#F4F1E6', surface: '#FFFFFF', bgAlt: '#FAFAF7' }
-const PALETTE = ['#D62828', '#2563EB', '#16A34A', '#F4C400', '#FFFFFF', '#111827', '#EA580C', '#6B21A8']
+const STROKE = 'rgba(14,23,38,0.28)'
+const DS = { navy: '#0E1726', border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED', muted: '#566173', gold: '#F4B400', bg: '#F6F7F9', surface: '#FFFFFF', bgAlt: '#FAFBFC' }
+const PALETTE = ['#D62828', '#2448D8', '#12804A', '#F4C400', '#FFFFFF', '#111827', '#EA580C', '#6B21A8']
 // Ratios de drapeaux nationaux, du plus large au plus étroit.
 // Couvre tous les ratios réellement utilisés dans le monde.
 // - 28:11  Qatar (le plus allongé)
@@ -30,7 +30,7 @@ const PALETTE = ['#D62828', '#2563EB', '#16A34A', '#F4C400', '#FFFFFF', '#111827
 // - 5:6    Népal (approximation rationnelle du ratio irrationnel ≈ 1:1.219)
 // - 3:4    Format portrait
 const RATIOS = [['28:11', '28 / 11'], ['2:1', '2 / 1'], ['19:10', '19 / 10'], ['7:4', '7 / 4'], ['5:3', '5 / 3'], ['8:5', '8 / 5'], ['11:7', '11 / 7'], ['3:2', '3 / 2'], ['7:5', '7 / 5'], ['4:3', '4 / 3'], ['14:11', '14 / 11'], ['1:1', '1 / 1'], ['5:6', '5 / 6'], ['3:4', '3 / 4']]
-const SYMBOL_COLORS = ['#D62828', '#FFFFFF', '#F4B400', '#16A34A', '#2563EB', '#111827']
+const SYMBOL_COLORS = ['#D62828', '#FFFFFF', '#F4B400', '#12804A', '#2448D8', '#111827']
 const ZONE_ASPECT = '3 / 2'   // zone de drapeau de taille fixe ; seul le drapeau varie dedans
 
 const pts = (arr) => arr.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')
@@ -711,7 +711,7 @@ export default function FlagTemplateBuilder({ locale = 'fr', countryName = 'Fran
           {symbolRow}
           {paletteEl}
         </div>
-        <div style={{ flexShrink: 0, background: DS.surface, borderTop: `1px solid ${DS.border}`, padding: '10px 14px calc(12px + env(safe-area-inset-bottom))', display: 'flex', gap: 8, boxShadow: '0 -4px 16px rgba(22,50,79,0.06)' }}>{clearBtn}{validateBtn}</div>
+        <div style={{ flexShrink: 0, background: DS.surface, borderTop: `1px solid ${DS.border}`, padding: '10px 14px calc(12px + env(safe-area-inset-bottom))', display: 'flex', gap: 8, boxShadow: '0 -4px 16px rgba(14,23,38,0.06)' }}>{clearBtn}{validateBtn}</div>
       </div>
     )
   }

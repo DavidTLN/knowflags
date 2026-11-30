@@ -370,7 +370,7 @@ export default function OrganisationsPage() {
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F7F4', paddingTop: '60px', fontFamily: 'var(--font-body)' }}>
 
       {/* ── Hero header ── */}
-      <div style={{ backgroundColor: '#0B1F3B', padding: '48px 24px 40px' }}>
+      <div style={{ backgroundColor: '#0E1726', padding: '48px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '10px' }}>
             <Link prefetch={false} href={`/${locale}/countries`}
@@ -378,11 +378,11 @@ export default function OrganisationsPage() {
               {t('Flags', 'Drapeaux')}
             </Link>
             <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '13px' }}>›</span>
-            <span style={{ fontSize: '13px', color: '#9EB7E5', fontWeight: '600' }}>
+            <span style={{ fontSize: '13px', color: '#A9B4C6', fontWeight: '600' }}>
               {t('Organisations', 'Organisations')}
             </span>
           </div>
-          <h1 style={{ margin: '0 0 10px', fontSize: '36px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px', fontFamily: 'var(--font-display)' }}>
+          <h1 style={{ margin: '0 0 10px', fontSize: '36px', fontWeight: 800, color: 'white', letterSpacing: '-0.03em', fontFamily: 'var(--font-display)' }}>
             {t('Organisation Flags', 'Drapeaux des Organisations')}
           </h1>
           <p style={{ margin: 0, fontSize: '16px', color: 'rgba(255,255,255,0.6)', maxWidth: '520px', lineHeight: 1.6 }}>
@@ -400,7 +400,7 @@ export default function OrganisationsPage() {
               { n: '211', label: t('Max members', 'Max membres') },
             ].map(({ n, label }) => (
               <div key={label}>
-                <div style={{ fontSize: '24px', fontWeight: '900', color: '#9EB7E5', lineHeight: 1 }}>{n}</div>
+                <div style={{ fontSize: '24px', fontWeight: '900', color: '#A9B4C6', lineHeight: 1 }}>{n}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: '3px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
               </div>
             ))}
@@ -409,7 +409,7 @@ export default function OrganisationsPage() {
       </div>
 
       {/* ── Filter tags ── */}
-      <div style={{ backgroundColor: 'white', borderBottom: '1px solid #E2DDD5', padding: '0 24px' }}>
+      <div style={{ backgroundColor: 'white', borderBottom: '1px solid #E3E7ED', padding: '0 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', gap: '4px', overflowX: 'auto', padding: '10px 0' }}>
           {tags.map(tag => {
             const label = tag === 'all' ? t('All', 'Toutes') : (locale === 'fr' ? (CATEGORIES[tag]?.fr ?? tag) : tag)
@@ -419,7 +419,7 @@ export default function OrganisationsPage() {
                 style={{
                   padding: '6px 14px', borderRadius: '99px', border: 'none', cursor: 'pointer',
                   fontSize: '13px', fontWeight: '600', whiteSpace: 'nowrap',
-                  backgroundColor: isActive ? '#0B1F3B' : '#F4F1E6',
+                  backgroundColor: isActive ? '#0E1726' : '#F6F7F9',
                   color: isActive ? 'white' : '#555',
                   transition: 'all 0.15s',
                   flexShrink: 0,
@@ -520,8 +520,8 @@ function OrgCard({ org, locale, t }) {
           <span style={{
             fontSize: '10px', fontWeight: '700', letterSpacing: '0.07em',
             textTransform: 'uppercase',
-            color: '#94a3b8',
-            backgroundColor: '#F4F1E6',
+            color: '#8A94A6',
+            backgroundColor: '#F6F7F9',
             borderRadius: '6px',
             padding: '2px 8px',
           }}>
@@ -533,10 +533,10 @@ function OrgCard({ org, locale, t }) {
       {/* ── Content ── */}
       <div style={{ padding: '20px 24px 24px', flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
         <div>
-          <h2 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: '800', color: '#0B1F3B', lineHeight: 1.2, fontFamily: 'var(--font-display)' }}>
+          <h2 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: '800', color: '#0E1726', lineHeight: 1.2, fontFamily: 'var(--font-display)' }}>
             {name}
           </h2>
-          <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: 1.6 }}>
+          <p style={{ margin: 0, fontSize: '13px', color: '#566173', lineHeight: 1.6 }}>
             {desc}
           </p>
         </div>
@@ -557,7 +557,7 @@ function MetaItem({ icon, label, value }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
       <span style={{ fontSize: '12px' }}>{icon}</span>
       <div>
-        <div style={{ fontSize: '10px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
+        <div style={{ fontSize: '10px', fontWeight: '700', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
         <div style={{ fontSize: '12px', fontWeight: '600', color: '#374151' }}>{value}</div>
       </div>
     </div>

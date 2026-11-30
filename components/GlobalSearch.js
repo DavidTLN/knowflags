@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
 
 const C = {
-  navy: '#16324F', muted: '#6B7280', text: '#0F1923',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  surface: '#FFFFFF', secondary: '#EEF2F7', bgAlt: '#FAFAF7',
+  navy: '#0E1726', muted: '#566173', text: '#0E1726',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  surface: '#FFFFFF', secondary: '#EEF1F5', bgAlt: '#FAFBFC',
 }
 
 function SearchIcon({ size = 18, color = C.muted }) {
@@ -142,7 +142,7 @@ export default function GlobalSearch() {
       backgroundColor: C.surface,
       border: `1px solid ${C.border}`,
       borderRadius: isMobile ? '0 0 16px 16px' : '12px',
-      boxShadow: '0 8px 32px rgba(22,50,79,0.12)',
+      boxShadow: '0 8px 32px rgba(14,23,38,0.12)',
       overflow: 'hidden', maxHeight: '70vh', overflowY: 'auto',
     }}>
       {loading && !items.length && (
@@ -198,7 +198,7 @@ export default function GlobalSearch() {
         <div
           onClick={reset}
           style={{
-            position: 'fixed', inset: 0, backgroundColor: 'rgba(15,25,35,0.35)', zIndex: 1200,
+            position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.35)', zIndex: 1200,
             opacity: mobileOpen ? 1 : 0,
             visibility: mobileOpen ? 'visible' : 'hidden',
             transition: 'opacity 0.18s ease',

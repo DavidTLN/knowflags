@@ -29,11 +29,11 @@ function ContinentCard({ cat, locale }) {
           paddingBottom: '100%',
           borderRadius: '16px',
           overflow: 'hidden',
-          border: `2px solid ${hovered ? cat.accent : '#E2DDD5'}`,
+          border: `2px solid ${hovered ? cat.accent : '#E3E7ED'}`,
           backgroundColor: hovered ? cat.color : cat.light,
           transition: 'all 0.2s ease',
           transform: hovered ? 'translateY(-3px)' : 'none',
-          boxShadow: hovered ? '0 8px 24px rgba(11,31,59,0.18)' : '0 1px 4px rgba(11,31,59,0.06)',
+          boxShadow: hovered ? '0 8px 24px rgba(14,23,38,0.18)' : '0 1px 4px rgba(14,23,38,0.06)',
           cursor: 'pointer',
         }}
       >
@@ -101,24 +101,19 @@ export default function CategoryGrid() {
 
   return (
     <section style={{
-      backgroundColor: '#F4F1E6',
-      padding: isMobile ? '32px 16px' : '48px 24px',
+      backgroundColor: '#F6F7F9',
+      padding: isMobile ? '0 16px 40px' : '0 24px 64px',
     }}>
-      <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
-        {/* Section header */}
-        <div style={{ marginBottom: isMobile ? '20px' : '28px' }}>
-          <p style={{
-            margin: '0 0 6px', fontSize: '11px', fontWeight: '800', textTransform: 'uppercase',
-            letterSpacing: '0.15em', color: '#16A34A',
-            display: 'flex', alignItems: 'center', gap: '8px',
-          }}>
-            <span style={{ display: 'inline-block', width: '18px', height: '2px', backgroundColor: '#16A34A', borderRadius: '2px' }} />
-            {locale === 'fr' ? 'Géographie' : 'Geography'}
-          </p>
-          <h2 style={{ margin: 0, fontSize: isMobile ? '22px' : '28px', fontWeight: '900', color: '#16324F', letterSpacing: '-0.02em' }}>
-            {locale === 'fr' ? 'Explorer par continent' : 'Browse by Continent'}
+        {/* Section header — same pattern as every home block */}
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px', marginBottom: isMobile ? '16px' : '20px' }}>
+          <h2 style={{ margin: 0, fontSize: isMobile ? '24px' : '28px', fontWeight: 700, color: '#0E1726', letterSpacing: '-0.02em' }}>
+            {locale === 'fr' ? 'Explorer par continent' : 'Explore by continent'}
           </h2>
+          <Link prefetch={false} href={`/${locale}/countries`} style={{ fontSize: '14px', fontWeight: 600, color: '#2448D8', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            {locale === 'fr' ? 'Tous les pays →' : 'All countries →'}
+          </Link>
         </div>
 
         {/*

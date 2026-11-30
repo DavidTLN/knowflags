@@ -49,9 +49,9 @@ function FlagImage({ imageUrl, isoCode, dateStart, duplicateIndex, alt, style })
     return (
       <div style={{
         ...style,
-        backgroundColor: '#e2e8f0',
+        backgroundColor: '#E3E7ED',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: '10px', color: '#94a3b8', fontWeight: '600',
+        fontSize: '10px', color: '#8A94A6', fontWeight: '600',
         textAlign: 'center', padding: '4px',
       }}>
         {dateStart ? new Date(dateStart).getFullYear() : '?'}
@@ -134,7 +134,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
 
   if (loading) return (
     <section style={{ marginTop: '48px' }}>
-      <div style={{ height: '200px', backgroundColor: '#f0ede4', borderRadius: '16px', animation: 'pulse 1.5s ease-in-out infinite' }} />
+      <div style={{ height: '200px', backgroundColor: '#EEF1F5', borderRadius: '16px', animation: 'pulse 1.5s ease-in-out infinite' }} />
       <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }`}</style>
     </section>
   )
@@ -145,10 +145,10 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
 
   return (
     <section style={{ marginTop: '48px' }}>
-      <h2 style={{ fontSize: '22px', fontWeight: '900', color: '#0B1F3B', margin: '0 0 4px', letterSpacing: '-0.5px' }}>
+      <h2 style={{ fontSize: '22px', fontWeight: '900', color: '#0E1726', margin: '0 0 4px', letterSpacing: '-0.5px' }}>
         {t('Flag Evolution', 'Évolution du drapeau')}
       </h2>
-      <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px' }}>
+      <p style={{ fontSize: '13px', color: '#566173', margin: '0 0 20px' }}>
         {t('Tap a flag to see its details.', 'Touchez un drapeau pour voir son détail.')}
       </p>
 
@@ -160,11 +160,11 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
             flex: '0 0 auto', width: 'min(340px, 100%)',
             position: isMobile ? 'static' : 'sticky', top: isMobile ? 'auto' : '76px', alignSelf: 'flex-start',
             backgroundColor: 'white', borderRadius: '16px',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #E3E7ED',
             overflow: 'hidden',
             boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
           }}>
-            <div style={{ backgroundColor: 'rgba(22,50,79,0.12)', padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px' }}>
+            <div style={{ backgroundColor: 'rgba(14,23,38,0.12)', padding: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px' }}>
               <FlagImage
                 imageUrl={selected.image_url}
                 isoCode={countryCode}
@@ -175,7 +175,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
               />
             </div>
             <div style={{ padding: '14px 16px' }}>
-              <div style={{ fontSize: '13px', fontWeight: '800', color: '#0B1F3B', marginBottom: '4px' }}>
+              <div style={{ fontSize: '13px', fontWeight: '800', color: '#0E1726', marginBottom: '4px' }}>
                 {label(selected)}
                 {!selected.date_end && (
                   <span style={{ marginLeft: '8px', fontSize: '10px', fontWeight: '700', backgroundColor: '#dcfce7', color: '#166534', padding: '2px 7px', borderRadius: '99px' }}>
@@ -183,7 +183,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
                   </span>
                 )}
               </div>
-              <div style={{ fontSize: '12px', color: '#64748b' }}>
+              <div style={{ fontSize: '12px', color: '#566173' }}>
                 {formatDateRange(selected.date_start, selected.date_end, locale)}
               </div>
               {(selected.notes_en || selected.notes_fr) && (
@@ -201,7 +201,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
             <div style={{
               position: 'absolute', left: '41px', top: '29px',
               bottom: '24px', width: '2px',
-              backgroundColor: '#e2e8f0',
+              backgroundColor: '#E3E7ED',
               zIndex: 0,
             }} />
             {flags.map((flag, i) => {
@@ -214,12 +214,12 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
                   <div style={{
                     width: '84px', height: '58px', flexShrink: 0, boxSizing: 'border-box',
                     borderRadius: '10px', padding: '4px',
-                    border: `2px solid ${isSelected ? '#0B1F3B' : isCurrent ? '#22c55e' : '#e2e8f0'}`,
-                    backgroundColor: 'rgba(22,50,79,0.14)',
+                    border: `2px solid ${isSelected ? '#0E1726' : isCurrent ? '#22c55e' : '#E3E7ED'}`,
+                    backgroundColor: 'rgba(14,23,38,0.14)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     overflow: 'hidden', transition: 'transform 0.18s ease, box-shadow 0.18s ease',
                     transform: isSelected ? 'scale(1.08)' : 'scale(1)',
-                    boxShadow: isSelected ? '0 6px 18px rgba(11,31,59,0.28)' : '0 1px 3px rgba(11,31,59,0.06)',
+                    boxShadow: isSelected ? '0 6px 18px rgba(14,23,38,0.28)' : '0 1px 3px rgba(14,23,38,0.06)',
                   }}>
                     <FlagImage
                       imageUrl={flag.image_url}
@@ -232,26 +232,26 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
                   </div>
                   <div style={{
                     flex: 1,
-                    backgroundColor: isSelected ? '#0B1F3B' : 'white',
+                    backgroundColor: isSelected ? '#0E1726' : 'white',
                     borderRadius: '12px', padding: '11px 15px',
-                    border: `1.5px solid ${isSelected ? '#0B1F3B' : '#e2e8f0'}`,
-                    boxShadow: isSelected ? '0 8px 24px rgba(11,31,59,0.22)' : '0 1px 2px rgba(11,31,59,0.04)',
+                    border: `1.5px solid ${isSelected ? '#0E1726' : '#E3E7ED'}`,
+                    boxShadow: isSelected ? '0 8px 24px rgba(14,23,38,0.22)' : '0 1px 2px rgba(14,23,38,0.04)',
                     transform: isSelected ? 'translateX(4px)' : 'translateX(0)',
                     transition: 'transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease',
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '13px', fontWeight: '700', color: isSelected ? '#FFFFFF' : '#0B1F3B' }}>{lbl}</span>
+                      <span style={{ fontSize: '13px', fontWeight: '700', color: isSelected ? '#FFFFFF' : '#0E1726' }}>{lbl}</span>
                       {isCurrent && (
                         <span style={{ fontSize: '10px', fontWeight: '700', backgroundColor: isSelected ? 'rgba(255,255,255,0.18)' : '#dcfce7', color: isSelected ? '#FFFFFF' : '#166534', padding: '1px 6px', borderRadius: '99px' }}>
                           {t('Current', 'Actuel')}
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '11px', color: isSelected ? 'rgba(255,255,255,0.7)' : '#94a3b8', marginTop: '2px' }}>
+                    <div style={{ fontSize: '11px', color: isSelected ? 'rgba(255,255,255,0.7)' : '#8A94A6', marginTop: '2px' }}>
                       {formatDateRange(flag.date_start, flag.date_end, locale)}
                     </div>
                     {flag.date_start && flag.date_end && (
-                      <div style={{ fontSize: '11px', color: isSelected ? 'rgba(255,255,255,0.45)' : '#cbd5e1', marginTop: '1px' }}>
+                      <div style={{ fontSize: '11px', color: isSelected ? 'rgba(255,255,255,0.45)' : '#C9D0DA', marginTop: '1px' }}>
                         {getDuration(flag.date_start, flag.date_end, locale)}
                       </div>
                     )}

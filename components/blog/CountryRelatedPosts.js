@@ -19,10 +19,10 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 
 const DS = {
-  navy: '#16324F', surface: '#FFFFFF', bgAlt: '#FAFAF7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  muted: '#6B7280', light: '#9CA3AF', text: '#0F1923',
-  green: '#16A34A', secondary: '#EEF2F7', steel: '#9EB7E5',
+  navy: '#0E1726', surface: '#FFFFFF', bgAlt: '#FAFBFC',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  muted: '#566173', light: '#8A94A6', text: '#0E1726',
+  green: '#12804A', secondary: '#EEF1F5', steel: '#A9B4C6',
 }
 
 function Arrow({ size = 14 }) {

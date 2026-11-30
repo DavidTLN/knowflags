@@ -52,7 +52,7 @@ export default function PageLoader({ label, inline = false }) {
         width: '72px',
         height: '72px',
         borderRadius: '18px',
-        backgroundColor: '#16324F',
+        backgroundColor: '#0E1726',
         overflow: 'hidden',
         position: 'relative',
         flexShrink: 0,
@@ -94,7 +94,7 @@ export default function PageLoader({ label, inline = false }) {
         <span style={{
           fontSize: '18px',
           fontWeight: '900',
-          color: '#16324F',
+          color: '#0E1726',
           letterSpacing: '-0.3px',
           fontFamily: 'var(--font-display, system-ui)',
         }}>
@@ -103,7 +103,7 @@ export default function PageLoader({ label, inline = false }) {
         {label && (
           <span style={{
             fontSize: '12px',
-            color: '#8A8278',
+            color: '#6B7587',
             fontWeight: '500',
           }}>
             {label}
@@ -115,7 +115,7 @@ export default function PageLoader({ label, inline = false }) {
       <div style={{
         width: '72px',
         height: '3px',
-        backgroundColor: '#E2DDD5',
+        backgroundColor: '#E3E7ED',
         borderRadius: '999px',
         overflow: 'hidden',
         animation: 'kf-fade-up 0.35s 0.35s ease both',

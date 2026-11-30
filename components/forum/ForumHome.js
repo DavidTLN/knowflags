@@ -6,18 +6,18 @@ import ForumIcon from '@/components/forum/ForumIcon'
 
 // Design tokens KnowFlags
 const C = {
-  navy:    '#16324F',
-  navyLt:  '#1E4976',
+  navy:    '#0E1726',
+  navyLt:  '#1F2B40',
   gold:    '#F4B400',
-  green:   '#16A34A',
-  bg:      '#F4F1E6',
-  bgAlt:   '#FAFAF7',
+  green:   '#12804A',
+  bg:      '#F6F7F9',
+  bgAlt:   '#FAFBFC',
   surface: '#FFFFFF',
-  border:  'rgba(22,50,79,0.12)',
-  borderSolid: '#E2DDD5',
-  text:    '#0F1923',
-  muted:   '#6B7280',
-  light:   '#9CA3AF',
+  border:  'rgba(14,23,38,0.12)',
+  borderSolid: '#E3E7ED',
+  text:    '#0E1726',
+  muted:   '#566173',
+  light:   '#8A94A6',
 }
 
 function timeAgo(iso, locale) {
@@ -59,7 +59,7 @@ function SubcategoryRow({ cat, locale, isLast }) {
       }}>
         <span style={{
           width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0,
-          backgroundColor: '#EEF2F7', color: C.navy,
+          backgroundColor: '#EEF1F5', color: C.navy,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <ForumIcon name={cat.icon} size={20} />
@@ -104,7 +104,7 @@ export default function ForumHome({ tree, locale }) {
           <nav style={{ display: 'flex', gap: '8px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', alignItems: 'center', marginBottom: '12px' }}>
             <Link prefetch={false} href={`/${locale}`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{t('Home', 'Accueil')}</Link>
             <span>›</span>
-            <span style={{ color: '#9EB7E5' }}>Forum</span>
+            <span style={{ color: '#A9B4C6' }}>Forum</span>
           </nav>
           <h1 style={{
             /* couleur explicite : une regle globale sur h1 dans globals.css
@@ -137,7 +137,7 @@ export default function ForumHome({ tree, locale }) {
           return (
             <div key={cat.id} style={{
               backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px',
-              overflow: 'hidden', marginBottom: '20px', boxShadow: '0 2px 8px rgba(22,50,79,0.06)',
+              overflow: 'hidden', marginBottom: '20px', boxShadow: '0 2px 8px rgba(14,23,38,0.06)',
             }}>
               {/* En-tête de grande catégorie */}
               <div style={{

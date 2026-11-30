@@ -18,8 +18,8 @@ import { useEffect, useState } from 'react'
 import { savePendingScore } from '@/lib/pendingScore'
 
 const DS = {
-  navy: '#16324F', navyDark: '#0F1923', gold: '#F4B400',
-  surface: '#FFFFFF', border: '#E2DDD5', muted: '#6B7280', steel: '#9EB7E5',
+  navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400',
+  surface: '#FFFFFF', border: '#E3E7ED', muted: '#566173', steel: '#A9B4C6',
 }
 
 export default function GuestSaveCTA({

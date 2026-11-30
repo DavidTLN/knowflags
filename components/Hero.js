@@ -7,14 +7,14 @@ import { createClient } from '@/lib/supabase-client'
 
 // ── DS Tokens ─────────────────────────────────────────────────────────────────
 const DS = {
-  navy:    '#0B1F3B',
+  navy:    '#0E1726',
   navyL:   '#1A3A6B',
   bg:      '#FFFFFF',
-  bgAlt:   '#FAFAF7',
-  border:  '#E2DDD5',
-  muted:   '#8A8278',
+  bgAlt:   '#FAFBFC',
+  border:  '#E3E7ED',
+  muted:   '#6B7587',
   gold:    '#F4B400',
-  green:   '#16A34A',
+  green:   '#12804A',
 }
 
 // Fallback if the DB fetch fails — South Africa (striking flag)
@@ -73,7 +73,7 @@ function FlagName({ children }) {
     <span style={{
       color: DS.navy,
       backgroundColor: 'rgba(244,180,0,0.30)',
-      padding: '0 10px', borderRadius: '8px',
+      padding: '0 8px', borderRadius: '8px',
       boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
       whiteSpace: 'nowrap',
     }}>{children}</span>
@@ -120,71 +120,49 @@ export default function Hero() {
   const detailLink = flag ? `/${locale}/countries/${flag.code}` : `/${locale}/countries`
   const imageUrl   = flag ? `https://flagcdn.com/w640/${flag.code}.png` : null
 
+  // Featured flag card — sits under the home hero (the hero itself now carries
+  // the headline, the search and the Flag of the day game).
   return (
-    <section style={{ backgroundColor: DS.bg, padding: isMobile ? '28px 16px 16px' : '48px 24px 32px' }}>
-      <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
+    <section style={{ backgroundColor: '#F6F7F9', padding: isMobile ? '0 16px 40px' : '0 24px 64px' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {loading ? (
           <Skeleton isMobile={isMobile} />
         ) : (
-          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '24px' : '56px', alignItems: isMobile ? 'stretch' : 'center' }}>
-
-            {/* ── Flag image → flag detail page ── */}
-            <Link prefetch={false} href={detailLink} style={{ textDecoration: 'none', flex: '0 0 auto', width: isMobile ? '100%' : 'min(460px, 50%)' }}>
-              <div
-                onMouseEnter={() => setImgHover(true)}
-                onMouseLeave={() => setImgHover(false)}
-                style={{
-                  borderRadius: '16px', overflow: 'hidden',
-                  boxShadow: imgHover ? '0 16px 48px rgba(11,31,59,0.22)' : '0 8px 32px rgba(11,31,59,0.14)',
-                  border: `1px solid ${DS.border}`, backgroundColor: DS.bgAlt,
-                  transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-                  transform: imgHover ? 'translateY(-4px)' : 'translateY(0)',
-                }}>
-                <img src={imageUrl} alt={name} style={{ width: '100%', aspectRatio: '3/2', objectFit: 'contain', display: 'block', padding: '14px', boxSizing: 'border-box' }} />
-              </div>
+          <div style={{
+            backgroundColor: '#FFFFFF', border: '1px solid #E3E7ED', borderRadius: '20px',
+            padding: isMobile ? '16px' : '24px', display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : '360px minmax(0, 1fr)', gap: isMobile ? '16px' : '32px', alignItems: 'center',
+          }}>
+            <Link prefetch={false} href={detailLink} aria-label={name}
+              onMouseEnter={() => setImgHover(true)} onMouseLeave={() => setImgHover(false)}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', aspectRatio: '3 / 2', borderRadius: '14px', backgroundColor: '#EEF1F5' }}>
+              <img src={imageUrl} alt={name} style={{
+                maxWidth: '82%', maxHeight: '78%', display: 'block', borderRadius: '3px',
+                boxShadow: imgHover ? '0 16px 40px rgba(14,23,38,0.22)' : '0 8px 24px rgba(14,23,38,0.16)',
+                transform: imgHover ? 'translateY(-3px)' : 'none', transition: 'box-shadow 0.2s ease, transform 0.2s ease',
+              }} />
             </Link>
-
-            {/* ── Text content ── */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-
-              {/* Overline — Daily Featured Flag */}
-              <p style={{ margin: '0 0 14px', fontSize: '11px', fontWeight: '800', color: DS.green, textTransform: 'uppercase', letterSpacing: '0.15em', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: DS.green, borderRadius: '2px' }} />
-                {isFr ? 'Drapeau du jour' : 'Daily Featured Flag'}
-              </p>
-
-              {/* Title — Discover {Country} flag, name highlighted */}
-              <h1 style={{ margin: '0 0 16px', fontSize: isMobile ? '28px' : '42px', fontWeight: '900', color: DS.navy, letterSpacing: '-0.03em', lineHeight: 1.25, fontFamily: 'var(--font-display, system-ui)' }}>
-                {isFr
-                  ? <>Découvrez le drapeau <FlagName>{name}</FlagName></>
-                  : <>Discover <FlagName>{name}</FlagName>{"'s flag"}</>}
-              </h1>
-
-              {/* Description */}
-              <p style={{ margin: '0 0 28px', fontSize: isMobile ? '15px' : '16px', color: DS.muted, lineHeight: 1.65, maxWidth: '480px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
+              <span style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#566173' }}>
+                {isFr ? 'Drapeau à la une' : 'Featured flag'}
+              </span>
+              <h2 style={{ margin: 0, fontSize: isMobile ? '26px' : '34px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1, color: '#0E1726' }}>
+                {isFr ? <>Découvrez le drapeau <FlagName>{name}</FlagName></> : <>Discover <FlagName>{name}</FlagName>{"'s flag"}</>}
+              </h2>
+              <p style={{ margin: 0, maxWidth: '560px', fontSize: '16px', lineHeight: 1.6, color: '#566173' }}>
                 {isFr
                   ? 'Un nouveau drapeau chaque jour — découvrez son histoire, son symbolisme et ses récits.'
                   : 'A new flag every day — explore its history, symbolism and the stories behind it.'}
               </p>
-
-              {/* CTAs */}
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <Link prefetch={false}
-                  href={detailLink}
-                  onMouseEnter={() => setBtnHover(true)}
-                  onMouseLeave={() => setBtnHover(false)}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 22px', backgroundColor: btnHover ? DS.navyL : DS.navy, color: 'white', borderRadius: '10px', fontSize: '14px', fontWeight: '700', textDecoration: 'none', transition: 'background-color 0.15s', width: isMobile ? '100%' : 'auto', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
+                <Link prefetch={false} href={detailLink}
+                  onMouseEnter={() => setBtnHover(true)} onMouseLeave={() => setBtnHover(false)}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', height: '46px', padding: '0 20px', borderRadius: '10px', backgroundColor: btnHover ? '#1F2B40' : '#0E1726', color: '#FFFFFF', fontSize: '15px', fontWeight: 600, textDecoration: 'none', transition: 'background-color 0.12s ease' }}>
                   {isFr ? 'Explorer ce drapeau' : 'Explore this flag'}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </Link>
-
                 <Link prefetch={false} href={`/${locale}/countries`}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 20px', backgroundColor: 'transparent', color: DS.navy, border: `1.5px solid ${DS.border}`, borderRadius: '10px', fontSize: '14px', fontWeight: '600', textDecoration: 'none', transition: 'border-color 0.15s', width: isMobile ? '100%' : 'auto', justifyContent: 'center' }}
-                  onMouseEnter={e => e.currentTarget.style.borderColor = DS.navy}
-                  onMouseLeave={e => e.currentTarget.style.borderColor = DS.border}
-                >
+                  style={{ display: 'inline-flex', alignItems: 'center', height: '46px', padding: '0 18px', borderRadius: '10px', border: '1px solid #C9D0DA', color: '#0E1726', fontSize: '15px', fontWeight: 600, textDecoration: 'none' }}>
                   {isFr ? 'Voir tous les drapeaux' : 'See all flags'}
                 </Link>
               </div>

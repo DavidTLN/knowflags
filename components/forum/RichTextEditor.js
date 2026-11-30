@@ -4,9 +4,9 @@ import { useRef, useState, useEffect } from 'react'
 import { sanitizeHtml } from '@/components/forum/sanitize'
 
 const C = {
-  navy: '#16324F', bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 // Petites icônes de barre d'outils (SVG line)
@@ -37,7 +37,7 @@ function Btn({ icon, title, onClick }) {
       onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}
       style={{
         width: '32px', height: '32px', borderRadius: '7px', border: 'none',
-        backgroundColor: h ? '#EEF2F7' : 'transparent', color: C.navy,
+        backgroundColor: h ? '#EEF1F5' : 'transparent', color: C.navy,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         cursor: 'pointer', flexShrink: 0,
       }}
@@ -138,7 +138,7 @@ export default function RichTextEditor({ value, onChange, placeholder, minHeight
         .forum-editor blockquote { border-left: 3px solid ${C.border}; margin: 8px 0; padding: 2px 0 2px 14px; color: ${C.muted}; }
         .forum-editor pre { background: ${C.bgAlt}; border: 1px solid ${C.border}; border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-family: monospace; font-size: 13px; }
         .forum-editor h3 { font-size: 17px; font-weight: 800; color: ${C.navy}; margin: 12px 0 6px; }
-        .forum-editor a { color: #2563EB; text-decoration: underline; }
+        .forum-editor a { color: #2448D8; text-decoration: underline; }
       `}</style>
     </div>
   )

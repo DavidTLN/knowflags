@@ -5,11 +5,11 @@ import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 
 const C = {
-  navy: '#16324F', navyDark: '#0F1923', gold: '#F4B400',
-  green: '#16A34A', greenLight: '#DCFCE7', red: '#D62828',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400',
+  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 const REASONS = [
@@ -23,7 +23,7 @@ const REASONS = [
 const CSS = `
   .kf-report-overlay {
     position: fixed; inset: 0; z-index: 1000;
-    background: rgba(15,25,35,0.55);
+    background: rgba(14,23,38,0.55);
     display: flex; align-items: flex-end; justify-content: center;
     animation: kf-report-fade 0.15s ease;
   }
@@ -31,7 +31,7 @@ const CSS = `
     background: #FFFFFF; width: 100%; max-height: 92dvh;
     border-radius: 20px 20px 0 0;
     display: flex; flex-direction: column;
-    box-shadow: 0 -8px 40px rgba(22,50,79,0.22);
+    box-shadow: 0 -8px 40px rgba(14,23,38,0.22);
     animation: kf-report-up 0.22s cubic-bezier(0.16,1,0.3,1);
   }
   @keyframes kf-report-fade { from { opacity: 0 } to { opacity: 1 } }
@@ -131,7 +131,7 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
             <p style={{ margin: '0 0 20px', fontSize: '14px', color: C.muted, lineHeight: 1.5 }}>
               {t('Our team will review it as soon as possible.', 'Notre équipe l\u2019examinera dès que possible.')}
             </p>
-            <button onClick={onClose} style={{ padding: '11px 28px', borderRadius: '10px', backgroundColor: C.navy, color: 'white', fontSize: '14px', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 2px 8px rgba(22,50,79,0.08)' }}>
+            <button onClick={onClose} style={{ padding: '11px 28px', borderRadius: '10px', backgroundColor: C.navy, color: 'white', fontSize: '14px', fontWeight: 600, border: 'none', cursor: 'pointer', boxShadow: '0 2px 8px rgba(14,23,38,0.08)' }}>
               {t('Done', 'Terminé')}
             </button>
           </div>
@@ -202,7 +202,7 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
                   color: canSubmit ? 'white' : C.light,
                   border: 'none', fontSize: '14px', fontWeight: 600,
                   cursor: canSubmit ? 'pointer' : 'not-allowed',
-                  boxShadow: canSubmit ? '0 2px 8px rgba(22,50,79,0.08)' : 'none',
+                  boxShadow: canSubmit ? '0 2px 8px rgba(14,23,38,0.08)' : 'none',
                   transition: 'background-color 0.12s ease',
                 }}>
                 {submitting ? t('Sending…', 'Envoi…') : t('Send report', 'Envoyer')}

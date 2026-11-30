@@ -6,11 +6,11 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
 
 const C = {
-  navy: '#16324F', navyDark: '#0F1923', gold: '#F4B400', goldDark: '#92400E',
-  green: '#16A34A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400', goldDark: '#92400E',
+  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 const STATUS = {
@@ -143,7 +143,7 @@ export default function AdminReportsList({ reports, locale }) {
                 ? (r.reporter_email ? `${r.reporter.username} · ${r.reporter_email}` : r.reporter.username)
                 : (r.reporter_email || t('Anonymous', 'Anonyme'))
               return (
-                <div key={r.id} style={{ backgroundColor: C.surface, borderRadius: '14px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.06)', overflow: 'hidden' }}>
+                <div key={r.id} style={{ backgroundColor: C.surface, borderRadius: '14px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.06)', overflow: 'hidden' }}>
                   <div style={{ padding: '16px 18px' }}>
 
                     {/* Top row */}

@@ -6,18 +6,18 @@ import { useLocale } from 'next-intl'
 
 // ── Design tokens ──────────────────────────────────────────────────────────
 const C = {
-  navy:        '#16324F',
-  navyLight:   '#1E4976',
-  green:       '#16A34A',
-  bg:          '#F4F1E6',
-  bgAlt:       '#FAFAF7',
+  navy:        '#0E1726',
+  navyLight:   '#1F2B40',
+  green:       '#12804A',
+  bg:          '#F6F7F9',
+  bgAlt:       '#FAFBFC',
   surface:     '#FFFFFF',
-  secondary:   '#EEF2F7',
-  border:      'rgba(22,50,79,0.12)',
-  borderSolid: '#E2DDD5',
-  text:        '#0F1923',
-  muted:       '#6B7280',
-  light:       '#9CA3AF',
+  secondary:   '#EEF1F5',
+  border:      'rgba(14,23,38,0.12)',
+  borderSolid: '#E3E7ED',
+  text:        '#0E1726',
+  muted:       '#566173',
+  light:       '#8A94A6',
 }
 
 // ── Icons (SVG line — no emoji) ────────────────────────────────────────────
@@ -85,8 +85,8 @@ function CarouselCard({ post, locale, isMobile }) {
           overflow: 'hidden',
           border: `1px solid ${hovered ? C.navy : C.border}`,
           boxShadow: hovered
-            ? '0 8px 32px rgba(22,50,79,0.12)'
-            : '0 2px 8px rgba(22,50,79,0.08)',
+            ? '0 8px 32px rgba(14,23,38,0.12)'
+            : '0 2px 8px rgba(14,23,38,0.08)',
           transform: hovered && !isMobile ? 'translateY(-4px)' : 'none',
           transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
           height: '100%',
@@ -227,7 +227,7 @@ export default function RelatedPostsCarousel({ posts = [] }) {
     color: enabled ? '#FFFFFF' : C.light,
     border: enabled ? 'none' : `1.5px solid ${C.borderSolid}`,
     cursor: enabled ? 'pointer' : 'default',
-    boxShadow: enabled ? '0 2px 8px rgba(22,50,79,0.08)' : 'none',
+    boxShadow: enabled ? '0 2px 8px rgba(14,23,38,0.08)' : 'none',
     transition: 'background-color 0.12s ease, color 0.12s ease',
     padding: 0,
   })

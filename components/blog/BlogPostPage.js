@@ -7,19 +7,19 @@ import Footer from '@/components/Footer'
 
 // ── Design tokens ──────────────────────────────────────────────────────────
 const C = {
-  navy:        '#16324F',
+  navy:        '#0E1726',
   gold:        '#F4B400',
-  green:       '#16A34A',
-  blue:        '#2563EB',
-  bg:          '#F4F1E6',
-  bgAlt:       '#FAFAF7',
+  green:       '#12804A',
+  blue:        '#2448D8',
+  bg:          '#F6F7F9',
+  bgAlt:       '#FAFBFC',
   surface:     '#FFFFFF',
-  secondary:   '#EEF2F7',
-  border:      'rgba(22,50,79,0.12)',
-  borderSolid: '#E2DDD5',
-  text:        '#0F1923',
-  muted:       '#6B7280',
-  light:       '#9CA3AF',
+  secondary:   '#EEF1F5',
+  border:      'rgba(14,23,38,0.12)',
+  borderSolid: '#E3E7ED',
+  text:        '#0E1726',
+  muted:       '#566173',
+  light:       '#8A94A6',
 }
 
 // ── Icons (SVG line — no emoji) ────────────────────────────────────────────
@@ -194,7 +194,7 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
 
         {/* Cover image */}
         {post.coverImage && (
-          <div style={{ marginBottom: '20px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(22,50,79,0.12)' }}>
+          <div style={{ marginBottom: '20px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(14,23,38,0.12)' }}>
             <img
               src={post.coverImage}
               alt={post.coverAlt || post.title}
@@ -253,7 +253,7 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
           color: C.navy, textDecoration: 'none', fontWeight: 600, fontSize: '15px',
           padding: '12px 20px', border: `1.5px solid ${C.borderSolid}`,
           borderRadius: '10px', backgroundColor: C.surface,
-          boxShadow: '0 1px 3px rgba(22,50,79,0.06)',
+          boxShadow: '0 1px 3px rgba(14,23,38,0.06)',
           minHeight: '44px', boxSizing: 'border-box',
         }}>
           <IconArrowLeft />

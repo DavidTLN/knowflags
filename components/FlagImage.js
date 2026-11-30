@@ -146,7 +146,7 @@ async function fetchWikimediaUrl(slug) {
  */
 export default function FlagImage({
   slug, prefix = '/flags/regions', name, acronym,
-  color = '#0B1F3B', width = 120, height = 80, style = {},
+  color = '#0E1726', width = 120, height = 80, style = {},
 }) {
   // Une machine à états simple : on avance étape par étape, jamais en arrière.
   // 'svg' → 'png' → 'wiki-loading' → 'wiki' (ou 'badge') → 'badge'

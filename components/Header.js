@@ -102,7 +102,7 @@ function IconGlobe(props) {
 function Chevron({ open }) {
   return (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor"
-      style={{ transform: open ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s', color: '#9EB7E5', flexShrink: 0 }}>
+      style={{ transform: open ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s', color: '#A9B4C6', flexShrink: 0 }}>
       <path d="M5.5 7.5L1 2.5h9l-4.5 5z"/>
     </svg>
   )
@@ -131,14 +131,14 @@ const GameItem = ({ game, onClick, locale, first }) => (
       transition: 'background 0.12s',
       borderTop: first ? 'none' : '1px solid #F1F3F6',
     }}
-    onMouseEnter={e => { if (!game.soon) e.currentTarget.style.backgroundColor = '#EEF2F7' }}
+    onMouseEnter={e => { if (!game.soon) e.currentTarget.style.backgroundColor = '#EEF1F5' }}
     onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent' }}>
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-        <span style={{ fontSize: '13px', fontWeight: '700', color: game.soon ? '#6B7280' : '#16324F' }}>{locale === 'fr' ? game.fr : game.en}</span>
+        <span style={{ fontSize: '13px', fontWeight: '700', color: game.soon ? '#566173' : '#0E1726' }}>{locale === 'fr' ? game.fr : game.en}</span>
         {game.soon && <span style={{ fontSize: '10px', fontWeight: '700', color: '#92400E', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px' }}>{locale === 'fr' ? 'Bientôt' : 'Soon'}</span>}
       </div>
-      <p style={{ margin: 0, fontSize: '11px', color: '#6B7280', marginTop: '1px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{locale === 'fr' ? game.descFr : game.descEn}</p>
+      <p style={{ margin: 0, fontSize: '11px', color: '#566173', marginTop: '1px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{locale === 'fr' ? game.descFr : game.descEn}</p>
     </div>
   </div>
 )
@@ -169,17 +169,17 @@ function LangToggle({ locale, pathname, router }) {
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', opacity: 0.85 }}><path d="M6 9l6 6 6-6"/></svg>
       </button>
       {open && (
-        <div role="listbox" style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, backgroundColor: '#FFFFFF', borderRadius: '10px', boxShadow: '0 12px 36px rgba(0,0,0,0.18)', overflow: 'hidden', width: '168px', zIndex: 200, border: '1px solid #E2DDD5' }}>
+        <div role="listbox" style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, backgroundColor: '#FFFFFF', borderRadius: '10px', boxShadow: '0 12px 36px rgba(0,0,0,0.18)', overflow: 'hidden', width: '168px', zIndex: 200, border: '1px solid #E3E7ED' }}>
           {LANGS.map(l => {
             const isCur = l.code === locale
             return (
               <button key={l.code} role="option" aria-selected={isCur} onClick={() => choose(l.code)}
-                style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 12px', background: isCur ? '#F4F1E6' : 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 12px', background: isCur ? '#F6F7F9' : 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
                 onMouseEnter={e => { if (!isCur) e.currentTarget.style.background = '#F6F6F4' }}
                 onMouseLeave={e => { if (!isCur) e.currentTarget.style.background = 'transparent' }}>
                 {l.code === 'fr' ? <FlagFR /> : <FlagGB />}
-                <span style={{ fontSize: '13px', fontWeight: isCur ? '700' : '600', color: '#16324F' }}>{l.label}</span>
-                {isCur && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto' }}><path d="M20 6L9 17l-5-5"/></svg>}
+                <span style={{ fontSize: '13px', fontWeight: isCur ? '700' : '600', color: '#0E1726' }}>{l.label}</span>
+                {isCur && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#12804A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto' }}><path d="M20 6L9 17l-5-5"/></svg>}
               </button>
             )
           })}
@@ -197,9 +197,9 @@ function LangButtonsMobile({ locale, pathname, router, closeDrawer }) {
         const active = locale === code
         return (
           <button key={code} onClick={() => { switchLocale({ pathname, router, from: locale, to: code }); closeDrawer() }}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', flex: 1, justifyContent: 'center', background: active ? '#9EB7E5' : '#FFFFFF', border: active ? '1px solid #9EB7E5' : '1px solid #E2DDD5', transition: 'background 0.15s' }}>
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', flex: 1, justifyContent: 'center', background: active ? '#A9B4C6' : '#FFFFFF', border: active ? '1px solid #A9B4C6' : '1px solid #E3E7ED', transition: 'background 0.15s' }}>
             {code === 'fr' ? <FlagFR /> : <FlagGB />}
-            <span style={{ fontSize: '12px', fontWeight: '700', color: active ? '#16324F' : '#5A5446', letterSpacing: '0.4px' }}>{label}</span>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: active ? '#0E1726' : '#5A5446', letterSpacing: '0.4px' }}>{label}</span>
           </button>
         )
       })}
@@ -306,7 +306,7 @@ export default function Header() {
 
   return (
     <>
-      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, backgroundColor: '#0B1F3B', borderBottom: '1px solid rgba(255,255,255,0.08)', boxShadow: scrolled ? '0 4px 16px rgba(22,50,79,0.16)' : '0 1px 3px rgba(22,50,79,0.06)', transition: 'box-shadow 0.2s ease' }}>
+      <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, backgroundColor: '#0E1726', borderBottom: '1px solid rgba(255,255,255,0.08)', boxShadow: scrolled ? '0 4px 16px rgba(14,23,38,0.16)' : '0 1px 3px rgba(14,23,38,0.06)', transition: 'box-shadow 0.2s ease' }}>
         <div style={{ position: 'relative', padding: '0 20px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', minWidth: 0 }}>
 
           {/* ── Logo ── */}
@@ -333,10 +333,10 @@ export default function Header() {
                       <div key={item.href}
                         onClick={() => { router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
                         style={{ padding: '11px 12px', borderRadius: '10px', cursor: 'pointer', transition: 'background 0.12s', borderTop: idx === 0 ? 'none' : '1px solid #F1F3F6' }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = '#EEF2F7'}
+                        onMouseEnter={e => e.currentTarget.style.backgroundColor = '#EEF1F5'}
                         onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
-                        <div style={{ fontSize: '13px', fontWeight: '700', color: '#16324F' }}>{t(item.en, item.fr)}</div>
-                        <p style={{ margin: 0, fontSize: '11px', color: '#6B7280', marginTop: '1px' }}>{t(item.descEn, item.descFr)}</p>
+                        <div style={{ fontSize: '13px', fontWeight: '700', color: '#0E1726' }}>{t(item.en, item.fr)}</div>
+                        <p style={{ margin: 0, fontSize: '11px', color: '#566173', marginTop: '1px' }}>{t(item.descEn, item.descFr)}</p>
                       </div>
                     ))}
                   </div>
@@ -363,8 +363,8 @@ export default function Header() {
                       ))}
                     </div>
                   </div>
-                  <div style={{ borderTop: '1px solid #E2DDD5', backgroundColor: '#FAFAF7', padding: '10px 12px 10px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                    <Link href={`/${locale}/games`} onClick={() => setGamesOpen(false)} style={{ fontSize: '13px', color: '#16324F', textDecoration: 'none', fontWeight: '700' }}>
+                  <div style={{ borderTop: '1px solid #E3E7ED', backgroundColor: '#FAFBFC', padding: '10px 12px 10px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+                    <Link href={`/${locale}/games`} onClick={() => setGamesOpen(false)} style={{ fontSize: '13px', color: '#0E1726', textDecoration: 'none', fontWeight: '700' }}>
                       {t('View all games →', 'Voir tous les jeux →')}
                     </Link>
                     <Link href={`/${locale}/leaderboard`} onClick={() => setGamesOpen(false)}
@@ -372,10 +372,10 @@ export default function Header() {
                       onMouseEnter={e => e.currentTarget.style.backgroundColor = '#FDE68A'}
                       onMouseLeave={e => e.currentTarget.style.backgroundColor = '#FEF3C7'}>
                       <span style={{ width: '30px', height: '30px', borderRadius: '8px', backgroundColor: '#F4B400', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <GameIcon name="trophy" size={17} color="#16324F" />
+                        <GameIcon name="trophy" size={17} color="#0E1726" />
                       </span>
                       <span style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span style={{ fontSize: '13px', fontWeight: 800, color: '#16324F' }}>{t('Leaderboard', 'Classement')}</span>
+                        <span style={{ fontSize: '13px', fontWeight: 800, color: '#0E1726' }}>{t('Leaderboard', 'Classement')}</span>
                         <span style={{ fontSize: '11px', color: '#92400E' }}>{t('Scores from every game', 'Scores de tous les jeux')}</span>
                       </span>
                     </Link>
@@ -413,23 +413,23 @@ export default function Header() {
               {user ? (
                 <div ref={avatarRef} style={{ position: 'relative' }}>
                   <button onClick={() => setAvatarOpen(o => !o)}
-                    style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#9EB7E5', border: '2px solid rgba(158,183,229,0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                    style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#A9B4C6', border: '2px solid rgba(158,183,229,0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                     {user.user_metadata?.avatar_url
                       ? <img src={user.user_metadata.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      : <span style={{ fontSize: '14px', fontWeight: '800', color: '#16324F' }}>{(user.email?.[0] || '?').toUpperCase()}</span>
+                      : <span style={{ fontSize: '14px', fontWeight: '800', color: '#0E1726' }}>{(user.email?.[0] || '?').toUpperCase()}</span>
                     }
                   </button>
                   {avatarOpen && (
                     <div style={{ position: 'absolute', top: 'calc(100% + 10px)', right: 0, backgroundColor: '#FFFFFF', borderRadius: '12px', boxShadow: '0 12px 36px rgba(0,0,0,0.16)', overflow: 'hidden', width: '180px', zIndex: 200 }}>
                       <Link href={`/${locale}/profile`} onClick={() => setAvatarOpen(false)}
-                        style={{ display: 'block', padding: '12px 16px', fontSize: '13px', fontWeight: '600', color: '#16324F', textDecoration: 'none', borderBottom: '1px solid #f0f0f0' }}
+                        style={{ display: 'block', padding: '12px 16px', fontSize: '13px', fontWeight: '600', color: '#0E1726', textDecoration: 'none', borderBottom: '1px solid #f0f0f0' }}
                         onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f8f8f8'}
                         onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
                         {t('My Profile', 'Mon profil')}
                       </Link>
                       {user.user_metadata?.is_admin && (
                         <Link href={`/${locale}/admin/submissions`} onClick={() => setAvatarOpen(false)}
-                          style={{ display: 'block', padding: '12px 16px', fontSize: '13px', fontWeight: '600', color: '#16324F', textDecoration: 'none', borderBottom: '1px solid #f0f0f0' }}
+                          style={{ display: 'block', padding: '12px 16px', fontSize: '13px', fontWeight: '600', color: '#0E1726', textDecoration: 'none', borderBottom: '1px solid #f0f0f0' }}
                           onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f8f8f8'}
                           onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
                           Admin
@@ -448,7 +448,7 @@ export default function Header() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   
                   <Link href={`/${locale}/auth/login`}
-                    style={{ fontSize: '14px', fontWeight: '600', color: '#FFFFFF', backgroundColor: '#16324F', padding: '7px 16px', borderRadius: '8px', textDecoration: 'none' }}>
+                    style={{ fontSize: '14px', fontWeight: '600', color: '#FFFFFF', backgroundColor: '#0E1726', padding: '7px 16px', borderRadius: '8px', textDecoration: 'none' }}>
                     {t('Sign in', 'Connexion')}
                   </Link>
                 </div>
@@ -497,43 +497,43 @@ export default function Header() {
                   <div style={{ padding: '14px 18px 24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <div>
                       <button onClick={() => setFlagsPanel(true)}
-                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '17px 2px', background: 'none', border: 'none', borderBottom: '1px solid #E2DDD5', cursor: 'pointer' }}>
+                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '17px 2px', background: 'none', border: 'none', borderBottom: '1px solid #E3E7ED', cursor: 'pointer' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                           <span style={{ color: '#5B7BB5', display: 'flex' }}><IconFlags width={22} height={22} /></span>
-                          <span style={{ fontSize: '16.5px', fontWeight: '600', color: '#16324F', letterSpacing: '-0.1px' }}>{t('Flags', 'Drapeaux')}</span>
+                          <span style={{ fontSize: '16.5px', fontWeight: '600', color: '#0E1726', letterSpacing: '-0.1px' }}>{t('Flags', 'Drapeaux')}</span>
                         </span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A94A6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
                       </button>
 
                       <button onClick={() => setGamesPanel(true)}
-                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '17px 2px', background: 'none', border: 'none', borderBottom: '1px solid #E2DDD5', cursor: 'pointer' }}>
+                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '17px 2px', background: 'none', border: 'none', borderBottom: '1px solid #E3E7ED', cursor: 'pointer' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                           <span style={{ color: '#5B7BB5', display: 'flex' }}><IconGames width={22} height={22} /></span>
-                          <span style={{ fontSize: '16.5px', fontWeight: '600', color: '#16324F', letterSpacing: '-0.1px' }}>{t('Games', 'Jeux')}</span>
+                          <span style={{ fontSize: '16.5px', fontWeight: '600', color: '#0E1726', letterSpacing: '-0.1px' }}>{t('Games', 'Jeux')}</span>
                         </span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A94A6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
                       </button>
 
                       <Link href={`/${locale}/blog`} onClick={closeDrawer}
-                        style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#16324F', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid #E2DDD5', letterSpacing: '-0.1px' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#0E1726', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid #E3E7ED', letterSpacing: '-0.1px' }}>
                         <span style={{ color: '#5B7BB5', display: 'flex' }}><IconBlog width={22} height={22} /></span>
                         {t('Blog', 'Blog')}
                       </Link>
 
                       <Link href={`/${locale}/true-size`} onClick={closeDrawer}
-                        style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#16324F', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid #E2DDD5', letterSpacing: '-0.1px' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#0E1726', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid #E3E7ED', letterSpacing: '-0.1px' }}>
                         <span style={{ color: '#5B7BB5', display: 'flex' }}><IconGlobe width={22} height={22} /></span>
                         {t('True Size Map', 'Carte Taille Réelle')}
                       </Link>
 
                       <Link href={`/${locale}/forum`} onClick={closeDrawer}
-                        style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#16324F', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid #E2DDD5', letterSpacing: '-0.1px' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#0E1726', textDecoration: 'none', fontWeight: '600', borderBottom: '1px solid #E3E7ED', letterSpacing: '-0.1px' }}>
                         <span style={{ color: '#5B7BB5', display: 'flex' }}><IconForum width={22} height={22} /></span>
                         {t('Forum', 'Forum')}
                       </Link>
 
                       <button onClick={openSubmit}
-                        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#16324F', background: 'none', border: 'none', borderBottom: '1px solid #E2DDD5', fontWeight: '600', letterSpacing: '-0.1px', cursor: 'pointer', textAlign: 'left' }}>
+                        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '14px', padding: '17px 2px', fontSize: '16.5px', color: '#0E1726', background: 'none', border: 'none', borderBottom: '1px solid #E3E7ED', fontWeight: '600', letterSpacing: '-0.1px', cursor: 'pointer', textAlign: 'left' }}>
                         <span style={{ color: '#5B7BB5', display: 'flex', fontSize: '22px', lineHeight: 1, width: '22px', justifyContent: 'center' }}>+</span>
                         {t('Suggest flag', 'Proposer drapeau')}
                       </button>
@@ -543,28 +543,28 @@ export default function Header() {
                     <div style={{ marginTop: 'auto', paddingTop: '20px' }}>
                       <LangButtonsMobile locale={locale} pathname={pathname} router={router} closeDrawer={closeDrawer} />
                       {user ? (
-                        <div style={{ border: '1.5px solid #E2DDD5', borderRadius: '14px', padding: '14px 16px' }}>
+                        <div style={{ border: '1.5px solid #E3E7ED', borderRadius: '14px', padding: '14px 16px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                            <div style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: '#9EB7E5', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
+                            <div style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: '#A9B4C6', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
                               {user.user_metadata?.avatar_url
                                 ? <img src={user.user_metadata.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                : <span style={{ fontSize: '15px', fontWeight: '800', color: '#16324F' }}>{(user.email?.[0] || '?').toUpperCase()}</span>
+                                : <span style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726' }}>{(user.email?.[0] || '?').toUpperCase()}</span>
                               }
                             </div>
                             <div style={{ minWidth: 0 }}>
-                              <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: '#16324F', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {user.user_metadata?.username || user.email?.split('@')[0] || 'Player'}
                               </p>
-                              <p style={{ margin: 0, fontSize: '11px', color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</p>
+                              <p style={{ margin: 0, fontSize: '11px', color: '#566173', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</p>
                             </div>
                           </div>
                           <div style={{ display: 'flex', gap: '8px' }}>
                             <Link href={`/${locale}/profile`} onClick={closeDrawer}
-                              style={{ flex: 1, padding: '9px', textAlign: 'center', borderRadius: '9px', border: '1.5px solid #E2DDD5', fontSize: '13px', fontWeight: '700', color: '#16324F', textDecoration: 'none', backgroundColor: '#FFFFFF' }}>
+                              style={{ flex: 1, padding: '9px', textAlign: 'center', borderRadius: '9px', border: '1.5px solid #E3E7ED', fontSize: '13px', fontWeight: '700', color: '#0E1726', textDecoration: 'none', backgroundColor: '#FFFFFF' }}>
                               {t('Profile', 'Profil')}
                             </Link>
                             <button onClick={async () => { const s = createClient(); await s.auth.signOut(); setUser(null); closeDrawer() }}
-                              style={{ flex: 1, padding: '9px', borderRadius: '9px', border: '1.5px solid #E2DDD5', fontSize: '13px', fontWeight: '700', color: '#6B7280', backgroundColor: '#FFFFFF', cursor: 'pointer' }}>
+                              style={{ flex: 1, padding: '9px', borderRadius: '9px', border: '1.5px solid #E3E7ED', fontSize: '13px', fontWeight: '700', color: '#566173', backgroundColor: '#FFFFFF', cursor: 'pointer' }}>
                               {t('Sign out', 'Déconnexion')}
                             </button>
                           </div>
@@ -572,7 +572,7 @@ export default function Header() {
                       ) : (
                         <div style={{ display: 'flex', gap: '8px' }}>
                           <Link href={`/${locale}/auth/login`} onClick={closeDrawer}
-                            style={{ flex: 2, padding: '9px', textAlign: 'center', borderRadius: '10px', fontSize: '14px', fontWeight: '700', color: '#16324F', backgroundColor: '#9EB7E5', textDecoration: 'none' }}>
+                            style={{ flex: 2, padding: '9px', textAlign: 'center', borderRadius: '10px', fontSize: '14px', fontWeight: '700', color: '#0E1726', backgroundColor: '#A9B4C6', textDecoration: 'none' }}>
                             {t('Sign in', 'Connexion')}
                           </Link>
                         </div>
@@ -589,10 +589,10 @@ export default function Header() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B7BB5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
                       <span style={{ fontSize: '13px', fontWeight: '700', color: '#5B7BB5', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{t('Flags', 'Drapeaux')}</span>
                     </button>
-                    <div style={{ borderTop: '1px solid #E2DDD5' }}>
+                    <div style={{ borderTop: '1px solid #E3E7ED' }}>
                       {FLAGS_MENU.map(item => (
                         <Link key={item.href} href={`/${locale}/${item.href}`} onClick={closeDrawer}
-                          style={{ display: 'block', padding: '15px 2px', fontSize: '16px', fontWeight: '500', color: '#16324F', textDecoration: 'none', borderBottom: '1px solid #E2DDD5' }}>
+                          style={{ display: 'block', padding: '15px 2px', fontSize: '16px', fontWeight: '500', color: '#0E1726', textDecoration: 'none', borderBottom: '1px solid #E3E7ED' }}>
                           {t(item.en, item.fr)}
                         </Link>
                       ))}
@@ -608,27 +608,27 @@ export default function Header() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B7BB5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
                       <span style={{ fontSize: '13px', fontWeight: '700', color: '#5B7BB5', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{t('Games', 'Jeux')}</span>
                     </button>
-                    <div style={{ borderTop: '1px solid #E2DDD5' }}>
+                    <div style={{ borderTop: '1px solid #E3E7ED' }}>
                       {VISIBLE_GAMES.map(game => (
                         <span key={game.key}
                           onClick={() => { if (!game.soon) { router.push(`/${locale}/games/${game.key}`); closeDrawer() } }}
-                          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '15px 2px', fontSize: '16px', fontWeight: '500', borderBottom: '1px solid #E2DDD5', cursor: game.soon ? 'default' : 'pointer', color: game.soon ? '#9CA3AF' : '#16324F' }}>
+                          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '15px 2px', fontSize: '16px', fontWeight: '500', borderBottom: '1px solid #E3E7ED', cursor: game.soon ? 'default' : 'pointer', color: game.soon ? '#8A94A6' : '#0E1726' }}>
                           {t(game.en, game.fr)}
                           {game.soon && <span style={{ fontSize: '10px', color: '#92400E', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px', fontWeight: '700' }}>{t('Soon', 'Bientôt')}</span>}
                         </span>
                       ))}
                     </div>
                     <Link href={`/${locale}/games`} onClick={closeDrawer}
-                      style={{ display: 'inline-block', marginTop: '14px', fontSize: '13px', color: '#16324F', textDecoration: 'none', fontWeight: '700' }}>
+                      style={{ display: 'inline-block', marginTop: '14px', fontSize: '13px', color: '#0E1726', textDecoration: 'none', fontWeight: '700' }}>
                       {t('View all games →', 'Voir tous les jeux →')}
                     </Link>
                     <Link href={`/${locale}/leaderboard`} onClick={closeDrawer}
                       style={{ marginTop: '18px', display: 'flex', alignItems: 'center', gap: '12px', minHeight: '60px', padding: '10px 14px 10px 10px', borderRadius: '12px', backgroundColor: '#FEF3C7', border: '1px solid rgba(146,64,14,0.15)', textDecoration: 'none' }}>
                       <span style={{ width: '38px', height: '38px', borderRadius: '10px', backgroundColor: '#F4B400', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <GameIcon name="trophy" size={20} color="#16324F" />
+                        <GameIcon name="trophy" size={20} color="#0E1726" />
                       </span>
                       <span style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                        <span style={{ fontSize: '16px', fontWeight: 800, color: '#16324F' }}>{t('Leaderboard', 'Classement')}</span>
+                        <span style={{ fontSize: '16px', fontWeight: 800, color: '#0E1726' }}>{t('Leaderboard', 'Classement')}</span>
                         <span style={{ fontSize: '12px', color: '#92400E' }}>{t('Scores from every game', 'Scores de tous les jeux')}</span>
                       </span>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>

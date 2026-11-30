@@ -143,7 +143,7 @@ function LeaderboardRow({ entry, rank, isMe, game, locale }) {
       <div style={{ width: '32px', textAlign: 'center', flexShrink: 0 }}>
         {rank <= 3
           ? <span style={{ fontSize: '20px' }}>{MEDALS[rank - 1]}</span>
-          : <span style={{ fontSize: '14px', fontWeight: '700', color: '#94a3b8' }}>#{rank}</span>
+          : <span style={{ fontSize: '14px', fontWeight: '700', color: '#8A94A6' }}>#{rank}</span>
         }
       </div>
       <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -158,15 +158,15 @@ function LeaderboardRow({ entry, rank, isMe, game, locale }) {
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontSize: '14px', fontWeight: '700', color: '#0B1F3B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
+          <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
           {isMe && <span style={{ fontSize: '10px', backgroundColor: '#4a7fd4', color: 'white', padding: '1px 6px', borderRadius: '99px', fontWeight: '700', flexShrink: 0 }}>{t('You', 'Vous')}</span>}
         </div>
-        {game === 'all' && entry.game && <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '1px' }}>{gameLabel}</div>}
-        {entry.played_at && <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '1px' }}>{new Date(entry.played_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</div>}
+        {game === 'all' && entry.game && <div style={{ fontSize: '11px', color: '#8A94A6', marginTop: '1px' }}>{gameLabel}</div>}
+        {entry.played_at && <div style={{ fontSize: '11px', color: '#C9D0DA', marginTop: '1px' }}>{new Date(entry.played_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</div>}
       </div>
       <div style={{ textAlign: 'right', flexShrink: 0 }}>
-        <div style={{ fontSize: '20px', fontWeight: '900', color: rank === 1 ? '#d97706' : '#0B1F3B', lineHeight: 1 }}>{(entry.score || 0).toLocaleString()}</div>
-        <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '2px' }}>pts</div>
+        <div style={{ fontSize: '20px', fontWeight: '900', color: rank === 1 ? '#d97706' : '#0E1726', lineHeight: 1 }}>{(entry.score || 0).toLocaleString()}</div>
+        <div style={{ fontSize: '10px', color: '#8A94A6', marginTop: '2px' }}>pts</div>
       </div>
     </div>
   )
@@ -250,14 +250,14 @@ export default function LeaderboardPage() {
 
   return (
     <>
-    <div style={{ minHeight: '100vh', backgroundColor: '#F4F1E6', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#F6F7F9', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
       <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
 
       {/* Hero */}
-      <div style={{ backgroundColor: '#0B1F3B', padding: '48px 24px 32px' }}>
+      <div style={{ backgroundColor: '#0E1726', padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto' }}>
           <h1 style={{ margin: '0 0 8px', fontSize: '36px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px' }}>
-            🏆 {t('Leaderboard', 'Classement')}
+            {t('Leaderboard', 'Classement')}
           </h1>
           <p style={{ margin: 0, fontSize: '15px', color: 'rgba(255,255,255,0.6)' }}>
             {t('Top 30 players on KnowFlags', 'Top 30 joueurs sur KnowFlags')}
@@ -268,10 +268,10 @@ export default function LeaderboardPage() {
       <div style={{ maxWidth: '720px', margin: '0 auto', padding: '24px 16px' }}>
 
         {/* Period tabs */}
-        <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '6px', display: 'flex', gap: '4px', marginBottom: '16px', border: '1px solid #e2e8f0' }}>
+        <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '6px', display: 'flex', gap: '4px', marginBottom: '16px', border: '1px solid #E3E7ED' }}>
           {TABS.map(tab => (
             <button key={tab.key} onClick={() => handleTabChange(tab.key)}
-              style={{ flex: 1, padding: '10px 8px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '700', transition: 'all 0.15s', backgroundColor: activeTab === tab.key ? '#0B1F3B' : 'transparent', color: activeTab === tab.key ? 'white' : '#64748b' }}>
+              style={{ flex: 1, padding: '10px 8px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '700', transition: 'all 0.15s', backgroundColor: activeTab === tab.key ? '#0E1726' : 'transparent', color: activeTab === tab.key ? 'white' : '#566173' }}>
               {t(tab.en, tab.fr)}
             </button>
           ))}
@@ -279,11 +279,11 @@ export default function LeaderboardPage() {
 
         {/* Period navigation */}
         {activeTab !== 'alltime' && (
-          <div style={{ backgroundColor: 'white', borderRadius: '12px', marginBottom: '16px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
+          <div style={{ backgroundColor: 'white', borderRadius: '12px', marginBottom: '16px', border: '1px solid #E3E7ED', overflow: 'hidden' }}>
             {/* Dropdowns row */}
-            <div style={{ padding: '10px 16px', borderBottom: '1px solid #f0ede4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <div style={{ padding: '10px 16px', borderBottom: '1px solid #EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
               <button onClick={() => prevKey && setPeriodKey(prevKey)} disabled={!prevKey}
-                style={{ padding: '6px 12px', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: 'white', cursor: prevKey ? 'pointer' : 'default', fontSize: '13px', color: prevKey ? '#0B1F3B' : '#cbd5e1', fontWeight: '700', opacity: prevKey ? 1 : 0.4, flexShrink: 0 }}>
+                style={{ padding: '6px 12px', borderRadius: '8px', border: '1.5px solid #E3E7ED', backgroundColor: 'white', cursor: prevKey ? 'pointer' : 'default', fontSize: '13px', color: prevKey ? '#0E1726' : '#C9D0DA', fontWeight: '700', opacity: prevKey ? 1 : 0.4, flexShrink: 0 }}>
                 ←
               </button>
 
@@ -302,7 +302,7 @@ export default function LeaderboardPage() {
                       setPeriodKey(`${year}-W${week}`)
                     }
                   }}
-                  style={{ padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontSize: '13px', fontWeight: '700', cursor: 'pointer', backgroundColor: 'white', color: '#0B1F3B', outline: 'none' }}>
+                  style={{ padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #E3E7ED', fontSize: '13px', fontWeight: '700', cursor: 'pointer', backgroundColor: 'white', color: '#0E1726', outline: 'none' }}>
                   {Array.from({ length: new Date().getFullYear() - 2023 + 1 }, (_, i) => new Date().getFullYear() - i).map(y => (
                     <option key={y} value={y}>{y}</option>
                   ))}
@@ -316,7 +316,7 @@ export default function LeaderboardPage() {
                       const year = periodKey.split('-W')[0]
                       setPeriodKey(`${year}-W${e.target.value}`)
                     }}
-                    style={{ padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontSize: '13px', fontWeight: '700', cursor: 'pointer', backgroundColor: 'white', color: '#0B1F3B', outline: 'none' }}>
+                    style={{ padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #E3E7ED', fontSize: '13px', fontWeight: '700', cursor: 'pointer', backgroundColor: 'white', color: '#0E1726', outline: 'none' }}>
                     {Array.from({ length: 52 }, (_, i) => String(i + 1).padStart(2, '0')).map(w => (
                       <option key={w} value={w}>{t(`Week ${parseInt(w)}`, `Semaine ${parseInt(w)}`)}</option>
                     ))}
@@ -331,7 +331,7 @@ export default function LeaderboardPage() {
                       const year = periodKey.split('-')[0]
                       setPeriodKey(`${year}-${e.target.value}`)
                     }}
-                    style={{ padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #e2e8f0', fontSize: '13px', fontWeight: '700', cursor: 'pointer', backgroundColor: 'white', color: '#0B1F3B', outline: 'none' }}>
+                    style={{ padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #E3E7ED', fontSize: '13px', fontWeight: '700', cursor: 'pointer', backgroundColor: 'white', color: '#0E1726', outline: 'none' }}>
                     {[
                       ['01', 'Janvier', 'January'], ['02', 'Février', 'February'], ['03', 'Mars', 'March'],
                       ['04', 'Avril', 'April'], ['05', 'Mai', 'May'], ['06', 'Juin', 'June'],
@@ -351,14 +351,14 @@ export default function LeaderboardPage() {
               </div>
 
               <button onClick={() => nextKey && setPeriodKey(nextKey)} disabled={!nextKey}
-                style={{ padding: '6px 12px', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: 'white', cursor: nextKey ? 'pointer' : 'default', fontSize: '13px', color: nextKey ? '#0B1F3B' : '#cbd5e1', fontWeight: '700', opacity: nextKey ? 1 : 0.4, flexShrink: 0 }}>
+                style={{ padding: '6px 12px', borderRadius: '8px', border: '1.5px solid #E3E7ED', backgroundColor: 'white', cursor: nextKey ? 'pointer' : 'default', fontSize: '13px', color: nextKey ? '#0E1726' : '#C9D0DA', fontWeight: '700', opacity: nextKey ? 1 : 0.4, flexShrink: 0 }}>
                 →
               </button>
             </div>
 
             {/* Date range label */}
             <div style={{ padding: '8px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: '#0B1F3B' }}>
+              <span style={{ fontSize: '13px', fontWeight: '600', color: '#0E1726' }}>
                 {formatPeriodLabel(activeTab, periodKey, locale)}
               </span>
               {activeTab === 'week' && (() => {
@@ -367,7 +367,7 @@ export default function LeaderboardPage() {
                 if (!start || !end) return null
                 const fmt = d => d.toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short' })
                 const endDisplay = new Date(end); endDisplay.setDate(endDisplay.getDate() - 1)
-                return <span style={{ fontSize: '12px', color: '#94a3b8' }}>{fmt(start)} → {fmt(endDisplay)}</span>
+                return <span style={{ fontSize: '12px', color: '#8A94A6' }}>{fmt(start)} → {fmt(endDisplay)}</span>
               })()}
             </div>
           </div>
@@ -378,7 +378,7 @@ export default function LeaderboardPage() {
           <div style={{ display: 'flex', gap: '8px', minWidth: 'max-content' }}>
             {VISIBLE_GAMES.map(g => (
               <button key={g.key} onClick={() => setGame(g.key)}
-                style={{ padding: '6px 14px', borderRadius: '99px', border: `1.5px solid ${game === g.key ? '#0B1F3B' : '#e2e8f0'}`, backgroundColor: game === g.key ? '#0B1F3B' : 'white', color: game === g.key ? 'white' : '#64748b', fontSize: '12px', fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.15s' }}>
+                style={{ padding: '6px 14px', borderRadius: '99px', border: `1.5px solid ${game === g.key ? '#0E1726' : '#E3E7ED'}`, backgroundColor: game === g.key ? '#0E1726' : 'white', color: game === g.key ? 'white' : '#566173', fontSize: '12px', fontWeight: '700', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.15s' }}>
                 {t(g.en, g.fr)}
               </button>
             ))}
@@ -387,7 +387,7 @@ export default function LeaderboardPage() {
 
         {/* My rank banner */}
         {myRank && myUserId && (
-          <div style={{ backgroundColor: '#0B1F3B', borderRadius: '12px', padding: '14px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ backgroundColor: '#0E1726', borderRadius: '12px', padding: '14px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '20px' }}>{myRank <= 3 ? MEDALS[myRank - 1] : `#${myRank}`}</span>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '13px', fontWeight: '700', color: 'white' }}>{t('Your rank', 'Votre classement')}</div>
@@ -395,30 +395,29 @@ export default function LeaderboardPage() {
                 {entries.find(e => e.user_id === myUserId)?.score?.toLocaleString()} pts
               </div>
             </div>
-            <div style={{ fontSize: '24px', fontWeight: '900', color: '#9EB7E5' }}>#{myRank}</div>
+            <div style={{ fontSize: '24px', fontWeight: '900', color: '#A9B4C6' }}>#{myRank}</div>
           </div>
         )}
 
         {/* Table */}
-        <div style={{ backgroundColor: 'white', borderRadius: '16px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
-          <div style={{ padding: '14px 20px', borderBottom: '1px solid #f0ede4', display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '13px', fontWeight: '700', color: '#0B1F3B' }}>{t('Player', 'Joueur')}</span>
-            <span style={{ fontSize: '13px', fontWeight: '700', color: '#0B1F3B' }}>{t('Score', 'Score')}</span>
+        <div style={{ backgroundColor: 'white', borderRadius: '16px', overflow: 'hidden', border: '1px solid #E3E7ED' }}>
+          <div style={{ padding: '14px 20px', borderBottom: '1px solid #EEF1F5', display: 'flex', justifyContent: 'space-between' }}>
+            <span style={{ fontSize: '13px', fontWeight: '700', color: '#0E1726' }}>{t('Player', 'Joueur')}</span>
+            <span style={{ fontSize: '13px', fontWeight: '700', color: '#0E1726' }}>{t('Score', 'Score')}</span>
           </div>
 
           {loading ? (
             <div style={{ padding: '48px', textAlign: 'center' }}>
-              <div style={{ width: '32px', height: '32px', border: '3px solid #e2e8f0', borderTopColor: '#0B1F3B', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto' }} />
+              <div style={{ width: '32px', height: '32px', border: '3px solid #E3E7ED', borderTopColor: '#0E1726', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto' }} />
             </div>
           ) : entries.length === 0 ? (
             <div style={{ padding: '64px 24px', textAlign: 'center' }}>
-              <div style={{ fontSize: '48px', marginBottom: '12px' }}>🏆</div>
-              <p style={{ fontSize: '16px', fontWeight: '700', color: '#0B1F3B', margin: '0 0 6px' }}>
+              <p style={{ fontSize: '16px', fontWeight: '700', color: '#0E1726', margin: '0 0 6px' }}>
                 {isCurrent ? t('No scores yet — be first!', 'Aucun score — soyez le premier !') : t('No scores recorded', 'Aucun score enregistré')}
               </p>
               {isCurrent && (
-                <Link prefetch={false} href={`/${locale}/games`} style={{ display: 'inline-block', marginTop: '16px', padding: '12px 24px', backgroundColor: '#0B1F3B', color: 'white', borderRadius: '10px', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}>
-                  🎮 {t('Play now', 'Jouer maintenant')}
+                <Link prefetch={false} href={`/${locale}/games`} style={{ display: 'inline-block', marginTop: '16px', padding: '12px 24px', backgroundColor: '#0E1726', color: 'white', borderRadius: '10px', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}>
+                  {t('Play now', 'Jouer maintenant')}
                 </Link>
               )}
             </div>
@@ -430,7 +429,7 @@ export default function LeaderboardPage() {
         </div>
 
         {/* Footer note */}
-        <p style={{ textAlign: 'center', fontSize: '12px', color: '#94a3b8', marginTop: '16px' }}>
+        <p style={{ textAlign: 'center', fontSize: '12px', color: '#8A94A6', marginTop: '16px' }}>
           {activeTab !== 'alltime' && isCurrent
             ? t('Live rankings — updated in real time', 'Classement en direct — mis à jour en temps réel')
             : activeTab !== 'alltime'
@@ -441,8 +440,8 @@ export default function LeaderboardPage() {
 
         {/* CTA */}
         <div style={{ marginTop: '24px', textAlign: 'center' }}>
-          <Link prefetch={false} href={`/${locale}/games`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', backgroundColor: '#0B1F3B', color: 'white', borderRadius: '12px', fontWeight: '800', fontSize: '15px', textDecoration: 'none' }}>
-            🎮 {t('Play to earn points', 'Jouer pour gagner des points')}
+          <Link prefetch={false} href={`/${locale}/games`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', backgroundColor: '#0E1726', color: 'white', borderRadius: '12px', fontWeight: '800', fontSize: '15px', textDecoration: 'none' }}>
+            {t('Play to earn points', 'Jouer pour gagner des points')}
           </Link>
         </div>
 

@@ -34,11 +34,11 @@ const STREAK_STEP = 10      // bonus de série : +10 par drapeau d'affilée au-d
 const STREAK_CAP = 50
 
 const C = {
-  navy: '#16324F', navyLight: '#1E4976', gold: '#F4B400', goldLight: '#FEF3C7', goldDark: '#92400E',
-  green: '#16A34A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF', steel: '#9EB7E5',
+  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldLight: '#FEF3C7', goldDark: '#92400E',
+  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
 }
 
 const CONTINENTS = [
@@ -111,9 +111,9 @@ function Pie({ slices, size, labels = true, label, fill = false }) {
         : parts.map((p, i) => {
           const [x0, y0] = pt(p.a0), [x1, y1] = pt(p.a1)
           const large = p.a1 - p.a0 > Math.PI ? 1 : 0
-          return <path key={i} d={`M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} Z`} fill={p.hex} stroke="rgba(15,25,35,0.18)" strokeWidth="0.4" strokeLinejoin="round" />
+          return <path key={i} d={`M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} Z`} fill={p.hex} stroke="rgba(14,23,38,0.18)" strokeWidth="0.4" strokeLinejoin="round" />
         })}
-      <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(15,25,35,0.25)" strokeWidth="0.8" />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(14,23,38,0.25)" strokeWidth="0.8" />
       {labels && parts.filter(p => p.pct >= 7).map((p, i) => {
         const [x, y] = parts.length === 1 ? [cx, cy] : pt(p.mid, r * 0.62)
         return (
@@ -353,7 +353,7 @@ export default function CamembertGame() {
         <button type="button" onClick={() => setMode(key)} aria-pressed={on} className="kf-cam-btn"
           style={{ flex: 1, minWidth: 0, minHeight: '64px', padding: '10px 12px', borderRadius: '12px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit',
             border: on ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`, backgroundColor: on ? C.surface : C.bgAlt,
-            boxShadow: on ? '0 2px 8px rgba(22,50,79,0.08)' : 'none', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+            boxShadow: on ? '0 2px 8px rgba(14,23,38,0.08)' : 'none', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
           <span style={{ width: '30px', height: '30px', borderRadius: '9px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: on ? C.navy : C.secondary }}>{icon(on ? 'white' : C.navy)}</span>
           <span style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
             <span style={{ fontSize: '14px', fontWeight: 800, color: C.navy }}>{label}</span>

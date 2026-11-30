@@ -8,15 +8,15 @@ import { createClient } from '@/lib/supabase-client'
 import Footer from '@/components/Footer'
 
 const C = {
-  navy:   '#0B1F3B',
-  blue:   '#9EB7E5',
-  cream:  '#F4F1E6',
+  navy:   '#0E1726',
+  blue:   '#A9B4C6',
+  cream:  '#F6F7F9',
   green:  '#426A5A',
   gold:   '#806D40',
   red:    '#C0392B',
   bg:     '#F7F5EF',
-  border: '#E2DDD5',
-  muted:  '#8A8278',
+  border: '#E3E7ED',
+  muted:  '#6B7587',
   white:  '#FFFFFF',
 }
 
@@ -126,7 +126,7 @@ function Avatar({ username, avatarUrl, size = 80, onClick }) {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       cursor: onClick ? 'pointer' : 'default',
       overflow: 'hidden', flexShrink: 0,
-      boxShadow: '0 4px 20px rgba(11,31,59,0.2)',
+      boxShadow: '0 4px 20px rgba(14,23,38,0.2)',
       position: 'relative',
     }}>
       {avatarUrl

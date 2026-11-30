@@ -279,7 +279,7 @@ export default function CapitalCity() {
     }
   }
 
-  const C = { navy: '#16324F', cream: '#F4F1E6', green: '#426A5A', red: '#C0392B', border: '#E2DDD5', muted: '#6B7280' }
+  const C = { navy: '#0E1726', cream: '#F6F7F9', green: '#426A5A', red: '#C0392B', border: '#E3E7ED', muted: '#566173' }
 
   // ── LOADING ────────────────────────────────────────────────────────────────
   if (countriesLoading) return <PageLoader label={locale === 'fr' ? 'Chargement…' : 'Loading…'} />
@@ -397,7 +397,7 @@ export default function CapitalCity() {
                 disabled={isAnswered} autoFocus
                 style={{ flex: 1, padding: '14px 16px', borderRadius: '12px', border: `2px solid ${typeResult === 'correct' ? '#4ade80' : typeResult === 'wrong' ? '#f87171' : 'rgba(255,255,255,0.15)'}`, fontSize: '15px', outline: 'none', backgroundColor: typeResult === 'correct' ? 'rgba(74,222,128,0.1)' : typeResult === 'wrong' ? 'rgba(248,113,113,0.1)' : 'rgba(255,255,255,0.08)', color: 'white', fontWeight: '600' }} />
               <button onClick={handleTypeSubmit} disabled={isAnswered || !typeInput.trim()}
-                style={{ padding: '14px 20px', borderRadius: '12px', backgroundColor: '#9EB7E5', color: '#16324F', border: 'none', fontSize: '14px', fontWeight: '800', cursor: isAnswered || !typeInput.trim() ? 'not-allowed' : 'pointer', opacity: isAnswered || !typeInput.trim() ? 0.5 : 1 }}>
+                style={{ padding: '14px 20px', borderRadius: '12px', backgroundColor: '#A9B4C6', color: '#0E1726', border: 'none', fontSize: '14px', fontWeight: '800', cursor: isAnswered || !typeInput.trim() ? 'not-allowed' : 'pointer', opacity: isAnswered || !typeInput.trim() ? 0.5 : 1 }}>
                 {t('Go', 'OK')}
               </button>
             </div>
@@ -419,7 +419,7 @@ export default function CapitalCity() {
     // ── MOBILE ──────────────────────────────────────────────────────────────
     if (isMobile) {
       return (
-        <div style={{ backgroundColor: '#16324F', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div style={{ backgroundColor: '#0E1726', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
           {/* Top bar */}
           <div style={{ display: 'flex', alignItems: 'center', padding: '10px 14px 6px', gap: '8px', flexShrink: 0 }}>
@@ -499,11 +499,11 @@ export default function CapitalCity() {
           {showQuitConfirm && (
             <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
               <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
-                <div style={{ width: '36px', height: '4px', backgroundColor: '#E2DDD5', borderRadius: '99px', margin: '0 auto 20px' }} />
-                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#16324F', textAlign: 'center' }}>
+                <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
+                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
                   {t('Quit the game?', 'Quitter la partie ?')}
                 </h3>
-                <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#6B7280', lineHeight: 1.6, textAlign: 'center' }}>
+                <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
                   {t(`Your score of ${score.toLocaleString()} pts will be saved.`, `Ton score de ${score.toLocaleString()} pts sera sauvegardé.`)}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -512,7 +512,7 @@ export default function CapitalCity() {
                     {t('Quit & save', 'Quitter et sauvegarder')}
                   </button>
                   <button onClick={() => setShowQuitConfirm(false)}
-                    style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#16324F', border: '1.5px solid #E2DDD5', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                    style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#0E1726', border: '1.5px solid #E3E7ED', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                     {t('Keep playing', 'Continuer à jouer')}
                   </button>
                 </div>
@@ -586,7 +586,7 @@ export default function CapitalCity() {
     )
 
     return (
-      <div style={{ backgroundColor: '#16324F', minHeight: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', padding: '12px 24px 24px' }}>
+      <div style={{ backgroundColor: '#0E1726', minHeight: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', padding: '12px 24px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
             <h1 style={{ fontSize: '22px', fontWeight: '900', color: 'white', margin: 0, letterSpacing: '-0.5px' }}>🏙️ {t('Capital City', 'Capitale')}</h1>
@@ -606,17 +606,17 @@ export default function CapitalCity() {
 
         {/* Desktop quit confirm modal */}
         {showQuitConfirm && (
-          <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(11,31,59,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+          <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
             <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '28px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.2)' }}>
               <div style={{ fontSize: '36px', marginBottom: '12px' }}>🚪</div>
-              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#16324F' }}>
+              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726' }}>
                 {t('Quit the game?', 'Quitter la partie ?')}
               </h3>
-              <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#6B7280', lineHeight: 1.6 }}>
+              <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6 }}>
                 {t(`Your score of ${score.toLocaleString()} pts will be saved.`, `Ton score de ${score.toLocaleString()} pts sera sauvegardé.`)}
               </p>
               <div style={{ display: 'flex', gap: '10px' }}>
-                <button onClick={() => setShowQuitConfirm(false)} style={{ flex: 1, padding: '12px', backgroundColor: '#F4F1E6', color: '#16324F', border: '1px solid #E2DDD5', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                <button onClick={() => setShowQuitConfirm(false)} style={{ flex: 1, padding: '12px', backgroundColor: '#F6F7F9', color: '#0E1726', border: '1px solid #E3E7ED', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                   {t('Keep playing', 'Continuer')}
                 </button>
                 <button onClick={() => { setShowQuitConfirm(false); quitGame() }} style={{ flex: 1, padding: '12px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
@@ -651,7 +651,7 @@ export default function CapitalCity() {
               {[
                 { label: t('Correct', 'Corrects'),            value: `${correct}/${total}`,          color: C.green,   bg: '#f0fdf4', border: '#bbf7d0' },
                 { label: t('Best streak', 'Meilleure série'), value: `🔥 ${bestStreak}`,             color: '#806D40', bg: '#fefce8', border: '#fde68a' },
-                { label: t('Accuracy', 'Précision'),          value: `${pct}%`,                      color: C.navy,    bg: 'white',   border: '#E2DDD5' },
+                { label: t('Accuracy', 'Précision'),          value: `${pct}%`,                      color: C.navy,    bg: 'white',   border: '#E3E7ED' },
                 { label: t('Score', 'Score'),                 value: `⭐ ${score.toLocaleString()}`, color: C.green,   bg: '#f0fdf4', border: '#bbf7d0' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
@@ -667,7 +667,7 @@ export default function CapitalCity() {
         {wrong.length > 0 && (
           <div style={{ flex: 1, minHeight: 0, padding: '0 16px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <div style={{ maxWidth: '520px', margin: '0 auto', width: '100%', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, overflow: 'hidden' }}>
-              <div style={{ padding: '12px 16px 8px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
+              <div style={{ padding: '12px 16px 8px', borderBottom: '1px solid #EEF1F5', flexShrink: 0 }}>
                 <p style={{ margin: 0, fontSize: '11px', fontWeight: '800', color: C.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
                   {t('Missed', 'Manqués')} ({wrong.length})
                 </p>
@@ -675,7 +675,7 @@ export default function CapitalCity() {
               <div style={{ flex: 1, overflowY: 'auto', padding: '8px 12px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   {wrong.map((h, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFAF7' : 'white' }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFBFC' : 'white' }}>
                       <img src={`https://flagcdn.com/w80/${h.question.correct.code}.png`} alt="" style={{ width: '40px', height: '27px', objectFit: 'contain', borderRadius: '4px', backgroundColor: '#e8e4d9', flexShrink: 0, padding: '2px', border: `1px solid ${C.border}` }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '13px', fontWeight: '700', color: C.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{getName(h.question.correct)}</div>

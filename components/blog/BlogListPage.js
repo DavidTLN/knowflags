@@ -27,10 +27,10 @@ function ArticleCard({ post, locale }) {
           backgroundColor: '#fff',
           borderRadius: '16px',
           overflow: 'hidden',
-          border: `2px solid ${hovered ? '#0B1F3B' : '#E2DDD5'}`,
+          border: `2px solid ${hovered ? '#0E1726' : '#E3E7ED'}`,
           transition: 'all 0.22s ease',
           transform: hovered ? 'translateY(-4px)' : 'none',
-          boxShadow: hovered ? '0 12px 32px rgba(11,31,59,0.12)' : '0 2px 8px rgba(0,0,0,0.04)',
+          boxShadow: hovered ? '0 12px 32px rgba(14,23,38,0.12)' : '0 2px 8px rgba(0,0,0,0.04)',
           cursor: 'pointer',
           height: '100%',
           display: 'flex',
@@ -39,7 +39,7 @@ function ArticleCard({ post, locale }) {
       >
         {/* Cover image */}
         {post.coverImage ? (
-          <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', backgroundColor: '#f0ede4', flexShrink: 0 }}>
+          <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', backgroundColor: '#EEF1F5', flexShrink: 0 }}>
             <img loading="lazy" decoding="async"
               src={post.coverImage}
               alt={post.coverAlt}
@@ -47,7 +47,7 @@ function ArticleCard({ post, locale }) {
             />
           </div>
         ) : (
-          <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#0B1F3B', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#0E1726', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <span style={{ fontSize: '40px' }}>🌍</span>
           </div>
         )}
@@ -58,29 +58,29 @@ function ArticleCard({ post, locale }) {
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
 
             {post.tags?.slice(0, 2).map(tag => (
-              <span key={tag} style={{ fontSize: '11px', fontWeight: '600', color: '#8A8278', backgroundColor: '#F4F1E6', padding: '3px 8px', borderRadius: '99px' }}>
+              <span key={tag} style={{ fontSize: '11px', fontWeight: '600', color: '#6B7587', backgroundColor: '#F6F7F9', padding: '3px 8px', borderRadius: '99px' }}>
                 #{tag}
               </span>
             ))}
           </div>
 
           {/* Title */}
-          <h2 style={{ margin: '0 0 8px', fontSize: '18px', fontWeight: '800', color: '#0B1F3B', lineHeight: 1.3, letterSpacing: '-0.3px' }}>
+          <h2 style={{ margin: '0 0 8px', fontSize: '18px', fontWeight: '800', color: '#0E1726', lineHeight: 1.3, letterSpacing: '-0.3px' }}>
             {post.title}
           </h2>
 
           {/* Excerpt */}
-          <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#8A8278', lineHeight: 1.6, flex: 1,
+          <p style={{ margin: '0 0 16px', fontSize: '14px', color: '#6B7587', lineHeight: 1.6, flex: 1,
             display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {post.excerpt}
           </p>
 
           {/* Meta */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #E2DDD5' }}>
-            <span style={{ fontSize: '12px', color: '#8A8278' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #E3E7ED' }}>
+            <span style={{ fontSize: '12px', color: '#6B7587' }}>
               {formatDate(post.publishedAt, locale)}
             </span>
-            <span style={{ fontSize: '12px', color: '#8A8278', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '12px', color: '#6B7587', display: 'flex', alignItems: 'center', gap: '4px' }}>
               ⏱ {post.readingTime} {t('min read', 'min de lecture')}
             </span>
           </div>
@@ -128,10 +128,10 @@ export default function BlogListPage({ posts }) {
   const rest     = filtered.slice(1)
 
   return (
-    <div style={{ backgroundColor: '#F4F1E6', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#F6F7F9', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <div style={{ backgroundColor: '#0B1F3B', padding: '56px 24px 48px' }}>
+      <div style={{ backgroundColor: '#0E1726', padding: '56px 24px 48px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
             <span style={{ fontSize: '28px' }}>📖</span>
@@ -142,7 +142,7 @@ export default function BlogListPage({ posts }) {
           <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', color: '#fff', letterSpacing: '-1px', lineHeight: 1.1 }}>
             {t('Explore the World,', 'Explore le monde,')}
             <br />
-            <span style={{ color: '#9EB7E5' }}>{t('One Flag at a Time', 'un drapeau à la fois')}</span>
+            <span style={{ color: '#A9B4C6' }}>{t('One Flag at a Time', 'un drapeau à la fois')}</span>
           </h1>
           <p style={{ margin: 0, fontSize: '16px', color: 'rgba(255,255,255,0.6)', maxWidth: '520px', lineHeight: 1.65 }}>
             {t('Stories, history, and curiosities about flags, countries, and the world.',
@@ -152,7 +152,7 @@ export default function BlogListPage({ posts }) {
       </div>
 
       {/* Filters */}
-      <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #E2DDD5', padding: '16px 24px' }}>
+      <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #E3E7ED', padding: '16px 24px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
           {/* Search */}
           <input
@@ -160,13 +160,13 @@ export default function BlogListPage({ posts }) {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder={t('Search articles…', 'Rechercher des articles…')}
-            style={{ padding: '8px 14px', borderRadius: '8px', border: '2px solid #E2DDD5', fontSize: '14px', outline: 'none', minWidth: '200px', flex: '1' }}
+            style={{ padding: '8px 14px', borderRadius: '8px', border: '2px solid #E3E7ED', fontSize: '14px', outline: 'none', minWidth: '200px', flex: '1' }}
           />
 
           {/* Tags */}
           {tags.map(tag => (
             <button key={tag} onClick={() => setActiveTag(activeTag === tag ? null : tag)}
-              style={{ padding: '8px 14px', borderRadius: '99px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', border: `2px solid ${activeTag === tag ? '#9EB7E5' : '#E2DDD5'}`, backgroundColor: activeTag === tag ? '#9EB7E5' : '#fff', color: activeTag === tag ? '#0B1F3B' : '#8A8278', transition: 'all 0.15s' }}>
+              style={{ padding: '8px 14px', borderRadius: '99px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', border: `2px solid ${activeTag === tag ? '#A9B4C6' : '#E3E7ED'}`, backgroundColor: activeTag === tag ? '#A9B4C6' : '#fff', color: activeTag === tag ? '#0E1726' : '#6B7587', transition: 'all 0.15s' }}>
               #{tag}
             </button>
           ))}
@@ -176,7 +176,7 @@ export default function BlogListPage({ posts }) {
       <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '40px 24px 80px' }}>
 
         {filtered.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '80px 0', color: '#8A8278' }}>
+          <div style={{ textAlign: 'center', padding: '80px 0', color: '#6B7587' }}>
             <div style={{ fontSize: '40px', marginBottom: '12px' }}>🔍</div>
             <div style={{ fontSize: '18px', fontWeight: '700' }}>{t('No articles found', 'Aucun article trouvé')}</div>
           </div>
@@ -189,7 +189,7 @@ export default function BlogListPage({ posts }) {
               backgroundColor: '#fff',
               borderRadius: '20px',
               overflow: 'hidden',
-              border: '2px solid #E2DDD5',
+              border: '2px solid #E3E7ED',
               display: 'grid',
               gridTemplateColumns: isMobile ? '1fr' : (featured.coverImage ? '1fr 1fr' : '1fr'),
             }}>
@@ -215,13 +215,13 @@ export default function BlogListPage({ posts }) {
                   </span>
 
                 </div>
-                <h2 style={{ margin: '0 0 12px', fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: '900', color: '#0B1F3B', letterSpacing: '-0.5px', lineHeight: 1.2 }}>
+                <h2 style={{ margin: '0 0 12px', fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.5px', lineHeight: 1.2 }}>
                   {featured.title}
                 </h2>
-                <p style={{ margin: '0 0 24px', fontSize: '15px', color: '#8A8278', lineHeight: 1.7 }}>
+                <p style={{ margin: '0 0 24px', fontSize: '15px', color: '#6B7587', lineHeight: 1.7 }}>
                   {featured.excerpt}
                 </p>
-                <div style={{ display: 'flex', gap: '16px', fontSize: '13px', color: '#8A8278' }}>
+                <div style={{ display: 'flex', gap: '16px', fontSize: '13px', color: '#6B7587' }}>
                   <span>{formatDate(featured.publishedAt, locale)}</span>
                   <span>⏱ {featured.readingTime} {t('min read', 'min')}</span>
                 </div>

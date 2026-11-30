@@ -6,15 +6,15 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
 const C = {
-  navy: '#16324F', cream: '#F4F1E6', border: '#E2DDD5',
-  muted: '#6B7280', green: '#16A34A', red: '#D62828', bg: '#F4F1E6',
-  blue: '#9EB7E5',
+  navy: '#0E1726', cream: '#F6F7F9', border: '#E3E7ED',
+  muted: '#566173', green: '#12804A', red: '#D62828', bg: '#F6F7F9',
+  blue: '#A9B4C6',
 }
 
-const LABEL = { display: 'block', fontSize: '11px', fontWeight: '700', color: '#6B7280', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }
-const INPUT = { width: '100%', boxSizing: 'border-box', padding: '8px 12px', borderRadius: '8px', border: '1.5px solid #E2DDD5', fontSize: '13px', color: '#16324F', backgroundColor: 'white', outline: 'none', fontFamily: 'inherit' }
-const SECTION = { backgroundColor: 'white', borderRadius: '14px', border: '1px solid #E2DDD5', overflow: 'hidden', marginBottom: '0' }
-const SECTION_HDR = { padding: '12px 16px', borderBottom: '1px solid #E2DDD5', fontSize: '12px', fontWeight: '700', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.5px' }
+const LABEL = { display: 'block', fontSize: '11px', fontWeight: '700', color: '#566173', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }
+const INPUT = { width: '100%', boxSizing: 'border-box', padding: '8px 12px', borderRadius: '8px', border: '1.5px solid #E3E7ED', fontSize: '13px', color: '#0E1726', backgroundColor: 'white', outline: 'none', fontFamily: 'inherit' }
+const SECTION = { backgroundColor: 'white', borderRadius: '14px', border: '1px solid #E3E7ED', overflow: 'hidden', marginBottom: '0' }
+const SECTION_HDR = { padding: '12px 16px', borderBottom: '1px solid #E3E7ED', fontSize: '12px', fontWeight: '700', color: '#566173', textTransform: 'uppercase', letterSpacing: '0.5px' }
 
 const FLAG_COLORS = ['red','white','blue','green','yellow','black','orange','purple','brown','gold','silver','cyan','pink']
 const FLAG_SYMBOLS = ['star','cross','crescent','eagle','lion','sun','moon','shield','stripes','triangle','circle','coat_of_arms','tree','map']
@@ -182,7 +182,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
   if (done) return (
     <div style={{ minHeight: '100vh', backgroundColor: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center' }}>
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke={action === 'accept' ? '#16A34A' : '#D62828'} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }} aria-hidden="true">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke={action === 'accept' ? '#12804A' : '#D62828'} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '16px' }} aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d={action === 'accept' ? 'M8 12l3 3 5-6' : 'M15 9l-6 6M9 9l6 6'} />
         </svg>
@@ -521,7 +521,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
                 <span>{t('Claude report', 'Rapport de Claude')}</span>
                 <span style={{ padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 600,
                   backgroundColor: report.verdict === 'doubt' ? '#FEE2E2' : report.verdict === 'ok' ? '#DCFCE7' : '#FEF3C7',
-                  color: report.verdict === 'doubt' ? '#D62828' : report.verdict === 'ok' ? '#16A34A' : '#92400E' }}>
+                  color: report.verdict === 'doubt' ? '#D62828' : report.verdict === 'ok' ? '#12804A' : '#92400E' }}>
                   {report.verdict === 'doubt' ? t('Doubt', 'Doute') : report.verdict === 'ok' ? 'OK' : t('Corrected', 'Corrigé')}
                 </span>
               </div>
@@ -546,7 +546,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
                 {(report.sources || []).length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', borderTop: `1px solid ${C.border}`, paddingTop: '8px' }}>
                     {report.sources.map((src, i) => (
-                      <a key={i} href={src.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '12px', color: '#2563EB', overflowWrap: 'anywhere' }}>{src.title || src.url}</a>
+                      <a key={i} href={src.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '12px', color: '#2448D8', overflowWrap: 'anywhere' }}>{src.title || src.url}</a>
                     ))}
                   </div>
                 )}
@@ -556,7 +556,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
                     {t('Apply Claude suggestions to the form', 'Reprendre les propositions de Claude')}
                   </button>
                 )}
-                {report.checked_at && <span style={{ fontSize: '11px', color: '#9CA3AF' }}>{new Date(report.checked_at).toLocaleString()}</span>}
+                {report.checked_at && <span style={{ fontSize: '11px', color: '#8A94A6' }}>{new Date(report.checked_at).toLocaleString()}</span>}
               </div>
             </div>
           )}

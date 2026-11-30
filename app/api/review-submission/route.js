@@ -288,16 +288,16 @@ async function notifyAuthor(supabase, sub, action, adminNote) {
     const locale = fr ? 'fr' : 'en'
 
     const html = `
-<div style="font-family:Inter,Arial,sans-serif;background:#F4F1E6;padding:32px 16px">
-  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid rgba(22,50,79,0.12)">
-    <div style="background:#16324F;color:#FFFFFF;padding:20px 24px;font-size:18px;font-weight:800">KnowFlags</div>
-    <div style="padding:24px;color:#0F1923;font-size:15px;line-height:1.6">
-      <p style="margin:0 0 12px;font-size:20px;font-weight:800;color:#16324F">${esc(name)}</p>
+<div style="font-family:Inter,Arial,sans-serif;background:#F6F7F9;padding:32px 16px">
+  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid rgba(14,23,38,0.12)">
+    <div style="background:#0E1726;color:#FFFFFF;padding:20px 24px;font-size:18px;font-weight:800">KnowFlags</div>
+    <div style="padding:24px;color:#0E1726;font-size:15px;line-height:1.6">
+      <p style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0E1726">${esc(name)}</p>
       <p style="margin:0 0 16px">${intro}</p>
-      ${adminNote ? `<div style="background:#FAFAF7;border:1px solid #E2DDD5;border-radius:10px;padding:12px 14px;margin:0 0 16px">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6B7280;margin-bottom:4px">${noteLabel}</div>
+      ${adminNote ? `<div style="background:#FAFBFC;border:1px solid #E3E7ED;border-radius:10px;padding:12px 14px;margin:0 0 16px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#566173;margin-bottom:4px">${noteLabel}</div>
         ${esc(adminNote)}</div>` : ''}
-      <a href="${SITE}/${locale}/profile" style="display:inline-block;background:#16324F;color:#FFFFFF;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:10px">${cta}</a>
+      <a href="${SITE}/${locale}/profile" style="display:inline-block;background:#0E1726;color:#FFFFFF;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:10px">${cta}</a>
     </div>
   </div>
 </div>`

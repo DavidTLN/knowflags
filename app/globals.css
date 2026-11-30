@@ -1,53 +1,68 @@
 /* =============================================================================
-   KnowFlags — Global Styles + Design Tokens
-   Source of truth: Design_System_for_KnowFlags (theme.css) + KnowFlags conventions
+   Knowflags — Global Styles + Design Tokens
+   Source of truth: the Knowflags design system (2026 redesign).
+   Cool neutral canvas, white surfaces, dark ink header/footer, gold accent,
+   brand blue for links and primary actions. Fonts: Schibsted Grotesk (display),
+   Inter (body), JetBrains Mono (data).
    No @import — compatible with Tailwind/PostCSS/Turbopack
    ============================================================================= */
 
 :root {
 
-  /* ── Brand Colors (from official DS theme.css) ───────────────────────────── */
-  --color-navy:        #16324F;   /* Primary — trust, authority                */
-  --color-navy-light:  #1E4976;   /* Hover states                              */
-  --color-navy-dark:   #0F1923;   /* Pressed, deep text                        */
+  /* ── Brand ───────────────────────────────────────────────────────────────── */
+  --color-ink:         #0E1726;   /* Text, header, footer, dark bands, primary dark buttons */
+  --color-ink-hover:   #1F2B40;
+  --color-brand:       #2448D8;   /* Links, primary actions, focus            */
+  --color-brand-tint:  #EBF0FF;
+  --color-sun:         #F4B400;   /* Gold accent — daily game, rewards, Suggest a flag */
+  --color-sun-tint:    #FFF4D6;
+  --color-sun-ink:     #7A4B00;
 
-  --color-gold:        #F4B400;   /* Accent — badges, achievements             */
-  --color-gold-dark:   #92400E;   /* Gold text on light backgrounds            */
+  /* Legacy names kept so older components keep working */
+  --color-navy:        #0E1726;
+  --color-navy-light:  #1F2B40;
+  --color-navy-dark:   #0E1726;
+  --color-gold:        #F4B400;
+  --color-gold-dark:   #7A4B00;
 
-  --color-red:         #D62828;   /* Destructive, alerts, flag red             */
-  --color-red-light:   #FEE2E2;   /* Red tint backgrounds                      */
-
-  --color-green:       #16A34A;   /* Success, tags, educational labels         */
-  --color-green-light: #DCFCE7;   /* Green tint backgrounds                    */
-
-  --color-blue:        #2563EB;   /* Info, links                               */
-  --color-blue-light:  #DBEAFE;   /* Blue tint backgrounds                     */
+  --color-red:         #D62828;
+  --color-red-light:   #FEE2E2;
+  --color-green:       #12804A;
+  --color-green-light: #DCF3E6;
+  --color-blue:        #2448D8;
+  --color-blue-light:  #EBF0FF;
 
   /* ── Neutrals ────────────────────────────────────────────────────────────── */
-  --color-bg:          #F4F1E6;   /* Page background — warm beige (KnowFlags)  */
-  --color-bg-alt:      #FAFAF7;   /* Near-white for cards/inputs               */
+  --color-bg:          #F6F7F9;   /* Page canvas — cool light grey             */
+  --color-bg-alt:      #FAFBFC;   /* Nested panels                             */
   --color-surface:     #FFFFFF;   /* Cards, modals, panels                     */
-  --color-secondary:   #EEF2F7;   /* Secondary bg, chips inactive              */
-  --color-chrome:      #16324F;   /* Header & Footer — navy                    */
+  --color-sunken:      #EEF1F5;   /* Flag frames, chips inactive, wells        */
+  --color-secondary:   #EEF1F5;
+  --color-chrome:      #0E1726;   /* Header & Footer                           */
 
-  --color-border:      rgba(22, 50, 79, 0.12);  /* Default borders             */
-  --color-border-solid: #E2DDD5;  /* Solid borders for beige context           */
+  --color-border:      #E3E7ED;   /* Default borders                           */
+  --color-border-strong: #C9D0DA; /* Inputs, outlined buttons                  */
+  --color-border-solid: #E3E7ED;
 
-  --color-text:        #0F1923;   /* Body text — near black                    */
-  --color-text-muted:  #6B7280;   /* Captions, secondary text                  */
-  --color-text-light:  #9CA3AF;   /* Placeholders, tertiary                    */
+  --color-text:        #0E1726;
+  --color-text-muted:  #566173;
+  --color-text-light:  #8A94A6;
 
   /* ── Semantic ────────────────────────────────────────────────────────────── */
-  --color-success:     #16A34A;
+  --color-success:     #12804A;
   --color-warning:     #D97706;
-  --color-error:       #DC2626;
-  --color-info:        #2563EB;
-  --color-success-bg:  #DCFCE7;
+  --color-error:       #C92A2A;
+  --color-info:        #2448D8;
+  --color-success-bg:  #DCF3E6;
   --color-warning-bg:  #FEF3C7;
   --color-error-bg:    #FEE2E2;
-  --color-info-bg:     #DBEAFE;
+  --color-info-bg:     #EBF0FF;
 
-  /* ── Typography — Sizes ──────────────────────────────────────────────────── */
+  /* ── Fonts ───────────────────────────────────────────────────────────────── */
+  --font-ui-display: var(--font-display, 'Schibsted Grotesk', 'Inter', system-ui, sans-serif);
+  --font-ui-mono:    var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+
+/* ── Typography — Sizes ──────────────────────────────────────────────────── */
   --text-xs:   11px;
   --text-sm:   13px;
   --text-base: 15px;
@@ -95,12 +110,12 @@
   --radius-full: 9999px;
 
   /* ── Shadows ─────────────────────────────────────────────────────────────── */
-  --shadow-xs:  0 1px 3px rgba(22,50,79,0.06);
-  --shadow-sm:  0 2px 8px rgba(22,50,79,0.08);
-  --shadow-md:  0 4px 16px rgba(22,50,79,0.10);
-  --shadow-lg:  0 8px 32px rgba(22,50,79,0.12);
-  --shadow-xl:  0 16px 48px rgba(22,50,79,0.18);
-  --shadow-2xl: 0 24px 64px rgba(22,50,79,0.22);
+  --shadow-xs:  0 1px 3px rgba(14,23,38,0.06);
+  --shadow-sm:  0 2px 8px rgba(14,23,38,0.08);
+  --shadow-md:  0 4px 16px rgba(14,23,38,0.10);
+  --shadow-lg:  0 8px 32px rgba(14,23,38,0.12);
+  --shadow-xl:  0 16px 48px rgba(14,23,38,0.18);
+  --shadow-2xl: 0 24px 64px rgba(14,23,38,0.22);
 
   /* ── Transitions ─────────────────────────────────────────────────────────── */
   --transition-fast:   0.12s ease;
@@ -132,7 +147,7 @@ body {
   max-width: 100vw;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: var(--font-body, 'Inter', system-ui, -apple-system, sans-serif);
+  font-family: var(--font-body, 'Inter'), system-ui, -apple-system, sans-serif;
   font-size: var(--text-base);
   line-height: var(--lh-normal);
   color: var(--color-text);
@@ -141,8 +156,8 @@ body {
 
 /* ── Typography ───────────────────────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display, 'Inter', system-ui, -apple-system, sans-serif);
-  font-weight: var(--fw-black);
+  font-family: var(--font-display, 'Schibsted Grotesk'), 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: var(--fw-extrabold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tight);
   color: var(--color-navy);
@@ -231,7 +246,7 @@ input, textarea, select, button { font-family: inherit; font-size: inherit; }
   font-size: var(--text-sm); color: var(--color-text); outline: none;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
-.kf-input:focus { border-color: var(--color-navy); box-shadow: 0 0 0 3px rgba(22,50,79,0.12); }
+.kf-input:focus { border-color: var(--color-navy); box-shadow: 0 0 0 3px rgba(14,23,38,0.12); }
 .kf-input::placeholder { color: var(--color-text-light); }
 
 /* ── Responsive helpers ───────────────────────────────────────────────────── */

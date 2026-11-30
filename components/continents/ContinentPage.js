@@ -287,7 +287,7 @@ function CountryCard({ country, locale, accentColor }) {
             style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', padding: '6px' }} loading="lazy" />
         </div>
         <div style={{ padding: '8px 10px' }}>
-          <div style={{ fontWeight: '700', fontSize: '13px', color: '#0B1F3B', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
+          <div style={{ fontWeight: '700', fontSize: '13px', color: '#0E1726', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
           <div style={{ fontSize: '11px', color: '#888' }}>{formatPop(country.population)}</div>
           {!country.official && (
             <span style={{ display: 'inline-block', marginTop: '4px', fontSize: '10px', padding: '1px 6px', borderRadius: '4px', backgroundColor: '#f5e8fd', color: '#5c1a6b', fontWeight: '600' }}>
@@ -379,7 +379,7 @@ export default function ContinentPage({ slug }) {
   if (!meta) return (
     <div style={{ padding: '80px 24px', textAlign: 'center', color: '#888' }}>
       <div style={{ fontSize: '48px', marginBottom: '16px' }}>🌍</div>
-      <div style={{ fontSize: '20px', fontWeight: '700', color: '#0B1F3B' }}>Continent not found</div>
+      <div style={{ fontSize: '20px', fontWeight: '700', color: '#0E1726' }}>Continent not found</div>
       <Link prefetch={false} href={`/${locale}`} style={{ color: '#4a7fd4', textDecoration: 'none', marginTop: '12px', display: 'inline-block' }}>
         ← {locale === 'fr' ? "Retour à l'accueil" : 'Back to home'}
       </Link>
@@ -390,7 +390,7 @@ export default function ContinentPage({ slug }) {
   const desc  = locale === 'fr' ? meta.descFr : meta.descEn
 
   return (
-    <main style={{ backgroundColor: '#F4F1E6', minHeight: '100vh' }}>
+    <main style={{ backgroundColor: '#F6F7F9', minHeight: '100vh' }}>
 
       {/* ── Hero ── */}
       <div style={{

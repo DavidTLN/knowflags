@@ -51,9 +51,9 @@ export default function LoginForm() {
     width: '100%',
     padding: '12px 16px',
     borderRadius: '8px',
-    border: '2px solid #e2e8f0',
+    border: '2px solid #E3E7ED',
     fontSize: '15px',
-    color: '#0B1F3B',
+    color: '#0E1726',
     backgroundColor: 'white',
     boxSizing: 'border-box',
     outline: 'none'
@@ -63,7 +63,7 @@ export default function LoginForm() {
     display: 'block',
     fontSize: '14px',
     fontWeight: '600',
-    color: '#0B1F3B',
+    color: '#0E1726',
     marginBottom: '6px'
   }
 
@@ -123,8 +123,8 @@ export default function LoginForm() {
         style={{
           width: '100%',
           padding: '14px',
-          backgroundColor: loading ? '#9EB7E5' : '#0B1F3B',
-          color: '#F4F1E6',
+          backgroundColor: loading ? '#A9B4C6' : '#0E1726',
+          color: '#F6F7F9',
           border: 'none',
           borderRadius: '8px',
           fontSize: '15px',
@@ -135,7 +135,7 @@ export default function LoginForm() {
         {loading ? 'Loading...' : mode === 'login' ? 'Sign In' : 'Create Account'}
       </button>
 
-      <p style={{textAlign: 'center', fontSize: '14px', color: '#64748b', margin: 0}}>
+      <p style={{textAlign: 'center', fontSize: '14px', color: '#566173', margin: 0}}>
         {mode === 'login' ? "Don't have an account? " : "Already have an account? "}
         <button
           onClick={() => { setMode(mode === 'login' ? 'signup' : 'login'); setError(null); setSuccess(null); }}

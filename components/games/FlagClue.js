@@ -179,7 +179,7 @@ export default function FlagClue() {
         descFr: "Voyez un nom de pays et son drapeau. Quelle anecdote est vraie ?" },
     ]
     return (
-      <div style={{ backgroundColor: '#F4F1E6', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column' }}>
         <div style={{ flex: 1, overflowY: 'auto', padding: '24px 16px 8px' }}>
           <div style={{ maxWidth: '480px', margin: '0 auto' }}>
             {loading ? (
@@ -188,35 +188,35 @@ export default function FlagClue() {
               <>
                 <div style={{ textAlign: 'center', marginBottom: '20px' }}>
                   <div style={{ fontSize: '44px', marginBottom: '8px' }}>🔍</div>
-                  <h1 style={{ fontSize: '26px', fontWeight: '900', color: '#16324F', margin: '0 0 6px', letterSpacing: '-1px' }}>FlagClue</h1>
-                  <p style={{ fontSize: '13px', color: '#6B7280', margin: 0, lineHeight: 1.6 }}>
+                  <h1 style={{ fontSize: '26px', fontWeight: '900', color: '#0E1726', margin: '0 0 6px', letterSpacing: '-1px' }}>FlagClue</h1>
+                  <p style={{ fontSize: '13px', color: '#566173', margin: 0, lineHeight: 1.6 }}>
                     {t('Test your knowledge of flags and countries through fun facts!', 'Testez vos connaissances sur les drapeaux et pays grâce à des anecdotes !')}
                   </p>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
                   {MODES.map(m => (
                     <button key={m.id} onClick={() => setPendingMode(m.id)}
-                      style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderRadius: '14px', border: `2px solid ${pendingMode === m.id ? m.color : '#E2DDD5'}`, backgroundColor: pendingMode === m.id ? `${m.color}15` : 'white', cursor: 'pointer', transition: 'all 0.15s' }}>
+                      style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderRadius: '14px', border: `2px solid ${pendingMode === m.id ? m.color : '#E3E7ED'}`, backgroundColor: pendingMode === m.id ? `${m.color}15` : 'white', cursor: 'pointer', transition: 'all 0.15s' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1 }}>
                         <span style={{ fontSize: '26px' }}>{m.icon}</span>
                         <div style={{ textAlign: 'left' }}>
-                          <div style={{ fontSize: '15px', fontWeight: '800', color: '#16324F' }}>{locale === 'fr' ? m.fr : m.en}</div>
-                          <div style={{ fontSize: '12px', color: '#6B7280', marginTop: '2px', lineHeight: 1.4 }}>{locale === 'fr' ? m.descFr : m.descEn}</div>
+                          <div style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726' }}>{locale === 'fr' ? m.fr : m.en}</div>
+                          <div style={{ fontSize: '12px', color: '#566173', marginTop: '2px', lineHeight: 1.4 }}>{locale === 'fr' ? m.descFr : m.descEn}</div>
                         </div>
                       </div>
-                      <div style={{ width: '28px', height: '28px', borderRadius: '7px', backgroundColor: pendingMode === m.id ? m.color : '#E2DDD5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '12px', flexShrink: 0 }}>▶</div>
+                      <div style={{ width: '28px', height: '28px', borderRadius: '7px', backgroundColor: pendingMode === m.id ? m.color : '#E3E7ED', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '12px', flexShrink: 0 }}>▶</div>
                     </button>
                   ))}
                 </div>
-                <div style={{ backgroundColor: 'white', borderRadius: '12px', border: '1px solid #E2DDD5', padding: '14px 16px' }}>
-                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' }}>{t('Rules', 'Règles')}</div>
+                <div style={{ backgroundColor: 'white', borderRadius: '12px', border: '1px solid #E3E7ED', padding: '14px 16px' }}>
+                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' }}>{t('Rules', 'Règles')}</div>
                   {[
                     { icon: '⏱️', en: `${TIMER_SECS}s per question — faster = more points`, fr: `${TIMER_SECS}s par question — plus rapide = plus de points` },
                     { icon: '❤️', en: `${MAX_LIVES} lives — wrong answer or timeout costs 1`, fr: `${MAX_LIVES} vies — mauvaise réponse ou timeout = −1 vie` },
                     { icon: '🔥', en: 'Build streaks for bonus points', fr: 'Enchaînez les bonnes réponses pour des bonus' },
                     { icon: '🙈', en: 'Clue mode: no flag shown until you answer!', fr: "Mode anecdote : drapeau masqué jusqu'à votre réponse !" },
                   ].map((r, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#6B7280', padding: '3px 0' }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#566173', padding: '3px 0' }}>
                       <span>{r.icon}</span><span>{locale === 'fr' ? r.fr : r.en}</span>
                     </div>
                   ))}
@@ -226,8 +226,8 @@ export default function FlagClue() {
           </div>
         </div>
         {!loading && (
-          <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F4F1E6', borderTop: '1px solid #E2DDD5' }}>
-            <button onClick={() => startGame(pendingMode)} style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: '#16324F', color: 'white', fontSize: '16px', fontWeight: '900', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+          <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED' }}>
+            <button onClick={() => startGame(pendingMode)} style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: '#0E1726', color: 'white', fontSize: '16px', fontWeight: '900', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
               {t('Start Game', 'Lancer le jeu')}
             </button>
           </div>
@@ -244,30 +244,30 @@ export default function FlagClue() {
     const wrong   = history.filter(h => !h.correct)
 
     return (
-      <div style={{ backgroundColor: '#F4F1E6', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
         {/* Fixed: header + stats */}
         <div style={{ flexShrink: 0, padding: '20px 16px 0' }}>
           <div style={{ maxWidth: '480px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: '#16324F', letterSpacing: '-0.5px' }}>{t('Game Over!', 'Partie terminée !')}</h2>
-              <p style={{ margin: 0, color: '#9CA3AF', fontSize: '13px' }}>{total} {t('questions', 'questions')}</p>
+              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.5px' }}>{t('Game Over!', 'Partie terminée !')}</h2>
+              <p style={{ margin: 0, color: '#8A94A6', fontSize: '13px' }}>{total} {t('questions', 'questions')}</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '12px' }}>
               {[
                 { label: t('Correct', 'Correctes'), value: `${correctCount}/${total}`, color: '#426A5A', bg: '#f0fdf4', border: '#bbf7d0' },
-                { label: t('Accuracy', 'Précision'), value: `${pct}%`,                color: '#16324F', bg: 'white',   border: '#E2DDD5' },
+                { label: t('Accuracy', 'Précision'), value: `${pct}%`,                color: '#0E1726', bg: 'white',   border: '#E3E7ED' },
                 { label: t('Best streak', 'Meilleure série'), value: `🔥${bestStreak}`, color: '#806D40', bg: '#fefce8', border: '#fde68a' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 8px', textAlign: 'center' }}>
                   <div style={{ fontSize: '18px', fontWeight: '900', color: s.color }}>{s.value}</div>
-                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#9CA3AF', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
+                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#8A94A6', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
                 </div>
               ))}
             </div>
             <div style={{ backgroundColor: '#f0fdf4', borderRadius: '14px', border: '1px solid #bbf7d0', padding: '14px 12px', textAlign: 'center', marginBottom: '12px' }}>
               <div style={{ fontSize: '26px', fontWeight: '900', color: '#166534', letterSpacing: '-1px' }}>{score.toLocaleString()}</div>
-              <div style={{ fontSize: '10px', fontWeight: '700', color: '#9CA3AF', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>pts</div>
+              <div style={{ fontSize: '10px', fontWeight: '700', color: '#8A94A6', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>pts</div>
             </div>
           </div>
         </div>
@@ -275,18 +275,18 @@ export default function FlagClue() {
         {/* Scrollable: history */}
         {wrong.length > 0 && (
           <div style={{ flex: 1, minHeight: 0, padding: '0 16px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ maxWidth: '480px', margin: '0 auto', width: '100%', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', backgroundColor: 'white', borderRadius: '14px', border: '1px solid #E2DDD5', overflow: 'hidden' }}>
-              <div style={{ padding: '12px 16px 8px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
-                <p style={{ margin: 0, fontSize: '11px', fontWeight: '800', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+            <div style={{ maxWidth: '480px', margin: '0 auto', width: '100%', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', backgroundColor: 'white', borderRadius: '14px', border: '1px solid #E3E7ED', overflow: 'hidden' }}>
+              <div style={{ padding: '12px 16px 8px', borderBottom: '1px solid #EEF1F5', flexShrink: 0 }}>
+                <p style={{ margin: 0, fontSize: '11px', fontWeight: '800', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
                   {t('Missed', 'Manqués')} ({wrong.length})
                 </p>
               </div>
               <div style={{ flex: 1, overflowY: 'auto', padding: '8px 12px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   {wrong.map((h, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFAF7' : 'white' }}>
-                      <img src={`https://flagcdn.com/w40/${h.country.iso_code}.png`} style={{ height: '20px', borderRadius: '3px', border: '1px solid #E2DDD5' }} alt="" />
-                      <span style={{ fontSize: '13px', color: '#16324F', fontWeight: '700', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFBFC' : 'white' }}>
+                      <img src={`https://flagcdn.com/w40/${h.country.iso_code}.png`} style={{ height: '20px', borderRadius: '3px', border: '1px solid #E3E7ED' }} alt="" />
+                      <span style={{ fontSize: '13px', color: '#0E1726', fontWeight: '700', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {locale === 'fr' ? h.country.name_fr : h.country.name_en}
                       </span>
                     </div>
@@ -298,11 +298,11 @@ export default function FlagClue() {
         )}
 
         {/* Sticky buttons */}
-        <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F4F1E6', borderTop: '1px solid #E2DDD5', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <button onClick={() => startGame(mode)} style={{ width: '100%', padding: '16px', backgroundColor: '#16324F', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+        <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <button onClick={() => startGame(mode)} style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer', letterSpacing: '-0.3px' }}>
             {t('Play Again', 'Rejouer')}
           </button>
-          <button onClick={() => setScreen('intro')} style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#16324F', border: '1.5px solid #cbd5e1', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+          <button onClick={() => setScreen('intro')} style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#0E1726', border: '1.5px solid #C9D0DA', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
             {t('Change mode', 'Changer de mode')}
           </button>
         </div>
@@ -323,8 +323,8 @@ export default function FlagClue() {
       {question.options.map((opt, i) => {
         const isThis = isClueMode ? opt.iso_code === question.correct.iso_code : opt === question.correctFact
         let bg = answered ? (isThis ? '#f0fdf4' : 'white') : 'white'
-        let border = answered ? (isThis ? '#22c55e' : '#E2DDD5') : '#E2DDD5'
-        let color  = answered ? (isThis ? '#15803d' : '#9CA3AF') : '#16324F'
+        let border = answered ? (isThis ? '#22c55e' : '#E3E7ED') : '#E3E7ED'
+        let color  = answered ? (isThis ? '#15803d' : '#8A94A6') : '#0E1726'
         if (isMobile) {
           bg = answered ? (isThis ? 'rgba(74,222,128,0.18)' : 'rgba(255,255,255,0.04)') : 'rgba(255,255,255,0.07)'
           border = answered ? (isThis ? '#4ade80' : 'rgba(255,255,255,0.08)') : 'rgba(255,255,255,0.1)'
@@ -345,7 +345,7 @@ export default function FlagClue() {
   // ── MOBILE ──────────────────────────────────────────────────────────────────
   if (isMobile) {
     return (
-      <div style={{ backgroundColor: '#16324F', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div style={{ backgroundColor: '#0E1726', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
         {/* Top bar */}
         <div style={{ display: 'flex', alignItems: 'center', padding: '10px 14px 6px', gap: '8px', flexShrink: 0 }}>
@@ -431,11 +431,11 @@ export default function FlagClue() {
         {showQuitConfirm && (
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
             <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
-              <div style={{ width: '36px', height: '4px', backgroundColor: '#E2DDD5', borderRadius: '99px', margin: '0 auto 20px' }} />
-              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#16324F', textAlign: 'center' }}>
+              <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
+              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
                 {t('Quit the game?', 'Quitter la partie ?')}
               </h3>
-              <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#6B7280', lineHeight: 1.6, textAlign: 'center' }}>
+              <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
                 {t(`Your score of ${score.toLocaleString()} pts will be saved.`, `Ton score de ${score.toLocaleString()} pts sera sauvegardé.`)}
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -444,7 +444,7 @@ export default function FlagClue() {
                   {t('Quit & save', 'Quitter et sauvegarder')}
                 </button>
                 <button onClick={() => setShowQuitConfirm(false)}
-                  style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#16324F', border: '1.5px solid #E2DDD5', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                  style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#0E1726', border: '1.5px solid #E3E7ED', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                   {t('Keep playing', 'Continuer à jouer')}
                 </button>
               </div>
@@ -457,7 +457,7 @@ export default function FlagClue() {
 
   // ── DESKTOP ──────────────────────────────────────────────────────────────────
   return (
-    <div style={{ minHeight: '100dvh', backgroundColor: '#F4F1E6', fontFamily: 'var(--font-body, system-ui)', paddingTop: '28px', paddingBottom: '48px' }}>
+    <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', fontFamily: 'var(--font-body, system-ui)', paddingTop: '28px', paddingBottom: '48px' }}>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '0 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', gap: '8px', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', gap: '4px' }}>
@@ -465,31 +465,31 @@ export default function FlagClue() {
               <GameIcon key={i} name="heart" filled size={19} color="#D62828" style={{ opacity: i < lives ? 1 : 0.25 }} />
             ))}
           </div>
-          <div style={{ backgroundColor: '#16324F', borderRadius: '10px', padding: '6px 14px' }}>
+          <div style={{ backgroundColor: '#0E1726', borderRadius: '10px', padding: '6px 14px' }}>
             <div style={{ fontSize: '18px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px' }}>{score.toLocaleString()}</div>
           </div>
           {streak >= 2 && (
             <div style={{ backgroundColor: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: '8px', padding: '4px 10px', fontSize: '13px', fontWeight: '700', color: '#EA580C' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}><GameIcon name="flame" filled size={13} />×{streak}</span></div>
           )}
         </div>
-        <div style={{ height: '5px', backgroundColor: '#E2DDD5', borderRadius: '3px', marginBottom: '20px', overflow: 'hidden' }}>
+        <div style={{ height: '5px', backgroundColor: '#E3E7ED', borderRadius: '3px', marginBottom: '20px', overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${timerPct}%`, backgroundColor: timerColor, borderRadius: '3px', transition: 'width 1s linear, background-color 0.3s' }} />
         </div>
-        <div style={{ backgroundColor: 'white', borderRadius: '16px', border: '1px solid #E2DDD5', padding: '20px', marginBottom: '16px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+        <div style={{ backgroundColor: 'white', borderRadius: '16px', border: '1px solid #E3E7ED', padding: '20px', marginBottom: '16px', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
           {isClueMode ? (
             <>
               <div style={{ fontSize: '11px', fontWeight: '800', color: '#8b5cf6', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
                 💡 {t('Which country does this describe?', 'Quel pays cela décrit-il ?')}
               </div>
-              <div style={{ fontSize: '16px', color: '#16324F', lineHeight: 1.7, fontStyle: 'italic', borderLeft: '3px solid #8b5cf6', paddingLeft: '14px' }}>
+              <div style={{ fontSize: '16px', color: '#0E1726', lineHeight: 1.7, fontStyle: 'italic', borderLeft: '3px solid #8b5cf6', paddingLeft: '14px' }}>
                 "{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}"
               </div>
               {answered && (
                 <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', backgroundColor: answered === 'correct' ? '#f0fdf4' : '#fef2f2', borderRadius: '10px', border: `1px solid ${answered === 'correct' ? '#bbf7d0' : '#fecaca'}` }}>
                   <img src={`https://flagcdn.com/w160/${question.correct.iso_code}.png`} alt="" style={{ height: '44px', borderRadius: '6px', objectFit: 'cover', flexShrink: 0 }} />
                   <div>
-                    <div style={{ fontSize: '15px', fontWeight: '900', color: '#16324F' }}>{locale === 'fr' ? question.correct.name_fr : question.correct.name_en}</div>
-                    <div style={{ fontSize: '12px', color: '#6B7280', marginTop: '2px' }}>
+                    <div style={{ fontSize: '15px', fontWeight: '900', color: '#0E1726' }}>{locale === 'fr' ? question.correct.name_fr : question.correct.name_en}</div>
+                    <div style={{ fontSize: '12px', color: '#566173', marginTop: '2px' }}>
                       {answered === 'correct' ? t('✅ Correct!', '✅ Correct !') : answered === 'timeout' ? t("⏱️ Time's up!", '⏱️ Temps écoulé !') : t("❌ That was the answer", "❌ C'était la bonne réponse")}
                     </div>
                   </div>
@@ -502,8 +502,8 @@ export default function FlagClue() {
                 🏳️ {t('Which fact is true about this country?', 'Quelle anecdote est vraie sur ce pays ?')}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <img src={`https://flagcdn.com/w160/${question.correct.iso_code}.png`} alt="" style={{ height: '52px', borderRadius: '6px', objectFit: 'cover', border: '1px solid #E2DDD5', flexShrink: 0 }} />
-                <div style={{ fontSize: '20px', fontWeight: '900', color: '#16324F' }}>{locale === 'fr' ? question.correct.name_fr : question.correct.name_en}</div>
+                <img src={`https://flagcdn.com/w160/${question.correct.iso_code}.png`} alt="" style={{ height: '52px', borderRadius: '6px', objectFit: 'cover', border: '1px solid #E3E7ED', flexShrink: 0 }} />
+                <div style={{ fontSize: '20px', fontWeight: '900', color: '#0E1726' }}>{locale === 'fr' ? question.correct.name_fr : question.correct.name_en}</div>
               </div>
             </>
           )}
@@ -512,10 +512,10 @@ export default function FlagClue() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {question.options.map((opt, i) => {
             const isThis = isClueMode ? opt.iso_code === question.correct.iso_code : opt === question.correctFact
-            let bg = 'white', border = '#E2DDD5', color = '#16324F'
+            let bg = 'white', border = '#E3E7ED', color = '#0E1726'
             if (answered) {
               if (isThis) { bg = '#f0fdf4'; border = '#22c55e'; color = '#15803d' }
-              else { bg = 'white'; border = '#E2DDD5'; color = '#9CA3AF' }
+              else { bg = 'white'; border = '#E3E7ED'; color = '#8A94A6' }
             }
             return (
               <button key={i} onClick={() => handleAnswer(opt)} disabled={!!answered}
@@ -535,17 +535,17 @@ export default function FlagClue() {
 
       {/* Desktop quit confirm modal */}
       {showQuitConfirm && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(11,31,59,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
           <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '28px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.2)' }}>
             <div style={{ fontSize: '36px', marginBottom: '12px' }}>🚪</div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#16324F' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726' }}>
               {t('Quit the game?', 'Quitter la partie ?')}
             </h3>
-            <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#6B7280', lineHeight: 1.6 }}>
+            <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6 }}>
               {t(`Your score of ${score.toLocaleString()} pts will be saved.`, `Ton score de ${score.toLocaleString()} pts sera sauvegardé.`)}
             </p>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <button onClick={() => setShowQuitConfirm(false)} style={{ flex: 1, padding: '12px', backgroundColor: '#F4F1E6', color: '#16324F', border: '1px solid #E2DDD5', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+              <button onClick={() => setShowQuitConfirm(false)} style={{ flex: 1, padding: '12px', backgroundColor: '#F6F7F9', color: '#0E1726', border: '1px solid #E3E7ED', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                 {t('Keep playing', 'Continuer')}
               </button>
               <button onClick={() => { setShowQuitConfirm(false); quitGame() }} style={{ flex: 1, padding: '12px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>

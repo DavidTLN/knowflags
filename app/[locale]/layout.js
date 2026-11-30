@@ -3,7 +3,7 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { Inter } from 'next/font/google'
+import { Inter, Schibsted_Grotesk, JetBrains_Mono } from 'next/font/google'
 import Header from '@/components/Header'
 import LocaleSync from '@/components/LocaleSync'
 import Script from 'next/script'
@@ -16,13 +16,19 @@ const inter = Inter({
   display: 'swap',
 })
 
-// ── Inter for display as well — same family, heavier weights ─────────────────
-// We use Inter for both body and display to match the official DS.
-// --font-display is kept as a separate variable so heading components
-// can optionally differ if the DS evolves.
-const interDisplay = Inter({
+// ── Schibsted Grotesk — display face for headings (new design system) ───────
+const display = Schibsted_Grotesk({
   subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
   variable: '--font-display',
+  display: 'swap',
+})
+
+// ── JetBrains Mono — data: codes, ratios, hex values, years ─────────────────
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['500'],
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -136,7 +142,7 @@ export default async function RootLayout({ children, params }) {
     },
   }
 
-  const fontClass = inter.variable + ' ' + interDisplay.variable
+  const fontClass = inter.variable + ' ' + display.variable + ' ' + mono.variable
 
   return (
     <html lang={locale} className={fontClass}>

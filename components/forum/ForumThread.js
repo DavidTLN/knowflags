@@ -16,10 +16,10 @@ function isEmptyHtml(html) {
 }
 
 const C = {
-  navy: '#16324F', navyLt: '#1E4976', gold: '#F4B400', green: '#16A34A',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF', red: '#D62828',
+  navy: '#0E1726', navyLt: '#1F2B40', gold: '#F4B400', green: '#12804A',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6', red: '#D62828',
 }
 
 function fmtDate(iso, locale) {
@@ -62,7 +62,7 @@ function initials(n) { return n ? n.trim().slice(0, 2).toUpperCase() : '?' }
 function Avatar({ profile, size }) {
   if (profile?.avatar_url) return <img loading="lazy" decoding="async" src={profile.avatar_url} alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover' }} />
   return (
-    <span style={{ width: size, height: size, borderRadius: '50%', backgroundColor: '#EEF2F7', color: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.34, fontWeight: 700, margin: '0 auto' }}>
+    <span style={{ width: size, height: size, borderRadius: '50%', backgroundColor: '#EEF1F5', color: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.34, fontWeight: 700, margin: '0 auto' }}>
       {initials(profile?.username)}
     </span>
   )
@@ -104,7 +104,7 @@ function PostCard({ post, locale, currentUserId }) {
   }
 
   return (
-    <div style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '12px', boxShadow: '0 1px 4px rgba(22,50,79,0.05)' }}>
+    <div style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', overflow: 'hidden', marginBottom: '12px', boxShadow: '0 1px 4px rgba(14,23,38,0.05)' }}>
       <div style={{ display: 'flex' }}>
         {/* Colonne profil */}
         <div style={{ width: '132px', flexShrink: 0, backgroundColor: C.bgAlt, borderRight: `1px solid ${C.border}`, padding: '16px 12px', textAlign: 'center' }} className="forum-profile-col">
@@ -138,7 +138,7 @@ function PostCard({ post, locale, currentUserId }) {
 
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center', borderTop: `1px solid ${C.border}`, paddingTop: '10px', marginTop: '12px' }}>
             <button onClick={toggleLike} disabled={!currentUserId}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 11px', borderRadius: '8px', border: `1px solid ${liked ? C.navy : C.borderSolid}`, backgroundColor: liked ? '#EEF2F7' : 'transparent', color: liked ? C.navy : C.muted, fontSize: '12px', fontWeight: 600, cursor: currentUserId ? 'pointer' : 'default' }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 11px', borderRadius: '8px', border: `1px solid ${liked ? C.navy : C.borderSolid}`, backgroundColor: liked ? '#EEF1F5' : 'transparent', color: liked ? C.navy : C.muted, fontSize: '12px', fontWeight: 600, cursor: currentUserId ? 'pointer' : 'default' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 10v11M2 13v6a2 2 0 0 0 2 2h13.5a2 2 0 0 0 2-1.6l1.3-6.5a1.6 1.6 0 0 0-1.6-2H14l1-4.5A2 2 0 0 0 13 4l-6 6H4a2 2 0 0 0-2 2z"/></svg>
               {likeCount > 0 ? likeCount : ''} {t('Like', "J'aime")}
             </button>
@@ -251,7 +251,7 @@ export default function ForumThread({ category, parent, topic, initialPosts, loc
             {error && <p style={{ margin: '8px 0 0', fontSize: '12px', color: C.red }}>{error}</p>}
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '10px' }}>
               <button onClick={submitReply} disabled={submitting || isEmptyHtml(body)}
-                style={{ padding: '10px 20px', borderRadius: '10px', backgroundColor: (submitting || isEmptyHtml(body)) ? '#9CA3AF' : C.navy, color: 'white', fontSize: '14px', fontWeight: 600, border: 'none', cursor: (submitting || isEmptyHtml(body)) ? 'default' : 'pointer', boxShadow: '0 2px 8px rgba(22,50,79,0.08)' }}>
+                style={{ padding: '10px 20px', borderRadius: '10px', backgroundColor: (submitting || isEmptyHtml(body)) ? '#8A94A6' : C.navy, color: 'white', fontSize: '14px', fontWeight: 600, border: 'none', cursor: (submitting || isEmptyHtml(body)) ? 'default' : 'pointer', boxShadow: '0 2px 8px rgba(14,23,38,0.08)' }}>
                 {submitting ? t('Posting…', 'Publication…') : t('Post reply', 'Publier la réponse')}
               </button>
             </div>

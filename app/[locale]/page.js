@@ -1,9 +1,10 @@
 // app/[locale]/page.js
 import Hero from '@/components/Hero'
+import HomeHero from '@/components/home/HomeHero'
+import FlagFinder from '@/components/home/FlagFinder'
+import { createClient } from '@/lib/supabase-server'
 import CategoryGrid from '@/components/CategoryGrid'
-import TrueSizeModule from '@/components/TrueSizeModule'
 import GamesModule from '@/components/GamesModule'
-import DailyFlagCard from '@/components/DailyFlagCard'
 import LatestArticles from '@/components/LatestArticles'
 import Footer from '@/components/Footer'
 import { getAllPosts } from '@/lib/contentful'
@@ -47,6 +48,14 @@ export default async function Home({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
 
+  let finderRows = []
+  try {
+    const supabase = await createClient()
+    const { data } = await supabase.from('countries')
+      .select('iso_code, name_en, name_fr, entity_type, colors, symbols, shape, flag_url')
+    finderRows = data || []
+  } catch { finderRows = [] }
+
   let latestPosts = []
   try { latestPosts = (await getAllPosts(locale)).slice(0, 5) } catch { latestPosts = [] }
 
@@ -72,10 +81,10 @@ export default async function Home({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <main>
+        <HomeHero locale={locale} />
         <Hero />
-        <DailyFlagCard locale={locale} />
         <CategoryGrid />
-        <TrueSizeModule />
+        <FlagFinder rows={finderRows} locale={locale} />
         <GamesModule locale={locale} />
         <LatestArticles posts={latestPosts} locale={locale} />
         <Footer />

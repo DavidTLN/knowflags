@@ -5,11 +5,11 @@ import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 
 const C = {
-  navy: '#0B1F3B', blue: '#9EB7E5', cream: '#F4F1E6', green: '#426A5A',
-  border: '#E2DDD5', muted: '#8A8278', red: '#ef4444', bg: '#F7F5EF',
+  navy: '#0E1726', blue: '#A9B4C6', cream: '#F6F7F9', green: '#426A5A',
+  border: '#E3E7ED', muted: '#6B7587', red: '#ef4444', bg: '#F7F5EF',
 }
-const LABEL = { display: 'block', fontSize: '11px', fontWeight: '700', color: '#8A8278', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }
-const INPUT = { width: '100%', boxSizing: 'border-box', padding: '9px 13px', borderRadius: '8px', border: '1.5px solid #E2DDD5', fontSize: '14px', color: '#0B1F3B', backgroundColor: 'white', outline: 'none', fontFamily: 'inherit' }
+const LABEL = { display: 'block', fontSize: '11px', fontWeight: '700', color: '#6B7587', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }
+const INPUT = { width: '100%', boxSizing: 'border-box', padding: '9px 13px', borderRadius: '8px', border: '1.5px solid #E3E7ED', fontSize: '14px', color: '#0E1726', backgroundColor: 'white', outline: 'none', fontFamily: 'inherit' }
 
 
 // ── Icones SVG (trait, pas d'emoji) ───────────────────────────────────────────
@@ -417,7 +417,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
 
   // ── Not logged in ──────────────────────────────────────────────────────────
   if (!user) return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(11,31,59,0.7)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={onClose}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={onClose}>
       <style>{MODAL_STYLE}</style>
       <div style={{ background: 'white', borderRadius: '20px', maxWidth: '480px', width: '100%', padding: '40px 24px', textAlign: 'center', position: 'relative' }} onClick={e => e.stopPropagation()}>
         <button onClick={onClose} style={CLOSE_BTN} aria-label="Close"><Icon name="x" size={16} /></button>
@@ -431,11 +431,11 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
   )
 
   if (submitted) return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(11,31,59,0.7)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={onClose}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={onClose}>
       <style>{MODAL_STYLE}</style>
       <div style={{ background: 'white', borderRadius: '20px', maxWidth: '480px', width: '100%', padding: '40px 24px', textAlign: 'center', position: 'relative' }} onClick={e => e.stopPropagation()}>
         <button onClick={onClose} style={CLOSE_BTN} aria-label="Close"><Icon name="x" size={16} /></button>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><Icon name="checkCircle" size={52} color="#16A34A" strokeWidth={1.6} /></div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><Icon name="checkCircle" size={52} color="#12804A" strokeWidth={1.6} /></div>
         <h2 style={{ margin: '0 0 12px', fontSize: '20px', fontWeight: '900', color: C.navy }}>{t('Submission received!', 'Soumission reçue !')}</h2>
         <p style={{ margin: '0 0 8px', fontSize: '14px', color: C.muted, lineHeight: 1.6 }}>{t('Our team will review your flag and notify you by email.', 'Notre équipe va examiner votre drapeau et vous notifier par e-mail.')}</p>
         <button onClick={onClose} style={{ marginTop: '20px', padding: '12px 28px', backgroundColor: C.navy, color: C.cream, border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>{t('Close', 'Fermer')}</button>
@@ -446,7 +446,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
   const STEPS = ['type', 'entity', 'details', 'file', 'review']
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(11,31,59,0.7)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }} className="flag-submit-overlay" onClick={onClose}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }} className="flag-submit-overlay" onClick={onClose}>
       <style>{MODAL_STYLE}</style>
       <div className="flag-submit-modal" onClick={e => e.stopPropagation()}>
 
@@ -800,14 +800,14 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
                   <div style={{ fontSize: '12px', color: C.muted }}>{t('SVG or PNG · max 5 MB', 'SVG ou PNG · max 5 Mo')}</div>
                 </button>
               ) : (
-                <div style={{ border: '2px solid #16a34a', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#f0fdf4' }}>
+                <div style={{ border: '2px solid #12804A', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#f0fdf4' }}>
                   {filePreview && (
                     <div style={{ padding: '20px', display: 'flex', justifyContent: 'center', backgroundColor: 'white' }}>
                       <img src={filePreview} alt="preview" style={{ maxHeight: '160px', maxWidth: '100%', objectFit: 'contain', borderRadius: '6px' }} />
                     </div>
                   )}
                   <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Icon name="checkCircle" size={20} color="#16A34A" />
+                    <Icon name="checkCircle" size={20} color="#12804A" />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: '13px', fontWeight: '700', color: C.navy }}>{file.name}</div>
                       <div style={{ fontSize: '11px', color: C.muted }}>{(file.size / 1024).toFixed(1)} KB</div>
@@ -884,6 +884,6 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
 const CLOSE_BTN = {
   position: 'absolute', top: '16px', right: '16px',
   width: '32px', height: '32px', borderRadius: '50%',
-  backgroundColor: '#f1f5f9', border: 'none', cursor: 'pointer', fontSize: '14px', color: '#64748b',
+  backgroundColor: '#EEF1F5', border: 'none', cursor: 'pointer', fontSize: '14px', color: '#566173',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
 }

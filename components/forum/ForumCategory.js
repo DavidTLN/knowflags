@@ -5,10 +5,10 @@ import Link from 'next/link'
 import ForumIcon from '@/components/forum/ForumIcon'
 
 const C = {
-  navy: '#16324F', navyLt: '#1E4976', gold: '#F4B400', green: '#16A34A',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', navyLt: '#1F2B40', gold: '#F4B400', green: '#12804A',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 function timeAgo(iso, locale) {
@@ -35,7 +35,7 @@ function Avatar({ profile, size = 34 }) {
   return (
     <span style={{
       width: size, height: size, borderRadius: '50%', flexShrink: 0,
-      backgroundColor: '#EEF2F7', color: C.navy,
+      backgroundColor: '#EEF1F5', color: C.navy,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontSize: '12px', fontWeight: 700,
     }}>{initials(profile?.username)}</span>
@@ -137,7 +137,7 @@ export default function ForumCategory({ category, topics, stats, locale }) {
             <Link prefetch={false} href={`/${locale}/forum`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>Forum</Link>
             {parentName && (<><span>›</span><Link prefetch={false} href={`/${locale}/forum`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{parentName}</Link></>)}
             <span>›</span>
-            <span style={{ color: '#9EB7E5' }}>{name}</span>
+            <span style={{ color: '#A9B4C6' }}>{name}</span>
           </nav>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
             <span style={{ width: '46px', height: '46px', borderRadius: '12px', backgroundColor: 'rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '4px' }}>
@@ -169,7 +169,7 @@ export default function ForumCategory({ category, topics, stats, locale }) {
               display: 'inline-flex', alignItems: 'center', gap: '7px',
               padding: '9px 16px', borderRadius: '10px',
               backgroundColor: C.navy, color: 'white', fontSize: '14px', fontWeight: 600,
-              boxShadow: '0 2px 8px rgba(22,50,79,0.08)',
+              boxShadow: '0 2px 8px rgba(14,23,38,0.08)',
             }}>
               <ForumIcon name="plus" size={16} />{t('New topic', 'Nouveau sujet')}
             </span>
@@ -177,7 +177,7 @@ export default function ForumCategory({ category, topics, stats, locale }) {
         </div>
 
         {/* Liste */}
-        <div style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(22,50,79,0.06)' }}>
+        <div style={{ backgroundColor: C.surface, border: `1px solid ${C.border}`, borderRadius: '14px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(14,23,38,0.06)' }}>
           {rows.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '56px 24px', color: C.muted }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px', color: C.light }}>

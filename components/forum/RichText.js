@@ -12,7 +12,7 @@ export default function RichText({ html, style }) {
   return (
     <div
       className="forum-richtext"
-      style={{ fontSize: '14px', lineHeight: 1.7, color: '#0F1923', wordBreak: 'break-word', ...style }}
+      style={{ fontSize: '14px', lineHeight: 1.7, color: '#0E1726', wordBreak: 'break-word', ...style }}
       dangerouslySetInnerHTML={{ __html: clean }}
     />
   )

@@ -40,14 +40,14 @@ import FlagImage from '@/components/FlagImage'
 import Footer from '@/components/Footer'
 
 const DS = {
-  navy: '#16324F', navyLight: '#1E4976', bg: '#F4F1E6', bgAlt: '#FAFAF7',
-  surface: '#FFFFFF', secondary: '#EEF2F7', border: 'rgba(22,50,79,0.12)',
-  borderSolid: '#E2DDD5', muted: '#6B7280', light: '#9CA3AF', text: '#0F1923',
-  green: '#16A34A', steel: '#9EB7E5', gold: '#F4B400',
+  navy: '#0E1726', navyLight: '#1F2B40', bg: '#F6F7F9', bgAlt: '#FAFBFC',
+  surface: '#FFFFFF', secondary: '#EEF1F5', border: 'rgba(14,23,38,0.12)',
+  borderSolid: '#E3E7ED', muted: '#566173', light: '#8A94A6', text: '#0E1726',
+  green: '#12804A', steel: '#A9B4C6', gold: '#F4B400',
 }
 
 const COLOR_HEX = {
-  red: '#D62828', blue: '#2563EB', green: '#16A34A', yellow: '#F4C400',
+  red: '#D62828', blue: '#2448D8', green: '#12804A', yellow: '#F4C400',
   orange: '#EA580C', white: '#FFFFFF', black: '#1F2937', purple: '#6B21A8',
   maroon: '#8D1B3D', gold: '#F4B400', silver: '#C0C4CC', brown: '#8B5E3C',
 }
@@ -91,7 +91,7 @@ function SymbolBadge({ slug, fallback, size = 40 }) {
       {src
         ? <img loading="lazy" decoding="async" src={src} alt="" onError={() => setIdx(i => i + 1)}
             style={{ width: `${inner}px`, height: `${inner}px`, objectFit: 'contain',
-                     filter: 'drop-shadow(0 0 1px rgba(22,50,79,0.55))' }} />
+                     filter: 'drop-shadow(0 0 1px rgba(14,23,38,0.55))' }} />
         : fallback}
     </span>
   )
@@ -167,7 +167,7 @@ function ConstructionSheet({ slug, locale }) {
           <img loading="lazy" decoding="async" src={src} alt={label}
             onError={() => (i + 1 < candidates.length ? setI(i + 1) : setOk(false))}
             style={{ width: '100%', height: 'auto', display: 'block', pointerEvents: 'none' }} />
-          <span style={{ position: 'absolute', bottom: '10px', right: '10px', display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: 'rgba(22,50,79,0.85)', color: '#fff', fontSize: '11px', fontWeight: '600', padding: '4px 8px', borderRadius: '7px' }}>
+          <span style={{ position: 'absolute', bottom: '10px', right: '10px', display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: 'rgba(14,23,38,0.85)', color: '#fff', fontSize: '11px', fontWeight: '600', padding: '4px 8px', borderRadius: '7px' }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" /></svg>
             {t('Zoom', 'Agrandir')}
           </span>
@@ -175,7 +175,7 @@ function ConstructionSheet({ slug, locale }) {
       </div>
       {open && (
         <div onClick={() => setOpen(false)}
-          style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15,25,35,0.85)', zIndex: 1500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', cursor: 'zoom-out' }}>
+          style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.85)', zIndex: 1500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', cursor: 'zoom-out' }}>
           <img loading="lazy" decoding="async" src={src} alt={label} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
         </div>
       )}
@@ -201,7 +201,7 @@ function DidYouKnow({ facts, locale }) {
       <p style={{ margin: 0, fontSize: '14px', color: '#1E3A5F', lineHeight: 1.6 }}>{facts[idx]}</p>
       {facts.length > 1 && (
         <button onClick={() => setIdx((idx + 1) % facts.length)}
-          style={{ marginTop: '10px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#2563EB', padding: 0 }}>
+          style={{ marginTop: '10px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#2448D8', padding: 0 }}>
           {t('Next fact →', 'Anecdote suivante →')}
         </button>
       )}
@@ -383,7 +383,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
   )
 
   const flagCard = (
-    <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(22,50,79,0.12)', border: `1px solid ${DS.border}`, backgroundColor: DS.surface }}>
+    <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(14,23,38,0.12)', border: `1px solid ${DS.border}`, backgroundColor: DS.surface }}>
       <div style={{ aspectRatio: '3/2', backgroundColor: DS.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
         <FlagImage
           slug={hasFlag ? city.slug : null} prefix={prefix} name={name} acronym={meta.abbr} color={DS.navy}
@@ -405,7 +405,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
   )
 
   const quickFacts = quickFactItems.length > 0 && (
-    <div style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.08)', padding: '20px', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)', padding: '20px', display: 'flex', flexDirection: 'column' }}>
       <p style={{ margin: '0 0 14px', fontSize: '18px', fontWeight: '800', color: DS.navy }}>{t('Quick Facts', 'Chiffres clés')}</p>
       <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gridAutoRows: '1fr', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
         {quickFactItems.map((item, i) => (
@@ -444,7 +444,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
     const boxStyle = {
       backgroundColor: DS.surface, borderRadius: '14px', border: `1px solid ${DS.border}`,
       padding: '16px 18px', textDecoration: 'none', color: 'inherit', display: 'block',
-      boxShadow: '0 1px 3px rgba(22,50,79,0.06)',
+      boxShadow: '0 1px 3px rgba(14,23,38,0.06)',
     }
     return href
       ? <Link prefetch={false} href={href} style={boxStyle}>{inner}</Link>

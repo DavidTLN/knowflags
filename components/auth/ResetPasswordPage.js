@@ -14,9 +14,9 @@ import PageLoader from '@/components/PageLoader'
 const MIN_LENGTH = 8
 
 const C = {
-  navy: '#16324F', navyLight: '#1E4976', bg: '#F4F1E6', surface: '#FFFFFF',
-  borderSolid: '#E2DDD5', text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
-  red: '#D62828', redLight: '#FEE2E2', green: '#16A34A', greenLight: '#DCFCE7',
+  navy: '#0E1726', navyLight: '#1F2B40', bg: '#F6F7F9', surface: '#FFFFFF',
+  borderSolid: '#E3E7ED', text: '#0E1726', muted: '#566173', light: '#8A94A6',
+  red: '#D62828', redLight: '#FEE2E2', green: '#12804A', greenLight: '#DCFCE7',
 }
 
 export default function ResetPasswordPage() {
@@ -115,7 +115,7 @@ export default function ResetPasswordPage() {
     fontSize: '15px', color: C.text, outline: 'none', boxSizing: 'border-box',
     transition: 'border-color 0.12s ease, box-shadow 0.12s ease',
   }
-  const focus = e => { e.target.style.borderColor = C.navy; e.target.style.boxShadow = '0 0 0 3px rgba(22,50,79,0.12)' }
+  const focus = e => { e.target.style.borderColor = C.navy; e.target.style.boxShadow = '0 0 0 3px rgba(14,23,38,0.12)' }
   const blur  = e => { e.target.style.borderColor = C.borderSolid; e.target.style.boxShadow = 'none' }
   const labelStyle = { display: 'block', fontSize: '13px', fontWeight: 600, color: C.muted, marginBottom: '6px' }
   const primaryBtn = {
@@ -133,7 +133,7 @@ export default function ResetPasswordPage() {
     }}>
       <div style={{
         backgroundColor: C.surface, borderRadius: '20px', padding: '32px 30px',
-        width: '100%', maxWidth: '380px', boxShadow: '0 8px 32px rgba(22,50,79,0.12)',
+        width: '100%', maxWidth: '380px', boxShadow: '0 8px 32px rgba(14,23,38,0.12)',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <h1 style={{ fontSize: '22px', fontWeight: 800, color: C.navy, margin: 0, letterSpacing: '-0.02em' }}>

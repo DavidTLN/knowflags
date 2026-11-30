@@ -8,8 +8,8 @@
 import Link from 'next/link'
 
 const C = {
-  navy: '#16324F', gold: '#F4B400', goldText: '#92400E', goldBg: '#FEF3C7',
-  borderSolid: '#E2DDD5', muted: '#6B7280', secondary: '#EEF2F7',
+  navy: '#0E1726', gold: '#F4B400', goldText: '#92400E', goldBg: '#FEF3C7',
+  borderSolid: '#E3E7ED', muted: '#566173', secondary: '#EEF1F5',
 }
 
 export const FORUM_ADMIN_TABS = [

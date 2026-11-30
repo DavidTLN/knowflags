@@ -16,8 +16,8 @@ import { createClient } from '@/lib/supabase-client'
 import { flushPendingScore, readPendingScore } from '@/lib/pendingScore'
 
 const DS = {
-  navy: '#16324F', green: '#16A34A', greenBg: '#DCFCE7',
-  surface: '#FFFFFF', border: 'rgba(22,50,79,0.12)', muted: '#6B7280',
+  navy: '#0E1726', green: '#12804A', greenBg: '#DCFCE7',
+  surface: '#FFFFFF', border: 'rgba(14,23,38,0.12)', muted: '#566173',
 }
 
 export default function PendingScoreFlusher({ locale = 'en' }) {
@@ -58,7 +58,7 @@ export default function PendingScoreFlusher({ locale = 'en' }) {
       position: 'fixed', left: '50%', transform: 'translateX(-50%)',
       bottom: 'calc(16px + env(safe-area-inset-bottom))', zIndex: 1600,
       backgroundColor: DS.surface, borderRadius: '12px',
-      border: `1px solid ${DS.border}`, boxShadow: '0 16px 48px rgba(22,50,79,0.18)',
+      border: `1px solid ${DS.border}`, boxShadow: '0 16px 48px rgba(14,23,38,0.18)',
       padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '10px',
       maxWidth: 'calc(100vw - 32px)',
     }}>

@@ -52,19 +52,19 @@ export default function CountryFlagsSection({ countryIso2 }) {
   return (
     <section style={{ marginTop: '48px', fontFamily: 'var(--font-body)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-        <h2 style={{ margin: 0, fontSize: '22px', fontWeight: '900', color: '#0B1F3B', fontFamily: 'var(--font-display)' }}>
+        <h2 style={{ margin: 0, fontSize: '22px', fontWeight: '900', color: '#0E1726', fontFamily: 'var(--font-display)' }}>
           {t('Sub-national Flags', 'Drapeaux Infranationaux')}
         </h2>
 
         {tabs.length > 1 && (
-          <div style={{ display: 'flex', gap: '4px', backgroundColor: '#F4F1E6', borderRadius: '10px', padding: '4px' }}>
+          <div style={{ display: 'flex', gap: '4px', backgroundColor: '#F6F7F9', borderRadius: '10px', padding: '4px' }}>
             {tabs.map(tab => (
               <button key={tab.key} onClick={() => setActiveTab(tab.key)}
                 style={{
                   padding: '6px 14px', borderRadius: '7px', border: 'none', cursor: 'pointer',
                   fontSize: '13px', fontWeight: '600',
                   backgroundColor: activeTab === tab.key ? 'white' : 'transparent',
-                  color: activeTab === tab.key ? '#0B1F3B' : '#8A8278',
+                  color: activeTab === tab.key ? '#0E1726' : '#6B7587',
                   boxShadow: activeTab === tab.key ? '0 1px 4px rgba(0,0,0,0.1)' : 'none',
                   transition: 'all 0.15s',
                   display: 'flex', alignItems: 'center', gap: '6px',
@@ -72,8 +72,8 @@ export default function CountryFlagsSection({ countryIso2 }) {
                 {tab.label}
                 <span style={{
                   fontSize: '10px', fontWeight: '700',
-                  backgroundColor: activeTab === tab.key ? '#0B1F3B' : '#E2DDD5',
-                  color: activeTab === tab.key ? 'white' : '#8A8278',
+                  backgroundColor: activeTab === tab.key ? '#0E1726' : '#E3E7ED',
+                  color: activeTab === tab.key ? 'white' : '#6B7587',
                   borderRadius: '99px', padding: '1px 6px',
                 }}>
                   {tab.count}
@@ -85,7 +85,7 @@ export default function CountryFlagsSection({ countryIso2 }) {
       </div>
 
       {loading ? (
-        <div style={{ height: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
+        <div style={{ height: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#8A94A6' }}>
           {t('Loading...', 'Chargement...')}
         </div>
       ) : (
@@ -127,9 +127,9 @@ function SmallFlagCard({ flag, locale, showParent }) {
         />
       </div>
       <div style={{ padding: '8px 10px', textAlign: 'center', width: '100%' }}>
-        <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: '#0B1F3B', lineHeight: 1.3, textAlign: 'center', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{name}</p>
+        <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: '#0E1726', lineHeight: 1.3, textAlign: 'center', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{name}</p>
         {parentName && (
-          <p style={{ margin: '2px 0 0', fontSize: '10px', color: '#94a3b8', textAlign: 'center', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{parentName}</p>
+          <p style={{ margin: '2px 0 0', fontSize: '10px', color: '#8A94A6', textAlign: 'center', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{parentName}</p>
         )}
       </div>
     </div>

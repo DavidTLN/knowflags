@@ -7,11 +7,11 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
 
 const C = {
-  navy: '#16324F', navyLight: '#1E4976', navyDark: '#0F1923',
-  gold: '#F4B400', green: '#16A34A', red: '#D62828', redLight: '#FEE2E2',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', navyLight: '#1F2B40', navyDark: '#0E1726',
+  gold: '#F4B400', green: '#12804A', red: '#D62828', redLight: '#FEE2E2',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 const INPUT = {
@@ -64,7 +64,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
     return (
       <Shell>
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-          <div style={{ width: '100%', maxWidth: '400px', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}`, boxShadow: '0 8px 32px rgba(22,50,79,0.12)', padding: '28px 24px' }}>
+          <div style={{ width: '100%', maxWidth: '400px', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}`, boxShadow: '0 8px 32px rgba(14,23,38,0.12)', padding: '28px 24px' }}>
             <span style={{ display: 'inline-flex', width: '46px', height: '46px', borderRadius: '12px', backgroundColor: C.secondary, alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={C.navy} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -95,7 +95,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
             )}
 
             <button onClick={signIn} disabled={loading}
-              style={{ width: '100%', padding: '12px', borderRadius: '10px', backgroundColor: loading ? C.secondary : C.navy, color: loading ? C.light : 'white', border: 'none', fontSize: '14px', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', boxShadow: loading ? 'none' : '0 2px 8px rgba(22,50,79,0.08)', transition: 'background-color 0.12s ease' }}>
+              style={{ width: '100%', padding: '12px', borderRadius: '10px', backgroundColor: loading ? C.secondary : C.navy, color: loading ? C.light : 'white', border: 'none', fontSize: '14px', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', boxShadow: loading ? 'none' : '0 2px 8px rgba(14,23,38,0.08)', transition: 'background-color 0.12s ease' }}>
               {loading ? t('Signing in…', 'Connexion…') : t('Sign in', 'Se connecter')}
             </button>
 
@@ -133,7 +133,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
       <Shell>
         {header}
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-          <div style={{ width: '100%', maxWidth: '440px', textAlign: 'center', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.08)', padding: '32px 24px' }}>
+          <div style={{ width: '100%', maxWidth: '440px', textAlign: 'center', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)', padding: '32px 24px' }}>
             <span style={{ display: 'inline-flex', width: '46px', height: '46px', borderRadius: '9999px', backgroundColor: C.redLight, alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={C.red} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>
             </span>
@@ -189,9 +189,9 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
           {MENU.map(m => (
             <Link prefetch={false} key={m.href} href={m.href} style={{ textDecoration: 'none' }}>
               <div
-                style={{ backgroundColor: C.surface, borderRadius: '14px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.08)', padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', minHeight: '150px', transition: 'transform 0.15s ease, box-shadow 0.15s ease', cursor: 'pointer' }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 32px rgba(22,50,79,0.12)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(22,50,79,0.08)' }}>
+                style={{ backgroundColor: C.surface, borderRadius: '14px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)', padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', minHeight: '150px', transition: 'transform 0.15s ease, box-shadow 0.15s ease', cursor: 'pointer' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 32px rgba(14,23,38,0.12)' }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(14,23,38,0.08)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span style={{ width: '44px', height: '44px', borderRadius: '11px', backgroundColor: C.secondary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{m.icon}</span>
                   {m.count > 0 && (

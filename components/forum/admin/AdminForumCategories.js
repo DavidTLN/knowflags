@@ -6,10 +6,10 @@ import { createClient } from '@/lib/supabase-client'
 import ForumIcon from '@/components/forum/ForumIcon'
 
 const C = {
-  navy: '#16324F', navyLt: '#1E4976', gold: '#F4B400', green: '#16A34A', red: '#D62828',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', navyLt: '#1F2B40', gold: '#F4B400', green: '#12804A', red: '#D62828',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 // Icônes disponibles pour les catégories (doivent exister dans ForumIcon)
@@ -49,8 +49,8 @@ function EditModal({ initial, parents, onClose, onSave, locale }) {
   const lbl = { display: 'block', fontSize: '11px', fontWeight: 700, color: C.navy, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '5px' }
 
   return (
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 1000, backgroundColor: 'rgba(15,25,35,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-      <div onClick={e => e.stopPropagation()} style={{ backgroundColor: C.surface, borderRadius: '16px', width: '520px', maxWidth: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 64px rgba(22,50,79,0.22)' }}>
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 1000, backgroundColor: 'rgba(14,23,38,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+      <div onClick={e => e.stopPropagation()} style={{ backgroundColor: C.surface, borderRadius: '16px', width: '520px', maxWidth: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 64px rgba(14,23,38,0.22)' }}>
         <div style={{ padding: '18px 20px', borderBottom: `1px solid ${C.border}` }}>
           <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: C.navy }}>
             {isNew ? t('New section', 'Nouvelle section') : t('Edit section', 'Modifier la section')}
@@ -81,7 +81,7 @@ function EditModal({ initial, parents, onClose, onSave, locale }) {
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {ICON_CHOICES.map(ic => (
                 <button key={ic} type="button" onClick={() => setIcon(ic)}
-                  style={{ width: '38px', height: '38px', borderRadius: '9px', border: `2px solid ${icon === ic ? C.navy : C.borderSolid}`, backgroundColor: icon === ic ? '#EEF2F7' : C.surface, color: C.navy, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  style={{ width: '38px', height: '38px', borderRadius: '9px', border: `2px solid ${icon === ic ? C.navy : C.borderSolid}`, backgroundColor: icon === ic ? '#EEF1F5' : C.surface, color: C.navy, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <ForumIcon name={ic} size={20} />
                 </button>
               ))}
@@ -91,7 +91,7 @@ function EditModal({ initial, parents, onClose, onSave, locale }) {
         <div style={{ padding: '16px 20px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
           <button onClick={onClose} style={{ padding: '9px 18px', borderRadius: '9px', border: `1.5px solid ${C.borderSolid}`, backgroundColor: 'transparent', color: C.navy, fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>{t('Cancel', 'Annuler')}</button>
           <button onClick={handleSave} disabled={saving || !nameFr.trim() || !nameEn.trim()}
-            style={{ padding: '9px 20px', borderRadius: '9px', border: 'none', backgroundColor: (saving || !nameFr.trim() || !nameEn.trim()) ? '#9CA3AF' : C.navy, color: 'white', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>
+            style={{ padding: '9px 20px', borderRadius: '9px', border: 'none', backgroundColor: (saving || !nameFr.trim() || !nameEn.trim()) ? '#8A94A6' : C.navy, color: 'white', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>
             {saving ? t('Saving…', 'Enregistrement…') : t('Save', 'Enregistrer')}
           </button>
         </div>
@@ -218,7 +218,7 @@ export default function AdminForumCategories({ initialCategories, locale }) {
         onDragEnd={onDragEnd}
         style={{
           display: 'flex', alignItems: 'center', gap: '12px',
-          padding: '11px 14px', backgroundColor: isDragging ? '#EEF2F7' : C.surface,
+          padding: '11px 14px', backgroundColor: isDragging ? '#EEF1F5' : C.surface,
           border: `1px solid ${C.border}`, borderRadius: '10px', marginBottom: '8px',
           marginLeft: depth ? '32px' : 0, opacity: isDragging ? 0.5 : 1, cursor: 'grab',
         }}
@@ -226,7 +226,7 @@ export default function AdminForumCategories({ initialCategories, locale }) {
         <span style={{ color: C.light, display: 'flex', flexShrink: 0 }} title={t('Drag to reorder', 'Glisser pour réordonner')}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
         </span>
-        <span style={{ width: '34px', height: '34px', borderRadius: '8px', backgroundColor: '#EEF2F7', color: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <span style={{ width: '34px', height: '34px', borderRadius: '8px', backgroundColor: '#EEF1F5', color: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <ForumIcon name={cat.icon} size={18} />
         </span>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -258,7 +258,7 @@ export default function AdminForumCategories({ initialCategories, locale }) {
           height: active ? '32px' : '10px', marginLeft: parentId ? '32px' : 0,
           borderRadius: '8px', transition: 'height 0.1s',
           border: active ? `2px dashed ${C.navy}` : '2px dashed transparent',
-          backgroundColor: active ? 'rgba(22,50,79,0.05)' : 'transparent',
+          backgroundColor: active ? 'rgba(14,23,38,0.05)' : 'transparent',
           marginBottom: active ? '8px' : 0,
         }}
       />
@@ -272,7 +272,7 @@ export default function AdminForumCategories({ initialCategories, locale }) {
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <nav style={{ display: 'flex', gap: '8px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', alignItems: 'center', marginBottom: '10px' }}>
             <Link prefetch={false} href={`/${locale}/forum`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>Forum</Link>
-            <span>›</span><span style={{ color: '#9EB7E5' }}>{t('Administration', 'Administration')}</span>
+            <span>›</span><span style={{ color: '#A9B4C6' }}>{t('Administration', 'Administration')}</span>
           </nav>
           <h1 style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 900, letterSpacing: '-0.02em', color: '#fff' }}>{t('Forum structure', 'Structure du forum')}</h1>
           <p style={{ margin: '6px 0 0', fontSize: '14px', color: 'rgba(255,255,255,0.6)' }}>{t('Create, rename, reorder and move categories. Drag rows to reorder.', 'Créez, renommez, réordonnez et déplacez les catégories. Glissez les lignes pour réordonner.')}</p>
@@ -322,7 +322,7 @@ export default function AdminForumCategories({ initialCategories, locale }) {
       )}
 
       {toast && (
-        <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', backgroundColor: C.navy, color: 'white', padding: '10px 20px', borderRadius: '10px', fontSize: '14px', fontWeight: 600, boxShadow: '0 8px 32px rgba(22,50,79,0.3)', zIndex: 1100 }}>
+        <div style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', backgroundColor: C.navy, color: 'white', padding: '10px 20px', borderRadius: '10px', fontSize: '14px', fontWeight: 600, boxShadow: '0 8px 32px rgba(14,23,38,0.3)', zIndex: 1100 }}>
           {toast}
         </div>
       )}

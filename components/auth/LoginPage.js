@@ -112,7 +112,7 @@ export default function LoginPage() {
 
   const inputStyle = {
     width: '100%', padding: '11px 14px', borderRadius: '10px',
-    border: '1.5px solid #e2e8f0', fontSize: '15px', color: '#0B1F3B',
+    border: '1.5px solid #E3E7ED', fontSize: '15px', color: '#0E1726',
     backgroundColor: 'white', outline: 'none', boxSizing: 'border-box',
   }
   const labelStyle = {
@@ -122,19 +122,19 @@ export default function LoginPage() {
 
   return (
     <div style={{
-      backgroundColor: '#F4F1E6', minHeight: '100vh',
+      backgroundColor: '#F6F7F9', minHeight: '100vh',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       padding: '24px 16px',
     }}>
       <div style={{
         backgroundColor: 'white', borderRadius: '20px',
         padding: '32px 30px', width: '100%', maxWidth: '380px',
-        boxShadow: '0 4px 32px rgba(11,31,59,0.10)',
+        boxShadow: '0 4px 32px rgba(14,23,38,0.10)',
       }}>
 
         {/* Titre — icône et « Bon retour » retirés, on garde la phrase de connexion */}
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <h1 style={{ fontSize: '20px', fontWeight: '800', color: '#0B1F3B', margin: 0 }}>
+          <h1 style={{ fontSize: '20px', fontWeight: '800', color: '#0E1726', margin: 0 }}>
             {mode === 'forgot'
               ? (locale === 'fr' ? 'Réinitialiser le mot de passe' : 'Reset your password')
               : mode === 'signup'
@@ -142,7 +142,7 @@ export default function LoginPage() {
                 : tr('subtitle', locale)}
           </h1>
           {mode === 'forgot' && (
-            <p style={{ fontSize: '14px', color: '#64748b', margin: '6px 0 0' }}>
+            <p style={{ fontSize: '14px', color: '#566173', margin: '6px 0 0' }}>
               {locale === 'fr' ? 'Entrez votre e-mail pour recevoir un lien.' : 'Enter your email to receive a reset link.'}
             </p>
           )}
@@ -152,14 +152,14 @@ export default function LoginPage() {
         {false && mode !== 'forgot' && (
           <>
             <button onClick={handleGoogle}
-              style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '11px 16px', borderRadius: '10px', border: '1.5px solid #e2e8f0', backgroundColor: 'white', color: '#0B1F3B', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}>
+              style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '11px 16px', borderRadius: '10px', border: '1.5px solid #E3E7ED', backgroundColor: 'white', color: '#0E1726', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}>
               <GoogleIcon />
               {tr('google', locale)}
             </button>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '20px 0' }}>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#e2e8f0' }} />
-              <span style={{ color: '#94a3b8', fontSize: '12px', fontWeight: '500' }}>{tr('or', locale)}</span>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#e2e8f0' }} />
+              <div style={{ flex: 1, height: '1px', backgroundColor: '#E3E7ED' }} />
+              <span style={{ color: '#8A94A6', fontSize: '12px', fontWeight: '500' }}>{tr('or', locale)}</span>
+              <div style={{ flex: 1, height: '1px', backgroundColor: '#E3E7ED' }} />
             </div>
           </>
         )}
@@ -173,8 +173,8 @@ export default function LoginPage() {
               type="email" value={email} required autoComplete="email"
               onChange={e => setEmail(e.target.value)}
               style={inputStyle}
-              onFocus={e => e.target.style.borderColor = '#9EB7E5'}
-              onBlur={e => e.target.style.borderColor = '#e2e8f0'}
+              onFocus={e => e.target.style.borderColor = '#A9B4C6'}
+              onBlur={e => e.target.style.borderColor = '#E3E7ED'}
             />
           </div>
 
@@ -184,7 +184,7 @@ export default function LoginPage() {
                 <label style={{ ...labelStyle, margin: 0 }}>{tr('password', locale)}</label>
                 {mode === 'signin' && (
                   <button type="button" onClick={() => switchMode('forgot')}
-                    style={{ fontSize: '12px', color: '#9EB7E5', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+                    style={{ fontSize: '12px', color: '#A9B4C6', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
                     {tr('forgot', locale)}
                   </button>
                 )}
@@ -194,8 +194,8 @@ export default function LoginPage() {
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 onChange={e => setPassword(e.target.value)}
                 style={inputStyle}
-                onFocus={e => e.target.style.borderColor = '#9EB7E5'}
-                onBlur={e => e.target.style.borderColor = '#e2e8f0'}
+                onFocus={e => e.target.style.borderColor = '#A9B4C6'}
+                onBlur={e => e.target.style.borderColor = '#E3E7ED'}
               />
             </div>
           )}
@@ -215,7 +215,7 @@ export default function LoginPage() {
             type="submit" disabled={loading}
             style={{
               width: '100%', padding: '12px', borderRadius: '10px', border: 'none',
-              backgroundColor: loading ? '#94a3b8' : '#0B1F3B',
+              backgroundColor: loading ? '#8A94A6' : '#0E1726',
               color: 'white', fontSize: '15px', fontWeight: '700',
               cursor: loading ? 'default' : 'pointer', marginTop: '2px',
             }}
@@ -229,23 +229,23 @@ export default function LoginPage() {
         </form>
 
         {/* Switch mode */}
-        <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '13px', color: '#64748b' }}>
+        <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '13px', color: '#566173' }}>
           {mode === 'forgot' ? (
             <button onClick={() => switchMode('signin')}
-              style={{ color: '#0B1F3B', fontWeight: '600', background: 'none', border: 'none', cursor: 'pointer' }}>
+              style={{ color: '#0E1726', fontWeight: '600', background: 'none', border: 'none', cursor: 'pointer' }}>
               ← {locale === 'fr' ? 'Retour à la connexion' : 'Back to sign in'}
             </button>
           ) : mode === 'signin' ? (
             <>{tr('noAccount', locale)}{' '}
               <button onClick={() => switchMode('signup')}
-                style={{ color: '#0B1F3B', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer' }}>
+                style={{ color: '#0E1726', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer' }}>
                 {tr('signup', locale)}
               </button>
             </>
           ) : (
             <>{tr('hasAccount', locale)}{' '}
               <button onClick={() => switchMode('signin')}
-                style={{ color: '#0B1F3B', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer' }}>
+                style={{ color: '#0E1726', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer' }}>
                 {tr('signin', locale)}
               </button>
             </>

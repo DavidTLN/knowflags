@@ -13,14 +13,14 @@ import { createClient } from '@/lib/supabase-client'
 import AdminForumNav from '@/components/admin/AdminForumNav'
 
 const C = {
-  navy: '#16324F', navyDark: '#0F1923',
+  navy: '#0E1726', navyDark: '#0E1726',
   gold: '#F4B400', goldBg: '#FEF3C7', goldText: '#92400E',
   red: '#D62828', redBg: '#FEE2E2',
-  green: '#16A34A', greenBg: '#DCFCE7',
-  blue: '#2563EB', blueBg: '#DBEAFE',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  green: '#12804A', greenBg: '#DCFCE7',
+  blue: '#2448D8', blueBg: '#DBEAFE',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 const REASON_LABELS = {
@@ -73,7 +73,7 @@ function Card({ children }) {
   return (
     <div style={{
       backgroundColor: C.surface, borderRadius: '12px',
-      border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.08)',
+      border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)',
       padding: '18px 20px', marginBottom: '14px',
     }}>{children}</div>
   )

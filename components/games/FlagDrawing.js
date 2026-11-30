@@ -1220,9 +1220,9 @@ export default function FlagDrawingV2() {
   }
 
   const colors = {
-    bg: '#F4F1E6',
-    navy: '#16324F',
-    accent: '#9EB7E5',
+    bg: '#F6F7F9',
+    navy: '#0E1726',
+    accent: '#A9B4C6',
     green: '#426A5A',
     gold: '#806D40',
     card: '#FFFFFF',
@@ -1256,7 +1256,6 @@ export default function FlagDrawingV2() {
         <div style={{ flex: 1, overflowY: 'auto', padding: '24px 20px 8px' }}>
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-            <div style={{ fontSize: '36px', lineHeight: 1, marginBottom: '8px' }}>🎨</div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
               <h1 style={{ fontSize: '22px', fontWeight: '800', color: colors.navy, margin: 0, fontFamily: 'var(--font-display), system-ui, sans-serif' }}>
                 {t('Flag Drawing', 'Dessin de drapeaux')}
@@ -1293,7 +1292,7 @@ export default function FlagDrawingV2() {
                   <div style={{ fontSize: '11px', opacity: 0.7, marginTop: '2px', lineHeight: 1.25 }}>{locale === 'fr' ? d.descFr : d.descEn}</div>
                   {best > 0 && (
                     <div style={{ fontSize: '11px', fontWeight: '700', marginTop: '4px', color: selected ? 'rgba(255,255,255,0.7)' : colors.muted }}>
-                      ⭐ {best}
+                      {best}
                     </div>
                   )}
                 </button>
@@ -1323,7 +1322,7 @@ export default function FlagDrawingV2() {
     const shown = Math.floor(secs)
     const bonusColor = secs < 5 ? '#1B8A3A' : secs < 10 ? '#3AA655' : secs < 20 ? '#B58A00' : colors.muted
     return (
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'rgba(11,31,59,0.06)', color: bonusColor, borderRadius: '99px', padding: '3px 9px', fontSize: '12px', fontWeight: '800', fontVariantNumeric: 'tabular-nums' }}>
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'rgba(14,23,38,0.06)', color: bonusColor, borderRadius: '99px', padding: '3px 9px', fontSize: '12px', fontWeight: '800', fontVariantNumeric: 'tabular-nums' }}>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
         {shown}s
       </div>
@@ -1387,21 +1386,21 @@ export default function FlagDrawingV2() {
       // ── Croix ──
       { key: 'cross-h',           label: '— Bande H',    labelEn: '— H-Band'       },
       { key: 'cross-v',           label: '| Bande V',    labelEn: '| V-Band'       },
-      { key: 'cross-nordic',      label: '✛ Croix Nord', labelEn: '✛ Nordic cross' },
-      { key: 'cross-greek',       label: '✚ Croix Gr',   labelEn: '✚ Greek cross'  },
+      { key: 'cross-nordic',      label: 'Croix Nord', labelEn: 'Nordic cross' },
+      { key: 'cross-greek',       label: 'Croix Gr',   labelEn: 'Greek cross'  },
       // ── Diagonales ──
       { key: 'diag-left',         label: '╲ Diag ╲',     labelEn: '╲ Diag ╲'      },
       { key: 'diag-right',        label: '╱ Diag ╱',     labelEn: '╱ Diag ╱'      },
-      { key: 'saltire',           label: '✕ Saltire',    labelEn: '✕ Saltire'      },
+      { key: 'saltire',           label: 'Saltire',    labelEn: 'Saltire'      },
       // ── Triangles ──
       { key: 'tri-left',          label: '◀ Tri G',      labelEn: '◀ Left tri'     },
       { key: 'tri-right',         label: '▶ Tri D',      labelEn: '▶ Right tri'    },
       { key: 'tri-top',           label: '▲ Tri H',      labelEn: '▲ Top tri'      },
       { key: 'tri-bot',           label: '▼ Tri B',      labelEn: '▼ Bottom tri'   },
-      { key: 'chevron-left',      label: '❮ Chevron',    labelEn: '❮ Chevron'      },
+      { key: 'chevron-left',      label: 'Chevron',    labelEn: 'Chevron'      },
       // ── Cercle ──
       { key: 'circle',            label: '⭕ Cercle',     labelEn: '⭕ Circle'       },
-      { key: 'circle-sm',         label: '🔵 Cercle S',  labelEn: '🔵 Small circle' },
+      { key: 'circle-sm',         label: 'Cercle S',  labelEn: 'Small circle' },
     ]
 
     if (isMobile) {
@@ -1417,7 +1416,7 @@ export default function FlagDrawingV2() {
               </div>
             )}
             {difficulty === 'training' && (
-              <span style={{ fontSize: '13px', fontWeight: '800', color: colors.navy }}>🎯 {t('Training', 'Entraînement')}</span>
+              <span style={{ fontSize: '13px', fontWeight: '800', color: colors.navy }}>{t('Training', 'Entraînement')}</span>
             )}
             {/* Flag name */}
             {cfg.showName && flagName && (
@@ -1431,7 +1430,7 @@ export default function FlagDrawingV2() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: colors.navy, color: '#FFF', borderRadius: '99px', padding: '3px 10px', fontSize: '12px', fontWeight: '700' }}><GameIcon name="sparkle" filled size={12} color="#F4B400" />{totalScore}</div>
             </div>
             {/* Quit button */}
-            <button onClick={() => setShowQuitConfirm(true)} aria-label="Quitter" style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(11,31,59,0.08)', border: '1px solid rgba(11,31,59,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: colors.muted, flexShrink: 0 }}><GameIcon name="close" size={18} color={colors.muted} /></button>
+            <button onClick={() => setShowQuitConfirm(true)} aria-label="Quitter" style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(14,23,38,0.08)', border: '1px solid rgba(14,23,38,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: colors.muted, flexShrink: 0 }}><GameIcon name="close" size={18} color={colors.muted} /></button>
           </div>
 
           <div style={{ flex: 1, minHeight: 0, position: 'relative', margin: '8px 12px 0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1466,7 +1465,7 @@ export default function FlagDrawingV2() {
               {SHAPES.map(s => (
                 <button key={s.key} onClick={() => stampShape(s.key)} style={{
                   flexShrink: 0, padding: '5px 10px', borderRadius: '8px',
-                  border: `1.5px solid ${colors.border}`, background: '#FAFAF7',
+                  border: `1.5px solid ${colors.border}`, background: '#FAFBFC',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px',
                   fontSize: '11px', fontWeight: '700', color: colors.navy, whiteSpace: 'nowrap',
                 }}>
@@ -1518,7 +1517,7 @@ export default function FlagDrawingV2() {
                 <button key={tool.key} onClick={() => setActiveTool(tool.key)} style={{
                   flex: 1, padding: '6px 4px', borderRadius: '10px', flexShrink: 0,
                   border: activeTool === tool.key ? `2px solid ${colors.navy}` : `1.5px solid ${colors.border}`,
-                  background: activeTool === tool.key ? colors.navy : '#FAFAF7',
+                  background: activeTool === tool.key ? colors.navy : '#FAFBFC',
                   cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px',
                 }}>
                   <GameIcon name={tool.icon} size={19} color={activeTool === tool.key ? 'white' : colors.navy} />
@@ -1527,8 +1526,8 @@ export default function FlagDrawingV2() {
               ))}
               <button onClick={undo} disabled={undoCount === 0} style={{
                 flex: 1, padding: '6px 4px', borderRadius: '10px',
-                border: `1.5px solid ${undoCount > 0 ? '#9EB7E5' : colors.border}`,
-                background: undoCount > 0 ? '#EEF4FF' : '#FAFAF7',
+                border: `1.5px solid ${undoCount > 0 ? '#A9B4C6' : colors.border}`,
+                background: undoCount > 0 ? '#EEF4FF' : '#FAFBFC',
                 cursor: undoCount > 0 ? 'pointer' : 'not-allowed',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px',
               }}>
@@ -1537,7 +1536,7 @@ export default function FlagDrawingV2() {
               </button>
               <button onClick={retryFlag} style={{
                 flex: 1, padding: '6px 4px', borderRadius: '10px',
-                border: `1.5px solid ${colors.border}`, background: '#FAFAF7',
+                border: `1.5px solid ${colors.border}`, background: '#FAFBFC',
                 cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px',
               }}>
                 <span style={{ fontSize: '18px', lineHeight: 1, color: colors.navy }}>↺</span>
@@ -1654,7 +1653,7 @@ export default function FlagDrawingV2() {
           <div style={{ background: colors.card, borderRadius: '12px', padding: '12px 16px', marginBottom: '12px', border: `1px solid ${colors.border}` }}>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               {[{key:TOOL.FILL,icon:'bucket',label:t('Fill','Remplir')},{key:TOOL.BRUSH,icon:'brush',label:t('Brush','Pinceau')},{key:TOOL.ERASER,icon:'eraser',label:t('Erase','Effacer')}].map(tool => (
-                <button key={tool.key} onClick={() => setActiveTool(tool.key)} style={{ padding: '8px 14px', borderRadius: '8px', border: activeTool===tool.key?`2px solid ${colors.navy}`:`2px solid ${colors.border}`, background: activeTool===tool.key?colors.navy:'#FAFAF7', color: activeTool===tool.key?'#FFF':colors.navy, fontWeight:'700', fontSize:'13px', cursor:'pointer', display:'flex', alignItems:'center', gap:'6px' }}>
+                <button key={tool.key} onClick={() => setActiveTool(tool.key)} style={{ padding: '8px 14px', borderRadius: '8px', border: activeTool===tool.key?`2px solid ${colors.navy}`:`2px solid ${colors.border}`, background: activeTool===tool.key?colors.navy:'#FAFBFC', color: activeTool===tool.key?'#FFF':colors.navy, fontWeight:'700', fontSize:'13px', cursor:'pointer', display:'flex', alignItems:'center', gap:'6px' }}>
                   <GameIcon name={tool.icon} size={17} color={activeTool===tool.key?'#FFF':colors.navy} /><span>{tool.label}</span>
                 </button>
               ))}
@@ -1670,9 +1669,9 @@ export default function FlagDrawingV2() {
             <div style={{ fontSize: '11px', fontWeight: '700', color: colors.muted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>{t('Shapes', 'Formes')}</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {SHAPES.map(s => (
-                <button key={s.key} onClick={() => stampShape(s.key)} style={{ padding: '5px 10px', borderRadius: '7px', border: `1.5px solid ${colors.border}`, background: '#FAFAF7', color: colors.navy, fontSize: '11px', fontWeight: '600', cursor: 'pointer', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}
+                <button key={s.key} onClick={() => stampShape(s.key)} style={{ padding: '5px 10px', borderRadius: '7px', border: `1.5px solid ${colors.border}`, background: '#FAFBFC', color: colors.navy, fontSize: '11px', fontWeight: '600', cursor: 'pointer', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}
                   onMouseEnter={e => { e.currentTarget.style.background=colors.navy; e.currentTarget.style.color='#FFF' }}
-                  onMouseLeave={e => { e.currentTarget.style.background='#FAFAF7'; e.currentTarget.style.color=colors.navy }}>
+                  onMouseLeave={e => { e.currentTarget.style.background='#FAFBFC'; e.currentTarget.style.color=colors.navy }}>
                   <span style={{ width:'14px', height:'14px', background:activeColor, borderRadius:'2px', flexShrink:0, border:'1px solid rgba(0,0,0,0.1)', display:'inline-block' }} />
                   {locale === 'fr' ? s.label : s.labelEn}
                 </button>
@@ -1680,8 +1679,8 @@ export default function FlagDrawingV2() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
-            <button onClick={retryFlag} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${colors.border}`, background:'#FAFAF7', color:colors.navy, fontWeight:'700', fontSize:'14px', cursor:'pointer' }}>{t('Reset','Reset')} ↺</button>
-            <button onClick={undo} disabled={undoCount===0} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${undoCount>0?'#9EB7E5':colors.border}`, background:undoCount>0?'#EEF4FF':'#FAFAF7', color:undoCount>0?'#16324F':'#B0A89E', fontWeight:'700', fontSize:'14px', cursor:undoCount>0?'pointer':'not-allowed' }}>↩ {t('Undo','Annuler')}</button>
+            <button onClick={retryFlag} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${colors.border}`, background:'#FAFBFC', color:colors.navy, fontWeight:'700', fontSize:'14px', cursor:'pointer' }}>{t('Reset','Reset')} ↺</button>
+            <button onClick={undo} disabled={undoCount===0} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${undoCount>0?'#A9B4C6':colors.border}`, background:undoCount>0?'#EEF4FF':'#FAFBFC', color:undoCount>0?'#0E1726':'#B0A89E', fontWeight:'700', fontSize:'14px', cursor:undoCount>0?'pointer':'not-allowed' }}>↩ {t('Undo','Annuler')}</button>
             <button onClick={validate} disabled={flagLoading} style={{ flex:2, padding:'12px', borderRadius:'10px', border:'none', background:flagLoading?colors.border:colors.navy, color:'#FFF', fontWeight:'700', fontSize:'14px', cursor:flagLoading?'default':'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}>{t('Validate','Valider')} <GameIcon name="check" size={17} color="#FFF" strokeWidth={2.6} /></button>
           </div>
         </div>
@@ -1693,7 +1692,7 @@ export default function FlagDrawingV2() {
   // ── RESULT screen ─────────────────────────────────────────────────────────
   if (screen === SCREEN.RESULT) {
     const passed = score >= 55
-    const scoreColor = score >= 90 ? '#16a34a' : score >= 70 ? '#ca8a04' : '#dc2626'
+    const scoreColor = score >= 90 ? '#12804A' : score >= 70 ? '#ca8a04' : '#dc2626'
 
     return (
       <div style={{ backgroundColor: colors.bg, height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body), system-ui, sans-serif', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
@@ -1720,7 +1719,7 @@ export default function FlagDrawingV2() {
                 </div>
               )}
               <div style={{ fontSize: '13px', color: colors.muted, marginTop: '8px' }}>
-                {passed ? t('Great job! Flag validated ✓', 'Bravo ! Drapeau validé ✓') : t('Keep trying! Aim for 70%+', 'Continue ! Vise 70%+')}
+                {passed ? t('Great job! Flag validated', 'Bravo ! Drapeau validé') : t('Keep trying! Aim for 70%+', 'Continue ! Vise 70%+')}
               </div>
             </div>
 
@@ -1743,7 +1742,7 @@ export default function FlagDrawingV2() {
         <div style={{ flexShrink: 0, marginTop: 'auto', padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: colors.bg, borderTop: `1px solid ${colors.border}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <div style={{ maxWidth: '560px', margin: '0 auto', width: '100%', display: 'flex', gap: '10px' }}>
             {difficulty === 'training' && (
-              <button onClick={() => { setScore(null); setScreen(SCREEN.PLAYING); retryFlag() }} style={{ flex: 1, padding: '14px', borderRadius: '14px', border: `2px solid ${colors.border}`, background: '#FAFAF7', color: colors.navy, fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>
+              <button onClick={() => { setScore(null); setScreen(SCREEN.PLAYING); retryFlag() }} style={{ flex: 1, padding: '14px', borderRadius: '14px', border: `2px solid ${colors.border}`, background: '#FAFBFC', color: colors.navy, fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>
                 {t('Retry', 'Réessayer')} ↺
               </button>
             )}
@@ -1774,9 +1773,9 @@ export default function FlagDrawingV2() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '12px' }}>
             {[
-              { label: t('Score', 'Score'),                 value: `⭐ ${totalScore}`,    color: colors.navy, bg: colors.card, border: colors.border },
-              { label: t('Validated', 'Validés'),           value: `${passedCount}/${history.length}`, color: passedCount > 0 ? '#16a34a' : colors.muted, bg: passedCount > 0 ? '#f0fdf4' : colors.card, border: passedCount > 0 ? '#bbf7d0' : colors.border },
-              { label: t('Best streak', 'Meilleure série'), value: `🔥 ${streak}`,        color: '#806D40', bg: '#fefce8', border: '#fde68a' },
+              { label: t('Score', 'Score'),                 value: `${totalScore}`,    color: colors.navy, bg: colors.card, border: colors.border },
+              { label: t('Validated', 'Validés'),           value: `${passedCount}/${history.length}`, color: passedCount > 0 ? '#12804A' : colors.muted, bg: passedCount > 0 ? '#f0fdf4' : colors.card, border: passedCount > 0 ? '#bbf7d0' : colors.border },
+              { label: t('Best streak', 'Meilleure série'), value: `${streak}`,        color: '#806D40', bg: '#fefce8', border: '#fde68a' },
               { label: t('Difficulty', 'Difficulté'),       value: difficulty,             color: colors.navy, bg: colors.card, border: colors.border },
             ].map((s, i) => (
               <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
@@ -1803,13 +1802,13 @@ export default function FlagDrawingV2() {
                   const hDef = FLAG_DEFS[h.key]
                   const hName = hDef ? (locale === 'fr' ? hDef.fr : hDef.en) : h.key
                   return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFAF7' : 'white' }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFBFC' : 'white' }}>
                       <img src={realFlagUrl(h.key, 'w80')} alt="" style={{ width: '40px', height: '27px', objectFit: 'contain', borderRadius: '4px', backgroundColor: '#e8e4d9', flexShrink: 0, padding: '2px', border: `1px solid ${colors.border}` }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '13px', fontWeight: '700', color: colors.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hName}</div>
-                        <div style={{ fontSize: '11px', color: h.passed ? '#16a34a' : '#dc2626', marginTop: '1px' }}>{h.score}%{h.passed && h.pts ? ` · +${h.pts} pts` : ''}</div>
+                        <div style={{ fontSize: '11px', color: h.passed ? '#12804A' : '#dc2626', marginTop: '1px' }}>{h.score}%{h.passed && h.pts ? ` · +${h.pts} pts` : ''}</div>
                       </div>
-                      <span style={{ display: 'inline-flex' }}>{h.passed ? <GameIcon name="check" size={14} color="#16A34A" strokeWidth={2.6} /> : <GameIcon name="wrong" size={14} color="#D62828" />}</span>
+                      <span style={{ display: 'inline-flex' }}>{h.passed ? <GameIcon name="check" size={14} color="#12804A" strokeWidth={2.6} /> : <GameIcon name="wrong" size={14} color="#D62828" />}</span>
                     </div>
                   )
                 })}

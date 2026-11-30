@@ -21,21 +21,21 @@ import PageLoader from '@/components/PageLoader'
 import { COUNTRY_DATA, CONTINENTS, NUM_TO_CODE, codesForZone } from '@/lib/flagLocatorData'
 
 const DS = {
-  navy: '#16324F', navyDark: '#0F1923', gold: '#F4B400', red: '#D62828',
-  green: '#16A34A', bg: '#F4F1E6', surface: '#FFFFFF', border: '#E2DDD5',
-  muted: '#6B7280', white: '#FFFFFF',
+  navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400', red: '#D62828',
+  green: '#12804A', bg: '#F6F7F9', surface: '#FFFFFF', border: '#E3E7ED',
+  muted: '#566173', white: '#FFFFFF',
 }
 
 // Map state colors
 const MAP = {
-  ocean:       '#16324F',           // background
+  ocean:       '#0E1726',           // background
   locked:      '#243B55',           // not in play (normal mode) — non-clickable
   selectable:  '#E8ECF2',           // clickable, not yet found
   selectableHover: '#FFFFFF',
   validated:   '#5B6B7E',           // found (greyed)
-  stroke:      'rgba(15,25,35,0.55)',
+  stroke:      'rgba(14,23,38,0.55)',
   wrong:       '#D62828',
-  reveal:      '#16A34A',
+  reveal:      '#12804A',
   selected:    '#F4B400',           // pays choisi, en attente de validation
 }
 
@@ -503,7 +503,7 @@ export default function FlagLocator() {
           <div style={{
             position: 'absolute', left: '50%', transform: 'translateX(-50%)',
             bottom: 'calc(14px + env(safe-area-inset-bottom))', zIndex: 6,
-            backgroundColor: 'rgba(15,25,35,0.72)', color: 'rgba(255,255,255,0.9)',
+            backgroundColor: 'rgba(14,23,38,0.72)', color: 'rgba(255,255,255,0.9)',
             padding: '7px 14px', borderRadius: '9999px', fontSize: '12px', fontWeight: 600,
             whiteSpace: 'nowrap', pointerEvents: 'none',
           }}>

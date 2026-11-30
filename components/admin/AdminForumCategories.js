@@ -13,14 +13,14 @@ import { createClient } from '@/lib/supabase-client'
 import AdminForumNav from '@/components/admin/AdminForumNav'
 
 const C = {
-  navy: '#16324F', navyLight: '#1E4976', navyDark: '#0F1923',
+  navy: '#0E1726', navyLight: '#1F2B40', navyDark: '#0E1726',
   gold: '#F4B400', goldBg: '#FEF3C7', goldText: '#92400E',
   red: '#D62828', redBg: '#FEE2E2',
-  green: '#16A34A', greenBg: '#DCFCE7',
-  blue: '#2563EB', blueBg: '#DBEAFE',
-  bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF', secondary: '#EEF2F7',
-  border: 'rgba(22,50,79,0.12)', borderSolid: '#E2DDD5',
-  text: '#0F1923', muted: '#6B7280', light: '#9CA3AF',
+  green: '#12804A', greenBg: '#DCFCE7',
+  blue: '#2448D8', blueBg: '#DBEAFE',
+  bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
+  border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
+  text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 const VIEW_ROLES = ['public', 'member', 'moderator', 'admin']
@@ -99,7 +99,7 @@ const Ico = {
 const btnPrimary = {
   padding: '10px 20px', borderRadius: '10px', backgroundColor: C.navy, color: '#FFFFFF',
   fontSize: '14px', fontWeight: 600, border: 'none', cursor: 'pointer',
-  boxShadow: '0 2px 8px rgba(22,50,79,0.08)', transition: 'background-color 0.12s ease',
+  boxShadow: '0 2px 8px rgba(14,23,38,0.08)', transition: 'background-color 0.12s ease',
   display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px',
 }
 const btnSecondary = {
@@ -563,7 +563,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
           parents.map((p) => (
             <div key={p.id} style={{
               backgroundColor: C.surface, borderRadius: '12px',
-              border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.08)',
+              border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)',
               padding: '12px', marginBottom: '16px',
             }}>
               {renderRow(p, 'parent')}
@@ -590,7 +590,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
         <div
           onClick={() => setEditing(null)}
           style={{
-            position: 'fixed', inset: 0, backgroundColor: 'rgba(15,25,35,0.5)',
+            position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.5)',
             zIndex: 1400, display: 'flex', alignItems: isMobile ? 'flex-end' : 'center',
             justifyContent: 'center', padding: isMobile ? 0 : '24px',
           }}>
@@ -600,7 +600,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
               backgroundColor: C.surface, width: '100%', maxWidth: '560px',
               borderRadius: isMobile ? '16px 16px 0 0' : '16px',
               maxHeight: isMobile ? '92dvh' : '86vh', overflowY: 'auto',
-              boxShadow: '0 24px 64px rgba(22,50,79,0.22)',
+              boxShadow: '0 24px 64px rgba(14,23,38,0.22)',
             }}>
             <div style={{
               padding: '20px 24px', borderBottom: `1px solid ${C.border}`,
@@ -669,7 +669,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
                 <div>
                   <label style={labelStyle}>{t('Colour (hex)', 'Couleur (hex)')}</label>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <input style={inputStyle} placeholder="#16324F" value={editing.color || ''}
+                    <input style={inputStyle} placeholder="#0E1726" value={editing.color || ''}
                       onChange={(e) => setEditing({ ...editing, color: e.target.value })} />
                     <span style={{
                       width: '36px', height: '36px', borderRadius: '8px', flexShrink: 0,

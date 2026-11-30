@@ -36,17 +36,17 @@ function FooterLang({ locale, pathname, router, t }) {
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', opacity: 0.85 }}><path d="M6 9l6 6 6-6"/></svg>
         </button>
         {open && (
-          <div role="listbox" style={{ position: 'absolute', bottom: 'calc(100% + 8px)', left: 0, backgroundColor: '#FFFFFF', borderRadius: '10px', boxShadow: '0 12px 36px rgba(0,0,0,0.25)', overflow: 'hidden', width: '168px', zIndex: 200, border: '1px solid #E2DDD5' }}>
+          <div role="listbox" style={{ position: 'absolute', bottom: 'calc(100% + 8px)', left: 0, backgroundColor: '#FFFFFF', borderRadius: '10px', boxShadow: '0 12px 36px rgba(0,0,0,0.25)', overflow: 'hidden', width: '168px', zIndex: 200, border: '1px solid #E3E7ED' }}>
             {LANGS.map(l => {
               const isCur = l.code === locale
               return (
                 <button key={l.code} role="option" aria-selected={isCur} onClick={() => choose(l.code)}
-                  style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 12px', background: isCur ? '#F4F1E6' : 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%', padding: '10px 12px', background: isCur ? '#F6F7F9' : 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}
                   onMouseEnter={e => { if (!isCur) e.currentTarget.style.background = '#F6F6F4' }}
                   onMouseLeave={e => { if (!isCur) e.currentTarget.style.background = 'transparent' }}>
                   {l.code === 'fr' ? <FlagFR /> : <FlagGB />}
-                  <span style={{ fontSize: '13px', fontWeight: isCur ? '700' : '600', color: '#16324F' }}>{l.label}</span>
-                  {isCur && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto' }}><path d="M20 6L9 17l-5-5"/></svg>}
+                  <span style={{ fontSize: '13px', fontWeight: isCur ? '700' : '600', color: '#0E1726' }}>{l.label}</span>
+                  {isCur && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#12804A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 'auto' }}><path d="M20 6L9 17l-5-5"/></svg>}
                 </button>
               )
             })}
@@ -65,7 +65,7 @@ export default function Footer() {
 
   return (
     <footer style={{
-      backgroundColor: '#16324F',
+      backgroundColor: '#0E1726',
       borderTop: '1px solid rgba(255,255,255,0.1)',
       color: '#FFFFFF',
       fontFamily: 'var(--font-body)',
@@ -82,7 +82,7 @@ export default function Footer() {
         gap: '10px',
       }}>
         <p style={{ margin: 0, fontSize: '12px', color: 'rgba(255,255,255,0.5)', fontWeight: '400' }}>
-          © {new Date().getFullYear()} KnowFlags. {t('All rights reserved.', 'Tous droits réservés.')}
+          © {new Date().getFullYear()} Knowflags. {t('All rights reserved.', 'Tous droits réservés.')}
         </p>
 
         {/* Right group — Ko-fi + social icons */}
@@ -100,12 +100,12 @@ export default function Footer() {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '7px',
               padding: '7px 14px', borderRadius: '9999px',
-              backgroundColor: '#F4B400', color: '#0F1923',
+              backgroundColor: '#F4B400', color: '#0E1726',
               fontSize: '13px', fontWeight: '700', textDecoration: 'none',
               whiteSpace: 'nowrap',
               transition: 'transform 0.15s, box-shadow 0.15s',
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(22,50,79,0.18)' }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,23,38,0.18)' }}
             onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -146,7 +146,7 @@ export default function Footer() {
                   color: 'rgba(255,255,255,0.7)',
                   textDecoration: 'none', transition: 'all 0.15s',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1E4976'; e.currentTarget.style.color = '#FFFFFF' }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1F2B40'; e.currentTarget.style.color = '#FFFFFF' }}
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.08)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)' }}
               >
                 {social.icon}

@@ -5,8 +5,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 
 const C = {
-  navy: '#0B1F3B', cream: '#F4F1E6', border: '#E2DDD5',
-  muted: '#8A8278', green: '#426A5A', red: '#C0392B', bg: '#F7F5EF',
+  navy: '#0E1726', cream: '#F6F7F9', border: '#E3E7ED',
+  muted: '#6B7587', green: '#426A5A', red: '#C0392B', bg: '#F7F5EF',
 }
 
 const STATUS_COLORS = {
@@ -92,7 +92,7 @@ export default function AdminSubmissionsList({ submissions, locale }) {
               return (
                 <Link prefetch={false} key={s.id} href={`/${locale}/admin/submissions/${s.id}`} style={{ textDecoration: 'none' }}>
                   <div style={{ backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer', boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
-                    <span style={{ flexShrink: 0, minWidth: '64px', textAlign: 'center', padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', backgroundColor: '#EEF2F7', color: '#16324F' }}>{FLAG_TYPE_LABELS[s.flag_type]?.[locale === 'fr' ? 'fr' : 'en'] || s.flag_type}</span>
+                    <span style={{ flexShrink: 0, minWidth: '64px', textAlign: 'center', padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', backgroundColor: '#EEF1F5', color: '#0E1726' }}>{FLAG_TYPE_LABELS[s.flag_type]?.[locale === 'fr' ? 'fr' : 'en'] || s.flag_type}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '15px', fontWeight: '800', color: C.navy, marginBottom: '3px' }}>
                         {s.label_en || s.name || '—'}

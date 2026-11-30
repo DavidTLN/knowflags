@@ -10,8 +10,8 @@ const CONTINENTS = ['Europe', 'North America', 'South America', 'Asia', 'Africa'
 const CONTINENT_FR = { Europe: 'Europe', 'North America': 'Amerique du Nord', 'South America': 'Amerique du Sud', Asia: 'Asie', Africa: 'Afrique', Oceania: 'Oceanie' }
 
 const DS = {
-  navy: '#16324F', bg: '#F4F1E6', bgAlt: '#FAFAF7', surface: '#FFFFFF',
-  border: '#E2DDD5', muted: '#6B7280', light: '#9CA3AF',
+  navy: '#0E1726', bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF',
+  border: '#E3E7ED', muted: '#566173', light: '#8A94A6',
 }
 
 const COLOR_OPTIONS = [
@@ -19,7 +19,7 @@ const COLOR_OPTIONS = [
   { key: 'blue',   label: { en: 'Blue',   fr: 'Bleu'   }, hex: '#3b82f6' },
   { key: 'green',  label: { en: 'Green',  fr: 'Vert'   }, hex: '#22c55e' },
   { key: 'yellow', label: { en: 'Yellow', fr: 'Jaune'  }, hex: '#eab308' },
-  { key: 'white',  label: { en: 'White',  fr: 'Blanc'  }, hex: '#f1f5f9', border: true },
+  { key: 'white',  label: { en: 'White',  fr: 'Blanc'  }, hex: '#EEF1F5', border: true },
   { key: 'black',  label: { en: 'Black',  fr: 'Noir'   }, hex: '#1f2937' },
   { key: 'orange', label: { en: 'Orange', fr: 'Orange' }, hex: '#f97316' },
   { key: 'purple', label: { en: 'Purple', fr: 'Violet' }, hex: '#7c3aed' },
@@ -48,11 +48,11 @@ function FilterSection({ title, open, onToggle, children }) {
   return (
     <div style={{ marginBottom: '4px', borderBottom: '1px solid #f0f0f0' }}>
       <button onClick={onToggle}
-        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', background: 'none', border: 'none', cursor: 'pointer', color: '#0B1F3B' }}>
-        <span style={{ fontSize: '11px', fontWeight: '800', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', background: 'none', border: 'none', cursor: 'pointer', color: '#0E1726' }}>
+        <span style={{ fontSize: '11px', fontWeight: '800', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
           {title}
         </span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round"
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#8A94A6" strokeWidth="2.2" strokeLinecap="round"
           style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s', flexShrink: 0 }}>
           <polyline points="2,4 7,10 12,4"/>
         </svg>
@@ -67,8 +67,8 @@ function FilterChip({ active, onClick, children }) {
     <button onClick={onClick} style={{
       padding: '7px 14px', borderRadius: '99px', fontSize: '13px', fontWeight: '600',
       cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.15s',
-      border: active ? '2px solid #0B1F3B' : '1.5px solid #e2e8f0',
-      backgroundColor: active ? '#0B1F3B' : '#fafafa',
+      border: active ? '2px solid #0E1726' : '1.5px solid #E3E7ED',
+      backgroundColor: active ? '#0E1726' : '#fafafa',
       color: active ? 'white' : '#475569',
     }}>
       {children}
@@ -79,17 +79,17 @@ function FilterChip({ active, onClick, children }) {
 function CityCard({ flag, name, regionName, countryName, locale }) {
   return (
     <Link prefetch={false} href={`/${locale}/flags/cities/${flag.slug}`}
-      style={{ display: 'flex', flexDirection: 'column', height: '100%', textDecoration: 'none', backgroundColor: 'white', borderRadius: '12px', overflow: 'hidden', border: '1px solid #e2e8f0', transition: 'transform 0.15s, box-shadow 0.15s', cursor: 'pointer' }}
+      style={{ display: 'flex', flexDirection: 'column', height: '100%', textDecoration: 'none', backgroundColor: 'white', borderRadius: '12px', overflow: 'hidden', border: '1px solid #E3E7ED', transition: 'transform 0.15s, box-shadow 0.15s', cursor: 'pointer' }}
       onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.10)' }}
       onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}
     >
-      <div style={{ aspectRatio: '3/2', overflow: 'hidden', backgroundColor: '#f0ede4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <FlagImage slug={flag.slug} prefix="/flags/cities" name={name} color="#0B1F3B" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
+      <div style={{ aspectRatio: '3/2', overflow: 'hidden', backgroundColor: '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <FlagImage slug={flag.slug} prefix="/flags/cities" name={name} color="#0E1726" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
       </div>
 
       {/* ── bloc texte centré ── */}
       <div style={{ padding: '12px 14px', textAlign: 'center', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <p style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#0B1F3B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <p style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {name}
         </p>
         <div style={{
@@ -99,7 +99,7 @@ function CityCard({ flag, name, regionName, countryName, locale }) {
           {flag.country && flag.country.image_path && (
             <img loading="lazy" decoding="async" src={flag.country.image_path} width="14" height="10" style={{ borderRadius: '2px', objectFit: 'cover', flexShrink: 0 }} />
           )}
-          <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', textAlign: 'center', lineHeight: 1.35 }}>
+          <p style={{ margin: 0, fontSize: '12px', color: '#8A94A6', textAlign: 'center', lineHeight: 1.35 }}>
             {regionName ? regionName + ', ' + countryName : countryName}
           </p>
         </div>
@@ -200,11 +200,12 @@ export default function CitiesPage({ flags = [] }) {
 
   // ── Chip + filter helpers (aligned with country page) ──────────────────────
   const chipStyle = (active) => ({
-    padding: '7px 14px', borderRadius: '9999px', fontSize: '13px', fontWeight: '600',
-    cursor: 'pointer', transition: 'all 0.15s', whiteSpace: 'nowrap', lineHeight: 1,
-    border: active ? `2px solid ${DS.navy}` : `1.5px solid ${DS.border}`,
-    backgroundColor: active ? DS.navy : DS.bgAlt,
-    color: active ? 'white' : DS.muted,
+    minHeight: '34px', padding: '0 13px', display: 'inline-flex', alignItems: 'center', gap: '7px',
+    borderRadius: '9999px', fontSize: '13px', fontWeight: '600',
+    cursor: 'pointer', transition: 'background-color 0.15s, color 0.15s', whiteSpace: 'nowrap', lineHeight: 1,
+    border: 'none',
+    backgroundColor: active ? '#0E1726' : '#EEF1F5',
+    color: active ? '#FFFFFF' : '#0E1726',
   })
 
   const FSection = ({ sectionKey, label, children }) => {
@@ -213,7 +214,7 @@ export default function CitiesPage({ flags = [] }) {
       <div style={{ marginBottom: '4px', borderBottom: `1px solid ${DS.border}` }}>
         <button onClick={() => toggleSection(sectionKey)}
           style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', background: 'none', border: 'none', cursor: 'pointer' }}>
-          <span style={{ fontSize: '11px', fontWeight: '800', color: DS.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>{label}</span>
+          <span style={{ fontSize: '12px', fontWeight: '600', color: '#566173', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</span>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke={DS.muted} strokeWidth="2.2" strokeLinecap="round"
             style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s', flexShrink: 0 }}>
             <polyline points="2,4 7,10 12,4"/>
@@ -307,7 +308,7 @@ export default function CitiesPage({ flags = [] }) {
   const grid = (cols) => (
     filtered.length === 0 ? (
       <div style={{ textAlign: 'center', padding: '48px 0', color: DS.light }}>
-        <div style={{ fontSize: '40px', marginBottom: '10px' }}>🔍</div>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A94A6" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" style={{ margin: '0 auto 12px', display: 'block' }}><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <p style={{ fontSize: '15px', fontWeight: '600' }}>{t('No cities match your filters', 'Aucune ville ne correspond aux filtres')}</p>
       </div>
     ) : (
@@ -328,7 +329,7 @@ export default function CitiesPage({ flags = [] }) {
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: isMobile ? '20px 16px' : '40px 32px' }}>
 
         <div style={{ marginBottom: '20px' }}>
-          <h1 style={{ fontSize: isMobile ? '28px' : '40px', fontWeight: '900', color: DS.navy, margin: '0 0 4px', letterSpacing: '-1px' }}>
+          <h1 style={{ fontSize: isMobile ? '32px' : '44px', fontWeight: 800, color: '#0E1726', margin: '0 0 6px', letterSpacing: '-0.035em', lineHeight: 1.05 }}>
             {t('City Flags', 'Drapeaux des villes')}
           </h1>
           <p style={{ margin: 0, fontSize: '14px', color: DS.muted }}>
@@ -347,7 +348,7 @@ export default function CitiesPage({ flags = [] }) {
                   </svg>
                   <input type="text" value={search} onChange={e => setSearch(e.target.value)}
                     placeholder={t('Search a city…', 'Rechercher une ville…')}
-                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: `1.5px solid ${DS.border}`, backgroundColor: DS.surface, fontSize: '15px', color: DS.navy, outline: 'none', boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1px solid #C9D0DA', backgroundColor: '#FFFFFF', fontSize: '16px', color: '#0E1726', outline: 'none', boxSizing: 'border-box' }} />
                 </div>
                 <button onClick={() => setFiltersOpen(true)}
                   style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '0 18px', borderRadius: '10px', border: hasFilters ? `2px solid ${DS.navy}` : `1.5px solid ${DS.border}`, backgroundColor: hasFilters ? DS.navy : DS.surface, color: hasFilters ? 'white' : DS.muted, cursor: 'pointer', whiteSpace: 'nowrap', fontSize: '14px', fontWeight: '700' }}>
@@ -376,7 +377,7 @@ export default function CitiesPage({ flags = [] }) {
             {filtersOpen && (
               <div style={{ position: 'fixed', inset: 0, zIndex: 200 }}>
                 <div onClick={() => setFiltersOpen(false)} style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(2px)' }} />
-                <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 'min(85vw, 360px)', backgroundColor: DS.surface, display: 'flex', flexDirection: 'column', boxShadow: '-8px 0 32px rgba(11,31,59,0.18)' }}>
+                <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 'min(85vw, 360px)', backgroundColor: DS.surface, display: 'flex', flexDirection: 'column', boxShadow: '-8px 0 32px rgba(14,23,38,0.18)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: `1px solid ${DS.border}`, flexShrink: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '900', color: DS.navy }}>{t('Filters', 'Filtres')}</h2>
@@ -437,7 +438,7 @@ export default function CitiesPage({ flags = [] }) {
                 </svg>
                 <input type="text" value={search} onChange={e => setSearch(e.target.value)}
                   placeholder={t('Search…', 'Rechercher…')}
-                  style={{ width: '100%', padding: '10px 14px 10px 36px', borderRadius: '10px', border: `1.5px solid ${DS.border}`, backgroundColor: DS.bgAlt, fontSize: '14px', color: DS.navy, outline: 'none', boxSizing: 'border-box' }} />
+                  style={{ width: '100%', padding: '10px 14px 10px 36px', borderRadius: '10px', border: '1px solid #C9D0DA', backgroundColor: '#FFFFFF', fontSize: '14px', color: '#0E1726', outline: 'none', boxSizing: 'border-box' }} />
               </div>
 
               <div style={{ display: 'flex', gap: '6px', marginBottom: '16px' }}>

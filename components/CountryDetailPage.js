@@ -19,17 +19,17 @@ const SHOW_LEGACY_FLAG_TREE = false
 
 // ── DS Tokens ─────────────────────────────────────────────────────────────────
 const DS = {
-  navy:    '#16324F',
-  bg:      '#F4F1E6',   // Page — warm beige   // Page background — white
-  bgAlt:   '#FAFAF7',
+  navy:    '#0E1726',
+  bg:      '#F6F7F9',   // Page — warm beige   // Page background — white
+  bgAlt:   '#FAFBFC',
   surface: '#FFFFFF',   // Cards — white   // Card/bloc — beige
-  surfaceAlt: '#FAFAF7', // Inputs — near white
-  border:  '#E2DDD5',
-  muted:   '#6B7280',
-  light:   '#9CA3AF',
-  steel:   '#9EB7E5',
+  surfaceAlt: '#FAFBFC', // Inputs — near white
+  border:  '#E3E7ED',
+  muted:   '#566173',
+  light:   '#8A94A6',
+  steel:   '#A9B4C6',
   gold:    '#F4B400',
-  green:   '#16A34A',
+  green:   '#12804A',
 }
 
 // ── Ratios ────────────────────────────────────────────────────────────────────
@@ -45,7 +45,7 @@ const REGION_LABELS    = { Africa: 'Afrique', Americas: 'Amériques', Asia: 'Asi
 const REGION_TO_CONTINENT = { Africa: 'africa', Americas: 'north-americas', Asia: 'asia', Europe: 'europe', Oceania: 'oceania' }
 
 const COLOR_HEX = {
-  red: '#D62828', blue: '#2563EB', green: '#16A34A', yellow: '#CA8A04',
+  red: '#D62828', blue: '#2448D8', green: '#12804A', yellow: '#CA8A04',
   white: '#E5E7EB', black: '#1F2937', orange: '#EA580C', purple: '#7C3AED',
   maroon: '#7F1D1D', gold: '#B45309', brown: '#92400E', pink: '#DB2777',
 }
@@ -121,7 +121,7 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
           .kf-sub-grid:not(.open)>:nth-child(n+${PREVIEW_DESKTOP + 1}){display:none!important}
           .kf-sub-more.d{display:flex}
         }
-        .kf-sub-search:focus{border-color:${DS.navy}!important;box-shadow:0 0 0 3px rgba(22,50,79,0.12)}
+        .kf-sub-search:focus{border-color:${DS.navy}!important;box-shadow:0 0 0 3px rgba(14,23,38,0.12)}
       `}</style>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
@@ -150,7 +150,7 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
             className="kf-sub-search"
             aria-label={isCities ? t('Search a city', 'Rechercher une ville') : t('Search a region', 'Rechercher une région')}
             placeholder={isCities ? t(`Search ${all.length} cities`, `Rechercher parmi ${all.length} villes`) : t(`Search ${all.length} regions`, `Rechercher parmi ${all.length} régions`)}
-            style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px 9px 36px', borderRadius: '10px', border: '1.5px solid #E2DDD5', backgroundColor: DS.surface, fontSize: '16px', color: '#0F1923', outline: 'none', transition: 'border-color 0.12s ease, box-shadow 0.12s ease' }} />
+            style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px 9px 36px', borderRadius: '10px', border: '1.5px solid #E3E7ED', backgroundColor: DS.surface, fontSize: '16px', color: '#0E1726', outline: 'none', transition: 'border-color 0.12s ease, box-shadow 0.12s ease' }} />
         </div>
       )}
 
@@ -194,7 +194,7 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
       {[['t', PREVIEW_TABLET], ['d', PREVIEW_DESKTOP]].map(([k, n]) => items.length > n && (
         <div key={k} className={`kf-sub-more ${k}`} style={{ justifyContent: 'center', marginTop: '14px' }}>
           <button onClick={() => setShowAll(v => !v)}
-            style={{ minHeight: '44px', padding: '9px 20px', borderRadius: '10px', backgroundColor: 'transparent', color: DS.navy, border: '1.5px solid #E2DDD5', fontSize: '14px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.12s ease' }}>
+            style={{ minHeight: '44px', padding: '9px 20px', borderRadius: '10px', backgroundColor: 'transparent', color: DS.navy, border: '1.5px solid #E3E7ED', fontSize: '14px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.12s ease' }}>
             {showAll
               ? t('Show less', 'Afficher moins')
               : isCities ? t(`Show all ${items.length} cities`, `Voir les ${items.length} villes`) : t(`Show all ${items.length} regions`, `Voir les ${items.length} régions`)}
@@ -274,7 +274,7 @@ function FlagHero({ countryCode, countryName, locale, flagUrl, initialSrc = null
         title={t('Download flag', 'Télécharger le drapeau')}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
-        style={{ position: 'absolute', top: '10px', right: '10px', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px', border: `1px solid ${DS.border}`, backgroundColor: hover ? DS.surface : 'rgba(255,255,255,0.82)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)', color: DS.navy, cursor: 'pointer', boxShadow: '0 1px 3px rgba(22,50,79,0.10)', transition: 'background-color 0.12s ease' }}
+        style={{ position: 'absolute', top: '10px', right: '10px', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px', border: `1px solid ${DS.border}`, backgroundColor: hover ? DS.surface : 'rgba(255,255,255,0.82)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)', color: DS.navy, cursor: 'pointer', boxShadow: '0 1px 3px rgba(14,23,38,0.10)', transition: 'background-color 0.12s ease' }}
       >
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -310,7 +310,7 @@ function ContinentNavModule({ currentContinent, locale }) {
   return (
     <section style={{ marginTop: isMobile ? '8px' : '12px' }}>
       <div style={{ marginBottom: isMobile ? '16px' : '20px' }}>
-        <h2 style={{ margin: 0, fontSize: isMobile ? '22px' : '28px', fontWeight: '900', color: '#16324F', letterSpacing: '-0.02em' }}>
+        <h2 style={{ margin: 0, fontSize: isMobile ? '22px' : '28px', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.02em' }}>
           {locale === 'fr' ? 'Explorer par continent' : 'Browse by Continent'}
         </h2>
       </div>
@@ -344,11 +344,11 @@ function ContinentTile({ c, active, locale }) {
           paddingBottom: '100%',
           borderRadius: '14px',
           overflow: 'hidden',
-          border: `2px solid ${isHighlighted ? c.accent : '#E2DDD5'}`,
+          border: `2px solid ${isHighlighted ? c.accent : '#E3E7ED'}`,
           backgroundColor: isHighlighted ? c.color : c.light,
           transition: 'all 0.2s ease',
           transform: hovered && !active ? 'translateY(-2px)' : 'none',
-          boxShadow: isHighlighted ? '0 8px 24px rgba(11,31,59,0.18)' : '0 1px 4px rgba(11,31,59,0.06)',
+          boxShadow: isHighlighted ? '0 8px 24px rgba(14,23,38,0.18)' : '0 1px 4px rgba(14,23,38,0.06)',
           cursor: 'pointer',
         }}
       >
@@ -555,7 +555,7 @@ function SymbolBadge({ slug, fallback, keepColor = true, size = 40 }) {
                      // Safety net: a light or white artwork would vanish on the
                      // cream tile, so give it a faint outline.
                      filter: keepColor
-                       ? 'drop-shadow(0 0 1px rgba(22,50,79,0.55))'
+                       ? 'drop-shadow(0 0 1px rgba(14,23,38,0.55))'
                        : 'brightness(0) invert(1)' }} />
         : fallback}
     </span>
@@ -609,7 +609,7 @@ function ConstructionSheet({ iso, locale }) {
         <button
           onClick={() => setOpen(true)}
           title={t('Click to enlarge', 'Cliquer pour agrandir')}
-          style={{ position: 'relative', border: `1px solid ${DS.border}`, borderRadius: '10px', backgroundColor: '#FAFAF7', width: '600px', maxWidth: '100%', padding: '12px', boxSizing: 'border-box', cursor: 'zoom-in', display: 'block' }}
+          style={{ position: 'relative', border: `1px solid ${DS.border}`, borderRadius: '10px', backgroundColor: '#FAFBFC', width: '600px', maxWidth: '100%', padding: '12px', boxSizing: 'border-box', cursor: 'zoom-in', display: 'block' }}
         >
           <img
             src={src}
@@ -617,7 +617,7 @@ function ConstructionSheet({ iso, locale }) {
             onError={() => (i + 1 < candidates.length ? setI(i + 1) : setOk(false))}
             style={{ width: '100%', height: 'auto', display: 'block', pointerEvents: 'none' }}
           />
-          <span style={{ position: 'absolute', bottom: '10px', right: '10px', display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: 'rgba(22,50,79,0.85)', color: '#fff', fontSize: '11px', fontWeight: '600', padding: '4px 8px', borderRadius: '7px' }}>
+          <span style={{ position: 'absolute', bottom: '10px', right: '10px', display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: 'rgba(14,23,38,0.85)', color: '#fff', fontSize: '11px', fontWeight: '600', padding: '4px 8px', borderRadius: '7px' }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
             {t('Zoom', 'Agrandir')}
           </span>
@@ -675,7 +675,7 @@ function ConstructionLightbox({ src, label, onClose, closeLabel }) {
       onMouseMove={onMove}
       onMouseUp={endDrag}
       onMouseLeave={endDrag}
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, backgroundColor: 'rgba(15,25,35,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', backdropFilter: 'blur(2px)' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 1000, backgroundColor: 'rgba(14,23,38,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', backdropFilter: 'blur(2px)' }}
     >
       <button
         onClick={onClose}
@@ -994,7 +994,7 @@ function DidYouKnow({ facts }) {
       <ul style={list}>{shown.map(item)}</ul>
       {more.length > 0 && (
         <details style={{ marginTop: '10px' }}>
-          <summary style={{ cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#2563EB', minHeight: '32px', display: 'flex', alignItems: 'center' }}>
+          <summary style={{ cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#2448D8', minHeight: '32px', display: 'flex', alignItems: 'center' }}>
             {t(`${more.length} more fact${more.length > 1 ? 's' : ''}`, `${more.length} autre${more.length > 1 ? 's' : ''} anecdote${more.length > 1 ? 's' : ''}`)}
           </summary>
           <ul style={{ ...list, marginTop: '8px' }}>{more.map((f, i) => item(f, i + 3))}</ul>
@@ -1229,25 +1229,6 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
           {/* Sub-national flags (self-contained card; renders nothing when empty) */}
           <CountryFlagsSection countryIso2={country.code} initial={subFlags} />
 
-          {/* CTA — Test your knowledge */}
-          <Link prefetch={false} href={`/${locale}/games/flag-reveal`} style={{ textDecoration: 'none', display: 'block' }}>
-            <div style={{ backgroundColor: DS.navy, borderRadius: '16px', padding: '20px', display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div style={{ flex: 1 }}>
-                <h3 style={{ margin: '0 0 4px', fontSize: '17px', fontWeight: '900', color: 'white', letterSpacing: '-0.2px' }}>
-                  {t('Test your knowledge!', 'Testez vos connaissances !')}
-                </h3>
-                <p style={{ margin: 0, fontSize: '13px', color: DS.steel, lineHeight: 1.4 }}>
-                  {t('Can you recognize this flag?', 'Reconnaissez-vous ce drapeau ?')}
-                </p>
-              </div>
-              <div style={{ backgroundColor: DS.steel, borderRadius: '10px', padding: '10px 16px', flexShrink: 0 }}>
-                <span style={{ fontSize: '13px', fontWeight: '800', color: DS.navy }}>
-                  {t('Play', 'Jouer')}
-                </span>
-              </div>
-            </div>
-          </Link>
-
           {/* Related flags */}
           {relatedCountries.length > 0 && (
             <Section title={t(`More from ${region}`, `Autres pays — ${region}`)}>
@@ -1326,13 +1307,13 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
         <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', marginBottom: '24px', flexWrap: 'wrap' }}>
 
           {/* Flag card */}
-          <div style={{ flex: '1 1 380px', maxWidth: '440px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(22,50,79,0.12)', border: `1px solid ${DS.border}`, backgroundColor: DS.bg }}>
+          <div style={{ flex: '1 1 380px', maxWidth: '440px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(14,23,38,0.12)', border: `1px solid ${DS.border}`, backgroundColor: DS.bg }}>
             <FlagHero countryCode={country.code} countryName={name} locale={locale} flagUrl={country.flag_url} initialSrc={heroSrc} />
           </div>
 
           {/* Quick Facts card */}
           {quickFacts.length > 0 && (
-            <div style={{ flex: '1 1 360px', minWidth: 0, backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, boxShadow: '0 2px 8px rgba(22,50,79,0.08)', padding: '20px', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ flex: '1 1 360px', minWidth: 0, backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)', padding: '20px', display: 'flex', flexDirection: 'column' }}>
               <p style={{ margin: '0 0 14px', fontSize: '18px', fontWeight: '800', color: DS.navy, letterSpacing: '-0.01em' }}>{t('Quick Facts', 'Chiffres cl\u00e9s')}</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
                 {quickFacts.map((item, i) => (
@@ -1379,17 +1360,6 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
           {/* Sub-national flags (self-contained card; renders nothing when empty) */}
           <CountryFlagsSection countryIso2={country.code} initial={subFlags} />
 
-          {/* CTA */}
-          <div style={{ backgroundColor: DS.navy, borderRadius: '16px', padding: '24px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
-            <div>
-              <h2 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: '900', color: 'white' }}>{t('Test your knowledge!', 'Testez vos connaissances !')}</h2>
-              <p style={{ margin: 0, fontSize: '14px', color: DS.steel }}>{t('Can you recognize this flag in Flag Reveal?', 'Reconnaîtrez-vous ce drapeau dans Flag Reveal ?')}</p>
-            </div>
-            <Link prefetch={false} href={`/${locale}/games/flag-reveal`} style={{ backgroundColor: DS.steel, color: DS.navy, padding: '12px 24px', borderRadius: '10px', textDecoration: 'none', fontWeight: '700', fontSize: '15px', flexShrink: 0 }}>
-              {t('Play Flag Reveal', 'Jouer à Flag Reveal')}
-            </Link>
-          </div>
-
           {/* Related countries */}
           {relatedCountries.length > 0 && (
             <Section title={t(`More from ${region}`, `Autres pays — ${region}`)}>
@@ -1399,7 +1369,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
                   return (
                     <Link prefetch={false} key={rc.code} href={`/${locale}/countries/${rc.code}`}
                       style={{ textDecoration: 'none', display: 'block', backgroundColor: DS.surface, borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}`, transition: 'transform 0.15s, box-shadow 0.15s' }}
-                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 20px rgba(22,50,79,0.10)' }}
+                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 20px rgba(14,23,38,0.10)' }}
                       onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}
                     >
                       <div style={{ aspectRatio: '3/2', backgroundColor: DS.bg }}>

@@ -35,9 +35,9 @@ const C = {
 }
 
 const DIFFICULTIES = [
-  { key: 'easy',   en: 'Easy',   fr: 'Facile',    descEn: '4 choices · flags from 1900 on',          descFr: '4 choix · drapeaux après 1900' },
-  { key: 'normal', en: 'Normal', fr: 'Normal',    descEn: '4 choices · all eras · period bonus +5',   descFr: '4 choix · toutes époques · bonus période +5' },
-  { key: 'hard',   en: 'Hard',   fr: 'Difficile', descEn: 'Type the country · period bonus +5',       descFr: 'Saisie libre du pays · bonus période +5' },
+  { key: 'easy',   en: 'Easy',   fr: 'Facile',    descEn: '4 choices | flags from 1900 on',          descFr: '4 choix | drapeaux après 1900' },
+  { key: 'normal', en: 'Normal', fr: 'Normal',    descEn: '4 choices | all eras | period bonus +5',   descFr: '4 choix | toutes époques | bonus période +5' },
+  { key: 'hard',   en: 'Hard',   fr: 'Difficile', descEn: 'Type the country | period bonus +5',       descFr: 'Saisie libre du pays | bonus période +5' },
 ]
 
 // Bornes incluses, sans chevauchement : chaque année n'appartient qu'à une période.
@@ -283,9 +283,9 @@ export default function PastFlagGame() {
         <div style={{ maxWidth: '560px', margin: '0 auto', padding: '20px 16px 40px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
             <p style={overline(C.green)}>
-              {t(`Step ${step + 1} of 3`, `Étape ${step + 1} sur 3`)} · {[t('Difficulty', 'Difficulté'), t('Period', 'Période'), t('Continent', 'Continent')][step]}
+              {t(`Step ${step + 1} of 3`, `Étape ${step + 1} sur 3`)} | {[t('Difficulty', 'Difficulté'), t('Period', 'Période'), t('Continent', 'Continent')][step]}
             </p>
-            <span style={{ fontSize: '13px', color: C.muted }}>{t(`${TOTAL_ROUNDS} rounds · ${TIME_PER_ROUND} s`, `${TOTAL_ROUNDS} manches · ${TIME_PER_ROUND} s`)}</span>
+            <span style={{ fontSize: '13px', color: C.muted }}>{t(`${TOTAL_ROUNDS} rounds | ${TIME_PER_ROUND} s`, `${TOTAL_ROUNDS} manches | ${TIME_PER_ROUND} s`)}</span>
           </div>
 
           {step === 0 && DIFFICULTIES.map(d => {
@@ -382,7 +382,7 @@ export default function PastFlagGame() {
                 <GameIcon name={r.correct ? 'check' : 'wrong'} size={16} color={r.correct ? C.green : C.red} />
                 <img loading="lazy" src={r.q.flag.image_url} alt="" style={{ width: '36px', height: '24px', objectFit: 'contain', borderRadius: '3px', border: `1px solid ${C.borderSolid}`, backgroundColor: C.bgAlt }} onError={e => { e.currentTarget.style.visibility = 'hidden' }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: C.navy }}>{nameOf(r.q.flag.iso_code)} · {yearOf(r.q.flag.date_start)}</div>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: C.navy }}>{nameOf(r.q.flag.iso_code)} | {yearOf(r.q.flag.date_start)}</div>
                   {!r.correct && r.choice && <div style={{ fontSize: '11px', color: C.red }}>{t('Your answer: ', 'Ta réponse : ')}{nameOf(r.choice)}</div>}
                   {!r.correct && !r.choice && <div style={{ fontSize: '11px', color: C.red }}>{t('Time ran out', 'Temps écoulé')}</div>}
                 </div>
@@ -449,7 +449,7 @@ export default function PastFlagGame() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 14px', borderRadius: '12px', backgroundColor: wasCorrect ? C.greenLight : C.redLight, color: wasCorrect ? '#166534' : '#991B1B' }}>
             <GameIcon name={wasCorrect ? 'check' : 'wrong'} size={20} color={wasCorrect ? '#166534' : '#991B1B'} />
             <span style={{ fontSize: '15px', fontWeight: 800 }}>
-              {nameOf(flag.iso_code)} · {wasCorrect ? t('correct', 'bonne réponse') : selected ? t('wrong answer', 'mauvaise réponse') : t('time ran out', 'temps écoulé')}
+              {nameOf(flag.iso_code)} | {wasCorrect ? t('correct', 'bonne réponse') : selected ? t('wrong answer', 'mauvaise réponse') : t('time ran out', 'temps écoulé')}
             </span>
             {lastResult?.points > 0 && <span style={{ marginLeft: 'auto', fontSize: '15px', fontWeight: 800 }}>+{lastResult.points}</span>}
           </div>
@@ -510,7 +510,7 @@ export default function PastFlagGame() {
           <>
             {showBonus && (
               <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <p style={overline(C.gold)}>{t(`Bonus · adopted in which period? (+${PERIOD_BONUS})`, `Bonus · adopté en quelle période ? (+${PERIOD_BONUS})`)}</p>
+                <p style={overline(C.gold)}>{t(`Bonus | adopted in which period? (+${PERIOD_BONUS})`, `Bonus | adopté en quelle période ? (+${PERIOD_BONUS})`)}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {bonusChoices.map(i => {
                     const picked = bonusPick === i
@@ -535,7 +535,7 @@ export default function PastFlagGame() {
                   </p>
                 ) : bonusPick !== rightPeriod && (
                   <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,0.75)' }}>
-                    {t('Adopted in', 'Adopté en')} {y} · {t(PERIODS[rightPeriod].en, PERIODS[rightPeriod].fr)}
+                    {t('Adopted in', 'Adopté en')} {y} | {t(PERIODS[rightPeriod].en, PERIODS[rightPeriod].fr)}
                   </p>
                 )}
               </section>

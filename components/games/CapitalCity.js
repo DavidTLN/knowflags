@@ -292,7 +292,7 @@ export default function CapitalCity() {
           <div style={{ textAlign: 'center', marginBottom: '16px' }}>
             <div style={{ fontSize: '32px', marginBottom: '4px' }}>🏙️</div>
             <h1 style={{ margin: '0 0 3px', fontSize: '24px', fontWeight: '900', color: C.navy, letterSpacing: '-1px' }}>{t('Capital City', 'Capitale')}</h1>
-            <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{t('3 lives · infinite questions · beat your streak', '3 vies · questions infinies · bats ton record')}</p>
+            <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{t('3 lives | infinite questions | beat your streak', '3 vies | questions infinies | bats ton record')}</p>
           </div>
           <div style={{ backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, padding: '12px', marginBottom: '10px' }}>
             <p style={{ margin: '0 0 10px', fontSize: '10px', fontWeight: '800', color: C.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>{t('Question mode', 'Mode de question')}</p>
@@ -645,7 +645,7 @@ export default function CapitalCity() {
           <div style={{ maxWidth: '520px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
               <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: C.navy, letterSpacing: '-0.5px' }}>{t('Game Over', 'Partie terminée')}</h2>
-              <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{total} {t('questions', 'questions')} · {formatTime(elapsed)}</p>
+              <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{total} {t('questions', 'questions')} | {formatTime(elapsed)}</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '12px' }}>
               {[

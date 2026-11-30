@@ -121,7 +121,7 @@ export default function CountryRelatedPosts({ posts, locale }) {
       </p>
 
       <h2 style={{
-        margin: '0 0 2px', fontSize: '17px', fontWeight: '900',
+        margin: '0 0 4px', fontSize: '22px', fontWeight: 700,
         color: DS.navy, letterSpacing: '-0.2px',
       }}>
         {t('Read more', 'Pour aller plus loin')}

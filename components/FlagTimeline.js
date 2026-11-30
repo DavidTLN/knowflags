@@ -445,9 +445,9 @@ export default function FlagTimeline({ countryCode, countryName, initialFlags = 
     const y = Math.round(f.e - f.s)
     return t(`${y} year${y > 1 ? 's' : ''}`, `${y} an${y > 1 ? 's' : ''}`)
   }
-  const years = (f) => (f.y1 && f.y1 !== f.y0 ? `${f.y0} – ${f.y1}` : String(f.y0))
+  const years = (f) => (f.y1 && f.y1 !== f.y0 ? `${f.y0}-${f.y1}` : String(f.y0))
   const range = (f) => (f.current ? t(`since ${f.y0}`, `depuis ${f.y0}`) : years(f))
-  const rowMeta = (f) => `${f.current ? t(`Since ${f.y0}`, `Depuis ${f.y0}`) : years(f)} · ${duration(f)}`
+  const rowMeta = (f) => `${f.current ? t(`Since ${f.y0}`, `Depuis ${f.y0}`) : years(f)} | ${duration(f)}`
   const today = t('today', 'auj.')
 
   const chip = (bg, fg, text, cls = '') => (
@@ -487,9 +487,9 @@ export default function FlagTimeline({ countryCode, countryName, initialFlags = 
   const header = (controls) => (
     <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px', marginBottom: '16px' }}>
       <div style={{ minWidth: 0 }}>
-        <h2 style={{ margin: subtitle ? '0 0 2px' : 0, fontSize: '17px', fontWeight: 900, color: C.navy, letterSpacing: '-0.2px' }}>{title}</h2>
+        <h2 style={{ margin: subtitle ? '0 0 2px' : 0, fontSize: '22px', fontWeight: 700, color: C.navy, letterSpacing: '-0.015em' }}>{title}</h2>
         {subtitle && (
-          <p style={{ margin: 0, fontSize: '13px', fontStyle: 'italic', color: C.muted, lineHeight: 1.5 }}>{subtitle}</p>
+          <p style={{ margin: 0, fontSize: '14px', color: C.muted, lineHeight: 1.5 }}>{subtitle}</p>
         )}
       </div>
       {controls}
@@ -502,7 +502,7 @@ export default function FlagTimeline({ countryCode, countryName, initialFlags = 
         <HistImg key={f.id} flag={f} iso={iso} alt={label(f)} />
       </div>
       <div className="kft-info">
-        <div className="kft-year" aria-hidden="true">{f.y0}{(f.current || f.y1 !== f.y0) && <small>– {f.current ? today : f.y1}</small>}</div>
+        <div className="kft-year" aria-hidden="true">{f.y0}{(f.current || f.y1 !== f.y0) && <small>- {f.current ? today : f.y1}</small>}</div>
         <div className="kft-head">
           <h3 aria-live="polite">{label(f)}</h3>
           {n >= 2 && <span className="kft-count">{sel + 1} / {n}</span>}
@@ -622,7 +622,7 @@ export default function FlagTimeline({ countryCode, countryName, initialFlags = 
                   {geo.segs.filter(s => s.lane === l).map(s => (
                     <span key={items[s.i].id ?? s.i}
                       className={`kft-seg${s.i === sel ? ' on' : ''}`}
-                      title={`${label(items[s.i])} · ${range(items[s.i])}`}
+                      title={`${label(items[s.i])} | ${range(items[s.i])}`}
                       style={{ left: `calc(${pct(s.x0)} + 1px)`, width: `calc(${pct(s.x1 - s.x0)} - 2px)` }}>
                       <HistImg flag={items[s.i]} iso={iso} cover />
                     </span>

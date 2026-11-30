@@ -355,7 +355,7 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
 
   const subline = (n) => n.sea
     ? (n.via ? viaText(n.via, locale) : t('Maritime border', 'Frontière maritime'))
-    : [n.km ? fmtKm(n.km, locale) : capitalOf(n.c), viaText(n.via, locale)].filter(Boolean).join(' · ')
+    : [n.km ? fmtKm(n.km, locale) : capitalOf(n.c), viaText(n.via, locale)].filter(Boolean).join(' | ')
 
   const chips = (rows) => (
     <div className="kf-nb-chips" style={{ display: 'flex', gap: '8px', overflowX: 'auto', margin: '0 -20px', padding: '0 20px' }}>
@@ -422,10 +422,10 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
         .kf-nb-chips{scrollbar-width:none}.kf-nb-chips::-webkit-scrollbar{display:none}
       `}</style>
 
-      <h2 style={{ margin: '0 0 2px', fontSize: '17px', fontWeight: 900, color: C.navy, letterSpacing: '-0.2px' }}>
+      <h2 style={{ margin: '0 0 4px', fontSize: '22px', fontWeight: 700, color: C.navy, letterSpacing: '-0.015em' }}>
         {t(`Where is ${name}?`, `Où se trouve ${name} ?`)}
       </h2>
-      <p style={{ margin: '0 0 16px', fontSize: '13px', fontStyle: 'italic', color: C.muted, lineHeight: 1.5 }}>
+      <p style={{ margin: '0 0 16px', fontSize: '14px', color: C.muted, lineHeight: 1.5 }}>
         {t('Location, neighbouring countries and borders.', 'Situation, pays voisins et frontières.')}
       </p>
 
@@ -436,13 +436,13 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
           {nbRows.length === 0 && noNeighbours}
           {nbRows.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <p style={overline}>{t('Land neighbours', 'Voisins terrestres')} · {nbRows.length}</p>
+              <p style={overline}>{t('Land neighbours', 'Voisins terrestres')} ({nbRows.length})</p>
               {chips(nbRows)}
             </div>
           )}
           {seaRows.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <p style={overline}>{t('Maritime neighbours', 'Voisins maritimes')} · {seaRows.length}</p>
+              <p style={overline}>{t('Maritime neighbours', 'Voisins maritimes')} ({seaRows.length})</p>
               {chips(seaRows)}
             </div>
           )}
@@ -455,9 +455,9 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
             {statTiles}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', overflowY: 'auto', minHeight: 0, margin: '0 -4px', padding: '0 4px' }}>
               {nbRows.length === 0 && noNeighbours}
-              {nbRows.length > 0 && <p style={{ ...overline, margin: '0 0 2px' }}>{t('Land neighbours', 'Voisins terrestres')} · {nbRows.length}</p>}
+              {nbRows.length > 0 && <p style={{ ...overline, margin: '0 0 2px' }}>{t('Land neighbours', 'Voisins terrestres')} ({nbRows.length})</p>}
               {nbRows.map(rowItem)}
-              {seaRows.length > 0 && <p style={{ ...overline, margin: nbRows.length ? '10px 0 2px' : '4px 0 2px' }}>{t('Maritime neighbours', 'Voisins maritimes')} · {seaRows.length}</p>}
+              {seaRows.length > 0 && <p style={{ ...overline, margin: nbRows.length ? '10px 0 2px' : '4px 0 2px' }}>{t('Maritime neighbours', 'Voisins maritimes')} ({seaRows.length})</p>}
               {seaRows.map(rowItem)}
             </div>
             <div style={{ marginTop: 'auto' }}>{source}</div>

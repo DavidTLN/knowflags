@@ -328,10 +328,10 @@ export default function FlagLocator() {
           {/* Zone */}
           <Label>{t('Zone', 'Zone')}</Label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-            <Chip active={zone === 'world'} onClick={() => setZone('world')}>{t('World', 'Monde')} · 197</Chip>
+            <Chip active={zone === 'world'} onClick={() => setZone('world')}>{t('World', 'Monde')} | 197</Chip>
             {CONTINENTS.map(c => (
               <Chip key={c.slug} active={zone === c.slug} onClick={() => setZone(c.slug)}>
-                {t(c.en, c.fr)} · {c.count}
+                {t(c.en, c.fr)} | {c.count}
               </Chip>
             ))}
           </div>
@@ -383,7 +383,7 @@ export default function FlagLocator() {
             {found.length === targets.length ? t('Completed!', 'Terminé !') : t('Game over', 'Partie terminée')}
           </h2>
           <p style={{ color: DS.muted, margin: '0 0 24px' }}>
-            {t(CONTINENTS.find(c => c.slug === zone)?.en || 'World', CONTINENTS.find(c => c.slug === zone)?.fr || 'Monde')} · {MODES.find(m => m.key === mode)[locale === 'fr' ? 'fr' : 'en']}
+            {t(CONTINENTS.find(c => c.slug === zone)?.en || 'World', CONTINENTS.find(c => c.slug === zone)?.fr || 'Monde')} | {MODES.find(m => m.key === mode)[locale === 'fr' ? 'fr' : 'en']}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px', marginBottom: '24px' }}>
             <Stat label={t('Found', 'Trouvés')} value={`${found.length}/${targets.length}`} />

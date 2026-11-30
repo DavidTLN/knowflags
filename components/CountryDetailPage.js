@@ -12,6 +12,9 @@ import Footer from '@/components/Footer'
 import CountryRelatedPosts from '@/components/blog/CountryRelatedPosts'
 import ReportModal from '@/components/ReportModal'
 import ColorBreakdown from '@/components/country/ColorBreakdown'
+import DetailHero from '@/components/detail/DetailHero'
+import ChapterBar, { ChapterAnchor } from '@/components/detail/ChapterBar'
+import GamesCTA from '@/components/detail/GamesCTA'
 
 // Ancien arbre « Évolution du drapeau » (FlagHistoryModule) : gardé dans le code mais
 // masqué ; FlagTimeline prend sa place. Passer à true pour le réafficher.
@@ -43,6 +46,12 @@ function getRatios(c) {
 
 const REGION_LABELS    = { Africa: 'Afrique', Americas: 'Amériques', Asia: 'Asie', Europe: 'Europe', Oceania: 'Océanie' }
 const REGION_TO_CONTINENT = { Africa: 'africa', Americas: 'north-americas', Asia: 'asia', Europe: 'europe', Oceania: 'oceania' }
+// Americas split the same way as the continent pages (components/continents/ContinentPage.js)
+const AMERICAS_CONTINENT = Object.fromEntries([
+  ...'ca us mx gl'.split(' ').map(c => [c, 'north-americas']),
+  ...'bz gt hn sv ni cr pa cu jm ht do ag bs bb dm gd kn lc vc tt'.split(' ').map(c => [c, 'central-americas']),
+  ...'co ve gy sr br ec pe bo py ar cl uy'.split(' ').map(c => [c, 'south-americas']),
+])
 
 const COLOR_HEX = {
   red: '#D62828', blue: '#2448D8', green: '#12804A', yellow: '#CA8A04',
@@ -101,7 +110,7 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
   const switchTab = (tab) => { setActiveTab(tab); setShowAll(false); setQuery('') }
 
   return (
-    <section style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, padding: '20px' }}>
+    <section className="kf-block" style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}` }}>
       <style>{`
         .kf-sub-grid{display:grid;gap:10px}
         .kf-sub-more,.kf-sub-hint{display:none}
@@ -125,15 +134,15 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
       `}</style>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
-        <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '900', color: DS.navy, letterSpacing: '-0.3px' }}>
-          {t('Subnational Flags', 'Drapeaux régionaux')}
+        <h2 style={{ margin: 0, fontSize: '22px', fontWeight: 700, color: DS.navy, letterSpacing: '-0.015em' }}>
+          {t('Subnational flags', 'Drapeaux infranationaux')}
         </h2>
         {regions.length > 0 && cities.length > 0 && (
-          <div style={{ display: 'flex', gap: '6px' }}>
+          <div role="tablist" style={{ display: 'flex', gap: '4px', padding: '4px', borderRadius: '9999px', backgroundColor: '#EEF1F5' }}>
             {[['regions', t('Regions','Régions'), regions.length], ['cities', t('Cities','Villes'), cities.length]].map(([tab, label, n]) => (
-              <button key={tab} onClick={() => switchTab(tab)}
-                style={{ minHeight: '36px', padding: '5px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: '700', border: `1.5px solid ${activeTab === tab ? DS.navy : DS.border}`, backgroundColor: activeTab === tab ? DS.navy : 'transparent', color: activeTab === tab ? 'white' : DS.muted, cursor: 'pointer', transition: 'all 0.15s' }}>
-                {label} · {n}
+              <button key={tab} role="tab" aria-selected={activeTab === tab} onClick={() => switchTab(tab)}
+                style={{ minHeight: '36px', padding: '0 14px', display: 'inline-flex', alignItems: 'center', gap: '8px', borderRadius: '9999px', fontSize: '13px', fontWeight: '700', border: 'none', backgroundColor: activeTab === tab ? DS.navy : 'transparent', color: activeTab === tab ? 'white' : DS.muted, cursor: 'pointer', transition: 'all 0.15s' }}>
+                {label} <span style={{ fontSize: '11px', fontWeight: 700, padding: '1px 7px', borderRadius: '9999px', backgroundColor: activeTab === tab ? 'rgba(255,255,255,0.18)' : '#E3E7ED', color: activeTab === tab ? '#FFFFFF' : '#566173' }}>{n}</span>
               </button>
             ))}
           </div>
@@ -150,7 +159,7 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
             className="kf-sub-search"
             aria-label={isCities ? t('Search a city', 'Rechercher une ville') : t('Search a region', 'Rechercher une région')}
             placeholder={isCities ? t(`Search ${all.length} cities`, `Rechercher parmi ${all.length} villes`) : t(`Search ${all.length} regions`, `Rechercher parmi ${all.length} régions`)}
-            style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px 9px 36px', borderRadius: '10px', border: '1.5px solid #E3E7ED', backgroundColor: DS.surface, fontSize: '16px', color: '#0E1726', outline: 'none', transition: 'border-color 0.12s ease, box-shadow 0.12s ease' }} />
+            style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px 9px 36px', borderRadius: '10px', border: '1px solid #C9D0DA', backgroundColor: DS.surface, fontSize: '16px', color: '#0E1726', outline: 'none', transition: 'border-color 0.12s ease, box-shadow 0.12s ease' }} />
         </div>
       )}
 
@@ -187,7 +196,7 @@ export function CountryFlagsSection({ countryIso2, initial = null }) {
 
       {/* Mobile : rappel que la liste défile */}
       <p className={`kf-sub-hint${items.length > mobileRows * 3 ? ' on' : ''}`} style={{ margin: '10px 0 0', fontSize: '12px', fontWeight: 600, color: DS.muted }}>
-        {isCities ? t(`${items.length} cities · swipe to see more`, `${items.length} villes · glissez pour voir la suite`) : t(`${items.length} regions · swipe to see more`, `${items.length} régions · glissez pour voir la suite`)}
+        {isCities ? t(`${items.length} cities, swipe to see more`, `${items.length} villes, glissez pour voir la suite`) : t(`${items.length} regions, swipe to see more`, `${items.length} régions, glissez pour voir la suite`)}
       </p>
 
       {/* Tablette / desktop : 3 lignes, puis tout afficher */}
@@ -310,8 +319,8 @@ function ContinentNavModule({ currentContinent, locale }) {
   return (
     <section style={{ marginTop: isMobile ? '8px' : '12px' }}>
       <div style={{ marginBottom: isMobile ? '16px' : '20px' }}>
-        <h2 style={{ margin: 0, fontSize: isMobile ? '22px' : '28px', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.02em' }}>
-          {locale === 'fr' ? 'Explorer par continent' : 'Browse by Continent'}
+        <h2 style={{ margin: 0, fontSize: isMobile ? '22px' : '28px', fontWeight: '700', color: '#0E1726', letterSpacing: '-0.02em' }}>
+          {locale === 'fr' ? 'Explorer par continent' : 'Browse by continent'}
         </h2>
       </div>
 
@@ -400,14 +409,14 @@ function ContinentTile({ c, active, locale }) {
 // ── Section wrapper ───────────────────────────────────────────────────────────
 function Section({ title, subtitle, children }) {
   return (
-    <section style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, padding: '20px', overflow: 'hidden' }}>
+    <section className="kf-block" style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, overflow: 'hidden' }}>
       {title && (
-        <h2 style={{ margin: subtitle ? '0 0 2px' : '0 0 16px', fontSize: '17px', fontWeight: '900', color: DS.navy, letterSpacing: '-0.2px' }}>
+        <h2 style={{ margin: subtitle ? '0 0 4px' : '0 0 16px', fontSize: '22px', fontWeight: 700, color: DS.navy, letterSpacing: '-0.015em' }}>
           {title}
         </h2>
       )}
       {subtitle && (
-        <p style={{ margin: '0 0 16px', fontSize: '13px', fontStyle: 'italic', color: DS.muted, lineHeight: 1.5 }}>
+        <p style={{ margin: '0 0 16px', fontSize: '14px', color: DS.muted, lineHeight: 1.5 }}>
           {subtitle}
         </p>
       )}
@@ -419,14 +428,14 @@ function Section({ title, subtitle, children }) {
 // ── Flag etiquette card ───────────────────────────────────────────────────────
 const ETIQUETTE_COMMON_EN = [
   'Keep the flag clean and never let it touch the ground.',
-  'Never fly a torn or faded flag — repair or replace it.',
+  'Never fly a torn or faded flag: repair or replace it.',
   'Illuminate the flag if it stays up at night.',
   'Never use the flag as clothing, packaging or advertising.',
   'Dispose of a worn flag respectfully, not in the trash.',
 ]
 const ETIQUETTE_COMMON_FR = [
   'Garder le drapeau propre et ne jamais le laisser toucher le sol.',
-  'Ne jamais hisser un drapeau déchiré ou délavé — le réparer ou le remplacer.',
+  'Ne jamais hisser un drapeau déchiré ou délavé : le réparer ou le remplacer.',
   'Éclairer le drapeau s\u2019il reste hissé la nuit.',
   'Ne jamais l\u2019utiliser comme vêtement, emballage ou publicité.',
   'Se débarrasser d\u2019un drapeau usé de façon respectueuse, pas à la poubelle.',
@@ -454,7 +463,7 @@ function FlagEtiquette({ country, locale }) {
     <Section title={t('Etiquette & protocol', "Étiquette & protocole")} subtitle={t('How the flag should be used and displayed with respect.', 'Comment utiliser et afficher le drapeau avec respect.')}>
       {specific.length > 0 && (
         <div style={{ marginBottom: '18px' }}>
-          <p style={overline}>{t('Specific rules', 'Règles spécifiques')} — {locale === 'fr' ? country.fr : country.en}</p>
+          <p style={overline}>{t('Specific rules: ', 'Règles spécifiques : ')}{locale === 'fr' ? country.fr : country.en}</p>
           <EtiquetteList items={specific} />
         </div>
       )}
@@ -629,8 +638,8 @@ function ConstructionSheet({ iso, locale }) {
           <a href={credit.url} target="_blank" rel="noopener noreferrer" style={{ color: DS.muted, textDecoration: 'underline' }}>
             Wikimedia Commons
           </a>
-          {credit.author ? ` · ${credit.author}` : ''}
-          {credit.license ? ` · ${credit.license === 'Public domain' ? t('Public domain', 'Domaine public') : credit.license}` : ''}
+          {credit.author ? ` | ${credit.author}` : ''}
+          {credit.license ? ` | ${credit.license === 'Public domain' ? t('Public domain', 'Domaine public') : credit.license}` : ''}
         </p>
       )}
       {open && <ConstructionLightbox src={src} label={label} onClose={() => setOpen(false)} closeLabel={t('Close', 'Fermer')} />}
@@ -782,7 +791,7 @@ function DesignSpecs({ country, locale }) {
   const facts = [
     ratios.length > 0 && {
       label: ratios.length > 1 ? t('Proportions (official)', 'Proportions (officielles)') : t('Proportions', 'Proportions'),
-      value: ratios.join(' · '),
+      value: ratios.join(' | '),
       note: ratios.length > 1 ? t('Two official ratios are in use.', 'Deux proportions officielles coexistent.') : null,
     },
     country.shape && { label: t('Shape', 'Forme'), value: labelShape(country.shape, locale) },
@@ -846,7 +855,7 @@ function DesignSpecs({ country, locale }) {
   return (
     <Section
       title={t('Design & Symbolism', 'Conception et Symbolisme')}
-      subtitle={t('Specs plus what each color and emblem means on this flag — tap an element to reveal its meaning.', 'Les spécifications et la signification de chaque couleur et emblème sur ce drapeau — touchez un élément pour révéler son sens.')}
+      subtitle={t('Specs plus what each color and emblem means on this flag. Tap an element to reveal its meaning.', 'Les spécifications et la signification de chaque couleur et emblème sur ce drapeau. Touchez un élément pour révéler son sens.')}
     >
       {facts.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}`, marginBottom: (colors.length || symbols.length || hasDisplaySymbols || spec) ? '18px' : 0 }}>
@@ -882,7 +891,7 @@ function DesignSpecs({ country, locale }) {
                 <span style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '14px', fontWeight: '700', color: DS.navy }}>{labelColor(c, locale)}</span>
                   <code style={{ fontSize: '11px', fontFamily: 'monospace', color: DS.muted, textTransform: 'uppercase' }}>
-                    {hex}{pantone ? ` · Pantone ${pantone}` : ''}
+                    {hex}{pantone ? ` | Pantone ${pantone}` : ''}
                   </code>
                 </span>
               )
@@ -906,7 +915,7 @@ function DesignSpecs({ country, locale }) {
                 <span style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '14px', fontWeight: '700', color: DS.navy }}>{labelColor(c, locale)}</span>
                   <code style={{ fontSize: '11px', fontFamily: 'monospace', color: DS.muted, textTransform: 'uppercase' }}>
-                    {hex}{pantone ? ` · Pantone ${pantone}` : ''}
+                    {hex}{pantone ? ` | Pantone ${pantone}` : ''}
                   </code>
                 </span>
               )
@@ -975,26 +984,21 @@ function DidYouKnow({ facts }) {
   const shown = facts.slice(0, 3)
   const more = facts.slice(3)
   const item = (f, i) => (
-    <li key={i} style={{ display: 'flex', gap: '10px', fontSize: '14px', color: '#1E3A5F', lineHeight: 1.6 }}>
-      <span aria-hidden="true" style={{ flexShrink: 0, width: '6px', height: '6px', marginTop: '9px', borderRadius: '9999px', backgroundColor: DS.steel }} />
+    <li key={i} style={{ display: 'flex', gap: '10px', fontSize: '15px', color: DS.navy, lineHeight: 1.6 }}>
+      <span aria-hidden="true" style={{ flexShrink: 0, width: '6px', height: '6px', marginTop: '10px', borderRadius: '9999px', backgroundColor: '#2448D8' }} />
       <span>{f}</span>
     </li>
   )
   const list = { margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }
   return (
-    <div style={{ backgroundColor: '#EFF6FF', border: `1px solid ${DS.steel}`, borderLeft: `4px solid ${DS.steel}`, borderRadius: '12px', padding: '16px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={DS.steel} strokeWidth="2.2" strokeLinecap="round">
-          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-        <h2 style={{ margin: 0, fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#1D4ED8' }}>
-          {t('Did you know?', 'Le saviez-vous ?')}
-        </h2>
-      </div>
+    <div className="kf-block" style={{ backgroundColor: '#EBF0FF', border: '1px solid #D5DEFF', borderRadius: '16px' }}>
+      <h2 style={{ margin: '0 0 14px', fontSize: '22px', fontWeight: 700, color: DS.navy, letterSpacing: '-0.015em' }}>
+        {t('Did you know?', 'Le saviez-vous ?')}
+      </h2>
       <ul style={list}>{shown.map(item)}</ul>
       {more.length > 0 && (
         <details style={{ marginTop: '10px' }}>
-          <summary style={{ cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#2448D8', minHeight: '32px', display: 'flex', alignItems: 'center' }}>
+          <summary style={{ cursor: 'pointer', fontSize: '14px', fontWeight: '600', color: '#2448D8', minHeight: '40px', display: 'flex', alignItems: 'center' }}>
             {t(`${more.length} more fact${more.length > 1 ? 's' : ''}`, `${more.length} autre${more.length > 1 ? 's' : ''} anecdote${more.length > 1 ? 's' : ''}`)}
           </summary>
           <ul style={{ ...list, marginTop: '8px' }}>{more.map((f, i) => item(f, i + 3))}</ul>
@@ -1023,7 +1027,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
     <div style={{ backgroundColor: DS.bg, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center', padding: '24px' }}>
         <h1 style={{ color: DS.navy, fontWeight: '900', fontSize: '24px', marginBottom: '12px' }}>{t('Country not found', 'Pays introuvable')}</h1>
-        <Link prefetch={false} href={`/${locale}/countries`} style={{ color: DS.steel, textDecoration: 'none', fontWeight: '600' }}>
+        <Link prefetch={false} href={`/${locale}/countries`} style={{ color: '#2448D8', textDecoration: 'none', fontWeight: '600' }}>
           ← {t('Back to all countries', 'Retour aux pays')}
         </Link>
       </div>
@@ -1033,7 +1037,8 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
   const name         = locale === 'fr' ? country.fr : country.en
   const capital      = country.capital ? (locale === 'fr' ? country.capital.fr : country.capital.en) : '—'
   const region       = locale === 'fr' ? REGION_LABELS[country.region] : country.region
-  const continentSlug = REGION_TO_CONTINENT[country.region] || null
+  const AMERICAS_LABEL = { 'north-americas': ['North America', 'Amérique du Nord'], 'central-americas': ['Central America', 'Amérique centrale'], 'south-americas': ['South America', 'Amérique du Sud'] }
+  const continentSlug = (country.region === 'Americas' && AMERICAS_CONTINENT[country.code]) || REGION_TO_CONTINENT[country.region] || null
 
   const sovNote = country.entityType && country.entityType !== 'sovereign'
     ? (locale === 'fr' ? country.sovNoteFr : country.sovNoteEn)
@@ -1145,257 +1150,102 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
     ...(country.flag_name_local ? [{ label: t('Flag name', 'Nom du drapeau'), value: country.flag_name_local }] : []),
   ].filter(f => f.value && f.value !== '—')
 
-  // ── MOBILE layout ──────────────────────────────────────────────────────────
-  if (isMobile) {
-    return (
-      <>
-      <div style={{ backgroundColor: DS.bg, minHeight: '100vh', fontFamily: 'var(--font-body, system-ui)' }}>
-
-        {/* ── Breadcrumb — above flag, near header ── */}
-        <div style={{ padding: '12px 16px 8px', backgroundColor: DS.bg }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: DS.muted }}>
-            <Link prefetch={false} href={`/${locale}/countries`} style={{ color: DS.steel, textDecoration: 'none', fontWeight: '600' }}>
-              {t('Flags', 'Drapeaux')}
-            </Link>
-            <span style={{ color: DS.muted }}>›</span>
-            <Link prefetch={false} href={`/${locale}/continents/${continentSlug || ''}`} style={{ color: DS.steel, textDecoration: 'none', fontWeight: '600' }}>
-              {region}
-            </Link>
-          </div>
-        </div>
-
-        {/* ── Country name ── */}
-        <div style={{ padding: '20px 16px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-          <div style={{ minWidth: 0 }}>
-            <h1 style={{ margin: '0 0 1px', fontSize: '30px', fontWeight: '900', color: DS.navy, letterSpacing: '-0.8px', lineHeight: 1.1 }}>{name}</h1>
-            <p style={{ margin: '0 0 4px', fontSize: '14px', color: DS.muted }}>{region}</p>
-            {statusBadge}
-          </div>
-          <button onClick={() => setReportOpen(true)} aria-label={t('Report an issue', 'Signaler un problème')}
-            style={{ flexShrink: 0, minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0 14px', borderRadius: '10px', backgroundColor: 'transparent', color: DS.navy, border: `1.5px solid ${DS.border}`, fontSize: '13px', fontWeight: '600', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-            {t('Report', 'Signaler')}
-          </button>
-        </div>
-
-        {/* ── Flag hero — full width ── */}
-        <div style={{ backgroundColor: DS.surface, borderTop: `1px solid ${DS.border}`, borderBottom: `1px solid ${DS.border}` }}>
-          <FlagHero countryCode={country.code} countryName={name} locale={locale} flagUrl={country.flag_url} initialSrc={heroSrc} />
-        </div>
-
-        {/* ── Page content — spaced sections ── */}
-        <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-
-          {/* Quick Facts */}
-          {quickFacts.length > 0 && (
-            <Section title={t('Quick Facts', 'Chiffres clés')}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0', borderRadius: '8px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
-                {quickFacts.map((item, i) => (
-                  <div key={i} style={{
-                    padding: '12px 14px',
-                    borderRight: i % 2 === 0 ? `1px solid ${DS.border}` : 'none',
-                    borderBottom: i < quickFacts.length - 2 ? `1px solid ${DS.border}` : 'none',
-                    backgroundColor: DS.surface,
-                  }}>
-                    <p style={{ margin: '0 0 3px', fontSize: '10px', fontWeight: '700', color: DS.light, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{item.label}</p>
-                    <div style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: DS.navy, lineHeight: 1.3 }}>{renderFactValue(item)}</div>
-                  </div>
-                ))}
+  // ── Layout (2026): hero band + chapter bar, then blocks one after another ──
+  const relatedGrid = relatedCountries.length > 0 && (
+    <Section title={country.region === 'Americas' ? t('More from the Americas', 'Autres pays des Amériques') : t(`More from ${region}`, `Autres pays : ${region}`)}>
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(3, minmax(0, 1fr))' : 'repeat(auto-fill, minmax(140px, 1fr))', gap: isMobile ? '10px' : '12px' }}>
+        {relatedCountries.map(rc => {
+          const cName = locale === 'fr' ? rc.fr : rc.en
+          return (
+            <Link prefetch={false} key={rc.code} href={`/${locale}/countries/${rc.code}`} className="kf-rel-card"
+              style={{ textDecoration: 'none', display: 'block', backgroundColor: DS.surface, borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
+              <div style={{ aspectRatio: '3/2', backgroundColor: DS.secondary }}>
+                <img src={`https://flagcdn.com/w160/${rc.code}.png`} alt={cName} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: isMobile ? '6px' : '10px' }} />
               </div>
-            </Section>
-          )}
-
-          {childrenSection}
-
-          {/* Design & Symbolism (merged section) */}
-          <DescriptionBlock country={country} locale={locale} />
-
-          <DesignSpecs country={country} locale={locale} />
-
-          {/* Flag etiquette */}
-          <FlagEtiquette country={country} locale={locale} />
-
-          {/* Did you know */}
-          {facts.length > 0 && <DidYouKnow facts={facts} />}
-
-          {/* Historical Timeline */}
-          {SHOW_LEGACY_FLAG_TREE
-            ? <FlagHistoryModule countryCode={country.code} countryName={name} initialFlags={history} />
-            : <FlagTimeline countryCode={country.code} countryName={name} initialFlags={history} />}
-
-          {/* Where is X? — carte, voisins, frontières */}
-          <CountryLocationMap country={country} locale={locale} />
-
-          {/* Sub-national flags (self-contained card; renders nothing when empty) */}
-          <CountryFlagsSection countryIso2={country.code} initial={subFlags} />
-
-          {/* Related flags */}
-          {relatedCountries.length > 0 && (
-            <Section title={t(`More from ${region}`, `Autres pays — ${region}`)}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
-                {relatedCountries.map(c => {
-                  const cName = locale === 'fr' ? c.fr : c.en
-                  return (
-                    <Link prefetch={false} key={c.code} href={`/${locale}/countries/${c.code}`}
-                      style={{ textDecoration: 'none', display: 'block', backgroundColor: DS.bg, borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
-                      <div style={{ aspectRatio: '3/2', backgroundColor: DS.bg }}>
-                        <img src={`https://flagcdn.com/w160/${c.code}.png`} alt={cName} loading="lazy"
-                          style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '4px' }} />
-                      </div>
-                      <div style={{ padding: '6px 8px' }}>
-                        <p style={{ margin: 0, fontSize: '11px', fontWeight: '700', color: DS.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cName}</p>
-                      </div>
-                    </Link>
-                  )
-                })}
+              <div style={{ padding: isMobile ? '6px 8px' : '8px 10px' }}>
+                <p style={{ margin: 0, fontSize: isMobile ? '11px' : '13px', fontWeight: '700', color: DS.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cName}</p>
               </div>
-            </Section>
-          )}
-
-          {/* Continent nav */}
-          <ContinentNavModule currentContinent={continentSlug} locale={locale} />
-
-          {/* Articles de blog lies : le bloc ne se rend pas si la liste est vide. */}
-          <div style={{ marginTop: '20px' }}>
-            <CountryRelatedPosts posts={relatedPosts} locale={locale} />
-          </div>
-
-        </div>
+            </Link>
+          )
+        })}
       </div>
-      <Footer />
-      {reportOpen && <ReportModal countryCode={country.code} countryName={name} onClose={() => setReportOpen(false)} />}
-      </>
-    )
-  }
+    </Section>
+  )
 
-  // ── DESKTOP layout — matches mobile card-based design ────────────────────
+  const hasSub = !!(subFlags && ((subFlags.regions && subFlags.regions.length) || (subFlags.cities && subFlags.cities.length)))
+  const hasHistory = !!(history && history.length)
+  const subLabel = subFlags?.cities?.length && subFlags?.regions?.length
+    ? t('Regions & cities', 'Régions et villes')
+    : subFlags?.cities?.length ? t('Cities', 'Villes') : t('Regions', 'Régions')
+  const chapters = [
+    { key: 'design', label: t('Design', 'Design') },
+    hasHistory && { key: 'history', label: t('History', 'Histoire') },
+    { key: 'etiquette', label: t('Etiquette', 'Étiquette') },
+    { key: 'map', label: t('Map', 'Carte') },
+    hasSub && { key: 'regions', label: subLabel },
+    facts.length > 0 && { key: 'facts', label: t('Facts', 'Anecdotes') },
+    relatedCountries.length > 0 && { key: 'more', label: t('More', 'Plus') },
+  ].filter(Boolean)
+
+  const lead = country.adopted_year
+    ? t(`Flag adopted in ${country.adopted_year}${yearsSuffix(country.adopted_year)}.`, `Drapeau adopté en ${country.adopted_year}${yearsSuffix(country.adopted_year)}.`)
+    : null
+
+  const historyBlock = SHOW_LEGACY_FLAG_TREE
+    ? <FlagHistoryModule countryCode={country.code} countryName={name} initialFlags={history} />
+    : <FlagTimeline countryCode={country.code} countryName={name} initialFlags={history} />
+
   return (
     <>
     <div style={{ backgroundColor: DS.bg, minHeight: '100vh', fontFamily: 'var(--font-body, system-ui)' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '24px 24px 48px' }}>
+      <DetailHero
+        isMobile={isMobile}
+        breadcrumb={[
+          { label: t('Flags', 'Drapeaux'), href: `/${locale}/countries` },
+          { label: AMERICAS_LABEL[continentSlug] ? t(...AMERICAS_LABEL[continentSlug]) : region, href: `/${locale}/continents/${continentSlug || ''}` },
+          { label: name },
+        ]}
+        meta={[country.code.toUpperCase(), AMERICAS_LABEL[continentSlug] ? t(...AMERICAS_LABEL[continentSlug]) : region]}
+        name={name}
+        badge={statusBadge}
+        lead={lead}
+        flag={<FlagHero countryCode={country.code} countryName={name} locale={locale} flagUrl={country.flag_url} initialSrc={heroSrc} />}
+        facts={quickFacts.map(f => ({ label: f.label, value: renderFactValue(f) }))}
+        onReport={() => setReportOpen(true)}
+        reportLabel={t('Report an issue', 'Signaler un problème')}
+      />
+      <ChapterBar chapters={chapters} title={name} flagSrc={`https://flagcdn.com/w80/${country.code}.png`} page="country" />
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '20px', fontSize: '13px', color: DS.muted }}>
-          <Link prefetch={false} href={`/${locale}/countries`} style={{ color: DS.steel, textDecoration: 'none', fontWeight: '600' }}>
-            {t('Flags', 'Drapeaux')}
-          </Link>
-          <span>›</span>
-          <Link prefetch={false} href={`/${locale}/continents/${continentSlug || ''}`} style={{ color: DS.steel, textDecoration: 'none', fontWeight: '600' }}>{region}</Link>
-          <span>›</span>
-          <span style={{ color: DS.navy, fontWeight: '600' }}>{name}</span>
-        </div>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '16px 16px 40px' : '28px 24px 56px', display: 'flex', flexDirection: 'column', gap: isMobile ? '14px' : '20px' }}>
+        {childrenSection}
 
-        {/* ── Title banner — full width ── */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '16px', marginBottom: '20px', flexWrap: 'wrap' }}>
-          <div style={{ minWidth: 0 }}>
-            <h1 style={{ fontSize: '36px', fontWeight: '900', color: DS.navy, margin: '0 0 2px', letterSpacing: '-1px' }}>{name}</h1>
-            <p style={{ margin: 0, fontSize: '15px', color: DS.muted }}>
-              {region}
-            </p>
-            {statusBadge}
+        <ChapterAnchor id="design">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '14px' : '20px' }}>
+            <DescriptionBlock country={country} locale={locale} />
+            <DesignSpecs country={country} locale={locale} />
           </div>
-          <button onClick={() => setReportOpen(true)}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = DS.bgAlt }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent' }}
-            style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '9px 16px', borderRadius: '10px', backgroundColor: 'transparent', color: DS.navy, border: `1.5px solid ${DS.border}`, fontSize: '13px', fontWeight: '600', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'background-color 0.12s ease' }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-            {t('Report an issue', 'Signaler un probl\u00e8me')}
-          </button>
-        </div>
+        </ChapterAnchor>
 
-        {/* ── Hero row: flag + quick facts (aligned heights) ── */}
-        <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', marginBottom: '24px', flexWrap: 'wrap' }}>
+        {hasHistory ? <ChapterAnchor id="history">{historyBlock}</ChapterAnchor> : historyBlock}
 
-          {/* Flag card */}
-          <div style={{ flex: '1 1 380px', maxWidth: '440px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(14,23,38,0.12)', border: `1px solid ${DS.border}`, backgroundColor: DS.bg }}>
-            <FlagHero countryCode={country.code} countryName={name} locale={locale} flagUrl={country.flag_url} initialSrc={heroSrc} />
-          </div>
+        <ChapterAnchor id="etiquette"><FlagEtiquette country={country} locale={locale} /></ChapterAnchor>
 
-          {/* Quick Facts card */}
-          {quickFacts.length > 0 && (
-            <div style={{ flex: '1 1 360px', minWidth: 0, backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)', padding: '20px', display: 'flex', flexDirection: 'column' }}>
-              <p style={{ margin: '0 0 14px', fontSize: '18px', fontWeight: '800', color: DS.navy, letterSpacing: '-0.01em' }}>{t('Quick Facts', 'Chiffres cl\u00e9s')}</p>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
-                {quickFacts.map((item, i) => (
-                  <div key={i} style={{
-                    padding: '14px 16px',
-                    display: 'flex', flexDirection: 'column', justifyContent: 'center',
-                    backgroundColor: DS.surface,
-                    borderRight: i % 2 === 0 ? `1px solid ${DS.border}` : 'none',
-                    borderBottom: i < quickFacts.length - 2 ? `1px solid ${DS.border}` : 'none',
-                  }}>
-                    <p style={{ margin: '0 0 3px', fontSize: '10px', fontWeight: '700', color: DS.light, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{item.label}</p>
-                    <div style={{ margin: 0, fontSize: '15px', fontWeight: '700', color: DS.navy }}>{renderFactValue(item)}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        <ChapterAnchor id="map"><CountryLocationMap country={country} locale={locale} /></ChapterAnchor>
 
-        {/* ── Content sections — same card pattern as mobile ── */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <ChapterAnchor id="regions"><CountryFlagsSection countryIso2={country.code} initial={subFlags} /></ChapterAnchor>
 
-          {childrenSection}
+        {facts.length > 0 && <ChapterAnchor id="facts"><DidYouKnow facts={facts} /></ChapterAnchor>}
 
-          {/* Design & Symbolism (merged section) */}
-          <DescriptionBlock country={country} locale={locale} />
+        <GamesCTA locale={locale} isMobile={isMobile} />
 
-          <DesignSpecs country={country} locale={locale} />
+        {relatedGrid && <ChapterAnchor id="more">{relatedGrid}</ChapterAnchor>}
 
-          {/* Flag etiquette */}
-          <FlagEtiquette country={country} locale={locale} />
+        <ContinentNavModule currentContinent={continentSlug} locale={locale} />
 
-          {/* Did you know */}
-          {facts.length > 0 && <DidYouKnow facts={facts} />}
-
-          {/* Historical Timeline */}
-          {SHOW_LEGACY_FLAG_TREE
-            ? <FlagHistoryModule countryCode={country.code} countryName={name} initialFlags={history} />
-            : <FlagTimeline countryCode={country.code} countryName={name} initialFlags={history} />}
-
-          {/* Where is X? — carte, voisins, frontières */}
-          <CountryLocationMap country={country} locale={locale} />
-
-          {/* Sub-national flags (self-contained card; renders nothing when empty) */}
-          <CountryFlagsSection countryIso2={country.code} initial={subFlags} />
-
-          {/* Related countries */}
-          {relatedCountries.length > 0 && (
-            <Section title={t(`More from ${region}`, `Autres pays — ${region}`)}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '12px' }}>
-                {relatedCountries.map(rc => {
-                  const cName = locale === 'fr' ? rc.fr : rc.en
-                  return (
-                    <Link prefetch={false} key={rc.code} href={`/${locale}/countries/${rc.code}`}
-                      style={{ textDecoration: 'none', display: 'block', backgroundColor: DS.surface, borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}`, transition: 'transform 0.15s, box-shadow 0.15s' }}
-                      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 20px rgba(14,23,38,0.10)' }}
-                      onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}
-                    >
-                      <div style={{ aspectRatio: '3/2', backgroundColor: DS.bg }}>
-                        <img src={`https://flagcdn.com/w160/${rc.code}.png`} alt={cName} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
-                      </div>
-                      <div style={{ padding: '8px 10px' }}>
-                        <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: DS.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cName}</p>
-                      </div>
-                    </Link>
-                  )
-                })}
-              </div>
-            </Section>
-          )}
-
-          {/* Continent nav */}
-          <ContinentNavModule currentContinent={continentSlug} locale={locale} />
-
-          {/* Articles de blog lies : le bloc ne se rend pas si la liste est vide. */}
-          <div style={{ marginTop: '20px' }}>
-            <CountryRelatedPosts posts={relatedPosts} locale={locale} />
-          </div>
-
-        </div>
+        <CountryRelatedPosts posts={relatedPosts} locale={locale} />
       </div>
     </div>
+    <style>{`.kf-block{padding:24px}@media (max-width:767px){.kf-block{padding:18px}}.kf-rel-card{transition:transform .15s ease,box-shadow .15s ease}.kf-rel-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(14,23,38,0.10)}`}</style>
     <Footer />
     {reportOpen && <ReportModal countryCode={country.code} countryName={name} onClose={() => setReportOpen(false)} />}
     </>

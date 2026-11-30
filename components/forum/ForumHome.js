@@ -80,7 +80,7 @@ function SubcategoryRow({ cat, locale, isLast }) {
             <>
               <p style={{ margin: 0, fontSize: '12px', color: C.navy, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{last.title}</p>
               <p style={{ margin: 0, fontSize: '11px', color: C.light }}>
-                {last.by ? `${t('by', 'par')} ${last.by} · ` : ''}{timeAgo(last.at, locale)}
+                {last.by ? `${t('by', 'par')} ${last.by} | ` : ''}{timeAgo(last.at, locale)}
               </p>
             </>
           ) : (

@@ -76,7 +76,7 @@ function TopicRow({ topic, locale, isLast }) {
             )}
           </div>
           <p style={{ margin: '2px 0 0', fontSize: '12px', color: C.muted }}>
-            {topic.author?.username ? `${t('by', 'par')} ${topic.author.username} · ` : ''}
+            {topic.author?.username ? `${t('by', 'par')} ${topic.author.username} | ` : ''}
             {pinned ? t('pinned', 'épinglé') : timeAgo(topic.last_post_at, locale)}
           </p>
         </div>

@@ -259,7 +259,7 @@ export default function FlagQuiz() {
                 {t('Flag Quiz', 'Quiz Drapeaux')}
               </h1>
               <p style={{ margin: 0, color: '#566173', fontSize: '14px' }}>
-                {t('3 lives · infinite questions · beat your streak', '3 vies · questions infinies · bats ton record')}
+                {t('3 lives | infinite questions | beat your streak', '3 vies | questions infinies | bats ton record')}
               </p>
             </div>
             <div style={{ backgroundColor: 'white', borderRadius: '14px', border: '1px solid #E3E7ED', padding: '14px', marginBottom: '10px' }}>

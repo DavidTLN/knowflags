@@ -417,7 +417,7 @@ export default function CamembertGame() {
           <div className="kf-cam-spacer" style={{ flex: 1, minHeight: 0 }} />
           {mode === 'classic' && (
             <p className="kf-cam-scale" style={{ margin: 0, fontSize: '12px', lineHeight: 1.4, color: C.muted, textAlign: 'center', flexShrink: 0 }}>
-              {t('Found within 10 s ×3 · 20 s ×2 · 30 s ×1.5', 'Trouvé en moins de 10 s ×3 · 20 s ×2 · 30 s ×1,5')}
+              {t('Found within 10 s ×3 | 20 s ×2 | 30 s ×1.5', 'Trouvé en moins de 10 s ×3 | 20 s ×2 | 30 s ×1,5')}
             </p>
           )}
           <button type="button" className="kf-cam-btn" style={bigBtn(C.navy, 'white')} onClick={() => start()}>{t('Play', 'Jouer')}</button>
@@ -473,7 +473,7 @@ export default function CamembertGame() {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '13px', fontWeight: 700, color: C.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{nameOf(r.iso)}</div>
                   <div style={{ fontSize: '11px', color: r.found ? C.muted : C.red }}>
-                    {r.found ? `${nf(r.secs, 1)} s · ${t(`guess ${r.tries}`, `essai ${r.tries}`)}` : t('Missed', 'Raté')}
+                    {r.found ? `${nf(r.secs, 1)} s | ${t(`guess ${r.tries}`, `essai ${r.tries}`)}` : t('Missed', 'Raté')}
                   </div>
                 </div>
                 <span style={{ fontSize: '12px', fontWeight: 800, color: r.found ? C.green : C.red }}>{r.found ? `+${nf(r.points)}` : '–1'}</span>
@@ -578,7 +578,7 @@ export default function CamembertGame() {
         {showHint && (
           <p style={{ margin: 0, flexShrink: 0, padding: '7px 12px', borderRadius: '10px', backgroundColor: 'rgba(244,180,0,0.14)', color: C.gold, fontSize: '13px', fontWeight: 700, lineHeight: 1.4 }}>
             {t('Hint: ', 'Indice : ')}
-            {continent === 'all' ? `${continentOf(target)} · ` : ''}
+            {continent === 'all' ? `${continentOf(target)} | ` : ''}
             {t(`starts with ${name[0].toUpperCase()}, ${letters} letters`, `commence par ${name[0].toUpperCase()}, ${letters} lettres`)}
           </p>
         )}

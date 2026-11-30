@@ -646,7 +646,7 @@ export default function ProfilePage() {
                     </span>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: '13px', fontWeight: '700', color: C.navy }}>{s.label_en || '—'}</div>
-                      <div style={{ fontSize: '11px', color: C.muted }}>{s.flag_type} · {s.entity_code} · {new Date(s.created_at).toLocaleDateString()}</div>
+                      <div style={{ fontSize: '11px', color: C.muted }}>{s.flag_type} | {s.entity_code} | {new Date(s.created_at).toLocaleDateString()}</div>
                     </div>
                     <span style={{ padding: '3px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: '700', backgroundColor: statusColor.bg, color: statusColor.color, border: `1px solid ${statusColor.border}` }}>
                       {s.status === 'manual_review' ? 'pending' : s.status}
@@ -716,7 +716,7 @@ export default function ProfilePage() {
                     <div style={{ backgroundColor: C.white, borderRadius: '12px', padding: '12px 16px', border: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '13px', fontWeight: '700', color: C.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{tp.title}</div>
-                        <div style={{ fontSize: '11px', color: C.muted }}>{new Date(tp.created_at).toLocaleDateString()} · {tp.reply_count || 0} {t('replies', 'réponses')}</div>
+                        <div style={{ fontSize: '11px', color: C.muted }}>{new Date(tp.created_at).toLocaleDateString()} | {tp.reply_count || 0} {t('replies', 'réponses')}</div>
                       </div>
                     </div>
                   </a>

@@ -104,7 +104,7 @@ export default function ForumMemberProfile({ stats, badges, topics, locale }) {
                   <div style={{ backgroundColor: C.surface, borderRadius: '12px', padding: '13px 16px', border: `1px solid ${C.border}` }}>
                     <div style={{ fontSize: '14px', fontWeight: 700, color: C.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{tp.title}</div>
                     <div style={{ fontSize: '12px', color: C.muted, marginTop: '2px' }}>
-                      {cat.slug ? `${t(cat.name_en, cat.name_fr)} · ` : ''}{new Date(tp.created_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US')} · {tp.reply_count || 0} {t('replies', 'réponses')}
+                      {cat.slug ? `${t(cat.name_en, cat.name_fr)} | ` : ''}{new Date(tp.created_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US')} | {tp.reply_count || 0} {t('replies', 'réponses')}
                     </div>
                   </div>
                 </Link>

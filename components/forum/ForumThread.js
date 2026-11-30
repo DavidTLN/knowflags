@@ -132,7 +132,7 @@ function PostCard({ post, locale, currentUserId }) {
           </div>
 
           <p style={{ margin: '0 0 10px', fontSize: '11px', color: C.light }}>
-            {fmtDate(post.created_at, locale)}{post.edited_at ? ` · ${t('edited', 'modifié')}` : ''}
+            {fmtDate(post.created_at, locale)}{post.edited_at ? ` | ${t('edited', 'modifié')}` : ''}
           </p>
           <RichText html={post.body} />
 

@@ -1711,9 +1711,9 @@ export default function FlagDrawingV2() {
                   {roundSeconds != null && (
                     <div style={{ fontSize: '12px', fontWeight: '700', color: roundSeconds < 20 && score >= 60 ? '#1B8A3A' : colors.muted }}>
                       {t('Time', 'Temps')} : {roundSeconds.toFixed(1)}s
-                      {score >= 60 && roundSeconds < 5 && t(' · speed bonus ×1.5', ' · bonus vitesse ×1,5')}
-                      {score >= 60 && roundSeconds >= 5 && roundSeconds < 10 && t(' · speed bonus ×1.3', ' · bonus vitesse ×1,3')}
-                      {score >= 60 && roundSeconds >= 10 && roundSeconds < 20 && t(' · speed bonus ×1.15', ' · bonus vitesse ×1,15')}
+                      {score >= 60 && roundSeconds < 5 && t(' | speed bonus ×1.5', ' | bonus vitesse ×1,5')}
+                      {score >= 60 && roundSeconds >= 5 && roundSeconds < 10 && t(' | speed bonus ×1.3', ' | bonus vitesse ×1,3')}
+                      {score >= 60 && roundSeconds >= 10 && roundSeconds < 20 && t(' | speed bonus ×1.15', ' | bonus vitesse ×1,15')}
                     </div>
                   )}
                 </div>
@@ -1806,7 +1806,7 @@ export default function FlagDrawingV2() {
                       <img src={realFlagUrl(h.key, 'w80')} alt="" style={{ width: '40px', height: '27px', objectFit: 'contain', borderRadius: '4px', backgroundColor: '#e8e4d9', flexShrink: 0, padding: '2px', border: `1px solid ${colors.border}` }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: '13px', fontWeight: '700', color: colors.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hName}</div>
-                        <div style={{ fontSize: '11px', color: h.passed ? '#12804A' : '#dc2626', marginTop: '1px' }}>{h.score}%{h.passed && h.pts ? ` · +${h.pts} pts` : ''}</div>
+                        <div style={{ fontSize: '11px', color: h.passed ? '#12804A' : '#dc2626', marginTop: '1px' }}>{h.score}%{h.passed && h.pts ? ` | +${h.pts} pts` : ''}</div>
                       </div>
                       <span style={{ display: 'inline-flex' }}>{h.passed ? <GameIcon name="check" size={14} color="#12804A" strokeWidth={2.6} /> : <GameIcon name="wrong" size={14} color="#D62828" />}</span>
                     </div>

@@ -382,10 +382,10 @@ export default function DailyFlag() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
             <div>
               <p style={{ margin: '0 0 4px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.gold }}>
-                {isArchive ? t('Flag of the day · archive', 'Drapeau du jour · archives') : t('Flag of the day', 'Drapeau du jour')}
+                {isArchive ? t('Flag of the day | archive', 'Drapeau du jour | archives') : t('Flag of the day', 'Drapeau du jour')}
               </p>
               <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 900, letterSpacing: '-0.02em', color: 'white' }}>
-                {t('No.', 'n°')} {number} · {dateLabel}
+                {t('No.', 'n°')} {number} | {dateLabel}
               </h1>
             </div>
             {isArchive ? (
@@ -495,7 +495,7 @@ export default function DailyFlag() {
         {isArchive && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
             <span style={{ fontSize: '13px', fontWeight: 700, color: C.muted }}>
-              {t('Archive', 'Archives')} · {t('No.', 'n°')} {number} · {dateLabel}
+              {t('Archive', 'Archives')} | {t('No.', 'n°')} {number} | {dateLabel}
             </span>
             <button type="button" onClick={() => openDay(todayKey)} style={{ ...linkBtn, color: C.navy, padding: 0 }}>
               {t('Flag of the day', 'Drapeau du jour')}
@@ -546,7 +546,7 @@ export default function DailyFlag() {
             })}
           </div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: C.muted }}>KnowFlags #{number} · {day.won ? guessCount : 'X'}/{DAILY_MAX_GUESSES}</span>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: C.muted }}>KnowFlags #{number} | {day.won ? guessCount : 'X'}/{DAILY_MAX_GUESSES}</span>
             <button type="button" onClick={share}
               style={{ minHeight: '44px', borderRadius: '10px', border: 'none', backgroundColor: C.navy, color: 'white', fontSize: '14px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontFamily: 'inherit', transition: 'background-color 0.12s ease' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" /></svg>

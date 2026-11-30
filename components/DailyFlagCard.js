@@ -42,7 +42,7 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
         style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px', borderRadius: '20px', backgroundColor: '#0E1726', color: '#FFFFFF', textDecoration: 'none', boxShadow: '0 24px 64px rgba(14,23,38,0.22)', transition: 'transform 0.2s ease' }}>
         <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
           <span style={{ padding: '4px 10px', borderRadius: '6px', backgroundColor: '#F4B400', color: '#0E1726', fontSize: '12px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-            {t('Flag of the day', 'Drapeau du jour')}{number ? ` · n° ${number}` : ''}
+            {t('Flag of the day', 'Drapeau du jour')}{number ? ` | n° ${number}` : ''}
           </span>
         </span>
         <span className="kf-daily-art" style={{ borderRadius: '14px', backgroundColor: 'rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -93,7 +93,7 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
         </span>
         <span style={{ flex: '1 1 220px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#F4B400' }}>
-            {t('Flag of the day', 'Drapeau du jour')}{number ? ` · n° ${number}` : ''}
+            {t('Flag of the day', 'Drapeau du jour')}{number ? ` | n° ${number}` : ''}
           </span>
           <span style={{ fontSize: '18px', fontWeight: 900, letterSpacing: '-0.01em' }}>
             {status?.done ? t('Come back tomorrow', 'Reviens demain') : t('Can you find today’s flag?', 'Sauras-tu trouver le drapeau du jour ?')}

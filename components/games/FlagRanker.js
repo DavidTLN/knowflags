@@ -247,7 +247,7 @@ export default function FlagRanker() {
           <div style={{ maxWidth: '480px', margin: '0 auto', textAlign: 'center' }}>
             <h1 style={{ fontSize: '26px', fontWeight: '900', color: '#0E1726', margin: '0 0 6px', letterSpacing: '-1px' }}>FlagRanker</h1>
             <p style={{ fontSize: '13px', color: '#566173', margin: '0 0 20px' }}>
-              {t('5 flags · 5 rounds · Based on real world data', '5 drapeaux · 5 manches · Données mondiales réelles')}
+              {t('5 flags | 5 rounds | Based on real world data', '5 drapeaux | 5 manches | Données mondiales réelles')}
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '12px' }}>
               {MODES.map(m => (
@@ -399,7 +399,7 @@ export default function FlagRanker() {
                   <div style={{ fontSize: '11px', color: '#8A94A6', marginTop: '2px' }}>{r.attr.icon} {locale === 'fr' ? r.attr.fr : r.attr.en}</div>
                   <div style={{ fontSize: '11px', color: '#566173', marginTop: '3px' }}>
                     {t('Value', 'Valeur')}: <strong>{r.attr.format(r.country[r.attr.key])}</strong>
-                    {' · '}{t('World rank', 'Rang mondial')}: <strong>#{r.worldRank}/195</strong>
+                    {' | '}{t('World rank', 'Rang mondial')}: <strong>#{r.worldRank}/195</strong>
                   </div>
                 </div>
                 <div style={{ ...S.ptsBadge, backgroundColor: color }}>+{r.pts}</div>
@@ -467,8 +467,8 @@ export default function FlagRanker() {
         </div>
         <div style={{ fontSize: '12px', color: '#566173', marginBottom: '12px', textAlign: 'center' }}>
           {isMobile
-            ? t('#1 = highest value · use ↑↓ to reorder', '#1 = valeur la plus haute · utilisez ↑↓ pour réordonner')
-            : t('#1 = highest value · drag to reorder', '#1 = valeur la plus haute · glisse pour réordonner')}
+            ? t('#1 = highest value | use ↑↓ to reorder', '#1 = valeur la plus haute | utilisez ↑↓ pour réordonner')
+            : t('#1 = highest value | drag to reorder', '#1 = valeur la plus haute | glisse pour réordonner')}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
           {openOrder.map((code, idx) => {
@@ -539,7 +539,7 @@ export default function FlagRanker() {
       <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 16px' }}>
         <div style={S.header}>
           <div>
-            <div style={S.roundLabel}>{isMin ? '📉' : '📈'} {t(`Round ${round}/${MAX_ROUNDS} · ${currentIdx+1}/5`, `Manche ${round}/${MAX_ROUNDS} · ${currentIdx+1}/5`)}</div>
+            <div style={S.roundLabel}>{isMin ? '📉' : '📈'} {t(`Round ${round}/${MAX_ROUNDS} | ${currentIdx+1}/5`, `Manche ${round}/${MAX_ROUNDS} | ${currentIdx+1}/5`)}</div>
             <h2 style={S.pageTitle}>
               {isMobile
                 ? t('Tap a slot, then tap the flag', 'Tape un slot, puis le drapeau')

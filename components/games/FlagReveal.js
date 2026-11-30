@@ -444,7 +444,7 @@ export default function FlagReveal() {
           <div style={{ maxWidth: '520px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
               <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.5px' }}>{t('gameOver')}</h2>
-              <p style={{ margin: 0, color: '#8A94A6', fontSize: '13px' }}>{total} {locale === 'fr' ? 'drapeaux' : 'flags'} · {formatTime(elapsed)}</p>
+              <p style={{ margin: 0, color: '#8A94A6', fontSize: '13px' }}>{total} {locale === 'fr' ? 'drapeaux' : 'flags'} | {formatTime(elapsed)}</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '12px' }}>
               {[

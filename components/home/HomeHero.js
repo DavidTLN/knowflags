@@ -39,7 +39,7 @@ export default function HomeHero({ locale = 'en' }) {
             {POPULAR.map((p, i) => (
               <span key={p.code}>
                 <Link prefetch={false} href={`/${locale}/countries/${p.code}`} style={{ color: '#2448D8', fontWeight: 600, textDecoration: 'none' }}>{t(p.en, p.fr)}</Link>
-                {i < POPULAR.length - 1 ? <span aria-hidden="true"> · </span> : null}
+                {i < POPULAR.length - 1 ? <span aria-hidden="true"> | </span> : null}
               </span>
             ))}
           </p>

@@ -77,7 +77,7 @@ export default function PendingScoreFlusher({ locale = 'en' }) {
           {t('Score saved', 'Score enregistré')}
         </p>
         <p style={{ margin: 0, fontSize: '12px', color: DS.muted }}>
-          {saved.label || saved.game} · {Number(saved.score).toLocaleString()} pts
+          {saved.label || saved.game} | {Number(saved.score).toLocaleString()} pts
         </p>
       </div>
       <button onClick={() => setSaved(null)} aria-label={t('Close', 'Fermer')}

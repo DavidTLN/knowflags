@@ -31,13 +31,17 @@
 //   flag_name_local
 //   facts_en[] / facts_fr[]
 
-import { useState, useEffect, Fragment } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
 import FlagImage from '@/components/FlagImage'
 import Footer from '@/components/Footer'
+import DetailHero from '@/components/detail/DetailHero'
+import ChapterBar, { ChapterAnchor } from '@/components/detail/ChapterBar'
+import GamesCTA from '@/components/detail/GamesCTA'
+import ReportModal from '@/components/ReportModal'
 
 const DS = {
   navy: '#0E1726', navyLight: '#1F2B40', bg: '#F6F7F9', bgAlt: '#FAFBFC',
@@ -57,14 +61,14 @@ const humanize = (s) => String(s || '').replace(/[_-]+/g, ' ').replace(/\b\w/g, 
 // ── Section (identique a celle de CountryDetailPage) ─────────────────────────
 function Section({ title, subtitle, children }) {
   return (
-    <section style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, padding: '20px', overflow: 'hidden' }}>
+    <section className="kf-block" style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, overflow: 'hidden' }}>
       {title && (
-        <h2 style={{ margin: subtitle ? '0 0 2px' : '0 0 16px', fontSize: '17px', fontWeight: '900', color: DS.navy, letterSpacing: '-0.2px' }}>
+        <h2 style={{ margin: subtitle ? '0 0 4px' : '0 0 16px', fontSize: '22px', fontWeight: 700, color: DS.navy, letterSpacing: '-0.015em' }}>
           {title}
         </h2>
       )}
       {subtitle && (
-        <p style={{ margin: '0 0 16px', fontSize: '13px', fontStyle: 'italic', color: DS.muted, lineHeight: 1.5 }}>
+        <p style={{ margin: '0 0 16px', fontSize: '14px', color: DS.muted, lineHeight: 1.5 }}>
           {subtitle}
         </p>
       )}
@@ -189,19 +193,14 @@ function DidYouKnow({ facts, locale }) {
   const [idx, setIdx] = useState(0)
   if (!facts || facts.length === 0) return null
   return (
-    <div style={{ backgroundColor: '#EFF6FF', border: `1px solid ${DS.steel}`, borderLeft: `4px solid ${DS.steel}`, borderRadius: '12px', padding: '16px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={DS.steel} strokeWidth="2.2" strokeLinecap="round">
-          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-        <span style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#1D4ED8' }}>
-          {t('Did you know?', 'Le saviez-vous ?')}
-        </span>
-      </div>
-      <p style={{ margin: 0, fontSize: '14px', color: '#1E3A5F', lineHeight: 1.6 }}>{facts[idx]}</p>
+    <div className="kf-block" style={{ backgroundColor: '#EBF0FF', border: '1px solid #D5DEFF', borderRadius: '16px' }}>
+      <h2 style={{ margin: '0 0 12px', fontSize: '22px', fontWeight: 700, color: DS.navy, letterSpacing: '-0.015em' }}>
+        {t('Did you know?', 'Le saviez-vous ?')}
+      </h2>
+      <p style={{ margin: 0, fontSize: '15px', color: DS.navy, lineHeight: 1.6 }}>{facts[idx]}</p>
       {facts.length > 1 && (
         <button onClick={() => setIdx((idx + 1) % facts.length)}
-          style={{ marginTop: '10px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: '700', color: '#2448D8', padding: 0 }}>
+          style={{ marginTop: '10px', minHeight: '40px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: '600', color: '#2448D8', padding: 0 }}>
           {t('Next fact →', 'Anecdote suivante →')}
         </button>
       )}
@@ -248,6 +247,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
   const [isMobile, setIsMobile] = useState(false)
   const [openColor, setOpenColor] = useState(() => new Set())
   const [openSymbol, setOpenSymbol] = useState(() => new Set())
+  const [reportOpen, setReportOpen] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)')
@@ -372,53 +372,25 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
     </div>
   )
 
-  const subtitle = (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-      {countryIso && (
-        <img loading="lazy" decoding="async" src={`https://flagcdn.com/w40/${countryIso}.png`} alt="" width={18} height={13}
-          style={{ borderRadius: '2px', border: `1px solid ${DS.border}`, objectFit: 'cover' }} />
-      )}
-      {[countryName, parentName].filter(Boolean).join('   ·   ')}
-    </span>
-  )
-
   const flagCard = (
-    <div style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(14,23,38,0.12)', border: `1px solid ${DS.border}`, backgroundColor: DS.surface }}>
-      <div style={{ aspectRatio: '3/2', backgroundColor: DS.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+    <div>
+      <div style={{ aspectRatio: '3/2', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
         <FlagImage
           slug={hasFlag ? city.slug : null} prefix={prefix} name={name} acronym={meta.abbr} color={DS.navy}
           width={320} height={213}
-          style={{ width: '100%', height: 'auto', maxHeight: '100%', objectFit: 'contain', borderRadius: '4px' }}
+          style={{ width: '100%', height: 'auto', maxHeight: '100%', objectFit: 'contain', borderRadius: '4px', filter: 'drop-shadow(0 8px 20px rgba(14,23,38,0.16))' }}
         />
       </div>
       {!hasFlag && (
-        <p style={{ margin: 0, padding: '10px 16px', fontSize: '12px', color: DS.muted, borderTop: `1px solid ${DS.border}` }}>
+        <p style={{ margin: 0, padding: '10px 16px', fontSize: '12px', color: DS.muted, borderTop: `1px solid ${DS.border}`, backgroundColor: DS.surface }}>
           {t('No official flag on record yet.', 'Aucun drapeau officiel répertorié pour l’instant.')}
         </p>
       )}
       {hasFlag && flagSource?.commons && (
-        <p style={{ margin: 0, padding: '10px 16px', fontSize: '11px', color: DS.light, borderTop: `1px solid ${DS.border}` }}>
-          {t('Image', 'Image')} : <a href={flagSource.commons} target="_blank" rel="noopener noreferrer" style={{ color: DS.muted }}>Wikimedia Commons</a>{flagSource.license ? ` · ${flagSource.license}` : ''}
+        <p style={{ margin: 0, padding: '8px 16px', fontSize: '11px', color: DS.muted, borderTop: `1px solid ${DS.border}`, backgroundColor: DS.surface }}>
+          {t('Image', 'Image')} : <a href={flagSource.commons} target="_blank" rel="noopener noreferrer" style={{ color: DS.muted }}>Wikimedia Commons</a>{flagSource.license ? ` | ${flagSource.license}` : ''}
         </p>
       )}
-    </div>
-  )
-
-  const quickFacts = quickFactItems.length > 0 && (
-    <div style={{ backgroundColor: DS.surface, borderRadius: '16px', border: `1px solid ${DS.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.08)', padding: '20px', display: 'flex', flexDirection: 'column' }}>
-      <p style={{ margin: '0 0 14px', fontSize: '18px', fontWeight: '800', color: DS.navy }}>{t('Quick Facts', 'Chiffres clés')}</p>
-      <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gridAutoRows: '1fr', borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.border}` }}>
-        {quickFactItems.map((item, i) => (
-          <div key={i} style={{
-            padding: '14px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center', backgroundColor: DS.surface,
-            borderRight: i % 2 === 0 ? `1px solid ${DS.border}` : 'none',
-            borderBottom: i < quickFactItems.length - (quickFactItems.length % 2 === 0 ? 2 : 1) ? `1px solid ${DS.border}` : 'none',
-          }}>
-            <p style={{ margin: '0 0 3px', fontSize: '10px', fontWeight: '700', color: DS.light, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{item.label}</p>
-            <div style={{ margin: 0, fontSize: '15px', fontWeight: '700', color: DS.navy }}>{item.value}</div>
-          </div>
-        ))}
-      </div>
     </div>
   )
 
@@ -486,7 +458,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
         role={meaning ? 'button' : undefined}
         tabIndex={meaning ? 0 : undefined}
         onKeyDown={meaning ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(key) } } : undefined}
-        style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '12px 14px', cursor: meaning ? 'pointer' : 'default' }}>
+        style={{ display: 'flex', alignItems: isOpen ? 'flex-start' : 'center', gap: '12px', padding: '12px 14px', cursor: meaning ? 'pointer' : 'default' }}>
         {badge}
         <div style={{ flex: 1, minWidth: 0 }}>
           {labelNode}
@@ -645,39 +617,62 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
     </Section>
   )
 
-  const stack = [belonging, designSection, descriptionSection, citiesSection, twinningSection, didYouKnow, siblingsSection].filter(Boolean)
+  const chapters = [
+    descriptionSection && { key: 'about', label: t('About', 'Présentation') },
+    designSection && { key: 'design', label: t('Design', 'Design') },
+    belonging && { key: 'belongs', label: t('Where it belongs', 'Rattachement') },
+    citiesSection && { key: 'cities', label: t('Cities', 'Villes') },
+    twinningSection && { key: 'twins', label: t('Twin towns', 'Jumelages') },
+    didYouKnow && { key: 'facts', label: t('Facts', 'Anecdotes') },
+    siblingsSection && { key: 'more', label: t('Other regions', 'Autres régions') },
+  ].filter(Boolean)
+
+  const crumbs = [
+    { label: t('Flags', 'Drapeaux'), href: `/${locale}/countries` },
+    { label: isRegion ? t('Regions', 'Régions') : t('Cities', 'Villes'), href: `/${locale}/flags/${isRegion ? 'regions' : 'cities'}` },
+    { label: name },
+  ]
+  const countryMeta = countryName && (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-body), Inter, sans-serif' }}>
+      {countryIso && <img loading="lazy" decoding="async" src={`https://flagcdn.com/w40/${countryIso}.png`} alt="" width={18} height={13} style={{ borderRadius: '2px', boxShadow: '0 0 0 1px rgba(14,23,38,0.12)', objectFit: 'cover' }} />}
+      {countryName}
+    </span>
+  )
+  const lead = meta.adopted_year
+    ? t(`Flag adopted in ${meta.adopted_year}.`, `Drapeau adopté en ${meta.adopted_year}.`)
+    : null
 
   return (
     <>
       <div style={{ backgroundColor: DS.bg, minHeight: '100vh', fontFamily: 'var(--font-body, system-ui)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '16px' : '24px 24px 48px' }}>
+        <DetailHero
+          isMobile={isMobile}
+          breadcrumb={crumbs}
+          meta={[meta.iso_3166_2 || null, isRegion ? t('Region', 'Région') : t('City', 'Ville'), countryMeta, parentName]}
+          name={name}
+          lead={lead}
+          flag={flagCard}
+          facts={quickFactItems.filter(f => !(f.label === t('ISO 3166-2 code', 'Code ISO 3166-2')))}
+          onReport={() => setReportOpen(true)}
+          reportLabel={t('Report an issue', 'Signaler un problème')}
+        />
+        <ChapterBar chapters={chapters} title={name} page={isRegion ? 'region' : 'city'} />
 
-          {breadcrumb}
-
-          <div style={{ marginTop: '16px', marginBottom: '20px' }}>
-            <h1 style={{ fontSize: isMobile ? '28px' : '36px', fontWeight: '900', color: DS.navy, margin: '0 0 4px', letterSpacing: '-1px' }}>{name}</h1>
-            <div style={{ fontSize: '15px', color: DS.muted }}>{subtitle}</div>
-          </div>
-
-          {isMobile ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {flagCard}
-              {quickFacts}
-              {stack.map((el, i) => <Fragment key={i}>{el}</Fragment>)}
-            </div>
-          ) : (
-            <>
-              <div style={{ display: 'flex', gap: '24px', alignItems: 'stretch', marginBottom: '24px', flexWrap: 'wrap' }}>
-                <div style={{ flex: '1 1 380px', maxWidth: '440px' }}>{flagCard}</div>
-                {quickFacts && <div style={{ flex: '1 1 360px', minWidth: 0 }}>{quickFacts}</div>}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>{stack.map((el, i) => <Fragment key={i}>{el}</Fragment>)}</div>
-            </>
-          )}
-
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '16px 16px 40px' : '28px 24px 56px', display: 'flex', flexDirection: 'column', gap: isMobile ? '14px' : '20px' }}>
+          {descriptionSection && <ChapterAnchor id="about">{descriptionSection}</ChapterAnchor>}
+          {designSection && <ChapterAnchor id="design">{designSection}</ChapterAnchor>}
+          {belonging && <ChapterAnchor id="belongs">{belonging}</ChapterAnchor>}
+          {citiesSection && <ChapterAnchor id="cities">{citiesSection}</ChapterAnchor>}
+          {twinningSection && <ChapterAnchor id="twins">{twinningSection}</ChapterAnchor>}
+          {didYouKnow && <ChapterAnchor id="facts">{didYouKnow}</ChapterAnchor>}
+          <GamesCTA locale={locale} isMobile={isMobile} />
+          {siblingsSection && <ChapterAnchor id="more">{siblingsSection}</ChapterAnchor>}
         </div>
       </div>
+      <style>{`.kf-block{padding:24px}@media (max-width:767px){.kf-block{padding:18px}}`}</style>
       <Footer />
+      {reportOpen && <ReportModal countryCode={city.slug} countryName={name} pageType={isRegion ? 'region' : 'city'} onClose={() => setReportOpen(false)} />}
     </>
   )
+
 }

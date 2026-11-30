@@ -120,7 +120,7 @@ export default function LatestArticles({ posts = [], locale = 'en' }) {
                   )}
                   <div style={{ marginTop: 'auto', paddingTop: '6px', fontSize: '12px', color: '#8A94A6', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span>{fmtDate(post.publishedAt)}</span>
-                    {post.readingTime ? (<><span>·</span><span>{post.readingTime} {t('min read', 'min de lecture')}</span></>) : null}
+                    {post.readingTime ? (<><span>|</span><span>{post.readingTime} {t('min read', 'min de lecture')}</span></>) : null}
                   </div>
                 </div>
               </article>

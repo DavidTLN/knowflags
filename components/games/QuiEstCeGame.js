@@ -224,7 +224,7 @@ export default function QuiEstCeGame() {
             </p>
             <p style={{ fontSize: '14px', color: '#566173', margin: '4px 0 0' }}>
               {t(`Found in ${history.length} questions`, `Trouvé en ${history.length} questions`)}
-              {' · '}{remaining.length} {t('countries left', 'pays restants')}
+              {' | '}{remaining.length} {t('countries left', 'pays restants')}
             </p>
           </div>
         )}

@@ -797,7 +797,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
                   style={{ width: '100%', padding: '40px 20px', border: `2px dashed ${C.border}`, borderRadius: '14px', backgroundColor: C.bg, cursor: 'pointer', textAlign: 'center' }}>
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}><Icon name="upload" size={32} color={C.navy} strokeWidth={1.6} /></div>
                   <div style={{ fontSize: '14px', fontWeight: '700', color: C.navy, marginBottom: '4px' }}>{t('Click to upload', 'Cliquer pour téléverser')}</div>
-                  <div style={{ fontSize: '12px', color: C.muted }}>{t('SVG or PNG · max 5 MB', 'SVG ou PNG · max 5 Mo')}</div>
+                  <div style={{ fontSize: '12px', color: C.muted }}>{t('SVG or PNG | max 5 MB', 'SVG ou PNG | max 5 Mo')}</div>
                 </button>
               ) : (
                 <div style={{ border: '2px solid #12804A', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#f0fdf4' }}>

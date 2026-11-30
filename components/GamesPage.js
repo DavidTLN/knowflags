@@ -120,7 +120,7 @@ export default function GamesPage({ locale = 'en' }) {
               <Link prefetch={false} href={`/${locale}/games/daily`} className="kf-side-card" style={{ backgroundColor: '#0E1726', color: '#FFFFFF' }}>
                 <span style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#F4B400' }}>{t('Flag of the day', 'Drapeau du jour')}</span>
                 <span style={{ fontFamily: 'var(--font-display), Inter, sans-serif', fontSize: '20px', fontWeight: 800, lineHeight: 1.2 }}>{t('Can you find today’s flag?', 'Sauras-tu trouver le drapeau du jour ?')}</span>
-                <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{t('Same flag for everyone · 5 guesses', 'Le même pour tous · 5 essais')}</span>
+                <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{t('Same flag for everyone | 5 guesses', 'Le même pour tous | 5 essais')}</span>
                 <span style={{ marginTop: '6px', alignSelf: 'flex-start', height: '40px', padding: '0 16px', display: 'inline-flex', alignItems: 'center', borderRadius: '10px', backgroundColor: '#F4B400', color: '#0E1726', fontSize: '14px', fontWeight: 800 }}>{t('Play', 'Jouer')}</span>
               </Link>
               <Link prefetch={false} href={`/${locale}/leaderboard`} className="kf-side-card" style={{ flex: 1, backgroundColor: '#FFF4D6', color: '#0E1726' }}>

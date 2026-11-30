@@ -244,16 +244,9 @@ export default function RelatedPostsCarousel({ posts = [] }) {
         gap: '16px', marginBottom: '20px',
       }}>
         <div>
-          <p style={{
-            fontSize: '11px', fontWeight: 800, textTransform: 'uppercase',
-            letterSpacing: '0.15em', color: C.green,
-            display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 6px',
-          }}>
-            <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: C.green, borderRadius: '2px' }} />
-            {t('Keep exploring', 'Continuez à explorer')}
-          </p>
           <h2 style={{
-            fontSize: isMobile ? '22px' : '28px', fontWeight: 900, color: C.navy,
+            fontFamily: 'var(--font-display), Inter, sans-serif',
+            fontSize: isMobile ? '24px' : '28px', fontWeight: 700, color: C.navy,
             letterSpacing: '-0.02em', margin: 0,
           }}>
             {t('More articles', 'Autres articles')}

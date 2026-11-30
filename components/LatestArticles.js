@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react'
 import Link from 'next/link'
+import BlogImage from '@/components/blog/BlogImage'
 
 export default function LatestArticles({ posts = [], locale = 'en' }) {
   const t = (en, fr) => (locale === 'fr' ? fr : en)
@@ -96,7 +97,7 @@ export default function LatestArticles({ posts = [], locale = 'en' }) {
               }}>
                 {post.coverImage ? (
                   <div style={{ width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', backgroundColor: '#FAFBFC' }}>
-                    <img src={post.coverImage} alt={post.coverAlt || post.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <BlogImage fill src={post.coverImage} alt={post.coverAlt || post.title} type={post.coverType} />
                   </div>
                 ) : (
                   <div style={{ width: '100%', aspectRatio: '16 / 9', backgroundColor: '#0E1726' }} />

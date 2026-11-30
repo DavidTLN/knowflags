@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
+import BlogImage from '@/components/blog/BlogImage'
 import { useLocale } from 'next-intl'
 
 // ── Design tokens ──────────────────────────────────────────────────────────
@@ -98,16 +99,7 @@ function CarouselCard({ post, locale, isMobile }) {
         {/* Cover */}
         {post.coverImage ? (
           <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', backgroundColor: C.bgAlt, flexShrink: 0 }}>
-            <img
-              src={post.coverImage}
-              alt={post.coverAlt || post.title}
-              loading="lazy"
-              style={{
-                width: '100%', height: '100%', objectFit: 'cover', display: 'block',
-                transition: 'transform 0.4s ease',
-                transform: hovered && !isMobile ? 'scale(1.04)' : 'scale(1)',
-              }}
-            />
+            <BlogImage fill src={post.coverImage} alt={post.coverAlt || post.title} type={post.coverType} zoom={hovered && !isMobile} />
           </div>
         ) : (
           <div style={{

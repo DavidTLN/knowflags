@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import BlogImage from '@/components/blog/BlogImage'
 import { useLocale } from 'next-intl'
 import Footer from '@/components/Footer'
 
@@ -40,11 +41,7 @@ function ArticleCard({ post, locale }) {
         {/* Cover image */}
         {post.coverImage ? (
           <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', backgroundColor: '#EEF1F5', flexShrink: 0 }}>
-            <img loading="lazy" decoding="async"
-              src={post.coverImage}
-              alt={post.coverAlt}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease', transform: hovered ? 'scale(1.04)' : 'scale(1)' }}
-            />
+            <BlogImage fill src={post.coverImage} alt={post.coverAlt} type={post.coverType} zoom={hovered} />
           </div>
         ) : (
           <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#0E1726', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -201,11 +198,7 @@ export default function BlogListPage({ posts }) {
                     : { minHeight: '280px' }
                   ),
                 }}>
-                  <img loading="lazy" decoding="async"
-                    src={featured.coverImage}
-                    alt={featured.coverAlt}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
+                  <BlogImage fill src={featured.coverImage} alt={featured.coverAlt} type={featured.coverType} />
                 </div>
               )}
               <div style={{ padding: isMobile ? '24px 20px' : '36px' }}>

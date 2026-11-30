@@ -16,6 +16,7 @@
 // Le bloc ne se rend pas du tout quand aucun article ne correspond.
 
 import Link from 'next/link'
+import BlogImage from '@/components/blog/BlogImage'
 import { useState, useEffect } from 'react'
 
 const DS = {
@@ -42,8 +43,7 @@ function Cover({ post, width, height, ratio }) {
       backgroundColor: DS.secondary, overflow: 'hidden',
     }}>
       {post.coverImage && (
-        <img src={post.coverImage} alt={post.coverAlt || ''} loading="lazy"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <BlogImage fill src={post.coverImage} alt={post.coverAlt || ''} type={post.coverType} />
       )}
     </div>
   )

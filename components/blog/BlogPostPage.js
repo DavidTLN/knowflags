@@ -2,6 +2,7 @@
 
 import { useLocale } from 'next-intl'
 import Link from 'next/link'
+import BlogImage from '@/components/blog/BlogImage'
 import RelatedPostsCarousel from '@/components/blog/RelatedPostsCarousel'
 import Footer from '@/components/Footer'
 
@@ -109,7 +110,9 @@ function RichText({ node }) {
       if (!file?.url) return null
       return (
         <figure style={{ margin: '28px 0' }}>
-          <img src={'https:' + file.url} alt={alt} style={{ width: '100%', borderRadius: '12px', display: 'block' }} />
+          <div style={{ borderRadius: '16px', overflow: 'hidden' }}>
+            <BlogImage src={'https:' + file.url} alt={alt} type={file.contentType} />
+          </div>
           {alt && <figcaption style={{ textAlign: 'center', fontSize: '13px', color: C.light, marginTop: '8px' }}>{alt}</figcaption>}
         </figure>
       )
@@ -195,11 +198,7 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
         {/* Cover image */}
         {post.coverImage && (
           <div style={{ marginBottom: '20px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(14,23,38,0.12)' }}>
-            <img
-              src={post.coverImage}
-              alt={post.coverAlt || post.title}
-              style={{ width: '100%', display: 'block', maxHeight: '420px', objectFit: 'cover' }}
-            />
+            <BlogImage src={post.coverImage} alt={post.coverAlt || post.title} type={post.coverType} maxHeight="420px" />
           </div>
         )}
 

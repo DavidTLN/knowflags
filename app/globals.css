@@ -9,6 +9,13 @@
 
 :root {
 
+  /* ── Blog figures ────────────────────────────────────────────────────────────
+     Blog images are transparent; this is the background painted behind them
+     (covers, cards, in-article figures). Change it here, every image follows. */
+  --blog-figure-bg:       var(--color-sunken);   /* #EEF1F5 · alt: var(--color-brand) */
+  --blog-figure-pad:      24px;
+  --blog-figure-pad-card: 4%;
+
   /* ── Brand ───────────────────────────────────────────────────────────────── */
   --color-ink:         #0E1726;   /* Text, header, footer, dark bands, primary dark buttons */
   --color-ink-hover:   #1F2B40;

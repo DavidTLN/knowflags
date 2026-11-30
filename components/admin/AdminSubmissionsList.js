@@ -18,7 +18,7 @@ const STATUS_COLORS = {
 
 const FLAG_TYPE_LABELS = {
   country: { en: 'Country', fr: 'Pays' }, region: { en: 'Region', fr: 'Région' }, city: { en: 'City', fr: 'Ville' },
-  organisation: { en: 'Org', fr: 'Org' }, historic: { en: 'Historic', fr: 'Histo' },
+  organisation: { en: 'Org', fr: 'Org' }, thematic: { en: 'Theme', fr: 'Thème' }, historic: { en: 'Historic', fr: 'Histo' },
 }
 
 export default function AdminSubmissionsList({ submissions, locale }) {

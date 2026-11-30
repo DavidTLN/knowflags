@@ -1,6 +1,7 @@
 // DESTINATION: components/admin/AdminSubmissionDetail.js
 'use client'
 
+import { GROUPS, CATEGORIES, SUBTYPES as TH_SUBTYPES, MEDIA as TH_MEDIA, ENTITIES as TH_ENTITIES, STATUS as TH_STATUS } from '@/lib/thematicFlags'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -60,7 +61,13 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
     symbols:      s.metadata?.symbols      || [],
     // Country facts
     country_facts: s.metadata?.country_facts?.length ? s.metadata.country_facts : [{ fact_en: '', fact_fr: '', category: 'history' }],
+    // Thematic flags (stockes dans metadata.thematic)
+    thematic: (s.flag_type === 'thematic' || s.flag_type === 'organisation')
+      ? { category: '', subtype: '', fiction_media: [], fiction_universe: '', fiction_entity: '', first_appearance: '', history: '', designer: '', official_status: 'official',
+          ...(s.metadata?.thematic || {}), ...(s.flag_type === 'organisation' && !s.metadata?.thematic ? { category: 'international', subtype: 'other' } : {}) }
+      : null,
   })
+  function setTh(key, val) { setEdit(e => ({ ...e, thematic: { ...e.thematic, [key]: val, ...(key === 'category' ? { umbrella: GROUPS.find(g => g.categories.includes(val))?.umbrella, subtype: '' } : {}) } })) }
   const [saving,   setSaving]   = useState(false)
   const [saveMsg,  setSaveMsg]  = useState('')
   const [saveErr,  setSaveErr]  = useState('')
@@ -419,6 +426,74 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
               </div>
             </div>
           </>)}
+
+          {/* Thematic classification */}
+          {edit.thematic && (
+            <div style={SECTION}>
+              <div style={SECTION_HDR}>{t('Theme and classification', 'Thème et classement')}</div>
+              <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div className="kf-adm-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                  <div>
+                    <label style={LABEL}>{t('Category', 'Catégorie')} *</label>
+                    <select value={edit.thematic.category} onChange={e => setTh('category', e.target.value)} style={INPUT}>
+                      <option value="">-</option>
+                      {GROUPS.map(g => (
+                        <optgroup key={g.key} label={t(g.en, g.fr)}>
+                          {g.categories.map(c => <option key={c} value={c}>{t(CATEGORIES[c].en, CATEGORIES[c].fr)}</option>)}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label style={LABEL}>{t('Type', 'Type')}</label>
+                    <select value={edit.thematic.subtype} onChange={e => setTh('subtype', e.target.value)} style={INPUT}>
+                      <option value="">-</option>
+                      {edit.thematic.category === 'fictional' && <option value="fiction">{t('From a work of fiction', 'Tiré d’une œuvre de fiction')}</option>}
+                      {Object.entries(TH_SUBTYPES[edit.thematic.category] || {}).map(([k, v]) => <option key={k} value={k}>{t(v[0], v[1])}</option>)}
+                    </select>
+                  </div>
+                </div>
+                {edit.thematic.category === 'fictional' && (<>
+                  <div>
+                    <label style={LABEL}>{t('Source', 'Source')}</label>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {Object.entries(TH_MEDIA).map(([k, v]) => {
+                        const on = (edit.thematic.fiction_media || []).includes(k)
+                        return <button key={k} type="button" onClick={() => setTh('fiction_media', on ? edit.thematic.fiction_media.filter(x => x !== k) : [...(edit.thematic.fiction_media || []), k])}
+                          style={{ minHeight: '32px', padding: '0 12px', borderRadius: '9999px', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 600, backgroundColor: on ? '#0E1726' : '#EEF1F5', color: on ? 'white' : '#0E1726' }}>{t(v[0], v[1])}</button>
+                      })}
+                    </div>
+                  </div>
+                  <div className="kf-adm-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
+                    <div><label style={LABEL}>{t('Universe', 'Univers')}</label><input value={edit.thematic.fiction_universe || ''} onChange={e => setTh('fiction_universe', e.target.value)} style={INPUT} /></div>
+                    <div><label style={LABEL}>{t('First appearance', 'Première apparition')}</label><input value={edit.thematic.first_appearance || ''} onChange={e => setTh('first_appearance', e.target.value)} style={INPUT} /></div>
+                    <div>
+                      <label style={LABEL}>{t('Represents', 'Représente')}</label>
+                      <select value={edit.thematic.fiction_entity || ''} onChange={e => setTh('fiction_entity', e.target.value)} style={INPUT}>
+                        <option value="">-</option>
+                        {Object.entries(TH_ENTITIES).map(([k, v]) => <option key={k} value={k}>{t(v[0], v[1])}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                </>)}
+                <div className="kf-adm-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
+                  <div><label style={LABEL}>{t('Adopted (year)', 'Adoption (année)')}</label><input type="number" value={edit.thematic.adopted_year || ''} onChange={e => setTh('adopted_year', e.target.value ? parseInt(e.target.value, 10) : null)} style={INPUT} /></div>
+                  <div><label style={LABEL}>{t('Designed by', 'Conçu par')}</label><input value={edit.thematic.designer || ''} onChange={e => setTh('designer', e.target.value)} style={INPUT} /></div>
+                  <div>
+                    <label style={LABEL}>{t('Status', 'Statut')}</label>
+                    <select value={edit.thematic.official_status || 'official'} onChange={e => setTh('official_status', e.target.value)} style={INPUT}>
+                      {Object.entries(TH_STATUS.official_status).map(([k, v]) => <option key={k} value={k}>{t(v[0], v[1])}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label style={LABEL}>{t('History', 'Histoire')}</label>
+                  <textarea value={edit.thematic.history || ''} onChange={e => setTh('history', e.target.value)} rows={4} style={{ ...INPUT, resize: 'vertical' }} />
+                </div>
+                <p style={{ margin: 0, fontSize: '12px', color: C.muted }}>{t('On approval, the flag is added to this category of its family automatically.', 'À l’acceptation, le drapeau est ajouté automatiquement dans cette catégorie de sa famille.')}</p>
+              </div>
+            </div>
+          )}
 
           {/* Submission metadata */}
           <div style={SECTION}>

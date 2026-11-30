@@ -50,6 +50,16 @@ and `lib/ds.js`). In short:
 - Prefer avoiding dashes altogether in new copy when a comma or a shorter
   sentence works.
 
+## Thematic flags
+
+Movements, communities, religions, organisations, ensigns, signals, heraldry and
+fictional flags live in `public.thematic_flags` (3 umbrellas x 3 categories,
+taxonomy in `lib/thematicFlags.js`). Pages: `/flags/beliefs`, `/flags/institutions`,
+`/flags/special` and `/flags/<group>/<slug>`. Suggestions use flag_type `thematic`
+(classification in `submissions.metadata.thematic`) and are inserted on approval.
+Never draw or upload copyrighted fictional artwork; fictional flags without a free
+image show a placeholder.
+
 ## Country facts (quiz data)
 
 `country_facts` feed a guess-the-country quiz: never name the country, its

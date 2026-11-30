@@ -1,5 +1,6 @@
 'use client'
 
+import { GROUPS, CATEGORIES } from '@/lib/thematicFlags'
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -38,8 +39,10 @@ const FLAGS_MENU = [
   { href: 'countries?type=territories', en: 'Nations & Territories', fr: 'Nations et territoires', descEn: 'Constituent countries, territories, autonomous regions', descFr: 'Nations constitutives, territoires, régions autonomes' },
   { href: 'flags/regions', en: 'Regions & States', fr: 'Régions & États',     descEn: 'Provinces, cantons, Bundesländer…', descFr: 'Provinces, cantons, Bundesländer…' },
   { href: 'flags/cities',  en: 'City Flags',       fr: 'Drapeaux des Villes', descEn: 'Major cities around the world',     descFr: 'Grandes villes du monde entier' },
-  { href: 'organisations', en: 'Organisations',    fr: 'Organisations',       descEn: 'UN, EU, NATO, FIFA and more',       descFr: 'ONU, UE, OTAN, FIFA et plus' },
 ]
+
+// Familles thematiques (table thematic_flags), voir lib/thematicFlags.js
+const THEMES_MENU = GROUPS.map(g => ({ href: `flags/${g.key}`, en: g.en, fr: g.fr, cats: g.categories.map(c => ({ href: `flags/${g.key}?category=${c}`, en: CATEGORIES[c].en, fr: CATEGORIES[c].fr })) }))
 
 const GAMES_SPLIT = Math.ceil(VISIBLE_GAMES.length / 2)
 const GAMES_COL1 = VISIBLE_GAMES.slice(0, GAMES_SPLIT)
@@ -108,14 +111,14 @@ function Chevron({ open }) {
   )
 }
 
-const DropdownPanel = ({ children, width = 280 }) => (
+const DropdownPanel = ({ children, width = 280, align = 'center' }) => (
   <div style={{
-    position: 'absolute', top: 'calc(100% + 14px)', left: '50%', transform: 'translateX(-50%)',
+    position: 'absolute', top: 'calc(100% + 14px)', left: align === 'left' ? '-24px' : '50%', transform: align === 'left' ? 'none' : 'translateX(-50%)',
     width: `${width}px`, backgroundColor: '#FFFFFF', borderRadius: '14px',
     boxShadow: '0 16px 48px rgba(0,0,0,0.18)', overflow: 'hidden', zIndex: 200,
   }}>
     <div style={{
-      position: 'absolute', top: '-6px', left: '50%', transform: 'translateX(-50%) rotate(45deg)',
+      position: 'absolute', top: '-6px', left: align === 'left' ? '54px' : '50%', transform: 'translateX(-50%) rotate(45deg)',
       width: '12px', height: '12px', backgroundColor: '#FFFFFF',
       boxShadow: '-2px -2px 4px rgba(0,0,0,0.06)', zIndex: -1,
     }} />
@@ -327,19 +330,38 @@ export default function Header() {
                 {t('Flags', 'Drapeaux')}<Chevron open={flagsOpen} />
               </button>
               {flagsOpen && (
-                <DropdownPanel width={300}>
-                  <div style={{ padding: '8px' }}>
-                    {FLAGS_MENU.map((item, idx) => (
-                      <div key={item.href}
-                        onClick={() => { router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
-                        style={{ padding: '11px 12px', borderRadius: '10px', cursor: 'pointer', transition: 'background 0.12s', borderTop: idx === 0 ? 'none' : '1px solid #F1F3F6' }}
-                        onMouseEnter={e => e.currentTarget.style.backgroundColor = '#EEF1F5'}
-                        onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
-                        <div style={{ fontSize: '13px', fontWeight: '700', color: '#0E1726' }}>{t(item.en, item.fr)}</div>
-                        <p style={{ margin: 0, fontSize: '11px', color: '#566173', marginTop: '1px' }}>{t(item.descEn, item.descFr)}</p>
-                      </div>
-                    ))}
+                <DropdownPanel width={640} align="left">
+                  <div style={{ padding: '8px', display: 'grid', gridTemplateColumns: '1fr 1.25fr', gap: '0' }}>
+                    <div style={{ borderRight: '1px solid #F1F3F6', paddingRight: '4px' }}>
+                      <p style={{ margin: '8px 12px 4px', fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#566173' }}>{t('Places', 'Lieux')}</p>
+                      {FLAGS_MENU.map((item, idx) => (
+                        <div key={item.href}
+                          onClick={() => { router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
+                          style={{ padding: '11px 12px', borderRadius: '10px', cursor: 'pointer', transition: 'background 0.12s', borderTop: idx === 0 ? 'none' : '1px solid #F1F3F6' }}
+                          onMouseEnter={e => e.currentTarget.style.backgroundColor = '#EEF1F5'}
+                          onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
+                          <div style={{ fontSize: '13px', fontWeight: '700', color: '#0E1726' }}>{t(item.en, item.fr)}</div>
+                          <p style={{ margin: 0, fontSize: '11px', color: '#566173', marginTop: '1px' }}>{t(item.descEn, item.descFr)}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div style={{ paddingLeft: '4px' }}>
+                      <p style={{ margin: '8px 12px 4px', fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#566173' }}>{t('Themes', 'Thèmes')}</p>
+                      {THEMES_MENU.map((item, idx) => (
+                        <div key={item.href} style={{ padding: '8px 12px 10px', borderTop: idx === 0 ? 'none' : '1px solid #F1F3F6' }}>
+                          <Link href={`/${locale}/${item.href}`} onClick={() => setFlagsOpen(false)} className="kf-menu-theme"
+                            style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#0E1726', textDecoration: 'none', padding: '3px 0' }}>{t(item.en, item.fr)}</Link>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px' }}>
+                            {item.cats.map(c => (
+                              <Link key={c.href} href={`/${locale}/${c.href}`} onClick={() => setFlagsOpen(false)} className="kf-menu-sub"
+                                style={{ fontSize: '12px', color: '#566173', textDecoration: 'none', padding: '3px 0' }}>{t(c.en, c.fr)}</Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
+                  <style>{`.kf-menu-theme:hover,.kf-menu-sub:hover{color:#2448D8!important}`}</style>
                 </DropdownPanel>
               )}
             </div>
@@ -591,6 +613,15 @@ export default function Header() {
                     </button>
                     <div style={{ borderTop: '1px solid #E3E7ED' }}>
                       {FLAGS_MENU.map(item => (
+                        <Link key={item.href} href={`/${locale}/${item.href}`} onClick={closeDrawer}
+                          style={{ display: 'block', padding: '15px 2px', fontSize: '16px', fontWeight: '500', color: '#0E1726', textDecoration: 'none', borderBottom: '1px solid #E3E7ED' }}>
+                          {t(item.en, item.fr)}
+                        </Link>
+                      ))}
+                    </div>
+                    <p style={{ margin: '22px 2px 6px', fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#566173' }}>{t('Themes', 'Thèmes')}</p>
+                    <div style={{ borderTop: '1px solid #E3E7ED' }}>
+                      {THEMES_MENU.map(item => (
                         <Link key={item.href} href={`/${locale}/${item.href}`} onClick={closeDrawer}
                           style={{ display: 'block', padding: '15px 2px', fontSize: '16px', fontWeight: '500', color: '#0E1726', textDecoration: 'none', borderBottom: '1px solid #E3E7ED' }}>
                           {t(item.en, item.fr)}

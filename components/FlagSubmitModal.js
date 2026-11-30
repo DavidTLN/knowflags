@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { GROUPS, CATEGORIES, SUBTYPES as TH_SUBTYPES, MEDIA, ENTITIES, CANONICITY, STATUS } from '@/lib/thematicFlags'
 
 const C = {
   navy: '#0E1726', blue: '#A9B4C6', cream: '#F6F7F9', green: '#426A5A',
@@ -41,7 +42,7 @@ const FLAG_TYPES = [
   { key: 'country',      icon: 'globe', en: 'Country',      fr: 'Pays' },
   { key: 'region',       icon: 'map', en: 'Region',       fr: 'Région' },
   { key: 'city',         icon: 'city', en: 'City',         fr: 'Ville' },
-  { key: 'organisation', icon: 'landmark', en: 'Organisation', fr: 'Organisation' },
+  { key: 'thematic',     icon: 'landmark', en: 'Movement, organisation or other theme', fr: 'Mouvement, organisation ou autre thème' },
   { key: 'historic',     icon: 'scroll', en: 'Historic',     fr: 'Historique' },
 ]
 
@@ -49,6 +50,9 @@ const SUBTYPES = [
   { key: 'new_flag',   icon: 'sparkle', en: 'New official flag',        fr: 'Nouveau drapeau officiel',      desc_en: 'A new flag was officially adopted. The current one will be archived.',     desc_fr: 'Un nouveau drapeau a été adopté. L\'actuel sera archivé.' },
   { key: 'correction', icon: 'pencil', en: 'Correction / wrong image', fr: 'Correction / image incorrecte', desc_en: 'The current image is wrong or poor quality. The old will be kept in archive.', desc_fr: 'L\'image actuelle est incorrecte. L\'ancienne sera archivée.' },
 ]
+
+const slugify = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const TH_ORG = ['international', 'governmental', 'sports']
 
 const MODAL_STYLE = `
   .flag-submit-modal {
@@ -200,7 +204,6 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
   const [countries,     setCountries]     = useState([])
   const [regions,       setRegions]       = useState([])
   const [cities,        setCities]        = useState([])
-  const [organisations, setOrganisations] = useState([])
 
   // Entity selection
   const [flagType,    setFlagType]    = useState('')
@@ -221,6 +224,15 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
   const [newOrgType,  setNewOrgType]  = useState('intergovernmental')
   const [newFounded,  setNewFounded]  = useState('')
   const [newWebsite,  setNewWebsite]  = useState('')
+
+  // Thematic flags (movements, communities, organisations, fiction...)
+  const [thUmbrella, setThUmbrella] = useState('')
+  const [thCategory, setThCategory] = useState('')
+  const [thSubtype,  setThSubtype]  = useState('')
+  const [thItems,    setThItems]    = useState([])
+  const [th, setTh] = useState({ adopted_year: '', designer: '', country_code: '', official_status: 'unofficial', geo_scope: '', temporal_status: 'current',
+    founded_year: '', website_url: '', headquarters: '', fiction_media: [], fiction_universe: '', fiction_entity: '', first_appearance: '', canonicity: 'canonical', history: '' })
+  const setThF = (k, v) => setTh(prev => ({ ...prev, [k]: v }))
 
   // Pays absent de la liste, pour une region ou une ville
   const [newCountryIso,    setNewCountryIso]    = useState('')
@@ -253,9 +265,15 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
     supabase.auth.getSession().then(({ data: { session } }) => setUser(session?.user ?? null))
     supabase.from('countries').select('iso_code, name_en, name_fr').order('name_en')
       .then(({ data }) => { if (data) setCountries(data) })
-    supabase.from('organisations').select('id, slug, name_en, name_fr')
-      .then(({ data }) => { if (data) setOrganisations(data) })
   }, [])
+
+  // Existing thematic flags of the chosen category (to update one instead of creating a duplicate)
+  useEffect(() => {
+    if (!thCategory) return
+    const supabase = createClient()
+    supabase.from('thematic_flags').select('slug, name_en, name_fr').eq('category', thCategory).order('name_en')
+      .then(({ data }) => setThItems(data || []))
+  }, [thCategory])
 
   // Load regions when country selected
   useEffect(() => {
@@ -302,6 +320,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
     setCountryCode(defaultCountry)
     setRegionSlug('')
     setChangeDate('')
+    setThUmbrella(''); setThCategory(''); setThSubtype('')
   }
 
   // ── Reset region/city cascade when country changes ──
@@ -341,9 +360,9 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
         if (entitySlug === '__new__') return !!newNameEn && !!newIso
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
-      if (flagType === 'organisation') {
-        if (!entitySlug) return false
-        if (isNewEntity) return true
+      if (flagType === 'thematic') {
+        if (!thCategory || !thSubtype || !entitySlug) return false
+        if (isNewEntity) return thCategory !== 'fictional' || thSubtype === 'micronation' || thSubtype === 'conceptual' || (th.fiction_media.length > 0 && !!th.fiction_universe.trim())
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
       if (flagType === 'historic') return !!countryCode
@@ -360,7 +379,9 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
     try {
       const supabase = createClient()
       const ext = file.name.split('.').pop()
-      const entityKey = isNewEntity ? (newIso || newNameEn?.toLowerCase().replace(/\s+/g, '-')) : entitySlug
+      const entityKey = flagType === 'thematic'
+        ? (isNewEntity ? (slugify(newIso) || slugify(labelEn)) : entitySlug)
+        : (isNewEntity ? (newIso || newNameEn?.toLowerCase().replace(/\s+/g, '-')) : entitySlug)
       const fileName = `${flagType}_${entityKey}_${Date.now()}.${ext}`
 
       const { error: uploadError } = await supabase.storage.from('flag-submissions').upload(fileName, file)
@@ -373,7 +394,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
         flag_type:          flagType,
         submission_subtype: isNewEntity ? 'new_entity' : subtype,
         entity_code:        entityKey,
-        country_code:       flagType === 'country' ? entityKey : (isNewCountry ? newCountryIso : countryCode),
+        country_code:       flagType === 'country' ? entityKey : flagType === 'thematic' ? (th.country_code || null) : (isNewCountry ? newCountryIso : countryCode),
         file_path:          fileName,
         file_type:          ext,
         label_en:           labelEn,
@@ -385,6 +406,17 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
         is_permanent:       isPermanent,
         status:             'pending',
         metadata: {
+          thematic: flagType === 'thematic' ? {
+            umbrella: GROUPS.find(g => g.key === thUmbrella)?.umbrella || null, category: thCategory, subtype: thSubtype,
+            adopted_year: th.adopted_year ? parseInt(th.adopted_year, 10) : null, designer: th.designer || null,
+            official_status: th.official_status, geo_scope: th.geo_scope || null, temporal_status: th.temporal_status,
+            founded_year: th.founded_year ? parseInt(th.founded_year, 10) : null, website_url: th.website_url || null, headquarters: th.headquarters || null,
+            reality: thCategory === 'fictional' ? ((thSubtype === 'micronation' || thSubtype === 'conceptual') ? 'conceptual' : 'fictional') : 'real',
+            fiction_media: thCategory === 'fictional' ? th.fiction_media : [], fiction_universe: th.fiction_universe || null,
+            fiction_entity: th.fiction_entity || null, first_appearance: th.first_appearance || null,
+            canonicity: thCategory === 'fictional' && th.fiction_media.length ? th.canonicity : null,
+            history: th.history || null,
+          } : null,
           region_slug:       regionSlug === '__new__' ? newIso : (regionSlug || null),
           change_date:       changeDate  || null,
           new_iso:           newIso      || null,
@@ -454,7 +486,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
         <div style={{ padding: '20px 24px 0', flexShrink: 0 }}>
           <button onClick={onClose} style={CLOSE_BTN} aria-label="Close"><Icon name="x" size={16} /></button>
           <h2 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: '900', color: C.navy, display: 'flex', alignItems: 'center', gap: '10px' }}><Icon name="flag" size={22} color={C.navy} /> {t('Submit a Flag', 'Soumettre un Drapeau')}</h2>
-          <p style={{ margin: '0 0 14px', fontSize: '13px', color: C.muted }}>{t('Contribute a flag to KnowFlags.', 'Contribuez un drapeau à KnowFlags.')}</p>
+          <p style={{ margin: '0 0 14px', fontSize: '13px', color: C.muted }}>{t('Contribute a flag to Knowflags.', 'Contribuez un drapeau à Knowflags.')}</p>
           <div style={{ display: 'flex', gap: '4px', marginBottom: '20px' }}>
             {STEPS.map((s, i) => (
               <div key={s} style={{ flex: 1, height: '4px', borderRadius: '99px', backgroundColor: i <= step ? C.navy : C.border, transition: 'background-color 0.2s' }} />
@@ -694,39 +726,131 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
                 )}
               </>)}
 
-              {/* ── ORGANISATION ── */}
-              {flagType === 'organisation' && (<>
+              {/* ── THEMATIC (movements, communities, organisations, fiction...) ── */}
+              {flagType === 'thematic' && (<>
                 <div>
-                  <label style={LABEL}>{t('Organisation', 'Organisation')} *</label>
-                  <EntityPicker value={entitySlug} onChange={v => { setEntitySlug(v); setSubtype(''); setChangeDate('') }}
-                    items={organisations} getLabel={o => locale === 'fr' ? o.name_fr : o.name_en} getKey={o => o.slug}
-                    locale={locale} placeholder={t('Search an organisation…', 'Chercher une organisation…')}
-                    allowNew newLabel={t('+ New organisation', '+ Nouvelle organisation')} />
+                  <label style={LABEL}>{t('Family', 'Famille')} *</label>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {GROUPS.map(g => {
+                      const on = thUmbrella === g.key
+                      return (
+                        <button key={g.key} type="button" onClick={() => { setThUmbrella(g.key); setThCategory(''); setThSubtype(''); setEntitySlug('') }}
+                          style={{ textAlign: 'left', padding: '11px 14px', borderRadius: '12px', border: `2px solid ${on ? C.navy : C.border}`, backgroundColor: on ? C.navy : 'white', color: on ? 'white' : C.navy, cursor: 'pointer' }}>
+                          <span style={{ display: 'block', fontSize: '14px', fontWeight: 700 }}>{t(g.en, g.fr)}</span>
+                          <span style={{ display: 'block', fontSize: '12px', opacity: 0.75, marginTop: '2px' }}>{t(g.descEn, g.descFr)}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
-                {entitySlug && !isNewEntity && (
+                {thUmbrella && (
+                  <div>
+                    <label style={LABEL}>{t('Category', 'Catégorie')} *</label>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                      {GROUPS.find(g => g.key === thUmbrella).categories.map(c => (
+                        <button key={c} type="button" onClick={() => { setThCategory(c); setThSubtype(''); setEntitySlug('') }}
+                          style={{ minHeight: '40px', padding: '0 14px', borderRadius: '9999px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: 600, backgroundColor: thCategory === c ? C.navy : '#EEF1F5', color: thCategory === c ? 'white' : C.navy }}>
+                          {t(CATEGORIES[c].en, CATEGORIES[c].fr)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {thCategory && (
+                  <div>
+                    <label style={LABEL}>{thCategory === 'fictional' ? t('Kind', 'Genre') : t('Type', 'Type')} *</label>
+                    <select value={thSubtype} onChange={e => setThSubtype(e.target.value)} style={{ ...INPUT, minHeight: '44px' }}>
+                      <option value="">{t('Choose…', 'Choisir…')}</option>
+                      {(thCategory === 'fictional'
+                        ? [['fiction', [t('From a work of fiction', 'Tiré d’une œuvre de fiction'), t('From a work of fiction', 'Tiré d’une œuvre de fiction')]], ['micronation', TH_SUBTYPES.fictional.micronation], ['conceptual', TH_SUBTYPES.fictional.conceptual]]
+                        : Object.entries(TH_SUBTYPES[thCategory] || {})
+                      ).map(([k, v]) => <option key={k} value={k}>{locale === 'fr' ? v[1] : v[0]}</option>)}
+                    </select>
+                  </div>
+                )}
+                {thCategory && thSubtype && (
+                  <div>
+                    <label style={LABEL}>{t('Flag', 'Drapeau')} *</label>
+                    <EntityPicker value={entitySlug} onChange={v => { setEntitySlug(v); setSubtype(''); setChangeDate('') }}
+                      items={thItems} getLabel={o => locale === 'fr' ? o.name_fr : o.name_en} getKey={o => o.slug}
+                      locale={locale} placeholder={t('Search the existing flags…', 'Chercher parmi les drapeaux existants…')}
+                      allowNew newLabel={t('+ New flag (not on Knowflags yet)', '+ Nouveau drapeau (pas encore sur Knowflags)')} />
+                  </div>
+                )}
+                {thCategory && thSubtype && entitySlug && !isNewEntity && (
                   <div>
                     <label style={LABEL}>{t('Type of submission', 'Type de soumission')} *</label>
                     <SubtypeSelector value={subtype} onChange={setSubtype} changeDate={changeDate} onChangeDate={setChangeDate} t={t} />
                   </div>
                 )}
-                {isNewEntity && (
-                  <div style={{ padding: '14px', backgroundColor: '#f0f9ff', borderRadius: '12px', border: '1px solid #bae6fd', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: '#0369a1' }}>{t('New organisation information', 'Informations de la nouvelle organisation')}</p>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                      <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label><input value={newNameEn} onChange={e => setNewNameEn(e.target.value)} style={INPUT} /></div>
-                      <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label><input value={newNameFr} onChange={e => setNewNameFr(e.target.value)} style={INPUT} /></div>
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                {thCategory && thSubtype && isNewEntity && (
+                  <div style={{ padding: '14px', backgroundColor: '#F6F7F9', borderRadius: '12px', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: C.navy }}>{t('About this flag', 'À propos de ce drapeau')}</p>
+                    {thCategory === 'fictional' && thSubtype === 'fiction' && (<>
                       <div>
-                        <label style={LABEL}>{t('Type', 'Type')}</label>
-                        <select value={newOrgType} onChange={e => setNewOrgType(e.target.value)} style={{ ...INPUT, appearance: 'none' }}>
-                          {['intergovernmental','sports','economic','military','other'].map(o => <option key={o} value={o}>{o}</option>)}
-                        </select>
+                        <label style={LABEL}>{t('Source', 'Source')} *</label>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {Object.entries(MEDIA).map(([k, v]) => {
+                            const on = th.fiction_media.includes(k)
+                            return (
+                              <button key={k} type="button" onClick={() => setThF('fiction_media', on ? th.fiction_media.filter(x => x !== k) : [...th.fiction_media, k])}
+                                style={{ minHeight: '36px', padding: '0 12px', borderRadius: '9999px', border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 600, backgroundColor: on ? C.navy : '#EEF1F5', color: on ? 'white' : C.navy }}>
+                                {locale === 'fr' ? v[1] : v[0]}
+                              </button>
+                            )
+                          })}
+                        </div>
                       </div>
-                      <div><label style={LABEL}>{t('Founded year', 'Année fondation')}</label><input type="number" value={newFounded} onChange={e => setNewFounded(e.target.value)} placeholder="1945" style={INPUT} /></div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                        <div><label style={LABEL}>{t('Universe / work', 'Univers / œuvre')} *</label><input value={th.fiction_universe} onChange={e => setThF('fiction_universe', e.target.value)} placeholder="Star Wars" style={INPUT} /></div>
+                        <div><label style={LABEL}>{t('First appearance', 'Première apparition')}</label><input value={th.first_appearance} onChange={e => setThF('first_appearance', e.target.value)} placeholder="Star Wars (1977)" style={INPUT} /></div>
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                        <div>
+                          <label style={LABEL}>{t('It represents', 'Il représente')}</label>
+                          <select value={th.fiction_entity} onChange={e => setThF('fiction_entity', e.target.value)} style={INPUT}>
+                            <option value="">{t('Choose…', 'Choisir…')}</option>
+                            {Object.entries(ENTITIES).map(([k, v]) => <option key={k} value={k}>{locale === 'fr' ? v[1] : v[0]}</option>)}
+                          </select>
+                        </div>
+                        <div>
+                          <label style={LABEL}>{t('Canon', 'Canonicité')}</label>
+                          <select value={th.canonicity} onChange={e => setThF('canonicity', e.target.value)} style={INPUT}>
+                            {Object.entries(CANONICITY).map(([k, v]) => <option key={k} value={k}>{locale === 'fr' ? v[1] : v[0]}</option>)}
+                          </select>
+                        </div>
+                      </div>
+                    </>)}
+                    {TH_ORG.includes(thCategory) && (
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                        <div><label style={LABEL}>{t('Founded', 'Fondation')}</label><input type="number" value={th.founded_year} onChange={e => setThF('founded_year', e.target.value)} placeholder="1945" style={INPUT} /></div>
+                        <div><label style={LABEL}>{t('Headquarters', 'Siège')}</label><input value={th.headquarters} onChange={e => setThF('headquarters', e.target.value)} style={INPUT} /></div>
+                        <div style={{ gridColumn: '1 / -1' }}><label style={LABEL}>{t('Website', 'Site web')}</label><input value={th.website_url} onChange={e => setThF('website_url', e.target.value)} placeholder="https://…" style={INPUT} /></div>
+                      </div>
+                    )}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                      <div><label style={LABEL}>{t('Flag adopted (year)', 'Drapeau adopté (année)')}</label><input type="number" value={th.adopted_year} onChange={e => setThF('adopted_year', e.target.value)} style={INPUT} /></div>
+                      <div><label style={LABEL}>{t('Designed by', 'Conçu par')}</label><input value={th.designer} onChange={e => setThF('designer', e.target.value)} style={INPUT} /></div>
                     </div>
-                    <div><label style={LABEL}>{t('Slug', 'Slug')} *</label><input value={newIso} onChange={e => setNewIso(e.target.value.toLowerCase().replace(/\s+/g, '-'))} placeholder="united-nations" style={INPUT} /></div>
-                    <div><label style={LABEL}>{t('Website', 'Site web')}</label><input value={newWebsite} onChange={e => setNewWebsite(e.target.value)} placeholder="https://…" style={INPUT} /></div>
+                    {thCategory !== 'fictional' && (<>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px' }}>
+                        {[['official_status', t('Status', 'Statut')], ['geo_scope', t('Scope', 'Portée')], ['temporal_status', t('Period', 'Période')]].map(([k, label]) => (
+                          <div key={k}>
+                            <label style={LABEL}>{label}</label>
+                            <select value={th[k]} onChange={e => setThF(k, e.target.value)} style={INPUT}>
+                              {k === 'geo_scope' && <option value="">-</option>}
+                              {Object.entries(STATUS[k]).map(([v, l]) => <option key={v} value={v}>{locale === 'fr' ? l[1] : l[0]}</option>)}
+                            </select>
+                          </div>
+                        ))}
+                      </div>
+                      <div>
+                        <label style={LABEL}>{t('Linked country (optional)', 'Pays lié (facultatif)')}</label>
+                        <CountryPicker value={th.country_code} onChange={v => setThF('country_code', v)} countries={countries} locale={locale}
+                          placeholder={t('Search a country…', 'Chercher un pays…')} />
+                      </div>
+                    </>)}
+                    <div><label style={LABEL}>{t('Web address (slug)', 'Adresse web (slug)')}</label><input value={newIso} onChange={e => setNewIso(slugify(e.target.value))} placeholder={t('filled from the name if empty', 'déduite du nom si vide')} style={INPUT} /></div>
                   </div>
                 )}
               </>)}
@@ -761,6 +885,13 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
                 <textarea value={description} onChange={e => setDescription(e.target.value)} rows={3}
                   placeholder={t('History and symbolism…', 'Histoire et symbolisme…')} style={{ ...INPUT, resize: 'vertical' }} />
               </div>
+              {flagType === 'thematic' && (
+                <div>
+                  <label style={LABEL}>{thCategory === 'fictional' ? t('Origin of the flag', 'Origine du drapeau') : t('History (how the movement or flag was created)', 'Histoire (création du mouvement ou du drapeau)')}</label>
+                  <textarea value={th.history} onChange={e => setThF('history', e.target.value)} rows={4}
+                    placeholder={t('Who created it, when, why, and how it spread…', 'Qui l’a créé, quand, pourquoi, et comment il s’est diffusé…')} style={{ ...INPUT, resize: 'vertical' }} />
+                </div>
+              )}
               <div>
                 <label style={LABEL}>{t('Source URL', 'URL source')}</label>
                 <input value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} placeholder="https://wikipedia.org/…" style={INPUT} />
@@ -791,6 +922,12 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
           {step === 3 && (
             <div>
               <p style={{ margin: '0 0 16px', fontSize: '13px', color: C.muted }}>{t('Upload the flag image. SVG preferred.', 'Téléchargez l\'image. SVG préféré.')}</p>
+              {flagType === 'thematic' && (
+                <p style={{ margin: '-8px 0 16px', fontSize: '12px', color: C.muted, lineHeight: 1.5 }}>
+                  {t('Only upload an image you are allowed to share: your own drawing, a public-domain design or a free licence. Logos and artwork from films, series or games usually belong to their studios.',
+                     'N’envoyez qu’une image que vous avez le droit de partager : votre propre dessin, un dessin du domaine public ou sous licence libre. Les logos et visuels de films, séries ou jeux appartiennent généralement à leurs studios.')}
+                </p>
+              )}
               <input ref={fileRef} type="file" accept=".svg,.png" style={{ display: 'none' }} onChange={handleFile} />
               {!file ? (
                 <button onClick={() => fileRef.current?.click()}
@@ -829,8 +966,10 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
               {[
                 [t('Type', 'Type'),        FLAG_TYPES.find(f => f.key === flagType)?.[locale === 'fr' ? 'fr' : 'en']],
                 [t('Subtype', 'Sous-type'), isNewEntity ? t('New entity', 'Nouvelle entité') : (subtype || '—')],
-                [t('Entity', 'Entité'),    isNewEntity ? `${newNameEn} (${newIso})` : entitySlug],
+                [t('Entity', 'Entité'),    flagType === 'thematic' ? (isNewEntity ? (slugify(newIso) || slugify(labelEn) || t('New', 'Nouveau')) : entitySlug) : (isNewEntity ? `${newNameEn} (${newIso})` : entitySlug)],
                 [t('Country', 'Pays'),     flagType !== 'country' ? (isNewCountry ? `${newCountryNameEn} (${newCountryIso})` : countries.find(c => c.iso_code === countryCode)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || countryCode) : null],
+                [t('Category', 'Catégorie'), flagType === 'thematic' && thCategory ? t(CATEGORIES[thCategory].en, CATEGORIES[thCategory].fr) : null],
+                [t('Universe', 'Univers'), flagType === 'thematic' ? th.fiction_universe : null],
                 [t('Region', 'Région'),    flagType === 'city' ? (regions.find(r => r.slug === regionSlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || regionSlug) : null],
                 ['Name EN',               labelEn],
                 [t('File', 'Fichier'),    file?.name],

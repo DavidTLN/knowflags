@@ -106,7 +106,9 @@ const STATIC_PATHS = [
   { path: '/forum',         priority: 0.7, changeFrequency: 'daily',   dated: 'forum' },
   { path: '/flags/cities',  priority: 0.6, changeFrequency: 'monthly', dated: 'cities' },
   { path: '/flags/regions', priority: 0.6, changeFrequency: 'monthly', dated: null },
-  { path: '/organisations', priority: 0.6, changeFrequency: 'monthly', dated: null },
+  { path: '/flags/beliefs',      priority: 0.6, changeFrequency: 'monthly', dated: null },
+  { path: '/flags/institutions', priority: 0.6, changeFrequency: 'monthly', dated: null },
+  { path: '/flags/special',      priority: 0.6, changeFrequency: 'monthly', dated: null },
   { path: '/true-size',     priority: 0.5, changeFrequency: 'monthly', dated: null },
   { path: '/leaderboard',   priority: 0.4, changeFrequency: 'daily',   dated: null },
 ]
@@ -155,6 +157,13 @@ export default async function sitemap() {
       if (!data || data.length < 1000) break
     }
     return out
+  }, [])
+
+  // ── Drapeaux thematiques (mouvements, organisations, fiction...) ───────────
+  const thematicFlags = await safe(async () => {
+    if (!supabase) return []
+    const { data } = await supabase.from('thematic_flags').select('slug, umbrella, updated_at').eq('is_published', true)
+    return data || []
   }, [])
 
   // ── Articles de blog ───────────────────────────────────────────────────────
@@ -261,6 +270,17 @@ export default async function sitemap() {
     for (const f of INCLUDE_SUBNATIONAL_DETAIL ? regionFlags : []) {
       if (!f.slug) continue
       entries.push(entry(locale, `/flags/regions/${f.slug}`, {
+        priority: 0.5,
+        changeFrequency: 'monthly',
+        date: f.updated_at,
+      }))
+    }
+
+    // Drapeaux thematiques
+    const UMBRELLA_PATH = { identity: 'beliefs', institutions: 'institutions', special: 'special' }
+    for (const f of thematicFlags) {
+      if (!f.slug || !UMBRELLA_PATH[f.umbrella]) continue
+      entries.push(entry(locale, `/flags/${UMBRELLA_PATH[f.umbrella]}/${f.slug}`, {
         priority: 0.5,
         changeFrequency: 'monthly',
         date: f.updated_at,

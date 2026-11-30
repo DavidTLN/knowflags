@@ -20,12 +20,12 @@ export const maxDuration = 120
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5'
 const IMAGE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' }
-const FLAG_TYPES = ['country', 'region', 'city', 'organisation', 'historic']
+const FLAG_TYPES = ['country', 'region', 'city', 'organisation', 'thematic', 'historic']
 
 const SYSTEM = `Tu es le vérificateur éditorial de KnowFlags (knowflags.com), une encyclopédie bilingue FR/EN des drapeaux.
 Un membre a proposé un drapeau. Avant publication, tu dois :
 1. Regarder l'image et dire si elle correspond bien à l'entité annoncée.
-2. Ranger le drapeau au bon endroit : type (country, region, city, organisation, historic), pays de rattachement (code ISO), et pour une ville sa région parente. Utilise de préférence une région déjà présente dans la liste fournie ; sinon propose une nouvelle région parente.
+2. Ranger le drapeau au bon endroit : type (country, region, city, thematic, historic), pays de rattachement (code ISO), et pour une ville sa région parente. Le type thematic couvre les mouvements, communautés, religions, organisations, pavillons et marques officielles, signaux, bannières héraldiques et drapeaux de fiction ; son classement est dans metadata.thematic (category parmi movements, identity, religious, international, governmental, sports, functional, ceremonial, fictional, puis subtype). Pour un drapeau de fiction, vérifie l'univers, la source (film, tv, video_game, book, comic, anime, internet) et la première apparition, et signale un doute si l'image semble être un visuel protégé d'un studio sans licence libre. Utilise de préférence une région déjà présente dans la liste fournie ; sinon propose une nouvelle région parente.
 3. Vérifier chaque information sur le web (Wikipédia FR et EN en priorité, puis sites officiels) : noms FR et EN, rattachement, dates de validité, description, anecdotes.
 4. Compléter ce qui manque. Le champ source_url doit être l'article Wikipédia de l'entité (FR si la soumission est en français, sinon EN).
 
@@ -51,7 +51,8 @@ Réponds en terminant OBLIGATOIREMENT par un unique bloc \`\`\`json contenant ex
     "parent_region_slug": "", "new_parent_region": { "slug": "", "name_en": "", "name_fr": "" },
     "label_en": "", "label_fr": "", "description": "", "source_url": "",
     "valid_from": "AAAA-MM-JJ ou vide", "valid_to": "", "is_permanent": null,
-    "facts": [], "country_facts": [ { "fact_en": "", "fact_fr": "", "category": "history" } ]
+    "facts": [], "country_facts": [ { "fact_en": "", "fact_fr": "", "category": "history" } ],
+    "thematic": { "category": "", "subtype": "", "history": "", "fiction_universe": "", "fiction_media": [], "first_appearance": "", "adopted_year": null, "designer": "" }
   },
   "sources": [ { "title": "", "url": "" } ]
 }
@@ -121,6 +122,13 @@ function applySuggestions(sub, sg = {}) {
     meta.new_region_name_en = str(np.name_en)
     meta.new_region_name_fr = str(np.name_fr) || str(np.name_en)
   }
+  // Classement thematique (mouvements, organisations, fiction...)
+  const th = sg.thematic || {}
+  const thUp = {}
+  for (const k of ['category', 'subtype', 'history', 'fiction_universe', 'first_appearance', 'designer']) if (str(th[k])) thUp[k] = str(th[k])
+  if (Array.isArray(th.fiction_media) && th.fiction_media.length) thUp.fiction_media = th.fiction_media.map(str).filter(Boolean)
+  if (Number.isInteger(th.adopted_year)) thUp.adopted_year = th.adopted_year
+  if (Object.keys(thUp).length) meta.thematic = { ...(meta.thematic || {}), ...thUp }
   if (up.label_en) meta.new_name_en = up.label_en
   if (up.label_fr) meta.new_name_fr = up.label_fr
 

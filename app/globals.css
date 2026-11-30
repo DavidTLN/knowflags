@@ -185,32 +185,7 @@ input, textarea, select, button { font-family: inherit; font-size: inherit; }
 ::-webkit-scrollbar-thumb { background: var(--color-border-solid); border-radius: var(--radius-full); }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
 
-/* ── PageLoader keyframes ─────────────────────────────────────────────────── */
-@keyframes kf-card-in {
-  from { opacity: 0; transform: scale(0.7); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes kf-triangle-in {
-  from { opacity: 0; transform: translateX(-100%); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-@keyframes kf-circle-in {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(0); }
-  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-}
-@keyframes kf-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
-  50%       { transform: translate(-50%, -50%) scale(1.18); opacity: 0.8; }
-}
-@keyframes kf-fade-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes kf-progress {
-  0%   { width: 0%;  margin-left: 0%; }
-  50%  { width: 60%; margin-left: 20%; }
-  100% { width: 0%;  margin-left: 100%; }
-}
+
 
 /* ── Utility classes ──────────────────────────────────────────────────────── */
 .kf-section        { padding: var(--space-12) var(--page-padding-x); background-color: var(--color-bg); }

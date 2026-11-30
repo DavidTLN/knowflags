@@ -6,7 +6,7 @@ export async function POST(request) {
   try {
     const { id, label_en, label_fr, entity_code, country_code, description, source_url,
             valid_from, valid_to, is_permanent, facts, adopted_year, ratio, shape,
-            colors, symbols, country_facts } = await request.json()
+            colors, symbols, country_facts, thematic } = await request.json()
 
     if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 })
 
@@ -48,6 +48,7 @@ export async function POST(request) {
           colors:         colors        || [],
           symbols:        symbols       || [],
           country_facts:  (country_facts || []).filter(f => f?.fact_en?.trim()),
+          ...(thematic ? { thematic: { ...(prevMeta.thematic || {}), ...thematic } } : {}),
         },
       })
       .eq('id', id)

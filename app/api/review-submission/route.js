@@ -7,8 +7,15 @@
 
 import { createAuthClient as createClient } from '@/lib/supabase-server-auth'
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 
 const SITE = 'https://knowflags.com'
+
+const UMBRELLA_OF = {
+  movements: 'identity', identity: 'identity', religious: 'identity',
+  international: 'institutions', governmental: 'institutions', sports: 'institutions',
+  functional: 'special', ceremonial: 'special', fictional: 'special',
+}
 
 // Leve une erreur lisible si une ecriture Supabase echoue (avant, les erreurs etaient ignorees).
 function check(result, what) {
@@ -207,27 +214,64 @@ export async function POST(request) {
           }), 'Subnational insert')
         }
 
-      } else if (sub.flag_type === 'organisation') {
-        const { data: existing } = isNew ? { data: null }
-          : await supabase.from('organisations').select('id').eq('slug', entity).maybeSingle()
-        if (existing) {
-          check(await supabase.from('organisations')
-            .update({ flag_url: publicFileUrl }).eq('id', existing.id), 'Organisation update')
+      } else if (sub.flag_type === 'thematic' || sub.flag_type === 'organisation') {
+        // Mouvements, communautes, religions, organisations, pavillons, fiction...
+        // Une soumission "organisation" (ancien formulaire) est rangee en organisation internationale.
+        const th = meta.thematic || {}
+        const category = th.category || (sub.flag_type === 'organisation' ? 'international' : null)
+        const umbrella = UMBRELLA_OF[category]
+        if (!category || !umbrella) throw new Error('Missing thematic category')
+        const slug = (entity || '').replace(/[^a-z0-9-]/g, '-')
+        if (!slug) throw new Error('Missing slug')
+        const media = Array.isArray(th.fiction_media) ? th.fiction_media : []
+        const subtype = th.subtype === 'fiction' ? (media[0] || 'film') : (th.subtype || (sub.flag_type === 'organisation' ? 'other' : null))
+        const sources = sub.source_url ? [{ label: sub.source_url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0], url: sub.source_url }] : []
+
+        const { data: existing } = await supabase.from('thematic_flags').select('id').eq('slug', slug).maybeSingle()
+        if (existing && !isNew) {
+          // Nouveau drapeau ou correction : on remplace l'image (et l'annee si fournie)
+          const upd = {}
+          if (publicFileUrl) upd.image_url = publicFileUrl
+          if (th.adopted_year) upd.adopted_year = th.adopted_year
+          if (Object.keys(upd).length) check(await supabase.from('thematic_flags').update(upd).eq('id', existing.id), 'Thematic update')
+        } else if (existing && isNew) {
+          throw new Error(`A thematic flag with the slug "${slug}" already exists: change the entity code`)
         } else {
-          check(await supabase.from('organisations').insert({
-            slug:           entity,
-            name_en:        meta.new_name_en || sub.label_en,
-            name_fr:        meta.new_name_fr || sub.label_fr || sub.label_en,
-            description_en: sub.description,
-            description_fr: sub.description,
-            flag_url:       publicFileUrl,
-            website_url:    meta.new_website || null,
-            founded_year:   meta.new_founded ? parseInt(meta.new_founded, 10) : null,
-            type:           meta.new_org_type || 'other',
-            submitted_by:   sub.user_id,
-            submission_id:  sub.id,
-          }), 'Organisation insert')
+          check(await supabase.from('thematic_flags').insert({
+            slug, umbrella, category, subtype,
+            name_en:          meta.new_name_en || sub.label_en,
+            name_fr:          meta.new_name_fr || sub.label_fr || sub.label_en,
+            description_en:   sub.description || null,
+            description_fr:   sub.description || null,
+            history_en:       th.history || null,
+            history_fr:       th.history || null,
+            image_url:        publicFileUrl,
+            image_credit:     publicFileUrl ? 'Submitted by a Knowflags member' : null,
+            adopted_year:     th.adopted_year || null,
+            designer:         th.designer || null,
+            country_code:     countryIso || null,
+            website_url:      th.website_url || meta.new_website || null,
+            founded_year:     th.founded_year || (meta.new_founded ? parseInt(meta.new_founded, 10) : null),
+            headquarters_en:  th.headquarters || null,
+            headquarters_fr:  th.headquarters || null,
+            temporal_status:  th.temporal_status || (sub.is_permanent === false ? 'historical' : 'current'),
+            official_status:  th.official_status || 'official',
+            geo_scope:        th.geo_scope || null,
+            reality:          th.reality || (category === 'fictional' ? 'fictional' : 'real'),
+            fiction_media:    media,
+            fiction_universe: th.fiction_universe || null,
+            fiction_entity:   th.fiction_entity || null,
+            canonicity:       th.canonicity || null,
+            first_appearance: th.first_appearance || null,
+            facts:            (sub.facts || []).filter(Boolean).map(f => ({ en: f, fr: f })),
+            sources,
+            submitted_by:     sub.user_id,
+            submission_id:    sub.id,
+          }), 'Thematic insert')
         }
+        // Make the new flag visible right away in its listing (pages are cached for an hour)
+        const groupKey = { identity: 'beliefs', institutions: 'institutions', special: 'special' }[umbrella]
+        try { for (const l of ['en', 'fr']) { revalidatePath(`/${l}/flags/${groupKey}`); revalidatePath(`/${l}/flags/${groupKey}/${slug}`) } } catch { /* not fatal */ }
       }
 
       check(await supabase.from('submissions').update({

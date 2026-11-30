@@ -149,7 +149,23 @@
   "image_credit": "Knowflags drawing of a public-domain design",
   "sort_order": 40,
   "variants_en": "Why PACE? The flag was born in Italy, and most peace flags still carry the Italian word, even in other countries. Versions reading PEACE in English exist too and are the most common in the United States. Around Trieste, some flags add MIR, the word for peace in Slovene and Croatian. The stripes are not fixed either: some flags swap the purple and light blue stripes, others put dark blue at the top, and some versions of the 1990s added a white stripe.",
-  "variants_fr": "Pourquoi PACE ? Le drapeau est né en Italie, et la plupart des drapeaux de la paix portent encore le mot italien, même dans d’autres pays. Il existe aussi des versions avec PEACE en anglais, les plus courantes aux États-Unis. Autour de Trieste, certains drapeaux ajoutent MIR, « paix » en slovène et en croate. Les bandes ne sont pas fixes non plus : certains drapeaux inversent le violet et le bleu clair, d’autres placent le bleu foncé en haut, et des versions des années 1990 ajoutaient une bande blanche."
+  "variants_fr": "Pourquoi PACE ? Le drapeau est né en Italie, et la plupart des drapeaux de la paix portent encore le mot italien, même dans d’autres pays. Il existe aussi des versions avec PEACE en anglais, les plus courantes aux États-Unis. Autour de Trieste, certains drapeaux ajoutent MIR, « paix » en slovène et en croate. Les bandes ne sont pas fixes non plus : certains drapeaux inversent le violet et le bleu clair, d’autres placent le bleu foncé en haut, et des versions des années 1990 ajoutaient une bande blanche.",
+  "variant_images": [
+   {
+    "src": "/flags/thematic/peace-flag.svg",
+    "label_en": "PACE",
+    "label_fr": "PACE",
+    "note_en": "Italian original, the most widespread",
+    "note_fr": "Original italien, le plus répandu"
+   },
+   {
+    "src": "/flags/thematic/peace-flag-peace.svg",
+    "label_en": "PEACE",
+    "label_fr": "PEACE",
+    "note_en": "English version, most common in the United States",
+    "note_fr": "Version anglaise, la plus courante aux États-Unis"
+   }
+  ]
  },
  {
   "slug": "red-flag",

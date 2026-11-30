@@ -63,6 +63,7 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
   const history = L('history_en', 'history_fr')
   const summary = L('summary_en', 'summary_fr')
   const variants = L('variants_en', 'variants_fr')
+  const variantImages = Array.isArray(row.variant_images) ? row.variant_images.filter(v => v && v.src) : []
   const media = (row.fiction_media || []).map(m => pick(MEDIA[m], locale)).filter(Boolean)
   const sources = Array.isArray(row.sources) ? row.sources.filter(s => s && s.url) : []
 
@@ -95,7 +96,7 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
   const chapters = [
     { key: 'about', label: t('About', 'Présentation') },
     history && { key: 'history', label: isFiction ? t('Origin', 'Origine') : t('History', 'Histoire') },
-    variants && { key: 'variants', label: t('Variants', 'Variantes') },
+    (variants || variantImages.length > 0) && { key: 'variants', label: t('Variants', 'Variantes') },
     { key: 'classification', label: t('Classification', 'Classification') },
     sources.length > 0 && { key: 'sources', label: t('Sources', 'Sources') },
     related.length > 0 && { key: 'more', label: t('More', 'Plus') },
@@ -170,9 +171,22 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
             </ChapterAnchor>
           )}
 
-          {variants && (
+          {(variants || variantImages.length > 0) && (
             <ChapterAnchor id="variants">
               <Section title={t('Variants', 'Variantes')} subtitle={t('Versions you may see elsewhere, and why they differ.', 'Les versions que l’on peut croiser ailleurs, et pourquoi elles diffèrent.')}>
+                {variantImages.length > 0 && (
+                  <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(auto-fill, minmax(220px, 260px))', gap: isMobile ? '10px' : '14px' }}>
+                    {variantImages.map(v => (
+                      <figure key={v.src} style={{ margin: 0, border: `1px solid ${LINE}`, borderRadius: '12px', overflow: 'hidden', backgroundColor: '#FFFFFF' }}>
+                        <FlagThumb src={v.src} alt={t(v.label_en, v.label_fr) || name} pad="10%" />
+                        <figcaption style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                          <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '14px', fontWeight: 700, color: INK }}>{t(v.label_en, v.label_fr)}</span>
+                          {(v.note_en || v.note_fr) && <span style={{ fontSize: '12px', lineHeight: 1.45, color: MUTED }}>{t(v.note_en, v.note_fr)}</span>}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
                 <Prose text={variants} />
               </Section>
             </ChapterAnchor>

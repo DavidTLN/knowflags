@@ -1,0 +1,45 @@
+# Knowflags — notes for coding agents
+
+Bilingual (EN/FR) flag encyclopedia, games and forum. Next.js 16 App Router
+(Turbopack), next-intl (`/[locale]/…`), Supabase (Postgres + Storage + Auth),
+Contentful (blog), deployed on Vercel from `main`.
+
+## Design system — read before any UI work
+
+`docs/DESIGN_SYSTEM.md` is the source of truth (tokens also in `app/globals.css`
+and `lib/ds.js`). In short:
+
+- Canvas `#F6F7F9`, white cards with a 1px `#E3E7ED` border, sunken wells `#EEF1F5`.
+- Ink `#0E1726` for text, header, footer, dark bands and dark buttons; muted text
+  `#566173`; brand blue `#2448D8` for links and primary actions; gold `#F4B400`
+  only for the daily game, rewards, "New" and "Suggest flag".
+- Fonts: Schibsted Grotesk for headings (`var(--font-display)`), Inter for body,
+  JetBrains Mono for codes, ratios, hex/Pantone and years. Always add a
+  sans-serif fallback after a font variable.
+- Section titles are plain (28px, weight 700). No green overline with a dash.
+- No emoji in the UI; SVG line icons only when they help. Empty states use an SVG.
+- The name is written **Knowflags** in visible UI.
+- Never reintroduce the retired palette: `#F4F1E6`, `#16324F`, `#0B1F3B`,
+  `#E2DDD5`, `#E2E8F0`, `#94A3B8`, `#64748B`.
+
+## Conventions
+
+- Inline styles + CSS variables; no Tailwind utility classes.
+- Every string bilingual: `const t = (en, fr) => locale === 'fr' ? fr : en`.
+- Mobile first, touch targets ≥ 44px; `isMobile = window.innerWidth < 768`.
+- ISO codes lowercase in URLs and the database.
+- `createClient()` from `@/lib/supabase-server` in server components,
+  `@/lib/supabase-client` in client components.
+- Loading states use `<PageLoader />`.
+- Games listed in several places must stay in sync (`HIDDEN_GAMES` in Header.js,
+  GamesPage.js, GamesModule.js, LeaderboardPage.js, ProfilePage.js). Game card
+  illustrations live in `components/games/GameArt.js`; no difficulty labels.
+- The country page is a stack of blocks; the flag history always uses the
+  existing `FlagTimeline` component (Flag evolution).
+
+## Country facts (quiz data)
+
+`country_facts` feed a guess-the-country quiz: never name the country, its
+capital, cities, monuments or local words in a fact; 8–12 sourced facts per
+country across flag / history / culture / geography / fun; check for leaks with
+an `ilike` query after inserting.

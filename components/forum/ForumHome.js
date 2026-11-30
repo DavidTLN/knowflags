@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import ForumIcon from '@/components/forum/ForumIcon'
 
-// Design tokens KnowFlags
+// Design tokens Knowflags
 const C = {
   navy:    '#0E1726',
   navyLt:  '#1F2B40',
@@ -112,7 +112,7 @@ export default function ForumHome({ tree, locale }) {
                sur navy, donc invisible */
             color: '#FFFFFF',
             margin: '0 0 8px', fontSize: 'clamp(26px, 4vw, 40px)',
-            fontWeight: 900, letterSpacing: '-0.02em',
+            fontWeight: 800, letterSpacing: '-0.02em',
           }}>Forum</h1>
           <p style={{ margin: 0, fontSize: '15px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.6, maxWidth: '540px' }}>
             {t('Discuss flags, geography, vexillology and world cultures with the community.',

@@ -291,7 +291,7 @@ export default function CapitalCity() {
         <div style={{ width: '100%', maxWidth: '440px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '16px' }}>
             <div style={{ fontSize: '32px', marginBottom: '4px' }}>🏙️</div>
-            <h1 style={{ margin: '0 0 3px', fontSize: '24px', fontWeight: '900', color: C.navy, letterSpacing: '-1px' }}>{t('Capital City', 'Capitale')}</h1>
+            <h1 style={{ margin: '0 0 3px', fontSize: '24px', fontWeight: '800', color: C.navy, letterSpacing: '-1px' }}>{t('Capital City', 'Capitale')}</h1>
             <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{t('3 lives | infinite questions | beat your streak', '3 vies | questions infinies | bats ton record')}</p>
           </div>
           <div style={{ backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, padding: '12px', marginBottom: '10px' }}>
@@ -344,7 +344,7 @@ export default function CapitalCity() {
         </div>
       </div>
       <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: C.cream, borderTop: `1px solid ${C.border}` }}>
-        <button onClick={startGame} style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: C.navy, color: 'white', fontSize: '16px', fontWeight: '900', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+        <button onClick={startGame} style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: C.navy, color: 'white', fontSize: '16px', fontWeight: '800', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
           {t('Start Game', 'Lancer le jeu')}
         </button>
       </div>
@@ -435,16 +435,16 @@ export default function CapitalCity() {
               <div style={{ backgroundColor: 'rgba(254,177,47,0.15)', border: '1px solid rgba(254,177,47,0.3)', borderRadius: '20px', padding: '3px 10px', fontSize: '13px', fontWeight: '800', color: '#F4B400', display: 'inline-flex', alignItems: 'center', gap: '3px' }}><GameIcon name="flame" filled size={13} />{streak}</div>
             )}
             <div style={{ position: 'relative' }}>
-              <div style={{ backgroundColor: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '900', color: '#4ade80' }}>
+              <div style={{ backgroundColor: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '800', color: '#4ade80' }}>
                 {score.toLocaleString()}
               </div>
               {lastPoints && (
-                <span style={{ position: 'absolute', top: '-20px', left: '50%', fontSize: '13px', fontWeight: '900', color: '#4ade80', animation: 'floatUpCC 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
+                <span style={{ position: 'absolute', top: '-20px', left: '50%', fontSize: '13px', fontWeight: '800', color: '#4ade80', animation: 'floatUpCC 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
                   +{lastPoints.pts}
                 </span>
               )}
             </div>
-            <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '900', color: timerColor, minWidth: '44px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '800', color: timerColor, minWidth: '44px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
               {timer}s
             </div>
             <button onClick={() => setShowQuitConfirm(true)} aria-label="Quitter" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'rgba(255,255,255,0.6)' }}><GameIcon name="close" size={17} color="rgba(255,255,255,0.7)" /></button>
@@ -481,11 +481,11 @@ export default function CapitalCity() {
               </div>
             ) : question.qMode === 'capital-flag' ? (
               <div style={{ position: 'relative', width: '100%', padding: '20px 24px', backgroundColor: isAnswered ? (isCorrect ? 'rgba(74,222,128,0.1)' : 'rgba(248,113,113,0.1)') : 'rgba(255,255,255,0.06)', borderRadius: '16px', border: `1px solid ${isAnswered ? (isCorrect ? 'rgba(74,222,128,0.4)' : 'rgba(248,113,113,0.4)') : 'rgba(255,255,255,0.08)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', animation: 'popInCC 0.2s ease' }}>
-                <span style={{ fontSize: '28px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{question.correct.capital}</span>
+                <span style={{ fontSize: '28px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{question.correct.capital}</span>
               </div>
             ) : (
               <div style={{ position: 'relative', width: '100%', padding: '20px 24px', backgroundColor: isAnswered ? (isCorrect ? 'rgba(74,222,128,0.1)' : 'rgba(248,113,113,0.1)') : 'rgba(255,255,255,0.06)', borderRadius: '16px', border: `1px solid ${isAnswered ? (isCorrect ? 'rgba(74,222,128,0.4)' : 'rgba(248,113,113,0.4)') : 'rgba(255,255,255,0.08)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', animation: 'popInCC 0.2s ease' }}>
-                <span style={{ fontSize: '26px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{getName(question.correct)}</span>
+                <span style={{ fontSize: '26px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{getName(question.correct)}</span>
               </div>
             )}
           </div>
@@ -500,7 +500,7 @@ export default function CapitalCity() {
             <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
               <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
                 <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
-                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
+                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726', textAlign: 'center' }}>
                   {t('Quit the game?', 'Quitter la partie ?')}
                 </h3>
                 <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
@@ -508,7 +508,7 @@ export default function CapitalCity() {
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <button onClick={() => { setShowQuitConfirm(false); quitGame() }}
-                    style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+                    style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                     {t('Quit & save', 'Quitter et sauvegarder')}
                   </button>
                   <button onClick={() => setShowQuitConfirm(false)}
@@ -538,20 +538,20 @@ export default function CapitalCity() {
         </div>
         <div style={{ backgroundColor: streak > 0 ? 'rgba(254,177,47,0.15)' : 'rgba(255,255,255,0.08)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: streak > 0 ? '1px solid rgba(254,177,47,0.3)' : 'none' }}>
           <div style={{ fontSize: '10px', fontWeight: '700', color: streak > 0 ? 'rgba(254,177,47,0.7)' : 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>Streak</div>
-          <div style={{ fontSize: '18px', fontWeight: '900', color: streak > 0 ? '#F4B400' : 'rgba(255,255,255,0.3)', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}><GameIcon name="flame" filled size={15} />{streak}</div>
+          <div style={{ fontSize: '18px', fontWeight: '800', color: streak > 0 ? '#F4B400' : 'rgba(255,255,255,0.3)', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}><GameIcon name="flame" filled size={15} />{streak}</div>
         </div>
         <div style={{ position: 'relative', backgroundColor: 'rgba(74,222,128,0.12)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: '1px solid rgba(74,222,128,0.25)' }}>
           <div style={{ fontSize: '10px', fontWeight: '700', color: 'rgba(74,222,128,0.7)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>Score</div>
-          <div style={{ fontSize: '16px', fontWeight: '900', color: '#4ade80', lineHeight: 1, whiteSpace: 'nowrap' }}>{score.toLocaleString()} pts</div>
+          <div style={{ fontSize: '16px', fontWeight: '800', color: '#4ade80', lineHeight: 1, whiteSpace: 'nowrap' }}>{score.toLocaleString()} pts</div>
           {lastPoints && (
-            <span style={{ position: 'absolute', top: '-22px', left: '50%', fontSize: '14px', fontWeight: '900', color: '#4ade80', animation: 'floatUpCC 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none', backgroundColor: 'rgba(74,222,128,0.15)', borderRadius: '99px', padding: '2px 8px' }}>
+            <span style={{ position: 'absolute', top: '-22px', left: '50%', fontSize: '14px', fontWeight: '800', color: '#4ade80', animation: 'floatUpCC 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none', backgroundColor: 'rgba(74,222,128,0.15)', borderRadius: '99px', padding: '2px 8px' }}>
               +{lastPoints.pts} pts
             </span>
           )}
         </div>
         <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center' }}>
           <div style={{ display: 'flex', justifyContent: 'center', color: 'rgba(255,255,255,0.5)' }}><GameIcon name="clock" size={12} color="rgba(255,255,255,0.5)" /></div>
-          <div style={{ fontSize: '16px', fontWeight: '900', color: 'white', fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{formatTime(elapsed)}</div>
+          <div style={{ fontSize: '16px', fontWeight: '800', color: 'white', fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{formatTime(elapsed)}</div>
         </div>
         <div style={{ position: 'relative' }}>
           <button onClick={() => setShowQuitConfirm(true)} onMouseEnter={() => setShowQuitTip(true)} onMouseLeave={() => setShowQuitTip(false)}
@@ -578,9 +578,9 @@ export default function CapitalCity() {
         {question.qMode === 'flag' ? (
           <img src={`https://flagcdn.com/w640/${question.correct.code}.png`} alt="flag" style={{ maxWidth: '420px', width: '100%', height: 'auto', borderRadius: '8px', boxShadow: '0 4px 20px rgba(0,0,0,0.3)', display: 'block' }} />
         ) : question.qMode === 'capital-flag' ? (
-          <div style={{ fontSize: '34px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{question.correct.capital}</div>
+          <div style={{ fontSize: '34px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{question.correct.capital}</div>
         ) : (
-          <div style={{ fontSize: '36px', fontWeight: '900', color: 'white', letterSpacing: '-1px', textAlign: 'center' }}>{getName(question.correct)}</div>
+          <div style={{ fontSize: '36px', fontWeight: '800', color: 'white', letterSpacing: '-1px', textAlign: 'center' }}>{getName(question.correct)}</div>
         )}
       </div>
     )
@@ -589,7 +589,7 @@ export default function CapitalCity() {
       <div style={{ backgroundColor: '#0E1726', minHeight: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', padding: '12px 24px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-            <h1 style={{ fontSize: '22px', fontWeight: '900', color: 'white', margin: 0, letterSpacing: '-0.5px' }}>🏙️ {t('Capital City', 'Capitale')}</h1>
+            <h1 style={{ fontSize: '22px', fontWeight: '800', color: 'white', margin: 0, letterSpacing: '-0.5px' }}>🏙️ {t('Capital City', 'Capitale')}</h1>
             {hud}
           </div>
           {timerBar}
@@ -609,7 +609,7 @@ export default function CapitalCity() {
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
             <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '28px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.2)' }}>
               <div style={{ fontSize: '36px', marginBottom: '12px' }}>🚪</div>
-              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726' }}>
+              <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726' }}>
                 {t('Quit the game?', 'Quitter la partie ?')}
               </h3>
               <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6 }}>
@@ -644,7 +644,7 @@ export default function CapitalCity() {
         <div style={{ flexShrink: 0, padding: '20px 16px 0' }}>
           <div style={{ maxWidth: '520px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: C.navy, letterSpacing: '-0.5px' }}>{t('Game Over', 'Partie terminée')}</h2>
+              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '800', color: C.navy, letterSpacing: '-0.5px' }}>{t('Game Over', 'Partie terminée')}</h2>
               <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{total} {t('questions', 'questions')} | {formatTime(elapsed)}</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '12px' }}>
@@ -655,7 +655,7 @@ export default function CapitalCity() {
                 { label: t('Score', 'Score'),                 value: `⭐ ${score.toLocaleString()}`, color: C.green,   bg: '#f0fdf4', border: '#bbf7d0' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '20px', fontWeight: '900', color: s.color }}>{s.value}</div>
+                  <div style={{ fontSize: '20px', fontWeight: '800', color: s.color }}>{s.value}</div>
                   <div style={{ fontSize: '10px', fontWeight: '700', color: C.muted, marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
                 </div>
               ))}
@@ -693,7 +693,7 @@ export default function CapitalCity() {
 
         {/* Sticky buttons */}
         <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: C.cream, borderTop: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <button onClick={startGame} style={{ width: '100%', padding: '16px', backgroundColor: C.navy, color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+          <button onClick={startGame} style={{ width: '100%', padding: '16px', backgroundColor: C.navy, color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer', letterSpacing: '-0.3px' }}>
             {t('Play Again', 'Rejouer')}
           </button>
           <button onClick={() => setScreen(SCREEN.SETUP)} style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: C.navy, border: `1.5px solid ${C.border}`, borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>

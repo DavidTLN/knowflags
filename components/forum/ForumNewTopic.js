@@ -93,7 +93,7 @@ export default function ForumNewTopic({ category, parent, locale }) {
             <span>›</span>
             <Link prefetch={false} href={`/${locale}/forum/${category.slug}`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{catName}</Link>
           </nav>
-          <h1 style={{ margin: 0, fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: 900, letterSpacing: '-0.02em' }}>{t('New topic', 'Nouveau sujet')}</h1>
+          <h1 style={{ margin: 0, fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em' }}>{t('New topic', 'Nouveau sujet')}</h1>
         </div>
       </div>
 

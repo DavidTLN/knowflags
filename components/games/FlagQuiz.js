@@ -255,7 +255,7 @@ export default function FlagQuiz() {
         <div style={{ flex: 1, overflowY: 'auto', padding: '16px 16px 8px' }}>
           <div style={{ width: '100%', maxWidth: '440px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '12px' }}>
-              <h1 style={{ margin: '0 0 5px', fontSize: '26px', fontWeight: '900', color: '#0E1726', letterSpacing: '-1px' }}>
+              <h1 style={{ margin: '0 0 5px', fontSize: '26px', fontWeight: '800', color: '#0E1726', letterSpacing: '-1px' }}>
                 {t('Flag Quiz', 'Quiz Drapeaux')}
               </h1>
               <p style={{ margin: 0, color: '#566173', fontSize: '14px' }}>
@@ -316,7 +316,7 @@ export default function FlagQuiz() {
         </div>
         <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED' }}>
           <button onClick={startGame}
-            style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+            style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer', letterSpacing: '-0.3px' }}>
             {t('Start Quiz', 'Lancer le quiz')}
           </button>
         </div>
@@ -357,7 +357,7 @@ export default function FlagQuiz() {
               <span style={{
                 width: '28px', height: '28px', borderRadius: '8px', flexShrink: 0,
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '12px', fontWeight: '900',
+                fontSize: '12px', fontWeight: '800',
                 backgroundColor: isAnswered && isCorrectOpt ? '#4ade80' : isAnswered && isSelected ? '#f87171' : 'rgba(255,255,255,0.12)',
                 color: isAnswered && (isCorrectOpt || isSelected) ? '#0E1726' : 'rgba(255,255,255,0.7)',
               }}>
@@ -444,18 +444,18 @@ export default function FlagQuiz() {
 
             {/* Score */}
             <div style={{ position: 'relative' }}>
-              <div style={{ backgroundColor: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '900', color: '#4ade80' }}>
+              <div style={{ backgroundColor: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '800', color: '#4ade80' }}>
                 {score.toLocaleString()}
               </div>
               {lastPts && (
-                <span style={{ position: 'absolute', top: '-20px', left: '50%', fontSize: '13px', fontWeight: '900', color: '#4ade80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
+                <span style={{ position: 'absolute', top: '-20px', left: '50%', fontSize: '13px', fontWeight: '800', color: '#4ade80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
                   +{lastPts}
                 </span>
               )}
             </div>
 
             {/* Timer */}
-            <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '900', color: timerColor, minWidth: '44px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '20px', padding: '3px 12px', fontSize: '14px', fontWeight: '800', color: timerColor, minWidth: '44px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
               {timer}s
             </div>
 
@@ -531,7 +531,7 @@ export default function FlagQuiz() {
               }}>
                 {isAnswered && (
                   <div style={{ textAlign: 'center' }}>
-                    <span style={{ fontSize: '28px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px' }}>{getName(correct)}</span>
+                    <span style={{ fontSize: '28px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px' }}>{getName(correct)}</span>
                     {isAnswered && !isCorrectAnswer && answered.selected !== null && (
                       <div style={{ fontSize: '12px', color: '#f87171', fontWeight: '700', marginTop: '4px' }}>
                         {t('It was', "C'était")} {getName(correct)}
@@ -540,7 +540,7 @@ export default function FlagQuiz() {
                   </div>
                 )}
                 {!isAnswered && (
-                  <span style={{ fontSize: '28px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{getName(correct)}</span>
+                  <span style={{ fontSize: '28px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px', textAlign: 'center' }}>{getName(correct)}</span>
                 )}
               </div>
             )}
@@ -556,7 +556,7 @@ export default function FlagQuiz() {
             <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
               <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
                 <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
-                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
+                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726', textAlign: 'center' }}>
                   {t('Quit the game?', 'Quitter la partie ?')}
                 </h3>
                 <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
@@ -564,7 +564,7 @@ export default function FlagQuiz() {
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <button onClick={() => { setShowQuitConfirm(false); quitGame() }}
-                    style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+                    style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                     {t('Quit & save', 'Quitter et sauvegarder')}
                   </button>
                   <button onClick={() => setShowQuitConfirm(false)}
@@ -594,21 +594,21 @@ export default function FlagQuiz() {
         </div>
         <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center' }}>
           <div style={{ fontSize: '10px', fontWeight: '700', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{locale === 'fr' ? 'Temps' : 'Time'}</div>
-          <div style={{ fontSize: '18px', fontWeight: '900', color: timerColor, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{timer}s</div>
+          <div style={{ fontSize: '18px', fontWeight: '800', color: timerColor, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{timer}s</div>
         </div>
         <div style={{ backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center' }}>
           <div style={{ display: 'flex', justifyContent: 'center', color: 'rgba(255,255,255,0.5)' }}><GameIcon name="clock" size={12} color="rgba(255,255,255,0.5)" /></div>
-          <div style={{ fontSize: '16px', fontWeight: '900', color: 'white', fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{formatTime(elapsed)}</div>
+          <div style={{ fontSize: '16px', fontWeight: '800', color: 'white', fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>{formatTime(elapsed)}</div>
         </div>
         <div style={{ backgroundColor: streak > 0 ? 'rgba(254,177,47,0.15)' : 'rgba(255,255,255,0.08)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: streak > 0 ? '1px solid rgba(254,177,47,0.3)' : 'none' }}>
           <div style={{ fontSize: '10px', fontWeight: '700', color: streak > 0 ? 'rgba(254,177,47,0.7)' : 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>Streak</div>
-          <div style={{ fontSize: '18px', fontWeight: '900', color: streak > 0 ? '#F4B400' : 'rgba(255,255,255,0.3)', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}><GameIcon name="flame" filled size={15} />{streak}</div>
+          <div style={{ fontSize: '18px', fontWeight: '800', color: streak > 0 ? '#F4B400' : 'rgba(255,255,255,0.3)', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}><GameIcon name="flame" filled size={15} />{streak}</div>
         </div>
         <div style={{ position: 'relative', backgroundColor: 'rgba(74,222,128,0.12)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: '1px solid rgba(74,222,128,0.25)' }}>
           <div style={{ fontSize: '10px', fontWeight: '700', color: 'rgba(74,222,128,0.7)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>Score</div>
-          <div style={{ fontSize: '16px', fontWeight: '900', color: '#4ade80', lineHeight: 1, whiteSpace: 'nowrap' }}>{score.toLocaleString()} pts</div>
+          <div style={{ fontSize: '16px', fontWeight: '800', color: '#4ade80', lineHeight: 1, whiteSpace: 'nowrap' }}>{score.toLocaleString()} pts</div>
           {lastPts && (
-            <span style={{ position: 'absolute', top: '-22px', left: '50%', fontSize: '14px', fontWeight: '900', color: '#4ade80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none', backgroundColor: 'rgba(74,222,128,0.15)', borderRadius: '99px', padding: '2px 8px' }}>
+            <span style={{ position: 'absolute', top: '-22px', left: '50%', fontSize: '14px', fontWeight: '800', color: '#4ade80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none', backgroundColor: 'rgba(74,222,128,0.15)', borderRadius: '99px', padding: '2px 8px' }}>
               +{lastPts} pts
             </span>
           )}
@@ -638,7 +638,7 @@ export default function FlagQuiz() {
       <div style={{ marginBottom: '12px' }}>
         <div style={{ padding: '10px 14px', borderRadius: '10px', backgroundColor: isCorrectAnswer ? 'rgba(74,222,128,0.15)' : 'rgba(248,113,113,0.15)', border: `1px solid ${isCorrectAnswer ? '#4ade80' : '#f87171'}`, textAlign: 'center' }}>
           {answered.selected === null ? (
-            <span style={{ fontWeight: '800', fontSize: '13px', color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><GameIcon name="clock" size={14} color="#f87171" />{t("Time's up!", 'Temps écoulé !')} — {getName(correct)}</span>
+            <span style={{ fontWeight: '800', fontSize: '13px', color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><GameIcon name="clock" size={14} color="#f87171" />{t("Time's up!", 'Temps écoulé !')} {getName(correct)}</span>
           ) : isCorrectAnswer ? (
             <span style={{ fontWeight: '800', fontSize: '13px', color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><GameIcon name="check" size={14} color="#4ade80" strokeWidth={2.6} />{t('Correct!', 'Correct !')} {streak > 1 ? `×${streak}` : ''}</span>
           ) : (
@@ -658,7 +658,7 @@ export default function FlagQuiz() {
       <div style={{ backgroundColor: '#0E1726', minHeight: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', padding: '24px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-            <h1 style={{ fontSize: '28px', fontWeight: '900', color: 'white', margin: 0, letterSpacing: '-1px' }}>{t('Flag Quiz', 'Quiz Drapeaux')}</h1>
+            <h1 style={{ fontSize: '28px', fontWeight: '800', color: 'white', margin: 0, letterSpacing: '-1px' }}>{t('Flag Quiz', 'Quiz Drapeaux')}</h1>
             {hud}
           </div>
           {timerBar}
@@ -670,7 +670,7 @@ export default function FlagQuiz() {
                 </div>
               ) : (
                 <div style={{ width: '100%', aspectRatio: '3/2', backgroundColor: '#1a2a40', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <span style={{ fontSize: '48px', fontWeight: '900', color: 'white', letterSpacing: '-1px', textAlign: 'center', padding: '0 24px' }}>{getName(correct)}</span>
+                  <span style={{ fontSize: '48px', fontWeight: '800', color: 'white', letterSpacing: '-1px', textAlign: 'center', padding: '0 24px' }}>{getName(correct)}</span>
                 </div>
               )}
             </div>
@@ -685,7 +685,7 @@ export default function FlagQuiz() {
           {showQuitConfirm && (
             <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
               <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '28px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.2)' }}>
-                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726' }}>
+                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726' }}>
                   {t('Quit the game?', 'Quitter la partie ?')}
                 </h3>
                 <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6 }}>
@@ -729,7 +729,7 @@ export default function FlagQuiz() {
 
             {/* Header */}
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.5px' }}>
+              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '800', color: '#0E1726', letterSpacing: '-0.5px' }}>
                 {t('Game Over', 'Partie terminée')}
               </h2>
               <p style={{ margin: 0, color: '#8A94A6', fontSize: '13px' }}>
@@ -746,7 +746,7 @@ export default function FlagQuiz() {
                 { label: t('Total Points', 'Points totaux'),  value: `${bestScore.toLocaleString()}`, color: '#166534', bg: '#f0fdf4', border: '#bbf7d0' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '20px', fontWeight: '900', color: s.color, letterSpacing: '-0.5px' }}>{s.value}</div>
+                  <div style={{ fontSize: '20px', fontWeight: '800', color: s.color, letterSpacing: '-0.5px' }}>{s.value}</div>
                   <div style={{ fontSize: '10px', fontWeight: '700', color: '#8A94A6', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
                 </div>
               ))}
@@ -792,7 +792,7 @@ export default function FlagQuiz() {
         <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <GuestSaveCTA user={user} locale={locale} game="flag-quiz" mode="flag_quiz"
             score={bestScore} bestStreak={bestStreak} correct={correct} played={total} label="Flag Quiz" />
-          <button onClick={startGame} style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+          <button onClick={startGame} style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer', letterSpacing: '-0.3px' }}>
             {t('Play Again', 'Rejouer')}
           </button>
           <button onClick={() => setScreen(SCREEN.SETUP)} style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#0E1726', border: '1.5px solid #C9D0DA', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>

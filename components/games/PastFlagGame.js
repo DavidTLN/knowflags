@@ -27,8 +27,8 @@ const TIME_PER_ROUND = 20
 const PERIOD_BONUS = 5
 
 const C = {
-  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldDark: '#92400E',
-  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldDark: '#7A4B00',
+  green: '#12804A', greenLight: '#DCF3E6', red: '#D62828', redLight: '#FEE2E2',
   bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
@@ -257,7 +257,7 @@ export default function PastFlagGame() {
     backgroundColor: enabled ? C.navy : C.light, color: 'white', fontSize: '15px', fontWeight: 700,
     cursor: enabled ? 'pointer' : 'default', fontFamily: 'inherit', transition: 'background-color 0.12s ease',
   })
-  const overline = (color) => ({ margin: 0, fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color })
+  const overline = (color) => ({ margin: 0, fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: color === C.green ? C.muted : color })
 
   // ════════════════════════════ RÉGLAGES ════════════════════════════
   if (phase === 'setup') {
@@ -270,7 +270,7 @@ export default function PastFlagGame() {
               <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{t('Games', 'Jeux')}</Link>
               <span style={{ color: C.steel }}> / PastFlag</span>
             </nav>
-            <h1 style={{ margin: 0, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 900, letterSpacing: '-0.02em', color: 'white' }}>PastFlag</h1>
+            <h1 style={{ margin: 0, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'white' }}>PastFlag</h1>
             <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'rgba(255,255,255,0.7)' }}>
               {t('Find the country behind a flag from the past.', 'Retrouve le pays derrière un drapeau d’autrefois.')}
             </p>
@@ -364,13 +364,13 @@ export default function PastFlagGame() {
         <div style={{ maxWidth: '560px', margin: '0 auto', padding: '24px 16px 40px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' }}>
             <GameIcon name="trophy" size={40} color={C.gold} />
-            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 900, color: C.navy, letterSpacing: '-0.02em' }}>{t('Game over', 'Partie terminée')}</h1>
-            <p style={{ margin: 0, fontSize: '36px', fontWeight: 900, color: C.navy }}>{score} pts</p>
+            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em' }}>{t('Game over', 'Partie terminée')}</h1>
+            <p style={{ margin: 0, fontSize: '36px', fontWeight: 800, color: C.navy }}>{score} pts</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
             {[[`${correct}/${questions.length}`, t('correct', 'bonnes réponses')], [bestStreak, t('best streak', 'meilleure série')]].map(([v, l]) => (
               <div key={l} style={{ backgroundColor: C.surface, borderRadius: '12px', border: `1px solid ${C.border}`, padding: '12px', textAlign: 'center' }}>
-                <div style={{ fontSize: '22px', fontWeight: 900, color: C.navy }}>{v}</div>
+                <div style={{ fontSize: '22px', fontWeight: 800, color: C.navy }}>{v}</div>
                 <div style={{ fontSize: '11px', color: C.muted }}>{l}</div>
               </div>
             ))}

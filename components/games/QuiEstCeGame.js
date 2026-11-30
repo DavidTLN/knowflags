@@ -173,7 +173,7 @@ export default function QuiEstCeGame() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
       <div style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
         <div style={{ fontSize: '64px', marginBottom: '16px' }}>🕵️</div>
-        <h1 style={{ fontSize: '32px', fontWeight: '900', color: '#0E1726', margin: '0 0 12px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0E1726', margin: '0 0 12px' }}>
           {t('Qui est-ce?', 'Qui est-ce ?')}
         </h1>
         <p style={{ fontSize: '16px', color: '#566173', margin: '0 0 32px', lineHeight: 1.6 }}>
@@ -209,7 +209,7 @@ export default function QuiEstCeGame() {
         <div style={{ fontSize: '64px', marginBottom: '16px' }}>
           {result?.isCorrect ? '🎉' : '😔'}
         </div>
-        <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#0E1726', margin: '0 0 16px' }}>
+        <h1 style={{ fontSize: '28px', fontWeight: '800', color: '#0E1726', margin: '0 0 16px' }}>
           {result?.isCorrect ? t('Correct!', 'Correct !') : t('Not quite…', 'Pas tout à fait…')}
         </h1>
         {result?.target && (
@@ -219,7 +219,7 @@ export default function QuiEstCeGame() {
               alt={result.target.name_en}
               style={{ maxWidth: '200px', borderRadius: '8px', boxShadow: '0 4px 16px rgba(0,0,0,0.1)', marginBottom: '16px' }}
             />
-            <p style={{ fontSize: '22px', fontWeight: '900', color: '#0E1726', margin: 0 }}>
+            <p style={{ fontSize: '22px', fontWeight: '800', color: '#0E1726', margin: 0 }}>
               {locale === 'fr' ? result.target.name_fr : result.target.name_en}
             </p>
             <p style={{ fontSize: '14px', color: '#566173', margin: '4px 0 0' }}>
@@ -244,7 +244,7 @@ export default function QuiEstCeGame() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column' }}>
       <div style={{ backgroundColor: '#0E1726', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', textDecoration: 'none' }}>← {t('Games', 'Jeux')}</Link>
-        <span style={{ color: 'white', fontWeight: '900', fontSize: '16px' }}>🕵️ {t('Qui est-ce?', 'Qui est-ce ?')}</span>
+        <span style={{ color: 'white', fontWeight: '800', fontSize: '16px' }}>🕵️ {t('Qui est-ce?', 'Qui est-ce ?')}</span>
         <span style={{ color: '#A9B4C6', fontSize: '13px', fontWeight: '600' }}>{remaining.length} {t('left', 'restants')}</span>
       </div>
 
@@ -288,7 +288,7 @@ export default function QuiEstCeGame() {
               {currentQ.text}
             </p>
             <div style={{ display: 'flex', gap: '16px' }}>
-              <button onClick={() => handleYesNo('yes')} style={{ flex: 1, padding: '16px', backgroundColor: '#dcfce7', border: '2px solid #22c55e', borderRadius: '12px', fontSize: '18px', fontWeight: '800', color: '#166534', cursor: 'pointer', transition: 'all 0.15s' }}>
+              <button onClick={() => handleYesNo('yes')} style={{ flex: 1, padding: '16px', backgroundColor: '#DCF3E6', border: '2px solid #22c55e', borderRadius: '12px', fontSize: '18px', fontWeight: '800', color: '#166534', cursor: 'pointer', transition: 'all 0.15s' }}>
                 ✅ {t('Yes', 'Oui')}
               </button>
               <button onClick={() => handleYesNo('no')} style={{ flex: 1, padding: '16px', backgroundColor: '#fee2e2', border: '2px solid #ef4444', borderRadius: '12px', fontSize: '18px', fontWeight: '800', color: '#991b1b', cursor: 'pointer', transition: 'all 0.15s' }}>

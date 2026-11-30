@@ -16,7 +16,7 @@ const MIN_LENGTH = 8
 const C = {
   navy: '#0E1726', navyLight: '#1F2B40', bg: '#F6F7F9', surface: '#FFFFFF',
   borderSolid: '#E3E7ED', text: '#0E1726', muted: '#566173', light: '#8A94A6',
-  red: '#D62828', redLight: '#FEE2E2', green: '#12804A', greenLight: '#DCFCE7',
+  red: '#D62828', redLight: '#FEE2E2', green: '#12804A', greenLight: '#DCF3E6',
 }
 
 export default function ResetPasswordPage() {

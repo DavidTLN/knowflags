@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Flag Draw | KnowFlags'
-    : 'Flag Draw | KnowFlags'
+    ? 'Flag Draw | Knowflags'
+    : 'Flag Draw | Knowflags'
   const description = isFr
     ? 'Reproduis des drapeaux du monde à la main. Couleurs extraites automatiquement, score de similarité.'
     : 'Reproduce world flags by hand. Auto-extracted colors, similarity score.'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/games/flag-drawing`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }],
       type: 'website',
     },
@@ -45,7 +45,7 @@ export default async function FlagDrawingPage({ params }) {
       : 'Reproduce flags by hand.',
     url: `${BASE_URL}/${locale}/games/flag-drawing`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

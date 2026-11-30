@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
     const where = country ? `, ${country}` : ''
 
     const title = isFr
-      ? `Drapeau de ${name}${where} - couleurs et signification | KnowFlags`
-      : `${name} Flag${where} - Colors & Meaning | KnowFlags`
+      ? `Drapeau de ${name}${where} - couleurs et signification | Knowflags`
+      : `${name} Flag${where} - Colors & Meaning | Knowflags`
     const description = isFr
       ? `Découvrez le drapeau de ${name}${where} : couleurs, symboles et signification.`
       : `Explore the flag of ${name}${where}: colors, symbols and meaning.`
@@ -43,17 +43,17 @@ export async function generateMetadata({ params }) {
         },
       },
       openGraph: {
-        title, description, url: pageUrl, siteName: 'KnowFlags',
+        title, description, url: pageUrl, siteName: 'Knowflags',
         locale: isFr ? 'fr_FR' : 'en_US', type: 'article',
       },
       twitter: { card: 'summary_large_image', title, description },
     }
   } catch {
     return {
-      title: isFr ? 'Drapeau régional | KnowFlags' : 'Regional Flag | KnowFlags',
+      title: isFr ? 'Drapeau régional | Knowflags' : 'Regional Flag | Knowflags',
       description: isFr
-        ? 'Découvrez les drapeaux des régions du monde sur KnowFlags.'
-        : 'Discover regional flags from around the world on KnowFlags.',
+        ? 'Découvrez les drapeaux des régions du monde sur Knowflags.'
+        : 'Discover regional flags from around the world on Knowflags.',
     }
   }
 }
@@ -79,7 +79,7 @@ export default async function Page({ params }) {
         image: city.image_path ? `${BASE_URL}${city.image_path}` : undefined,
         url: `${BASE_URL}/${locale}/flags/regions/${slug}`,
         publisher: {
-          '@type': 'Organization', name: 'KnowFlags', url: BASE_URL,
+          '@type': 'Organization', name: 'Knowflags', url: BASE_URL,
           logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.svg` },
         },
         about: { '@type': 'AdministrativeArea', name },

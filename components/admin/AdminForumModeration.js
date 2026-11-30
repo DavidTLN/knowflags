@@ -14,10 +14,10 @@ import AdminForumNav from '@/components/admin/AdminForumNav'
 
 const C = {
   navy: '#0E1726', navyDark: '#0E1726',
-  gold: '#F4B400', goldBg: '#FEF3C7', goldText: '#92400E',
+  gold: '#F4B400', goldBg: '#FEF3C7', goldText: '#7A4B00',
   red: '#D62828', redBg: '#FEE2E2',
-  green: '#12804A', greenBg: '#DCFCE7',
-  blue: '#2448D8', blueBg: '#DBEAFE',
+  green: '#12804A', greenBg: '#DCF3E6',
+  blue: '#2448D8', blueBg: '#EBF0FF',
   bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6',
@@ -97,7 +97,7 @@ export default function AdminForumModeration({
   locale, reports: initialReports, pendingTopics, pendingPosts, modLog,
 }) {
   const t = (en, fr) => (locale === 'fr' ? fr : en)
-  const fmt = (d) => (d ? new Date(d).toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-GB') : '—')
+  const fmt = (d) => (d ? new Date(d).toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-GB') : '-')
 
   const [tab, setTab] = useState('reports')
   const [statusFilter, setStatusFilter] = useState('pending')
@@ -273,7 +273,7 @@ export default function AdminForumModeration({
             {t('Admin hub', 'Hub admin')}
           </Link>
           <h1 style={{
-            margin: 0, fontWeight: 900, color: '#FFFFFF',
+            margin: 0, fontWeight: 800, color: '#FFFFFF',
             fontSize: 'clamp(26px, 4vw, 40px)', letterSpacing: '-0.02em',
           }}>
             {t('Forum moderation', 'Moderation du forum')}
@@ -378,19 +378,19 @@ export default function AdminForumModeration({
                     </strong>
                     {r.topic?.category && (
                       <span style={{ color: C.muted }}>
-                        {' · '}{locale === 'fr' ? r.topic.category.name_fr : r.topic.category.name_en}
+                        {' | '}{locale === 'fr' ? r.topic.category.name_fr : r.topic.category.name_en}
                       </span>
                     )}
                   </div>
 
                   <div style={{ fontSize: '12px', color: C.muted, marginTop: '4px' }}>
                     {t('Reported by ', 'Signale par ')}
-                    <strong>{r.reporter?.username || '—'}</strong>
+                    <strong>{r.reporter?.username || '-'}</strong>
                     {r.post?.author?.username && (
-                      <>{t(' · author: ', ' · auteur : ')}<strong>{r.post.author.username}</strong></>
+                      <>{t(' | author: ', ' | auteur : ')}<strong>{r.post.author.username}</strong></>
                     )}
-                    {r.post?.deleted_at && <> · <span style={{ color: C.red }}>{t('deleted', 'supprime')}</span></>}
-                    {r.topic?.status === 'archived' && <> · <span style={{ color: C.red }}>{t('archived', 'archive')}</span></>}
+                    {r.post?.deleted_at && <> | <span style={{ color: C.red }}>{t('deleted', 'supprime')}</span></>}
+                    {r.topic?.status === 'archived' && <> | <span style={{ color: C.red }}>{t('archived', 'archive')}</span></>}
                   </div>
 
                   {r.description && (
@@ -404,7 +404,7 @@ export default function AdminForumModeration({
                   {r.admin_note && (
                     <p style={{ margin: '10px 0 0', fontSize: '12px', color: C.muted, fontStyle: 'italic' }}>
                       {t('Note: ', 'Note : ')}{r.admin_note}
-                      {r.handler?.username ? ` — ${r.handler.username}` : ''}
+                      {r.handler?.username ? ` - ${r.handler.username}` : ''}
                     </p>
                   )}
 
@@ -488,7 +488,7 @@ export default function AdminForumModeration({
                         </Badge>
                       )}
                       <span style={{ marginLeft: 'auto', fontSize: '12px', color: C.muted }}>
-                        {x.author?.username || '—'} · {fmt(x.created_at)}
+                        {x.author?.username || '-'} | {fmt(x.created_at)}
                       </span>
                     </div>
                     <div style={{ display: 'flex', gap: '8px', marginTop: '14px', flexWrap: 'wrap' }}>
@@ -519,7 +519,7 @@ export default function AdminForumModeration({
                         {x.topic?.title || t('Unknown topic', 'Sujet inconnu')}
                       </strong>
                       <span style={{ marginLeft: 'auto', fontSize: '12px', color: C.muted }}>
-                        {x.author?.username || '—'} · {fmt(x.created_at)}
+                        {x.author?.username || '-'} | {fmt(x.created_at)}
                       </span>
                     </div>
                     <Excerpt body={x.body} />
@@ -566,7 +566,7 @@ export default function AdminForumModeration({
                   {l.target_type}
                 </span>
                 <span style={{ fontSize: '13px', color: C.muted }}>
-                  {l.actor?.username || '—'}
+                  {l.actor?.username || '-'}
                 </span>
                 <span style={{ marginLeft: 'auto', fontSize: '12px', color: C.light }}>
                   {fmt(l.created_at)}

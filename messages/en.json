@@ -30,7 +30,7 @@
       "1": "A flag is hidden behind tiles. Type a country to guess.",
       "2": "Each guess reveals tiles with matching colors. % = similarity.",
       "3": "Find it in 5 tries to keep your streak!",
-      "4": "3 lives — miss 3 flags and it's game over."
+      "4": "3 lives: miss 3 flags and it's game over."
     }
   }
 }

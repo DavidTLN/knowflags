@@ -25,7 +25,7 @@ export default function CommunityPage() {
 
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: '52px' }}>
-          <h1 style={{ fontSize: '40px', fontWeight: '900', color: '#0E1726', margin: '0 0 12px', letterSpacing: '-1.5px' }}>
+          <h1 style={{ fontSize: '40px', fontWeight: '800', color: '#0E1726', margin: '0 0 12px', letterSpacing: '-1.5px' }}>
             {t('Community', 'Communauté')}
           </h1>
           <p style={{ fontSize: '18px', color: '#566173', margin: '0 0 28px', maxWidth: '480px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -81,13 +81,13 @@ export default function CommunityPage() {
           <div style={{ backgroundColor: '#0E1726', borderRadius: '20px', padding: '36px 32px' }}>
             <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
               <div style={{ flex: 1, minWidth: '240px' }}>
-                <h2 style={{ color: 'white', margin: '0 0 10px', fontSize: '22px', fontWeight: '900' }}>
+                <h2 style={{ color: 'white', margin: '0 0 10px', fontSize: '22px', fontWeight: '800' }}>
                   {t('Forum coming soon', 'Forum bientôt disponible')}
                 </h2>
                 <p style={{ color: 'rgba(255,255,255,0.6)', margin: '0 0 20px', fontSize: '14px', lineHeight: '1.6' }}>
                   {t(
-                    'We\'re setting up the KnowFlags forum powered by Discourse. Leave your email to be notified at launch.',
-                    'Nous configurons le forum KnowFlags propulsé par Discourse. Laisse ton email pour être notifié au lancement.'
+                    'We\'re setting up the Knowflags forum powered by Discourse. Leave your email to be notified at launch.',
+                    'Nous configurons le forum Knowflags propulsé par Discourse. Laisse ton email pour être notifié au lancement.'
                   )}
                 </p>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -101,7 +101,7 @@ export default function CommunityPage() {
               <div style={{ flexShrink: 0 }}>
                 <div style={{ backgroundColor: 'rgba(255,255,255,0.07)', borderRadius: '12px', padding: '16px 20px', fontSize: '13px', color: 'rgba(255,255,255,0.7)', lineHeight: '1.8' }}>
                   <div style={{ color: '#A9B4C6', fontWeight: '800', marginBottom: '8px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Powered by</div>
-                  <div style={{ fontSize: '20px', fontWeight: '900', color: 'white', marginBottom: '4px' }}>Discourse</div>
+                  <div style={{ fontSize: '20px', fontWeight: '800', color: 'white', marginBottom: '4px' }}>Discourse</div>
                   <div>discourse.org</div>
                 </div>
               </div>

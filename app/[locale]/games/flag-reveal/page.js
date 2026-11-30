@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Flag Reveal - Devine le drapeau | KnowFlags'
-    : 'Flag Reveal - Guess the Flag | KnowFlags'
+    ? 'Flag Reveal - Devine le drapeau | Knowflags'
+    : 'Flag Reveal - Guess the Flag | Knowflags'
   const description = isFr
     ? 'Devine le drapeau en 5 essais. Les tuiles se révèlent progressivement - construis ta série !'
     : 'Guess the flag in 5 tries. Tiles reveal progressively - build your streak!'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/games/flag-reveal`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }],
       type: 'website',
     },
@@ -45,7 +45,7 @@ export default async function FlagRevealPage({ params }) {
       : 'Guess the flag in 5 tries.',
     url: `${BASE_URL}/${locale}/games/flag-reveal`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

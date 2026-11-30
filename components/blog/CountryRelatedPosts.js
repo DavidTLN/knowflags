@@ -111,14 +111,6 @@ export default function CountryRelatedPosts({ posts, locale }) {
       backgroundColor: DS.surface, borderRadius: '16px',
       border: `1px solid ${DS.border}`, padding: '20px', overflow: 'hidden',
     }}>
-      <p style={{
-        margin: '0 0 6px', fontSize: '11px', fontWeight: '800',
-        textTransform: 'uppercase', letterSpacing: '0.15em', color: DS.green,
-        display: 'flex', alignItems: 'center', gap: '8px',
-      }}>
-        <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: DS.green, borderRadius: '2px' }} />
-        {t('On the blog', 'Sur le blog')}
-      </p>
 
       <h2 style={{
         margin: '0 0 4px', fontSize: '22px', fontWeight: 700,

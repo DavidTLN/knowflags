@@ -454,7 +454,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
       <div style={{ background: 'white', borderRadius: '20px', maxWidth: '480px', width: '100%', padding: '40px 24px', textAlign: 'center', position: 'relative' }} onClick={e => e.stopPropagation()}>
         <button onClick={onClose} style={CLOSE_BTN} aria-label="Close"><Icon name="x" size={16} /></button>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><Icon name="flag" size={44} color={C.navy} strokeWidth={1.6} /></div>
-        <h2 style={{ margin: '0 0 12px', fontSize: '20px', fontWeight: '900', color: C.navy }}>{t('Sign in to submit a flag', 'Connectez-vous pour soumettre')}</h2>
+        <h2 style={{ margin: '0 0 12px', fontSize: '20px', fontWeight: '800', color: C.navy }}>{t('Sign in to submit a flag', 'Connectez-vous pour soumettre')}</h2>
         <p style={{ margin: '0 0 24px', fontSize: '14px', color: C.muted, lineHeight: 1.6 }}>{t('You need an account to contribute.', 'Vous avez besoin d\'un compte.')}</p>
         <a href={`/${locale}/auth/login`} style={{ display: 'inline-block', padding: '12px 28px', backgroundColor: C.navy, color: C.cream, borderRadius: '10px', textDecoration: 'none', fontWeight: '700', fontSize: '14px', marginRight: '10px' }}>{t('Sign in', 'Se connecter')}</a>
         <button onClick={onClose} style={{ padding: '12px 20px', backgroundColor: 'transparent', color: C.muted, border: `1px solid ${C.border}`, borderRadius: '10px', fontSize: '14px', cursor: 'pointer' }}>{t('Cancel', 'Annuler')}</button>
@@ -468,7 +468,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
       <div style={{ background: 'white', borderRadius: '20px', maxWidth: '480px', width: '100%', padding: '40px 24px', textAlign: 'center', position: 'relative' }} onClick={e => e.stopPropagation()}>
         <button onClick={onClose} style={CLOSE_BTN} aria-label="Close"><Icon name="x" size={16} /></button>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}><Icon name="checkCircle" size={52} color="#12804A" strokeWidth={1.6} /></div>
-        <h2 style={{ margin: '0 0 12px', fontSize: '20px', fontWeight: '900', color: C.navy }}>{t('Submission received!', 'Soumission reçue !')}</h2>
+        <h2 style={{ margin: '0 0 12px', fontSize: '20px', fontWeight: '800', color: C.navy }}>{t('Submission received!', 'Soumission reçue !')}</h2>
         <p style={{ margin: '0 0 8px', fontSize: '14px', color: C.muted, lineHeight: 1.6 }}>{t('Our team will review your flag and notify you by email.', 'Notre équipe va examiner votre drapeau et vous notifier par e-mail.')}</p>
         <button onClick={onClose} style={{ marginTop: '20px', padding: '12px 28px', backgroundColor: C.navy, color: C.cream, border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>{t('Close', 'Fermer')}</button>
       </div>
@@ -485,7 +485,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
         {/* Header */}
         <div style={{ padding: '20px 24px 0', flexShrink: 0 }}>
           <button onClick={onClose} style={CLOSE_BTN} aria-label="Close"><Icon name="x" size={16} /></button>
-          <h2 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: '900', color: C.navy, display: 'flex', alignItems: 'center', gap: '10px' }}><Icon name="flag" size={22} color={C.navy} /> {t('Submit a Flag', 'Soumettre un Drapeau')}</h2>
+          <h2 style={{ margin: '0 0 4px', fontSize: '20px', fontWeight: '800', color: C.navy, display: 'flex', alignItems: 'center', gap: '10px' }}><Icon name="flag" size={22} color={C.navy} /> {t('Submit a Flag', 'Soumettre un Drapeau')}</h2>
           <p style={{ margin: '0 0 14px', fontSize: '13px', color: C.muted }}>{t('Contribute a flag to Knowflags.', 'Contribuez un drapeau à Knowflags.')}</p>
           <div style={{ display: 'flex', gap: '4px', marginBottom: '20px' }}>
             {STEPS.map((s, i) => (
@@ -538,7 +538,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
                       <div><label style={LABEL}>ISO code *</label><input value={newIso} onChange={e => setNewIso(e.target.value.toLowerCase().slice(0,3))} placeholder="xx" maxLength={3} style={INPUT} /></div>
                       <div><label style={LABEL}>{t('Region', 'Région')}</label>
                         <select value={newRegion} onChange={e => setNewRegion(e.target.value)} style={{ ...INPUT, appearance: 'none' }}>
-                          <option value="">—</option>
+                          <option value="">-</option>
                           {['Africa','Americas','Asia','Europe','Oceania'].map(r => <option key={r} value={r}>{r}</option>)}
                         </select>
                       </div>
@@ -965,7 +965,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
               <p style={{ margin: '0 0 8px', fontSize: '13px', color: C.muted }}>{t('Review before submitting.', 'Vérifiez avant d\'envoyer.')}</p>
               {[
                 [t('Type', 'Type'),        FLAG_TYPES.find(f => f.key === flagType)?.[locale === 'fr' ? 'fr' : 'en']],
-                [t('Subtype', 'Sous-type'), isNewEntity ? t('New entity', 'Nouvelle entité') : (subtype || '—')],
+                [t('Subtype', 'Sous-type'), isNewEntity ? t('New entity', 'Nouvelle entité') : (subtype || '-')],
                 [t('Entity', 'Entité'),    flagType === 'thematic' ? (isNewEntity ? (slugify(newIso) || slugify(labelEn) || t('New', 'Nouveau')) : entitySlug) : (isNewEntity ? `${newNameEn} (${newIso})` : entitySlug)],
                 [t('Country', 'Pays'),     flagType !== 'country' ? (isNewCountry ? `${newCountryNameEn} (${newCountryIso})` : countries.find(c => c.iso_code === countryCode)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || countryCode) : null],
                 [t('Category', 'Catégorie'), flagType === 'thematic' && thCategory ? t(CATEGORIES[thCategory].en, CATEGORIES[thCategory].fr) : null],

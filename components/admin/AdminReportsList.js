@@ -6,15 +6,15 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
 
 const C = {
-  navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400', goldDark: '#92400E',
-  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400', goldDark: '#7A4B00',
+  green: '#12804A', greenLight: '#DCF3E6', red: '#D62828', redLight: '#FEE2E2',
   bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6',
 }
 
 const STATUS = {
-  pending:  { en: 'Pending',      fr: 'En cours',       bg: '#FEF3C7', color: '#92400E', border: '#FDE68A' },
+  pending:  { en: 'Pending',      fr: 'En cours',       bg: '#FEF3C7', color: '#7A4B00', border: '#FDE68A' },
   resolved: { en: 'Resolved',     fr: 'Traitée',        bg: C.greenLight, color: C.green, border: '#BBF7D0' },
   rejected: { en: 'False alert',  fr: 'Fausse alerte',  bg: C.redLight,   color: C.red,   border: '#FECACA' },
 }
@@ -34,7 +34,7 @@ function shortUA(ua) {
   if (!ua) return ''
   const os = /Windows/.test(ua) ? 'Windows' : /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : ''
   const br = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : ''
-  const s = [br, os].filter(Boolean).join(' · ')
+  const s = [br, os].filter(Boolean).join(' | ')
   return s || ua.slice(0, 48)
 }
 
@@ -83,7 +83,7 @@ export default function AdminReportsList({ reports, locale }) {
             </span>
             <div>
               <div style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '2px' }}>Admin</div>
-              <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 900, color: 'white', letterSpacing: '-0.01em' }}>
+              <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 800, color: 'white', letterSpacing: '-0.01em' }}>
                 {t('Reports', 'Signalements')}
               </h1>
             </div>
@@ -108,7 +108,7 @@ export default function AdminReportsList({ reports, locale }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '24px' }}>
           {['pending', 'resolved', 'rejected'].map(s => (
             <div key={s} style={{ backgroundColor: STATUS[s].bg, borderRadius: '12px', padding: '16px 18px', border: `1px solid ${STATUS[s].border}` }}>
-              <div style={{ fontSize: '28px', fontWeight: 900, color: STATUS[s].color }}>{count(s)}</div>
+              <div style={{ fontSize: '28px', fontWeight: 800, color: STATUS[s].color }}>{count(s)}</div>
               <div style={{ fontSize: '12px', fontWeight: 600, color: STATUS[s].color, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{t(STATUS[s].en, STATUS[s].fr)}</div>
             </div>
           ))}
@@ -121,7 +121,7 @@ export default function AdminReportsList({ reports, locale }) {
             return (
               <button key={tab.key} onClick={() => setFilter(tab.key)}
                 style={{ padding: '7px 16px', borderRadius: '9999px', border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`, backgroundColor: active ? C.navy : C.secondary, color: active ? 'white' : C.muted, fontSize: '13px', fontWeight: 700, cursor: 'pointer', transition: 'all 0.15s', whiteSpace: 'nowrap' }}>
-                {t(tab.en, tab.fr)}{tab.key !== 'all' ? ` · ${count(tab.key)}` : ''}
+                {t(tab.en, tab.fr)}{tab.key !== 'all' ? ` | ${count(tab.key)}` : ''}
               </button>
             )
           })}
@@ -140,7 +140,7 @@ export default function AdminReportsList({ reports, locale }) {
               const cName = r.country ? (locale === 'fr' ? r.country.name_fr : r.country.name_en) : (r.country_code || '').toUpperCase()
               const isBusy = busy === r.id
               const reporterLabel = r.reporter?.username
-                ? (r.reporter_email ? `${r.reporter.username} · ${r.reporter_email}` : r.reporter.username)
+                ? (r.reporter_email ? `${r.reporter.username} | ${r.reporter_email}` : r.reporter.username)
                 : (r.reporter_email || t('Anonymous', 'Anonyme'))
               return (
                 <div key={r.id} style={{ backgroundColor: C.surface, borderRadius: '14px', border: `1px solid ${C.border}`, boxShadow: '0 2px 8px rgba(14,23,38,0.06)', overflow: 'hidden' }}>
@@ -174,12 +174,12 @@ export default function AdminReportsList({ reports, locale }) {
                       <span style={ctxV}>
                         {r.page_path
                           ? <Link prefetch={false} href={r.page_path} style={{ color: C.blue, textDecoration: 'none' }}>{r.page_path}</Link>
-                          : (r.country_code || '—')}
-                        <span style={{ color: C.muted }}> · {r.page_type || 'country'}</span>
+                          : (r.country_code || '-')}
+                        <span style={{ color: C.muted }}> | {r.page_type || 'country'}</span>
                       </span>
 
                       <span style={ctxK}>{t('Language', 'Langue')}</span>
-                      <span style={ctxV}>{(r.locale || '—').toUpperCase()}</span>
+                      <span style={ctxV}>{(r.locale || '-').toUpperCase()}</span>
 
                       {r.user_agent && (
                         <>
@@ -193,7 +193,7 @@ export default function AdminReportsList({ reports, locale }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', fontSize: '12px', color: C.muted }}>
                       <span>{t('Reported', 'Signalé le')} {fmt(r.created_at)}</span>
                       {r.resolved_at && (r.status === 'resolved' || r.status === 'rejected') && (
-                        <><span>·</span><span>{t('Handled', 'Traité le')} {fmt(r.resolved_at)}</span></>
+                        <><span>|</span><span>{t('Handled', 'Traité le')} {fmt(r.resolved_at)}</span></>
                       )}
                     </div>
                   </div>

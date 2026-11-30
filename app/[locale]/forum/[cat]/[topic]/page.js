@@ -130,10 +130,10 @@ export async function generateMetadata({ params }) {
   const description =
     plainDashes(plain(first?.body, 155)) ||
     (isFr
-      ? `Discussion dans ${categoryName} sur le forum KnowFlags.`
-      : `Discussion in ${categoryName} on the KnowFlags forum.`)
+      ? `Discussion dans ${categoryName} sur le forum Knowflags.`
+      : `Discussion in ${categoryName} on the Knowflags forum.`)
 
-  const title = plainDashes(`${data.topic.title} - ${categoryName} | Forum KnowFlags`)
+  const title = plainDashes(`${data.topic.title} - ${categoryName} | Forum Knowflags`)
   const indexable = isIndexable(data)
 
   return {
@@ -153,7 +153,7 @@ export async function generateMetadata({ params }) {
       title: data.topic.title,
       description,
       url,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       locale: isFr ? 'fr_FR' : 'en_US',
       publishedTime: data.topic.created_at,
       modifiedTime: data.topic.last_post_at || data.topic.updated_at || data.topic.created_at,
@@ -173,7 +173,7 @@ function buildJsonLd(data, locale, cat, topicSlug) {
 
   const person = (username) => ({
     '@type': 'Person',
-    name: username || 'KnowFlags',
+    name: username || 'Knowflags',
     ...(username ? { url: `${BASE_URL}/${locale}/forum/u/${username}` } : {}),
   })
 

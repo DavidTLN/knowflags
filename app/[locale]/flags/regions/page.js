@@ -4,8 +4,8 @@ import RegionsPage from '@/components/RegionsPage'
 
 const BASE_URL = 'https://knowflags.com'
 
-// Was a static `metadata` object: English-only, and it appended "| KnowFlags"
-// on top of the root layout template, producing "… | KnowFlags | KnowFlags".
+// Was a static `metadata` object: English-only, and it appended "| Knowflags"
+// on top of the root layout template, producing "… | Knowflags | Knowflags".
 export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       locale: isFr ? 'fr_FR' : 'en_US',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },

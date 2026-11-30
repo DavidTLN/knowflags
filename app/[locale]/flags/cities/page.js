@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       locale: isFr ? 'fr_FR' : 'en_US',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },

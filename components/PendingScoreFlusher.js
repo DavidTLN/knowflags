@@ -16,7 +16,7 @@ import { createClient } from '@/lib/supabase-client'
 import { flushPendingScore, readPendingScore } from '@/lib/pendingScore'
 
 const DS = {
-  navy: '#0E1726', green: '#12804A', greenBg: '#DCFCE7',
+  navy: '#0E1726', green: '#12804A', greenBg: '#DCF3E6',
   surface: '#FFFFFF', border: 'rgba(14,23,38,0.12)', muted: '#566173',
 }
 

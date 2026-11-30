@@ -201,7 +201,7 @@ export default function GarticPhoneGame() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
       <div style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
         <div style={{ fontSize: '64px', marginBottom: '16px' }}>🎨</div>
-        <h1 style={{ fontSize: '32px', fontWeight: '900', color: '#0E1726', margin: '0 0 12px' }}>Flag Phone</h1>
+        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0E1726', margin: '0 0 12px' }}>Flag Phone</h1>
         <p style={{ fontSize: '15px', color: '#566173', margin: '0 0 32px', lineHeight: 1.6 }}>
           {t(
             'Inspired by Gartic Phone. Describe a flag → draw from the description → guess the country!',
@@ -235,8 +235,8 @@ export default function GarticPhoneGame() {
       <div style={{ maxWidth: '600px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <div style={{ fontSize: '64px', marginBottom: '16px' }}>🎨</div>
-          <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#0E1726' }}>{t('Flag Phone — Results', 'Flag Phone — Résultats')}</h1>
-          <p style={{ fontSize: '40px', fontWeight: '900', color: '#4a7fd4', margin: '12px 0' }}>{totalScore} pts</p>
+          <h1 style={{ fontSize: '28px', fontWeight: '800', color: '#0E1726' }}>{t('Flag Phone: results', 'Flag Phone : résultats')}</h1>
+          <p style={{ fontSize: '40px', fontWeight: '800', color: '#4a7fd4', margin: '12px 0' }}>{totalScore} pts</p>
           <p style={{ fontSize: '16px', color: '#566173' }}>{results.filter(r => r.isCorrect).length}/{TOTAL_ROUNDS} {t('correct', 'corrects')}</p>
         </div>
 
@@ -282,13 +282,13 @@ export default function GarticPhoneGame() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column' }}>
       <div style={{ backgroundColor: '#0E1726', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', textDecoration: 'none' }}>← {t('Games', 'Jeux')}</Link>
-        <span style={{ color: 'white', fontWeight: '900' }}>🎨 Flag Phone</span>
+        <span style={{ color: 'white', fontWeight: '800' }}>🎨 Flag Phone</span>
         <span style={{ color: '#A9B4C6', fontSize: '13px' }}>{round + 1}/{TOTAL_ROUNDS}</span>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', gap: '20px' }}>
         <div style={{ backgroundColor: '#4a7fd4', color: 'white', borderRadius: '12px', padding: '10px 20px', fontWeight: '800', fontSize: '14px' }}>
-          👁️ {t('Step 1 — Describe the flag', 'Étape 1 — Décrivez le drapeau')}
+          👁️ {t('Step 1: describe the flag', 'Étape 1 : décrivez le drapeau')}
         </div>
 
         {country && (
@@ -323,7 +323,7 @@ export default function GarticPhoneGame() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column' }}>
       <div style={{ backgroundColor: '#0E1726', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px' }}>Flag Phone</span>
-        <span style={{ color: 'white', fontWeight: '900' }}>✏️ {t('Draw', 'Dessiner')}</span>
+        <span style={{ color: 'white', fontWeight: '800' }}>✏️ {t('Draw', 'Dessiner')}</span>
         <span style={{ color: '#A9B4C6', fontSize: '13px' }}>{round + 1}/{TOTAL_ROUNDS}</span>
       </div>
 
@@ -393,13 +393,13 @@ export default function GarticPhoneGame() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column' }}>
       <div style={{ backgroundColor: '#0E1726', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px' }}>Flag Phone</span>
-        <span style={{ color: 'white', fontWeight: '900' }}>🎯 {t('Guess', 'Deviner')}</span>
+        <span style={{ color: 'white', fontWeight: '800' }}>🎯 {t('Guess', 'Deviner')}</span>
         <span style={{ color: '#A9B4C6', fontSize: '13px' }}>{round + 1}/{TOTAL_ROUNDS}</span>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', gap: '20px' }}>
         <div style={{ backgroundColor: '#22c55e', color: 'white', borderRadius: '12px', padding: '10px 20px', fontWeight: '800', fontSize: '14px' }}>
-          🎯 {t('Step 3 — What country is this?', 'Étape 3 — Quel est ce pays ?')}
+          🎯 {t('Step 3: what country is this?', 'Étape 3 : quel est ce pays ?')}
         </div>
 
         <div style={{ backgroundColor: 'white', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.08)', width: '100%', maxWidth: '480px' }}>

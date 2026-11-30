@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'FlagLocator - Trouve le pays sur la carte | KnowFlags'
-    : 'FlagLocator - Find the country on the map | KnowFlags'
+    ? 'FlagLocator - Trouve le pays sur la carte | Knowflags'
+    : 'FlagLocator - Find the country on the map | Knowflags'
   const description = isFr
     ? 'Vois un drapeau, clique le bon pays sur la carte. Le plus rapide avec le moins d\u2019erreurs gagne.'
     : 'See a flag, click the right country on the map. Fastest with fewest errors wins.'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title, description,
       url: `${BASE_URL}/${locale}/games/flag-locator`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }],
       type: 'website',
     },
@@ -43,7 +43,7 @@ export default async function FlagLocatorPage({ params }) {
       : 'Find the country matching the flag on the map.',
     url: `${BASE_URL}/${locale}/games/flag-locator`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

@@ -22,14 +22,14 @@ const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5'
 const IMAGE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' }
 const FLAG_TYPES = ['country', 'region', 'city', 'organisation', 'thematic', 'historic']
 
-const SYSTEM = `Tu es le vérificateur éditorial de KnowFlags (knowflags.com), une encyclopédie bilingue FR/EN des drapeaux.
+const SYSTEM = `Tu es le vérificateur éditorial de Knowflags (knowflags.com), une encyclopédie bilingue FR/EN des drapeaux.
 Un membre a proposé un drapeau. Avant publication, tu dois :
 1. Regarder l'image et dire si elle correspond bien à l'entité annoncée.
 2. Ranger le drapeau au bon endroit : type (country, region, city, thematic, historic), pays de rattachement (code ISO), et pour une ville sa région parente. Le type thematic couvre les mouvements, communautés, religions, organisations, pavillons et marques officielles, signaux, bannières héraldiques et drapeaux de fiction ; son classement est dans metadata.thematic (category parmi movements, identity, religious, international, governmental, sports, functional, ceremonial, fictional, puis subtype). Pour un drapeau de fiction, vérifie l'univers, la source (film, tv, video_game, book, comic, anime, internet) et la première apparition, et signale un doute si l'image semble être un visuel protégé d'un studio sans licence libre. Utilise de préférence une région déjà présente dans la liste fournie ; sinon propose une nouvelle région parente.
 3. Vérifier chaque information sur le web (Wikipédia FR et EN en priorité, puis sites officiels) : noms FR et EN, rattachement, dates de validité, description, anecdotes.
 4. Compléter ce qui manque. Le champ source_url doit être l'article Wikipédia de l'entité (FR si la soumission est en français, sinon EN).
 
-Règles KnowFlags :
+Règles Knowflags :
 - Codes ISO en minuscules. Code d'entité d'une région ou d'une ville : suivre le format des slugs existants du même pays (liste fournie), en minuscules, sans accents, mots séparés par des tirets.
 - Rédaction en prose simple, sans tirets cadratins, sans formules creuses ni affirmations non vérifiées.
 - country_facts (anecdotes pays) : elles servent à un quiz où l'on devine le pays ; elles ne doivent JAMAIS contenir le nom du pays, de sa capitale, de ses villes, ni un nom propre local qui le trahirait.
@@ -154,7 +154,7 @@ export async function POST(request) {
     const { data: sub } = await supabase.from('submissions').select('*').eq('id', id).single()
     if (!sub) return NextResponse.json({ error: 'Submission not found' }, { status: 404 })
 
-    // Contexte KnowFlags : pays de rattachement et entités déjà présentes pour ce pays
+    // Contexte Knowflags : pays de rattachement et entités déjà présentes pour ce pays
     const iso = (sub.country_code || '').toLowerCase()
     const [{ data: country }, { data: siblings }] = await Promise.all([
       iso ? supabase.from('countries').select('iso_code, name_en, name_fr').eq('iso_code', iso).maybeSingle() : Promise.resolve({ data: null }),
@@ -187,7 +187,7 @@ export async function POST(request) {
     const siblingList = (siblings || []).map(s => `${s.type} · ${s.slug} · ${s.name_fr}`).join('\n') || 'aucune'
     content.push({
       type: 'text',
-      text: `Pays de rattachement en base KnowFlags : ${country ? `${country.name_fr} / ${country.name_en} (${country.iso_code})` : 'aucun ou inconnu'}.\n\nRégions et villes déjà publiées pour ce pays (type · slug · nom) :\n${siblingList}\n\nSoumission (JSON) :\n${JSON.stringify(fields, null, 2)}`,
+      text: `Pays de rattachement en base Knowflags : ${country ? `${country.name_fr} / ${country.name_en} (${country.iso_code})` : 'aucun ou inconnu'}.\n\nRégions et villes déjà publiées pour ce pays (type · slug · nom) :\n${siblingList}\n\nSoumission (JSON) :\n${JSON.stringify(fields, null, 2)}`,
     })
 
     // La recherche web peut demander de reprendre le tour (pause_turn)

@@ -56,7 +56,7 @@ const AMERICAS_CONTINENT = Object.fromEntries([
 const COLOR_HEX = {
   red: '#D62828', blue: '#2448D8', green: '#12804A', yellow: '#CA8A04',
   white: '#E5E7EB', black: '#1F2937', orange: '#EA580C', purple: '#7C3AED',
-  maroon: '#7F1D1D', gold: '#B45309', brown: '#92400E', pink: '#DB2777',
+  maroon: '#7F1D1D', gold: '#B45309', brown: '#7A4B00', pink: '#DB2777',
 }
 
 // ── CountryFlagsSection (sub-national) ──────────────────────────────────────
@@ -1026,7 +1026,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
   if (!country) return (
     <div style={{ backgroundColor: DS.bg, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center', padding: '24px' }}>
-        <h1 style={{ color: DS.navy, fontWeight: '900', fontSize: '24px', marginBottom: '12px' }}>{t('Country not found', 'Pays introuvable')}</h1>
+        <h1 style={{ color: DS.navy, fontWeight: '800', fontSize: '24px', marginBottom: '12px' }}>{t('Country not found', 'Pays introuvable')}</h1>
         <Link prefetch={false} href={`/${locale}/countries`} style={{ color: '#2448D8', textDecoration: 'none', fontWeight: '600' }}>
           ← {t('Back to all countries', 'Retour aux pays')}
         </Link>
@@ -1035,7 +1035,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
   )
 
   const name         = locale === 'fr' ? country.fr : country.en
-  const capital      = country.capital ? (locale === 'fr' ? country.capital.fr : country.capital.en) : '—'
+  const capital      = country.capital ? (locale === 'fr' ? country.capital.fr : country.capital.en) : '-'
   const region       = locale === 'fr' ? REGION_LABELS[country.region] : country.region
   const AMERICAS_LABEL = { 'north-americas': ['North America', 'Amérique du Nord'], 'central-americas': ['Central America', 'Amérique centrale'], 'south-americas': ['South America', 'Amérique du Sud'] }
   const continentSlug = (country.region === 'Americas' && AMERICAS_CONTINENT[country.code]) || REGION_TO_CONTINENT[country.region] || null
@@ -1075,7 +1075,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
   ) : null
 
   function formatPop(n) {
-    if (!n) return '—'
+    if (!n) return '-'
     if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(2) + 'B'
     if (n >= 1_000_000)     return (n / 1_000_000).toFixed(1) + 'M'
     if (n >= 1_000)         return (n / 1_000).toFixed(0) + 'K'
@@ -1148,7 +1148,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
     ...(densityValue ? [{ label: t('Density', 'Densité'), value: densityValue }] : []),
     ...(country.median_age ? [{ label: t('Median age','Âge médian'), value: country.median_age + (locale === 'fr' ? ' ans' : ' yrs') }] : []),
     ...(country.flag_name_local ? [{ label: t('Flag name', 'Nom du drapeau'), value: country.flag_name_local }] : []),
-  ].filter(f => f.value && f.value !== '—')
+  ].filter(f => f.value && f.value !== '-')
 
   // ── Layout (2026): hero band + chapter bar, then blocks one after another ──
   const relatedGrid = relatedCountries.length > 0 && (

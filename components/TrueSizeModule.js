@@ -28,17 +28,9 @@ export default function TrueSizeModule() {
 
         {/* Text */}
         <div>
-          <p style={{
-            margin: '0 0 10px', fontSize: '11px', fontWeight: '800', textTransform: 'uppercase',
-            letterSpacing: '0.15em', color: '#12804A',
-            display: 'flex', alignItems: 'center', gap: '8px',
-          }}>
-            <span style={{ display: 'inline-block', width: '18px', height: '2px', backgroundColor: '#12804A', borderRadius: '2px' }} />
-            {t('True Size Map', 'Carte taille réelle')}
-          </p>
 
           <h2 style={{
-            margin: '0 0 12px', fontSize: isMobile ? '25px' : '32px', fontWeight: '900',
+            margin: '0 0 12px', fontSize: isMobile ? '25px' : '32px', fontWeight: '800',
             color: '#0E1726', letterSpacing: '-0.02em', lineHeight: 1.15,
           }}>
             {t('How big is China, really?', "C'est quoi la vraie taille de la Chine ?")}
@@ -46,8 +38,8 @@ export default function TrueSizeModule() {
 
           <p style={{ margin: '0 0 18px', fontSize: '15px', color: '#566173', lineHeight: 1.6, maxWidth: '460px' }}>
             {t(
-              'Most world maps distort country sizes. Drag any country across the globe and compare its true size — no more Mercator lies.',
-              "La plupart des cartes déforment la taille des pays. Déplace n'importe quel pays sur le globe pour comparer sa vraie taille — fini les mensonges de Mercator."
+              'Most world maps distort country sizes. Drag any country across the globe and compare its true size. No more Mercator lies.',
+              "La plupart des cartes déforment la taille des pays. Déplace n'importe quel pays sur le globe pour comparer sa vraie taille. Fini les mensonges de Mercator."
             )}
           </p>
 

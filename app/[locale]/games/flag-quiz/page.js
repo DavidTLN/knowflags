@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Quiz Drapeaux - Trouve le pays | KnowFlags'
-    : 'Flag Quiz - Guess the Country | KnowFlags'
+    ? 'Quiz Drapeaux - Trouve le pays | Knowflags'
+    : 'Flag Quiz - Guess the Country | Knowflags'
   const description = isFr
     ? 'Teste tes connaissances sur les drapeaux du monde. Identifie le pays à partir de son drapeau - 3 vies, questions infinies.'
     : 'Test your world flag knowledge. Identify the country from its flag - 3 lives, infinite questions.'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/games/flag-quiz`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }],
       type: 'website',
     },
@@ -45,7 +45,7 @@ export default async function FlagQuizPage({ params }) {
       : 'Identify the country from its flag. 3 lives, infinite streak.',
     url: `${BASE_URL}/${locale}/games/flag-quiz`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

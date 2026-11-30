@@ -135,7 +135,7 @@ export default function SubFlagQuiz() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
       <div style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
         <div style={{ fontSize: '64px', marginBottom: '16px' }}>🗺️</div>
-        <h1 style={{ fontSize: '32px', fontWeight: '900', color: '#0E1726', margin: '0 0 12px' }}>SubFlag Quiz</h1>
+        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0E1726', margin: '0 0 12px' }}>SubFlag Quiz</h1>
         <p style={{ fontSize: '16px', color: '#566173', margin: '0 0 32px', lineHeight: 1.6 }}>
           {t('You see a regional or city flag. Find which country it belongs to!', 'Vous voyez un drapeau régional ou de ville. Trouvez à quel pays il appartient !')}
         </p>
@@ -160,15 +160,15 @@ export default function SubFlagQuiz() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
       <div style={{ maxWidth: '520px', width: '100%', textAlign: 'center' }}>
         <div style={{ fontSize: '64px', marginBottom: '16px' }}>{score >= 100 ? '🏆' : '🎖️'}</div>
-        <h1 style={{ fontSize: '32px', fontWeight: '900', color: '#0E1726', margin: '0 0 8px' }}>{t('Game Over!', 'Partie terminée !')}</h1>
-        <p style={{ fontSize: '48px', fontWeight: '900', color: '#4a7fd4', margin: '16px 0' }}>{score} pts</p>
+        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0E1726', margin: '0 0 8px' }}>{t('Game Over!', 'Partie terminée !')}</h1>
+        <p style={{ fontSize: '48px', fontWeight: '800', color: '#4a7fd4', margin: '16px 0' }}>{score} pts</p>
         <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '32px' }}>
           <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '16px 24px' }}>
-            <div style={{ fontSize: '24px', fontWeight: '900', color: '#0E1726' }}>{results.filter(r => r.correct).length}/{TOTAL_ROUNDS}</div>
+            <div style={{ fontSize: '24px', fontWeight: '800', color: '#0E1726' }}>{results.filter(r => r.correct).length}/{TOTAL_ROUNDS}</div>
             <div style={{ fontSize: '12px', color: '#566173' }}>{t('Correct', 'Corrects')}</div>
           </div>
           <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '16px 24px' }}>
-            <div style={{ fontSize: '24px', fontWeight: '900', color: '#0E1726' }}>{bestStreak}</div>
+            <div style={{ fontSize: '24px', fontWeight: '800', color: '#0E1726' }}>{bestStreak}</div>
             <div style={{ fontSize: '12px', color: '#566173' }}>{t('Best streak', 'Meilleure série')}</div>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function SubFlagQuiz() {
     <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column' }}>
       <div style={{ backgroundColor: '#0E1726', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', textDecoration: 'none' }}>← {t('Games', 'Jeux')}</Link>
-        <span style={{ color: 'white', fontWeight: '900', fontSize: '16px' }}>SubFlag Quiz</span>
+        <span style={{ color: 'white', fontWeight: '800', fontSize: '16px' }}>SubFlag Quiz</span>
         <span style={{ color: '#A9B4C6', fontWeight: '700', fontSize: '16px' }}>{score} pts</span>
       </div>
       <div style={{ height: '4px', backgroundColor: '#E3E7ED' }}>
@@ -202,7 +202,7 @@ export default function SubFlagQuiz() {
           <span style={{ fontSize: '14px', color: '#566173', fontWeight: '600' }}>{current + 1} / {questions.length}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {streak >= 3 && <span style={{ fontSize: '12px', fontWeight: '700', backgroundColor: '#fef3c7', color: '#d97706', padding: '2px 8px', borderRadius: '99px' }}>🔥 x{streak}</span>}
-            <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: `3px solid ${timeLeft <= 5 ? '#ef4444' : '#4a7fd4'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '16px', color: timeLeft <= 5 ? '#ef4444' : '#0E1726' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: `3px solid ${timeLeft <= 5 ? '#ef4444' : '#4a7fd4'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '16px', color: timeLeft <= 5 ? '#ef4444' : '#0E1726' }}>
               {phase === 'playing' ? timeLeft : '–'}
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function SubFlagQuiz() {
             const revealed   = phase === 'result'
             let bg = 'white', border = '#E3E7ED', color = '#0E1726'
             if (revealed) {
-              if (isCorrect)       { bg = '#dcfce7'; border = '#22c55e'; color = '#166534' }
+              if (isCorrect)       { bg = '#DCF3E6'; border = '#22c55e'; color = '#166534' }
               else if (isSelected) { bg = '#fee2e2'; border = '#ef4444'; color = '#991b1b' }
             }
             return (

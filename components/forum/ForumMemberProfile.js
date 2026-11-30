@@ -18,7 +18,7 @@ function fmtDate(iso, locale) {
 function roleBadge(role, isAdminFallback, locale) {
   const t = (en, fr) => locale === 'fr' ? fr : en
   if (role === 'admin' || isAdminFallback) return { text: t('Admin', 'Admin'), bg: '#FEE2E2', color: C.red }
-  if (role === 'moderator') return { text: t('Moderator', 'Modérateur'), bg: '#DCFCE7', color: C.green }
+  if (role === 'moderator') return { text: t('Moderator', 'Modérateur'), bg: '#DCF3E6', color: C.green }
   return { text: t('Member', 'Membre'), bg: '#EEF1F5', color: C.navy }
 }
 
@@ -45,7 +45,7 @@ export default function ForumMemberProfile({ stats, badges, topics, locale }) {
             }
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3.5vw, 32px)', fontWeight: 900, letterSpacing: '-0.02em', color: '#fff' }}>{stats.username}</h1>
+                <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3.5vw, 32px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff' }}>{stats.username}</h1>
                 <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', backgroundColor: 'rgba(255,255,255,0.15)', color: '#fff', padding: '3px 10px', borderRadius: '9999px' }}>{role.text}</span>
               </div>
               <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'rgba(255,255,255,0.6)' }}>
@@ -61,11 +61,11 @@ export default function ForumMemberProfile({ stats, badges, topics, locale }) {
         {/* Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '24px' }}>
           <div style={{ backgroundColor: C.surface, borderRadius: '14px', padding: '18px', border: `1px solid ${C.border}`, textAlign: 'center' }}>
-            <div style={{ fontSize: '28px', fontWeight: 900, color: C.navy }}>{stats.topic_count ?? 0}</div>
+            <div style={{ fontSize: '28px', fontWeight: 800, color: C.navy }}>{stats.topic_count ?? 0}</div>
             <div style={{ fontSize: '12px', fontWeight: 700, color: C.muted, textTransform: 'uppercase', marginTop: '2px' }}>{t('Topics', 'Sujets')}</div>
           </div>
           <div style={{ backgroundColor: C.surface, borderRadius: '14px', padding: '18px', border: `1px solid ${C.border}`, textAlign: 'center' }}>
-            <div style={{ fontSize: '28px', fontWeight: 900, color: C.navy }}>{stats.reply_count ?? 0}</div>
+            <div style={{ fontSize: '28px', fontWeight: 800, color: C.navy }}>{stats.reply_count ?? 0}</div>
             <div style={{ fontSize: '12px', fontWeight: 700, color: C.muted, textTransform: 'uppercase', marginTop: '2px' }}>{t('Replies', 'Réponses')}</div>
           </div>
         </div>

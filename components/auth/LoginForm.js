@@ -112,7 +112,7 @@ export default function LoginForm() {
       )}
 
       {success && (
-        <div style={{backgroundColor: '#dcfce7', color: '#166534', padding: '12px 16px', borderRadius: '8px', fontSize: '14px'}}>
+        <div style={{backgroundColor: '#DCF3E6', color: '#166534', padding: '12px 16px', borderRadius: '8px', fontSize: '14px'}}>
           {success}
         </div>
       )}

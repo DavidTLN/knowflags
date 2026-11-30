@@ -10,7 +10,7 @@
 // Robots d'entraînement d'IA : ils explorent tout le site sans apporter de visiteurs
 // et pèsent sur le quota Vercel (1 M de requêtes par mois en Hobby). Les robots de
 // recherche des IA (OAI-SearchBot, ChatGPT-User, PerplexityBot) restent autorisés,
-// pour que KnowFlags puisse être cité dans leurs réponses.
+// pour que Knowflags puisse être cité dans leurs réponses.
 // Seuls les robots qui respectent robots.txt sont concernés : le blocage dur se fait
 // dans Vercel (Firewall, règle « AI Bots »).
 const AI_TRAINING_BOTS = [

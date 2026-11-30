@@ -2,7 +2,7 @@
 import { createClient } from '@/lib/supabase-server'
 import AdminDashboard from '@/components/admin/AdminDashboard'
 
-export const metadata = { title: 'Admin — KnowFlags' }
+export const metadata = { title: 'Admin - Knowflags' }
 
 export default async function AdminPage({ params }) {
   const { locale } = await params

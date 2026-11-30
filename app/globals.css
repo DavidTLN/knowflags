@@ -217,7 +217,7 @@ input, textarea, select, button { font-family: inherit; font-size: inherit; }
   font-size: var(--text-xs); font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-wide); text-transform: uppercase;
 }
-.kf-badge--gold   { background-color: #FEF3C7; color: #92400E; }
+.kf-badge--gold   { background-color: #FEF3C7; color: #7A4B00; }
 .kf-badge--green  { background-color: var(--color-green-light); color: var(--color-green); }
 .kf-badge--navy   { background-color: var(--color-secondary); color: var(--color-navy); }
 .kf-badge--red    { background-color: var(--color-red-light); color: var(--color-red); }

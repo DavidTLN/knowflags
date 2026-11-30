@@ -3,7 +3,7 @@ import { createAuthClient as createClient } from '@/lib/supabase-server-auth'
 import { redirect } from 'next/navigation'
 import AdminReportsList from '@/components/admin/AdminReportsList'
 
-export const metadata = { title: 'Reports | Admin - KnowFlags' }
+export const metadata = { title: 'Reports | Admin - Knowflags' }
 
 export default async function AdminReportsPage({ params }) {
   const { locale } = await params

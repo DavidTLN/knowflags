@@ -107,7 +107,7 @@ const CAPITAL_MODES = {
 }
 
 function formatDuration(secs) {
-  if (!secs) return '—'
+  if (!secs) return '-'
   const m = Math.floor(secs / 60), s = secs % 60
   return m > 0 ? `${m}m ${s}s` : `${s}s`
 }
@@ -141,7 +141,7 @@ function StatCard({ icon, value, label, accent }) {
   return (
     <div style={{ backgroundColor: C.white, borderRadius: '14px', padding: '20px 16px', border: `1px solid ${C.border}`, textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
       <div style={{ fontSize: '24px', marginBottom: '6px' }}>{icon}</div>
-      <div style={{ fontSize: '26px', fontWeight: '800', color: accent || C.navy, fontFamily: 'var(--font-display)', lineHeight: 1, marginBottom: '5px' }}>{value ?? '—'}</div>
+      <div style={{ fontSize: '26px', fontWeight: '800', color: accent || C.navy, fontFamily: 'var(--font-display)', lineHeight: 1, marginBottom: '5px' }}>{value ?? '-'}</div>
       <div style={{ fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '1px', color: C.muted }}>{label}</div>
     </div>
   )
@@ -489,7 +489,7 @@ export default function ProfilePage() {
                         { label: t('Flags found', 'Drapeaux trouvés'),       value: s?.flags_found  || 0,            icon: '✅' },
                         { label: t('Longest game', 'Partie la plus longue'), value: formatDuration(s?.longest_game), icon: '⏱' },
                         ...(key === 'flag-reveal' || key === 'flag-quiz' || key === 'camembert' ? [
-                          { label: t('Best score', 'Meilleur score'), value: singleScore?.best_streak ? `${singleScore.best_streak} pts` : '—', icon: '⭐' },
+                          { label: t('Best score', 'Meilleur score'), value: singleScore?.best_streak ? `${singleScore.best_streak} pts` : '-', icon: '⭐' },
                         ] : []),
                         ...(key === 'flag-drawing' ? [
                           { label: t('Best accuracy', 'Meilleure précision'), value: `${s?.drawing_best_score || 0}%`, icon: '🎨' },
@@ -497,7 +497,7 @@ export default function ProfilePage() {
                       ].map((item, i) => (
                         <div key={i} style={{ backgroundColor: C.white, padding: '16px', textAlign: 'center' }}>
                           <div style={{ fontSize: '18px', marginBottom: '4px' }}>{item.icon}</div>
-                          <div style={{ fontSize: '20px', fontWeight: '900', color: meta.color }}>{item.value}</div>
+                          <div style={{ fontSize: '20px', fontWeight: '800', color: meta.color }}>{item.value}</div>
                           <div style={{ fontSize: '11px', color: C.muted, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{item.label}</div>
                         </div>
                       ))}
@@ -581,7 +581,7 @@ export default function ProfilePage() {
         {activeTab === 'badges' && (<>
           <SectionTitle>{t(`${unlocked.length} badge${unlocked.length !== 1 ? 's' : ''} unlocked`, `${unlocked.length} badge${unlocked.length !== 1 ? 's' : ''} débloqué${unlocked.length !== 1 ? 's' : ''}`)}</SectionTitle>
           {unlocked.length === 0
-            ? <div style={{ color: C.muted, fontSize: '14px', marginBottom: '32px' }}>{t('No badges yet — keep playing!', 'Aucun badge — continuez à jouer !')}</div>
+            ? <div style={{ color: C.muted, fontSize: '14px', marginBottom: '32px' }}>{t('No badges yet. Keep playing!', 'Aucun badge pour l’instant. Continuez à jouer !')}</div>
             : <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '10px', marginBottom: '36px' }}>
                 {unlocked.map(b => (
                   <div key={b.id} style={{ backgroundColor: C.white, borderRadius: '12px', padding: '16px', border: `1.5px solid ${C.green}`, boxShadow: '0 2px 8px rgba(66,106,90,0.1)', display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -615,15 +615,15 @@ export default function ProfilePage() {
           {/* Stats row */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '24px' }}>
             <div style={{ backgroundColor: '#fefce8', borderRadius: '12px', padding: '14px 16px', border: '1px solid #fde68a', textAlign: 'center' }}>
-              <div style={{ fontSize: '22px', fontWeight: '900', color: '#854d0e' }}>{pendingCount}</div>
-              <div style={{ fontSize: '11px', fontWeight: '700', color: '#92400e', textTransform: 'uppercase', marginTop: '2px' }}>{t('Pending', 'En attente')}</div>
+              <div style={{ fontSize: '22px', fontWeight: '800', color: '#854d0e' }}>{pendingCount}</div>
+              <div style={{ fontSize: '11px', fontWeight: '700', color: '#7A4B00', textTransform: 'uppercase', marginTop: '2px' }}>{t('Pending', 'En attente')}</div>
             </div>
             <div style={{ backgroundColor: '#f0fdf4', borderRadius: '12px', padding: '14px 16px', border: '1px solid #bbf7d0', textAlign: 'center' }}>
-              <div style={{ fontSize: '22px', fontWeight: '900', color: '#166534' }}>{acceptedCount}</div>
+              <div style={{ fontSize: '22px', fontWeight: '800', color: '#166534' }}>{acceptedCount}</div>
               <div style={{ fontSize: '11px', fontWeight: '700', color: '#166534', textTransform: 'uppercase', marginTop: '2px' }}>{t('Accepted', 'Acceptés')}</div>
             </div>
             <div style={{ backgroundColor: '#fef2f2', borderRadius: '12px', padding: '14px 16px', border: '1px solid #fecaca', textAlign: 'center' }}>
-              <div style={{ fontSize: '22px', fontWeight: '900', color: '#991b1b' }}>{rejectedCount}</div>
+              <div style={{ fontSize: '22px', fontWeight: '800', color: '#991b1b' }}>{rejectedCount}</div>
               <div style={{ fontSize: '11px', fontWeight: '700', color: '#991b1b', textTransform: 'uppercase', marginTop: '2px' }}>{t('Rejected', 'Refusés')}</div>
             </div>
           </div>
@@ -645,7 +645,7 @@ export default function ProfilePage() {
                       {s.flag_type === 'country' ? '🌍' : s.flag_type === 'region' ? '🗺️' : s.flag_type === 'city' ? '🏙️' : s.flag_type === 'organisation' ? '🏛️' : '📜'}
                     </span>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: '13px', fontWeight: '700', color: C.navy }}>{s.label_en || '—'}</div>
+                      <div style={{ fontSize: '13px', fontWeight: '700', color: C.navy }}>{s.label_en || '-'}</div>
                       <div style={{ fontSize: '11px', color: C.muted }}>{s.flag_type} | {s.entity_code} | {new Date(s.created_at).toLocaleDateString()}</div>
                     </div>
                     <span style={{ padding: '3px 10px', borderRadius: '99px', fontSize: '11px', fontWeight: '700', backgroundColor: statusColor.bg, color: statusColor.color, border: `1px solid ${statusColor.border}` }}>
@@ -665,15 +665,15 @@ export default function ProfilePage() {
           {/* Stats */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '24px' }}>
             <div style={{ backgroundColor: C.white, borderRadius: '12px', padding: '16px', border: `1px solid ${C.border}`, textAlign: 'center' }}>
-              <div style={{ fontSize: '24px', fontWeight: '900', color: C.navy }}>{forumStats?.topic_count ?? 0}</div>
+              <div style={{ fontSize: '24px', fontWeight: '800', color: C.navy }}>{forumStats?.topic_count ?? 0}</div>
               <div style={{ fontSize: '11px', fontWeight: '700', color: C.muted, textTransform: 'uppercase', marginTop: '2px' }}>{t('Topics', 'Sujets')}</div>
             </div>
             <div style={{ backgroundColor: C.white, borderRadius: '12px', padding: '16px', border: `1px solid ${C.border}`, textAlign: 'center' }}>
-              <div style={{ fontSize: '24px', fontWeight: '900', color: C.navy }}>{forumStats?.reply_count ?? 0}</div>
+              <div style={{ fontSize: '24px', fontWeight: '800', color: C.navy }}>{forumStats?.reply_count ?? 0}</div>
               <div style={{ fontSize: '11px', fontWeight: '700', color: C.muted, textTransform: 'uppercase', marginTop: '2px' }}>{t('Replies', 'Réponses')}</div>
             </div>
             <div style={{ backgroundColor: C.white, borderRadius: '12px', padding: '16px', border: `1px solid ${C.border}`, textAlign: 'center' }}>
-              <div style={{ fontSize: '14px', fontWeight: '900', color: C.navy, marginTop: '4px' }}>
+              <div style={{ fontSize: '14px', fontWeight: '800', color: C.navy, marginTop: '4px' }}>
                 {forumStats?.forum_role === 'admin' ? t('Admin', 'Admin')
                   : forumStats?.forum_role === 'moderator' ? t('Moderator', 'Modérateur')
                   : profile?.is_admin ? t('Admin', 'Admin') : t('Member', 'Membre')}

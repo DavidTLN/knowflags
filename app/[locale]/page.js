@@ -20,11 +20,11 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
 
   const title = isFr
-    ? 'KnowFlags - Explorez le monde à travers les drapeaux'
-    : 'KnowFlags - Explore the World Through Flags'
+    ? 'Knowflags - Explorez le monde à travers les drapeaux'
+    : 'Knowflags - Explore the World Through Flags'
   const description = isFr
-    ? 'Quiz de drapeaux, cartes interactives, faits sur les pays - apprenez la géographie en jouant sur KnowFlags.'
-    : 'Flag quizzes, interactive maps, country facts - learn world geography while playing on KnowFlags.'
+    ? 'Quiz de drapeaux, cartes interactives, faits sur les pays - apprenez la géographie en jouant sur Knowflags.'
+    : 'Flag quizzes, interactive maps, country facts - learn world geography while playing on Knowflags.'
   const url = `${BASE_URL}/${locale}`
 
   return {
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
       locale: isFr ? 'fr_FR' : 'en_US',
       type: 'website',
@@ -62,7 +62,7 @@ export default async function Home({ params }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'KnowFlags',
+    name: 'Knowflags',
     url: BASE_URL,
     description: isFr
       ? 'Quiz de drapeaux et exploration géographique interactive.'

@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Flag Rank - Classe les Drapeaux | KnowFlags'
-    : 'Flag Rank - Rank the Flags | KnowFlags'
+    ? 'Flag Rank - Classe les Drapeaux | Knowflags'
+    : 'Flag Rank - Rank the Flags | Knowflags'
   const description = isFr
     ? 'Classez les pays par population, superficie ou PIB - juste avec leur drapeau.'
     : 'Rank countries by population, area or GDP - just from their flag.'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/games/flag-ranker`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }],
       type: 'website',
     },
@@ -45,7 +45,7 @@ export default async function FlagRankerPage({ params }) {
       : 'Rank flags by geographical criteria.',
     url: `${BASE_URL}/${locale}/games/flag-ranker`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

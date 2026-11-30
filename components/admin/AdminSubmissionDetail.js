@@ -193,7 +193,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
           <circle cx="12" cy="12" r="10" />
           <path d={action === 'accept' ? 'M8 12l3 3 5-6' : 'M15 9l-6 6M9 9l6 6'} />
         </svg>
-        <h2 style={{ color: C.navy, fontSize: '22px', fontWeight: '900' }}>
+        <h2 style={{ color: C.navy, fontSize: '22px', fontWeight: '800' }}>
           {action === 'accept' ? t('Accepted!', 'Acceptée !') : t('Rejected.', 'Refusée.')}
         </h2>
         <p style={{ color: C.muted, margin: '0 0 6px' }}>
@@ -202,7 +202,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
             : t('No email sent (RESEND_API_KEY missing or no address).', 'Aucun e-mail envoyé (RESEND_API_KEY absente ou adresse introuvable).')}
         </p>
         {action === 'accept' && noKey && (
-          <p style={{ color: '#92400E', margin: '0 0 6px', fontSize: '13px' }}>
+          <p style={{ color: '#7A4B00', margin: '0 0 6px', fontSize: '13px' }}>
             {t('Published without Claude check (API key or model not configured).', 'Publié sans vérification Claude (clé API ou modèle non configuré).')}
           </p>
         )}
@@ -219,10 +219,10 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
       {/* Header */}
       <div className="kf-adm-hdr" style={{ backgroundColor: C.navy, padding: '20px 32px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
         <Link prefetch={false} href={`/${locale}/admin/submissions`} style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', fontSize: '13px' }}>← {t('Back', 'Retour')}</Link>
-        <h1 style={{ margin: 0, fontSize: '20px', fontWeight: '900', color: 'white', flex: '1 1 180px', minWidth: 0, overflowWrap: 'anywhere' }}>{s.label_en || s.name || t('Submission', 'Soumission')}</h1>
+        <h1 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: 'white', flex: '1 1 180px', minWidth: 0, overflowWrap: 'anywhere' }}>{s.label_en || s.name || t('Submission', 'Soumission')}</h1>
         <span style={{ padding: '4px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: '700',
           backgroundColor: status === 'pending' ? '#fefce8' : status === 'manual_review' ? '#FEF3C7' : status === 'accepted' ? '#f0fdf4' : '#fef2f2',
-          color: status === 'pending' ? '#854d0e' : status === 'manual_review' ? '#92400E' : status === 'accepted' ? '#166534' : '#991b1b' }}>
+          color: status === 'pending' ? '#854d0e' : status === 'manual_review' ? '#7A4B00' : status === 'accepted' ? '#166534' : '#991b1b' }}>
           {status === 'manual_review' ? t('Manual review', 'Forçage manuel') : status}
         </span>
       </div>
@@ -544,7 +544,7 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
 
                 <div className="kf-adm-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   <button onClick={() => setAction('accept')} disabled={reviewing}
-                    style={{ minHeight: '46px', padding: '10px', borderRadius: '10px', border: `2px solid ${action === 'accept' ? C.green : C.border}`, backgroundColor: action === 'accept' ? '#DCFCE7' : 'white', color: action === 'accept' ? '#166534' : C.navy, fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                    style={{ minHeight: '46px', padding: '10px', borderRadius: '10px', border: `2px solid ${action === 'accept' ? C.green : C.border}`, backgroundColor: action === 'accept' ? '#DCF3E6' : 'white', color: action === 'accept' ? '#166534' : C.navy, fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                     {status === 'manual_review' ? t('Force publish', 'Forcer la publication') : t('Accept', 'Accepter')}
                   </button>
                   <button onClick={() => setAction('reject')} disabled={reviewing}
@@ -595,8 +595,8 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
               <div style={{ ...SECTION_HDR, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                 <span>{t('Claude report', 'Rapport de Claude')}</span>
                 <span style={{ padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 600,
-                  backgroundColor: report.verdict === 'doubt' ? '#FEE2E2' : report.verdict === 'ok' ? '#DCFCE7' : '#FEF3C7',
-                  color: report.verdict === 'doubt' ? '#D62828' : report.verdict === 'ok' ? '#12804A' : '#92400E' }}>
+                  backgroundColor: report.verdict === 'doubt' ? '#FEE2E2' : report.verdict === 'ok' ? '#DCF3E6' : '#FEF3C7',
+                  color: report.verdict === 'doubt' ? '#D62828' : report.verdict === 'ok' ? '#12804A' : '#7A4B00' }}>
                   {report.verdict === 'doubt' ? t('Doubt', 'Doute') : report.verdict === 'ok' ? 'OK' : t('Corrected', 'Corrigé')}
                 </span>
               </div>
@@ -608,11 +608,11 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
                 {(report.checks || []).length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     {report.checks.map((c, i) => {
-                      const col = c.status === 'doubt' ? C.red : c.status === 'ok' ? C.green : '#92400E'
+                      const col = c.status === 'doubt' ? C.red : c.status === 'ok' ? C.green : '#7A4B00'
                       return (
                         <div key={i} style={{ display: 'flex', gap: '8px', fontSize: '12px', lineHeight: 1.45 }}>
                           <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: col, flexShrink: 0, marginTop: '5px' }} />
-                          <span style={{ color: C.navy }}><b>{c.field}</b> · {c.message_fr}</span>
+                          <span style={{ color: C.navy }}><b>{c.field}</b> | {c.message_fr}</span>
                         </div>
                       )
                     })}

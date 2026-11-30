@@ -1,6 +1,6 @@
 'use client'
 
-// Jeu d'icônes SVG (line) pour le forum. Aucune emoji (règle KnowFlags).
+// Jeu d'icônes SVG (line) pour le forum. Aucune emoji (règle Knowflags).
 // Chaque catégorie stocke un nom d'icône ; on le mappe ici vers un tracé SVG.
 // Icônes neutres, épaisseur 2, coins arrondis, héritent de currentColor.
 

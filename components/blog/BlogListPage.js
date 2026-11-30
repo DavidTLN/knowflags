@@ -130,12 +130,7 @@ export default function BlogListPage({ posts }) {
       {/* Hero */}
       <div style={{ backgroundColor: '#0E1726', padding: '56px 24px 48px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-            <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#FEB12F' }}>
-              {t('Knowflags Blog', 'Blog Knowflags')}
-            </span>
-          </div>
-          <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', color: '#fff', letterSpacing: '-1px', lineHeight: 1.1 }}>
+          <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '800', color: '#fff', letterSpacing: '-1px', lineHeight: 1.1 }}>
             {t('Explore the World,', 'Explore le monde,')}
             <br />
             <span style={{ color: '#A9B4C6' }}>{t('One Flag at a Time', 'un drapeau à la fois')}</span>
@@ -207,7 +202,7 @@ export default function BlogListPage({ posts }) {
                   </span>
 
                 </div>
-                <h2 style={{ margin: '0 0 12px', fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.5px', lineHeight: 1.2 }}>
+                <h2 style={{ margin: '0 0 12px', fontSize: 'clamp(20px, 3vw, 28px)', fontWeight: '800', color: '#0E1726', letterSpacing: '-0.5px', lineHeight: 1.2 }}>
                   {featured.title}
                 </h2>
                 <p style={{ margin: '0 0 24px', fontSize: '15px', color: '#6B7587', lineHeight: 1.7 }}>

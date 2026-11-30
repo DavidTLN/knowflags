@@ -235,8 +235,8 @@ const CONTINENT_META = {
   'north-americas': {
     en: 'North America', fr: 'Amérique du Nord', color: '#3b0764', accent: '#a855d4', light: '#f5e8fd', svg: '/north-america.svg',
     svgBottom: '-5%',  svgWidth: '72%',  // moved up
-    descEn: "Canada and the United States — vast landscapes, multicultural societies, and economic powerhouses.",
-    descFr: "Le Canada et les États-Unis — vastes paysages, sociétés multiculturelles et puissances économiques.",
+    descEn: "Canada and the United States: vast landscapes, multicultural societies, and economic powerhouses.",
+    descFr: "Le Canada et les États-Unis : vastes paysages, sociétés multiculturelles et puissances économiques.",
   },
   'central-americas': {
     en: 'Central America', fr: 'Amérique centrale', color: '#581c87', accent: '#c084fc', light: '#f3e8ff', svg: '/central-america.svg',
@@ -320,7 +320,7 @@ function StatsBar({ countries, meta, locale, isMobile }) {
             borderRight: (isMobile ? i % 2 === 0 : i < 3) ? '1px solid #e5e0d0' : 'none',
             borderBottom: isMobile && i < 2 ? '1px solid #e5e0d0' : 'none',
           }}>
-            <div style={{ fontSize: isMobile ? '22px' : '28px', fontWeight: '900', color: meta.color, letterSpacing: '-0.5px' }}>{s.value}</div>
+            <div style={{ fontSize: isMobile ? '22px' : '28px', fontWeight: '800', color: meta.color, letterSpacing: '-0.5px' }}>{s.value}</div>
             <div style={{ fontSize: isMobile ? '10px' : '11px', color: '#888', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.05em', lineHeight: 1.3 }}>{s.label}</div>
           </div>
         ))}
@@ -411,7 +411,7 @@ export default function ContinentPage({ slug }) {
           </Link>
           <h1 style={{
             fontSize: isMobile ? '36px' : '52px',
-            fontWeight: '900', margin: '0 0 10px', letterSpacing: '-1px',
+            fontWeight: '800', margin: '0 0 10px', letterSpacing: '-1px',
             color: 'white', WebkitTextFillColor: 'white',
           }}>{title}</h1>
           <p style={{

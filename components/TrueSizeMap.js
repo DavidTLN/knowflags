@@ -782,7 +782,7 @@ export default function TrueSizeMap() {
 
         {/* ── Top bar ── */}
         <div style={{ flexShrink: 0, backgroundColor: 'white', borderBottom: '1px solid #E3E7ED', padding: '8px 16px', display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', zIndex: 1000, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
-          <span style={{ fontSize: '16px', fontWeight: '900', color: '#0E1726', flexShrink: 0 }}>
+          <span style={{ fontSize: '16px', fontWeight: '800', color: '#0E1726', flexShrink: 0 }}>
             🌍 {t('True Size Map', 'Vraie Taille des Pays')}
           </span>
 
@@ -990,12 +990,12 @@ export default function TrueSizeMap() {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div style={{ backgroundColor: 'white', borderRadius: 20, width: '100%', maxWidth: 440, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.3)' }}>
             <div style={{ backgroundColor: '#0E1726', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: 18, fontWeight: 900, color: 'white' }}>🌍 {t('True Size Map', 'Vraie Taille des Pays')}</span>
+              <span style={{ fontSize: 18, fontWeight: 800, color: 'white' }}>🌍 {t('True Size Map', 'Vraie Taille des Pays')}</span>
               <button onClick={() => setShowTutorial(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', fontSize: 22, lineHeight: 1 }}>×</button>
             </div>
             <div style={{ padding: '28px 28px 20px', minHeight: 280, display: 'flex', flexDirection: 'column' }}>
               {tutStep === 0 && (<>
-                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0E1726', textAlign: 'center' }}>{t('Browse or search countries', 'Parcourez ou cherchez un pays')}</h2>
+                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 800, color: '#0E1726', textAlign: 'center' }}>{t('Browse or search countries', 'Parcourez ou cherchez un pays')}</h2>
                 <p style={{ margin: '0 0 16px', fontSize: 14, color: '#566173', textAlign: 'center', lineHeight: 1.6 }}>{t('Click the search bar to see all countries, or type to filter.', 'Cliquez la barre de recherche pour voir tous les pays.')}</p>
                 <div style={{ flex: 1, backgroundColor: '#F8F7F4', borderRadius: 14, padding: 16 }}>
                   <div style={{ backgroundColor: 'white', borderRadius: 10, padding: '10px 14px', border: '2px solid #A9B4C6', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
@@ -1010,7 +1010,7 @@ export default function TrueSizeMap() {
                 </div>
               </>)}
               {tutStep === 1 && (<>
-                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0E1726', textAlign: 'center' }}>{t('Drag and compare', 'Glissez et comparez')}</h2>
+                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 800, color: '#0E1726', textAlign: 'center' }}>{t('Drag and compare', 'Glissez et comparez')}</h2>
                 <p style={{ margin: '0 0 16px', fontSize: 14, color: '#566173', textAlign: 'center', lineHeight: 1.6 }}>
                   {isMobile
                     ? t('Tap the ⟳ chip to select a country, then use the ↑↓←→ arrows to move it.', 'Tapez le chip ⟳ pour sélectionner un pays, puis utilisez les flèches ↑↓←→ pour le déplacer.')
@@ -1025,7 +1025,7 @@ export default function TrueSizeMap() {
                 </div>
               </>)}
               {tutStep === 2 && (<>
-                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 900, color: '#0E1726', textAlign: 'center' }}>{t('The Mercator effect', 'L\'effet Mercator')}</h2>
+                <h2 style={{ margin: '0 0 8px', fontSize: 24, fontWeight: 800, color: '#0E1726', textAlign: 'center' }}>{t('The Mercator effect', 'L\'effet Mercator')}</h2>
                 <p style={{ margin: '0 0 16px', fontSize: 14, color: '#566173', textAlign: 'center', lineHeight: 1.6 }}>{t('Countries near the poles look much bigger than they really are. The chip shows the % difference!', 'Les pays proches des pôles semblent plus grands. Le badge montre la différence en % !')}</p>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center' }}>
                   {[{flag:'ru',name:t('Russia at 60°N','Russie à 60°N'),size:'100%',label:t('On map','Sur la carte'),color:'#E63946'},{flag:'ru',name:t('Russia at equator','Russie à l\'équateur'),size:'52%',label:t('True size','Vraie taille'),color:'#4CAF50'}].map((item,i) => (

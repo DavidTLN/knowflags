@@ -376,7 +376,7 @@ export default function RegionsPage() {
                   </svg>
                   {t('Filters', 'Filtres')}
                   {activeCount > 0 && (
-                    <span style={{ backgroundColor: hasFilters ? 'rgba(255,255,255,0.25)' : DS.navy, color: 'white', borderRadius: '9999px', fontSize: '11px', fontWeight: '900', padding: '1px 6px' }}>
+                    <span style={{ backgroundColor: hasFilters ? 'rgba(255,255,255,0.25)' : DS.navy, color: 'white', borderRadius: '9999px', fontSize: '11px', fontWeight: '800', padding: '1px 6px' }}>
                       {activeCount}
                     </span>
                   )}
@@ -399,8 +399,8 @@ export default function RegionsPage() {
                 <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 'min(85vw, 360px)', backgroundColor: DS.surface, display: 'flex', flexDirection: 'column', boxShadow: '-8px 0 32px rgba(14,23,38,0.18)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: `1px solid ${DS.border}`, flexShrink: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '900', color: DS.navy }}>{t('Filters', 'Filtres')}</h2>
-                      {hasFilters && <span style={{ backgroundColor: DS.navy, color: 'white', borderRadius: '9999px', fontSize: '11px', fontWeight: '900', padding: '2px 8px' }}>{activeCount}</span>}
+                      <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: DS.navy }}>{t('Filters', 'Filtres')}</h2>
+                      {hasFilters && <span style={{ backgroundColor: DS.navy, color: 'white', borderRadius: '9999px', fontSize: '11px', fontWeight: '800', padding: '2px 8px' }}>{activeCount}</span>}
                     </div>
                     <button onClick={() => setFiltersOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: DS.muted, padding: '4px' }}>
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -437,7 +437,7 @@ export default function RegionsPage() {
             <div style={{ width: 'min(340px, 100%)', flexShrink: 0, position: 'sticky', top: '76px', alignSelf: 'flex-start', backgroundColor: DS.surface, borderRadius: '14px', border: `1px solid ${DS.border}`, padding: '24px 20px', maxHeight: 'calc(100vh - 100px)', overflowY: 'auto' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '20px', paddingBottom: '16px', borderBottom: `1px solid ${DS.border}` }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: DS.navy, color: 'white', fontWeight: '900', fontSize: '20px', borderRadius: '10px', padding: '4px 14px', minWidth: '52px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', backgroundColor: DS.navy, color: 'white', fontWeight: '800', fontSize: '20px', borderRadius: '10px', padding: '4px 14px', minWidth: '52px' }}>
                     {filtered.length}
                   </span>
                   <span style={{ fontSize: '13px', color: DS.muted, fontWeight: '500' }}>

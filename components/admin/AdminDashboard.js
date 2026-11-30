@@ -74,7 +74,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
               {t('Admin access', 'Accès admin')}
             </h1>
             <p style={{ margin: '0 0 20px', fontSize: '14px', color: C.muted, lineHeight: 1.5 }}>
-              {t('Sign in to manage KnowFlags.', 'Connectez-vous pour gérer KnowFlags.')}
+              {t('Sign in to manage Knowflags.', 'Connectez-vous pour gérer Knowflags.')}
             </p>
 
             <div style={{ marginBottom: '14px' }}>
@@ -113,8 +113,8 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
     <div style={{ backgroundColor: C.navy, padding: '20px 24px' }}>
       <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
         <div>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '2px' }}>KnowFlags</div>
-          <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 900, color: 'white', letterSpacing: '-0.01em' }}>{t('Admin', 'Admin')}</h1>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '2px' }}>Knowflags</div>
+          <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 800, color: 'white', letterSpacing: '-0.01em' }}>{t('Admin', 'Admin')}</h1>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {email && <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)' }}>{email}</span>}
@@ -139,7 +139,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
             </span>
             <h2 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: 800, color: C.navy }}>{t('No admin access', 'Accès admin refusé')}</h2>
             <p style={{ margin: 0, fontSize: '14px', color: C.muted, lineHeight: 1.5 }}>
-              {t('This account is not authorised to manage KnowFlags.', 'Ce compte n\u2019est pas autorisé à gérer KnowFlags.')}
+              {t('This account is not authorised to manage Knowflags.', 'Ce compte n\u2019est pas autorisé à gérer Knowflags.')}
             </p>
           </div>
         </div>
@@ -177,11 +177,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
     <Shell>
       {header}
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '32px 24px', width: '100%', boxSizing: 'border-box' }}>
-        <p style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.15em', color: C.green, display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 6px' }}>
-          <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: C.green, borderRadius: '2px' }} />
-          {t('Manage', 'Gérer')}
-        </p>
-        <h2 style={{ fontSize: '28px', fontWeight: 900, color: C.navy, letterSpacing: '-0.02em', margin: '0 0 22px' }}>
+        <h2 style={{ fontSize: '28px', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em', margin: '0 0 22px' }}>
           {t('What do you want to review?', 'Que voulez-vous traiter ?')}
         </h2>
 
@@ -195,7 +191,7 @@ export default function AdminDashboard({ locale, authed, isAdmin, email, pending
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span style={{ width: '44px', height: '44px', borderRadius: '11px', backgroundColor: C.secondary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{m.icon}</span>
                   {m.count > 0 && (
-                    <span style={{ padding: '4px 11px', borderRadius: '9999px', fontSize: '12px', fontWeight: 700, backgroundColor: '#FEF3C7', color: '#92400E' }}>
+                    <span style={{ padding: '4px 11px', borderRadius: '9999px', fontSize: '12px', fontWeight: 700, backgroundColor: '#FEF3C7', color: '#7A4B00' }}>
                       {m.count} {t('pending', 'en attente')}
                     </span>
                   )}

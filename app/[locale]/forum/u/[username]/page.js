@@ -7,7 +7,7 @@ import { createAuthClient as createClient } from '@/lib/supabase-server-auth'
 import { redirect } from 'next/navigation'
 import AdminForumCategories from '@/components/forum/admin/AdminForumCategories'
 
-export const metadata = { title: 'Forum structure | Admin - KnowFlags' }
+export const metadata = { title: 'Forum structure | Admin - Knowflags' }
 
 export default async function AdminForumPage({ params }) {
   const { locale } = await params

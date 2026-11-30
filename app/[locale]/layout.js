@@ -74,14 +74,14 @@ const GTM_LOADER_JS =
 
 export const metadata = {
   title: {
-    default:  'KnowFlags - Explore the World Through Flags',
-    template: '%s | KnowFlags',
+    default:  'Knowflags - Explore the World Through Flags',
+    template: '%s | Knowflags',
   },
-  description: 'Flag quizzes, country facts and interactive maps - learn world geography on KnowFlags.',
+  description: 'Flag quizzes, country facts and interactive maps - learn world geography on Knowflags.',
   metadataBase: new URL(BASE_URL),
   openGraph: {
-    siteName: 'KnowFlags',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'KnowFlags' }],
+    siteName: 'Knowflags',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Knowflags' }],
     type: 'website',
   },
   twitter: {
@@ -128,7 +128,7 @@ export default async function RootLayout({ children, params }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type':    'WebSite',
-    name:        'KnowFlags',
+    name:        'Knowflags',
     url:         BASE_URL,
     logo:        BASE_URL + '/logo.svg',
     description: locale === 'fr'

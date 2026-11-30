@@ -95,7 +95,7 @@ export default function DailyFlagCard({ locale = 'en', variant = 'band' }) {
           <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#F4B400' }}>
             {t('Flag of the day', 'Drapeau du jour')}{number ? ` | n° ${number}` : ''}
           </span>
-          <span style={{ fontSize: '18px', fontWeight: 900, letterSpacing: '-0.01em' }}>
+          <span style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '-0.01em' }}>
             {status?.done ? t('Come back tomorrow', 'Reviens demain') : t('Can you find today’s flag?', 'Sauras-tu trouver le drapeau du jour ?')}
           </span>
           <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5 }}>{sub}</span>

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
   const data = CONTINENT_DATA[slug]
 
-  // No suffix here: the root layout template already appends "| KnowFlags".
+  // No suffix here: the root layout template already appends "| Knowflags".
   if (!data) {
     return {
       title: isFr ? 'Continent introuvable' : 'Continent not found',
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/continents/${slug}`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
       locale: isFr ? 'fr_FR' : 'en_US',
       type: 'website',
@@ -76,8 +76,8 @@ export default async function Page({ params }) {
       : `The ${data.count} flags of ${data.en} countries.`,
     url: `${BASE_URL}/${locale}/continents/${slug}`,
     inLanguage: locale,
-    isPartOf: { '@type': 'WebSite', name: 'KnowFlags', url: BASE_URL },
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    isPartOf: { '@type': 'WebSite', name: 'Knowflags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   } : null
 
   return (

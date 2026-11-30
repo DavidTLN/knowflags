@@ -119,7 +119,7 @@ async function fetchWikimediaUrl(slug) {
     try {
       const res = await fetch(
         `https://en.wikipedia.org/api/rest_v1/page/summary/${wikiSlug}`,
-        { headers: { 'Api-User-Agent': 'KnowFlags/1.0' } }
+        { headers: { 'Api-User-Agent': 'Knowflags/1.0' } }
       )
       if (!res.ok) return null
       const data = await res.json()
@@ -198,7 +198,7 @@ export default function FlagImage({
         background: `linear-gradient(135deg, ${color}22, ${color}08)`,
         border: `1.5px solid ${color}25`, borderRadius: '6px', flexShrink: 0, ...style,
       }}>
-        <span style={{ fontSize: Math.min(width, height) * 0.28, fontWeight: '900', color, textAlign: 'center', padding: '4px' }}>
+        <span style={{ fontSize: Math.min(width, height) * 0.28, fontWeight: '800', color, textAlign: 'center', padding: '4px' }}>
           {acronym || (name || slug || '').slice(0, 3).toUpperCase()}
         </span>
       </div>

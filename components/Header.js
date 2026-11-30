@@ -139,7 +139,7 @@ const GameItem = ({ game, onClick, locale, first }) => (
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
         <span style={{ fontSize: '13px', fontWeight: '700', color: game.soon ? '#566173' : '#0E1726' }}>{locale === 'fr' ? game.fr : game.en}</span>
-        {game.soon && <span style={{ fontSize: '10px', fontWeight: '700', color: '#92400E', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px' }}>{locale === 'fr' ? 'Bientôt' : 'Soon'}</span>}
+        {game.soon && <span style={{ fontSize: '10px', fontWeight: '700', color: '#7A4B00', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px' }}>{locale === 'fr' ? 'Bientôt' : 'Soon'}</span>}
       </div>
       <p style={{ margin: 0, fontSize: '11px', color: '#566173', marginTop: '1px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{locale === 'fr' ? game.descFr : game.descEn}</p>
     </div>
@@ -398,7 +398,7 @@ export default function Header() {
                       </span>
                       <span style={{ display: 'flex', flexDirection: 'column' }}>
                         <span style={{ fontSize: '13px', fontWeight: 800, color: '#0E1726' }}>{t('Leaderboard', 'Classement')}</span>
-                        <span style={{ fontSize: '11px', color: '#92400E' }}>{t('Scores from every game', 'Scores de tous les jeux')}</span>
+                        <span style={{ fontSize: '11px', color: '#7A4B00' }}>{t('Scores from every game', 'Scores de tous les jeux')}</span>
                       </span>
                     </Link>
                   </div>
@@ -645,7 +645,7 @@ export default function Header() {
                           onClick={() => { if (!game.soon) { router.push(`/${locale}/games/${game.key}`); closeDrawer() } }}
                           style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '15px 2px', fontSize: '16px', fontWeight: '500', borderBottom: '1px solid #E3E7ED', cursor: game.soon ? 'default' : 'pointer', color: game.soon ? '#8A94A6' : '#0E1726' }}>
                           {t(game.en, game.fr)}
-                          {game.soon && <span style={{ fontSize: '10px', color: '#92400E', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px', fontWeight: '700' }}>{t('Soon', 'Bientôt')}</span>}
+                          {game.soon && <span style={{ fontSize: '10px', color: '#7A4B00', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px', fontWeight: '700' }}>{t('Soon', 'Bientôt')}</span>}
                         </span>
                       ))}
                     </div>
@@ -660,9 +660,9 @@ export default function Header() {
                       </span>
                       <span style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                         <span style={{ fontSize: '16px', fontWeight: 800, color: '#0E1726' }}>{t('Leaderboard', 'Classement')}</span>
-                        <span style={{ fontSize: '12px', color: '#92400E' }}>{t('Scores from every game', 'Scores de tous les jeux')}</span>
+                        <span style={{ fontSize: '12px', color: '#7A4B00' }}>{t('Scores from every game', 'Scores de tous les jeux')}</span>
                       </span>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A4B00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
                     </Link>
                   </div>
                 </div>

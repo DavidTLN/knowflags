@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase-client'
 
 const C = {
   navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400',
-  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828',
+  green: '#12804A', greenLight: '#DCF3E6', red: '#D62828',
   bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6',

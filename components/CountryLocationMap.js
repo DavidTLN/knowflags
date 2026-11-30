@@ -337,7 +337,7 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
       {stats.map(s => (
         <div key={s.k} style={{ backgroundColor: C.bg, borderRadius: '10px', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
           <span style={{ fontSize: '10px', fontWeight: 700, color: C.light, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{s.k}</span>
-          <span style={{ fontSize: '16px', fontWeight: 900, color: C.navy }}>{s.v}</span>
+          <span style={{ fontSize: '16px', fontWeight: 800, color: C.navy }}>{s.v}</span>
         </div>
       ))}
     </div>

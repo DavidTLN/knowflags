@@ -14,10 +14,10 @@ import AdminForumNav from '@/components/admin/AdminForumNav'
 
 const C = {
   navy: '#0E1726', navyLight: '#1F2B40', navyDark: '#0E1726',
-  gold: '#F4B400', goldBg: '#FEF3C7', goldText: '#92400E',
+  gold: '#F4B400', goldBg: '#FEF3C7', goldText: '#7A4B00',
   red: '#D62828', redBg: '#FEE2E2',
-  green: '#12804A', greenBg: '#DCFCE7',
-  blue: '#2448D8', blueBg: '#DBEAFE',
+  green: '#12804A', greenBg: '#DCF3E6',
+  blue: '#2448D8', blueBg: '#EBF0FF',
   bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6',
@@ -451,8 +451,8 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
           </div>
           <div style={{ fontSize: '12px', color: C.muted, marginTop: '2px' }}>
             /{node.slug}
-            {node.icon ? ` · ${node.icon}` : ''}
-            {` · ${topics} ${t('topic(s)', 'sujet(s)')}`}
+            {node.icon ? ` | ${node.icon}` : ''}
+            {` | ${topics} ${t('topic(s)', 'sujet(s)')}`}
           </div>
         </div>
 
@@ -493,7 +493,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
             {t('Admin hub', 'Hub admin')}
           </Link>
           <h1 style={{
-            margin: 0, fontWeight: 900, color: '#FFFFFF',
+            margin: 0, fontWeight: 800, color: '#FFFFFF',
             fontSize: 'clamp(26px, 4vw, 40px)', letterSpacing: '-0.02em',
           }}>
             {t('Forum structure', 'Structure du forum')}
@@ -607,7 +607,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
               position: 'sticky', top: 0, backgroundColor: C.surface, zIndex: 1,
             }}>
               <h2 style={{
-                margin: 0, fontSize: '22px', fontWeight: 900,
+                margin: 0, fontSize: '22px', fontWeight: 800,
                 color: C.navy, letterSpacing: '-0.02em',
               }}>
                 {editing.__new
@@ -687,7 +687,7 @@ export default function AdminForumCategories({ initialCategories, stats, locale 
                   value={editing.parent_id || ''}
                   disabled={!editing.__new && childrenOf(editing.id).length > 0}
                   onChange={(e) => setEditing({ ...editing, parent_id: e.target.value || null })}>
-                  <option value="">{t('— Top level section —', '— Section principale —')}</option>
+                  <option value="">{t('Top level section', 'Section principale')}</option>
                   {parents.filter((p) => p.id !== editing.id).map((p) => (
                     <option key={p.id} value={p.id}>
                       {locale === 'fr' ? p.name_fr : p.name_en}

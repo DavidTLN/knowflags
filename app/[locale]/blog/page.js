@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       locale: isFr ? 'fr_FR' : 'en_US',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },
@@ -62,7 +62,7 @@ export default async function BlogPage({ params }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'KnowFlags Blog',
+    name: 'Knowflags Blog',
     url,
     inLanguage: locale,
     blogPost: (posts || []).slice(0, 20).map(p => ({

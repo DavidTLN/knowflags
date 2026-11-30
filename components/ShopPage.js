@@ -10,11 +10,11 @@ export default function ShopPage() {
     <div style={{ backgroundColor: '#F6F7F9', minHeight: '100vh', fontFamily: 'Arial, sans-serif' }}>
       <div style={{ maxWidth: '960px', margin: '0 auto', padding: '48px 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <h1 style={{ fontSize: '40px', fontWeight: '900', color: '#0E1726', margin: '0 0 12px', letterSpacing: '-1.5px' }}>
+          <h1 style={{ fontSize: '40px', fontWeight: '800', color: '#0E1726', margin: '0 0 12px', letterSpacing: '-1.5px' }}>
             {t('Shop', 'Shop')}
           </h1>
           <p style={{ fontSize: '18px', color: '#566173', margin: 0 }}>
-            {t('Coming soon — flags merch, prints & more', 'Bientôt — merch, affiches et plus encore')}
+            {t('Coming soon: flag merch, prints and more', 'Bientôt : merch, affiches et plus encore')}
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export default function ShopPage() {
 
         {/* Email capture */}
         <div style={{ marginTop: '56px', backgroundColor: '#0E1726', borderRadius: '20px', padding: '40px 32px', textAlign: 'center' }}>
-          <h2 style={{ color: 'white', margin: '0 0 10px', fontSize: '24px', fontWeight: '900' }}>
+          <h2 style={{ color: 'white', margin: '0 0 10px', fontSize: '24px', fontWeight: '800' }}>
             {t('Get notified when we launch', 'Soyez notifié au lancement')}
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.6)', margin: '0 0 24px', fontSize: '15px' }}>

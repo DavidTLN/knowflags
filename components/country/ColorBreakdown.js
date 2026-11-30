@@ -14,7 +14,7 @@ import Link from 'next/link'
 const DS = {
   navy: '#0E1726', bg: '#F6F7F9', surface: '#FFFFFF', border: '#E3E7ED',
   muted: '#566173', light: '#8A94A6', track: '#EEF1F5',
-  gold: '#F4B400', goldLight: '#FEF3C7', goldDark: '#92400E',
+  gold: '#F4B400', goldLight: '#FEF3C7', goldDark: '#7A4B00',
 }
 
 const CSS = `

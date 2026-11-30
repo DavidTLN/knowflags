@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/games`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
       locale: isFr ? 'fr_FR' : 'en_US',
       type: 'website',

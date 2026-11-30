@@ -20,9 +20,9 @@ const C = {
   navy: '#0E1726', navyLight: '#1F2B40', text: '#0E1726', body: '#4B5563',
   muted: '#566173', light: '#8A94A6', surface: '#FFFFFF', bgAlt: '#FAFBFC',
   secondary: '#EEF1F5', border: '#E3E7ED', gold: '#F4B400',
-  green: '#12804A', greenLight: '#DCFCE7', greenText: '#15803D',
-  blue: '#2448D8', blueLight: '#DBEAFE', blueText: '#1E40AF',
-  goldLight: '#FEF3C7', goldText: '#92400E',
+  green: '#12804A', greenLight: '#DCF3E6', greenText: '#15803D',
+  blue: '#2448D8', blueLight: '#EBF0FF', blueText: '#1E40AF',
+  goldLight: '#FEF3C7', goldText: '#7A4B00',
 }
 
 const PLAY_MS = 2600

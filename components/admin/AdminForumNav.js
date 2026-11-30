@@ -8,7 +8,7 @@
 import Link from 'next/link'
 
 const C = {
-  navy: '#0E1726', gold: '#F4B400', goldText: '#92400E', goldBg: '#FEF3C7',
+  navy: '#0E1726', gold: '#F4B400', goldText: '#7A4B00', goldBg: '#FEF3C7',
   borderSolid: '#E3E7ED', muted: '#566173', secondary: '#EEF1F5',
 }
 

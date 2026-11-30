@@ -1238,10 +1238,10 @@ export default function FlagDrawingV2() {
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 200, display: 'flex', alignItems: 'flex-end' }}>
       <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
         <div style={{ width: '36px', height: '4px', backgroundColor: colors.border, borderRadius: '99px', margin: '0 auto 20px' }} />
-        <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: colors.navy, textAlign: 'center' }}>{t('Quit the game?', 'Quitter la partie ?')}</h3>
+        <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: colors.navy, textAlign: 'center' }}>{t('Quit the game?', 'Quitter la partie ?')}</h3>
         <p style={{ margin: '0 0 24px', fontSize: '14px', color: colors.muted, lineHeight: 1.6, textAlign: 'center' }}>{t(`Your score of ${totalScore} pts will be saved.`, `Ton score de ${totalScore} pts sera sauvegardé.`)}</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '420px', margin: '0 auto' }}>
-          <button onClick={() => { setShowQuitConfirm(false); quitGame() }} style={{ width: '100%', padding: '16px', backgroundColor: colors.navy, color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>{t('Quit & save', 'Quitter et sauvegarder')}</button>
+          <button onClick={() => { setShowQuitConfirm(false); quitGame() }} style={{ width: '100%', padding: '16px', backgroundColor: colors.navy, color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>{t('Quit & save', 'Quitter et sauvegarder')}</button>
           <button onClick={() => setShowQuitConfirm(false)} style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: colors.navy, border: `1.5px solid ${colors.border}`, borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>{t('Keep playing', 'Continuer')}</button>
         </div>
       </div>
@@ -1384,7 +1384,7 @@ export default function FlagDrawingV2() {
       { key: 'top-half',          label: '⬒ ½ Haut',     labelEn: '⬒ Top half'     },
       { key: 'bottom-half',       label: '⬓ ½ Bas',      labelEn: '⬓ Bottom half'  },
       // ── Croix ──
-      { key: 'cross-h',           label: '— Bande H',    labelEn: '— H-Band'       },
+      { key: 'cross-h',           label: 'Bande H',    labelEn: 'H-Band'       },
       { key: 'cross-v',           label: '| Bande V',    labelEn: '| V-Band'       },
       { key: 'cross-nordic',      label: 'Croix Nord', labelEn: 'Nordic cross' },
       { key: 'cross-greek',       label: 'Croix Gr',   labelEn: 'Greek cross'  },
@@ -1561,7 +1561,7 @@ export default function FlagDrawingV2() {
             <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
               <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
                 <div style={{ width: '36px', height: '4px', backgroundColor: colors.border, borderRadius: '99px', margin: '0 auto 20px' }} />
-                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: colors.navy, textAlign: 'center' }}>
+                <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: colors.navy, textAlign: 'center' }}>
                   {t('Quit the game?', 'Quitter la partie ?')}
                 </h3>
                 <p style={{ margin: '0 0 24px', fontSize: '14px', color: colors.muted, lineHeight: 1.6, textAlign: 'center' }}>
@@ -1569,7 +1569,7 @@ export default function FlagDrawingV2() {
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <button onClick={() => { setShowQuitConfirm(false); quitGame() }}
-                    style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+                    style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                     {t('Quit & save', 'Quitter et sauvegarder')}
                   </button>
                   <button onClick={() => setShowQuitConfirm(false)}
@@ -1702,7 +1702,7 @@ export default function FlagDrawingV2() {
           <div style={{ maxWidth: '560px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
               <h2 style={{ margin: '0 0 4px', fontSize: '22px', fontWeight: '800', color: colors.navy, fontFamily: 'var(--font-display), system-ui, sans-serif' }}>{flagName}</h2>
-              <div style={{ fontSize: '48px', fontWeight: '900', color: scoreColor, lineHeight: 1 }}>{score}%</div>
+              <div style={{ fontSize: '48px', fontWeight: '800', color: scoreColor, lineHeight: 1 }}>{score}%</div>
               {passed && lastPts && (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', marginTop: '8px' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: colors.navy, color: '#FFF', borderRadius: '20px', padding: '6px 14px', fontWeight: '700', fontSize: '14px' }}>
@@ -1764,7 +1764,7 @@ export default function FlagDrawingV2() {
       <div style={{ flexShrink: 0, padding: '20px 16px 0' }}>
         <div style={{ maxWidth: '480px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-            <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: colors.navy, letterSpacing: '-0.5px', fontFamily: 'var(--font-display), system-ui, sans-serif' }}>
+            <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '800', color: colors.navy, letterSpacing: '-0.5px', fontFamily: 'var(--font-display), system-ui, sans-serif' }}>
               {t('Game Over', 'Partie terminée')}
             </h2>
             <p style={{ margin: 0, color: colors.muted, fontSize: '13px' }}>
@@ -1779,7 +1779,7 @@ export default function FlagDrawingV2() {
               { label: t('Difficulty', 'Difficulté'),       value: difficulty,             color: colors.navy, bg: colors.card, border: colors.border },
             ].map((s, i) => (
               <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
-                <div style={{ fontSize: '18px', fontWeight: '900', color: s.color, letterSpacing: '-0.3px', textTransform: i === 3 ? 'capitalize' : 'none' }}>{s.value}</div>
+                <div style={{ fontSize: '18px', fontWeight: '800', color: s.color, letterSpacing: '-0.3px', textTransform: i === 3 ? 'capitalize' : 'none' }}>{s.value}</div>
                 <div style={{ fontSize: '10px', fontWeight: '700', color: colors.muted, marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
               </div>
             ))}

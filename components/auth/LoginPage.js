@@ -19,7 +19,7 @@ function GoogleIcon() {
 
 const T = {
   title:      { en: 'Welcome back',           fr: 'Bon retour' },
-  subtitle:   { en: 'Sign in to KnowFlags',   fr: 'Connectez-vous à KnowFlags' },
+  subtitle:   { en: 'Sign in to Knowflags',   fr: 'Connectez-vous à Knowflags' },
   google:     { en: 'Continue with Google',   fr: 'Continuer avec Google' },
   or:         { en: 'or',                     fr: 'ou' },
   email:      { en: 'Email',                  fr: 'Adresse e-mail' },
@@ -30,7 +30,7 @@ const T = {
   hasAccount: { en: 'Already have an account?', fr: 'Déjà un compte ?' },
   forgot:     { en: 'Forgot password?',       fr: 'Mot de passe oublié ?' },
   sending:    { en: 'Loading…',               fr: 'Chargement…' },
-  resetSent:  { en: 'Reset link sent — check your inbox.', fr: 'Lien envoyé — vérifiez votre boîte mail.' },
+  resetSent:  { en: 'Reset link sent. Check your inbox.', fr: 'Lien envoyé. Vérifiez votre boîte mail.' },
   errInvalid: { en: 'Invalid email or password.', fr: 'Email ou mot de passe incorrect.' },
   errGeneric: { en: 'Something went wrong. Try again.', fr: 'Une erreur est survenue. Réessayez.' },
 }

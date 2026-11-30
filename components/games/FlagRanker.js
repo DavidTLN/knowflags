@@ -245,7 +245,7 @@ export default function FlagRanker() {
         {/* Scrollable content */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '24px 16px 8px' }}>
           <div style={{ maxWidth: '480px', margin: '0 auto', textAlign: 'center' }}>
-            <h1 style={{ fontSize: '26px', fontWeight: '900', color: '#0E1726', margin: '0 0 6px', letterSpacing: '-1px' }}>FlagRanker</h1>
+            <h1 style={{ fontSize: '26px', fontWeight: '800', color: '#0E1726', margin: '0 0 6px', letterSpacing: '-1px' }}>FlagRanker</h1>
             <p style={{ fontSize: '13px', color: '#566173', margin: '0 0 20px' }}>
               {t('5 flags | 5 rounds | Based on real world data', '5 drapeaux | 5 manches | Données mondiales réelles')}
             </p>
@@ -273,7 +273,7 @@ export default function FlagRanker() {
         {/* Sticky start button */}
         <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED' }}>
           <button onClick={() => startGame(pendingMode)}
-            style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: '#0E1726', color: 'white', fontSize: '16px', fontWeight: '900', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
+            style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: '#0E1726', color: 'white', fontSize: '16px', fontWeight: '800', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
             {t('Start Game', 'Lancer le jeu')}
           </button>
         </div>
@@ -285,7 +285,7 @@ export default function FlagRanker() {
             <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '32px 28px', maxWidth: '440px', width: '100%', boxShadow: '0 24px 64px rgba(0,0,0,0.2)' }}
               onClick={e => e.stopPropagation()}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: '900', color: '#0E1726', margin: 0 }}>{t('How to play', 'Comment jouer')}</h2>
+                <h2 style={{ fontSize: '20px', fontWeight: '800', color: '#0E1726', margin: 0 }}>{t('How to play', 'Comment jouer')}</h2>
                 <button onClick={() => setShowHelp(false)} aria-label="Fermer" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#8A94A6', display: 'flex', alignItems: 'center' }}><GameIcon name="close" size={19} color="#8A94A6" /></button>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -322,7 +322,7 @@ export default function FlagRanker() {
         <div style={{ flexShrink: 0, padding: '20px 16px 0' }}>
           <div style={{ maxWidth: '480px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '900', color: '#0E1726', letterSpacing: '-0.5px' }}>{t('Game Over!', 'Partie terminée !')}</h2>
+              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '800', color: '#0E1726', letterSpacing: '-0.5px' }}>{t('Game Over!', 'Partie terminée !')}</h2>
               <p style={{ margin: 0, color: '#8A94A6', fontSize: '13px' }}>
                 {locale === 'fr' ? mode === 'maximize' ? 'Maximiser' : mode === 'minimize' ? 'Minimiser' : 'Ouvert' : mode === 'maximize' ? 'Maximize' : mode === 'minimize' ? 'Minimize' : 'Open'}
               </p>
@@ -333,7 +333,7 @@ export default function FlagRanker() {
                 { label: t('Accuracy', 'Précision'),            value: `${pct}%`,         color: pct >= 70 ? '#166534' : '#806D40', bg: pct >= 70 ? '#f0fdf4' : '#fefce8', border: pct >= 70 ? '#bbf7d0' : '#fde68a' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '20px 12px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '24px', fontWeight: '900', color: s.color }}>{s.value}</div>
+                  <div style={{ fontSize: '24px', fontWeight: '800', color: s.color }}>{s.value}</div>
                   <div style={{ fontSize: '10px', fontWeight: '700', color: '#8A94A6', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
                 </div>
               ))}
@@ -342,7 +342,7 @@ export default function FlagRanker() {
         </div>
         <div style={{ flex: 1 }} />
         <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <button onClick={() => startGame(mode)} style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+          <button onClick={() => startGame(mode)} style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
             {t('Play again', 'Rejouer')}
           </button>
           <button onClick={() => setScreen('intro')} style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#0E1726', border: '1.5px solid #C9D0DA', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
@@ -360,7 +360,7 @@ export default function FlagRanker() {
         <div style={{ fontSize: '14px', fontWeight: '700', color: '#A9B4C6', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '12px' }}>
           {t('Get ready', 'Prépare-toi')}
         </div>
-        <div style={{ fontSize: '72px', fontWeight: '900', color: 'white', letterSpacing: '-3px', lineHeight: 1 }}>
+        <div style={{ fontSize: '72px', fontWeight: '800', color: 'white', letterSpacing: '-3px', lineHeight: 1 }}>
           {t(`Round ${round + 1}`, `Manche ${round + 1}`)}
         </div>
         <div style={{ fontSize: '16px', color: '#A9B4C6', marginTop: '16px' }}>{totalScore.toLocaleString()} pts</div>
@@ -379,7 +379,7 @@ export default function FlagRanker() {
           </div>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <div style={S.scorePill}>
-              <div style={{ fontSize: '22px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px' }}>+{roundScore}</div>
+              <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px' }}>+{roundScore}</div>
               <div style={{ fontSize: '10px', color: '#A9B4C6' }}>{t('this round', 'cette manche')}</div>
             </div>
             <button onClick={() => setShowQuitConfirm(true)} aria-label="Quitter" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(14,23,38,0.08)', border: '1px solid #E3E7ED', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#8A94A6' }}><GameIcon name="close" size={17} color="#8A94A6" /></button>
@@ -419,7 +419,7 @@ export default function FlagRanker() {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
           <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
             <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
-            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726', textAlign: 'center' }}>
               {t('Quit the game?', 'Quitter la partie ?')}
             </h3>
             <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
@@ -427,7 +427,7 @@ export default function FlagRanker() {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <button onClick={() => { setShowQuitConfirm(false); logScore(totalScore); setScreen('end') }}
-                style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+                style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                 {t('Quit & save', 'Quitter et sauvegarder')}
               </button>
               <button onClick={() => setShowQuitConfirm(false)}
@@ -452,7 +452,7 @@ export default function FlagRanker() {
           </div>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <div style={S.scorePill}>
-              <div style={{ fontSize: '20px', fontWeight: '900', color: 'white' }}>{totalScore}</div>
+              <div style={{ fontSize: '20px', fontWeight: '800', color: 'white' }}>{totalScore}</div>
               <div style={{ fontSize: '10px', color: '#A9B4C6' }}>total</div>
             </div>
             <button onClick={() => setShowQuitConfirm(true)} aria-label="Quitter" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(14,23,38,0.08)', border: '1px solid #E3E7ED', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#8A94A6' }}><GameIcon name="close" size={17} color="#8A94A6" /></button>
@@ -484,15 +484,15 @@ export default function FlagRanker() {
                 onDrop={() => !isMobile && openDrop(idx)}
                 onDragEnd={() => { !isMobile && setOpenDragIdx(null); !isMobile && setDragOver(null) }}
                 style={{ display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: isOver ? '#EFF6FF' : 'white', border: `2px solid ${isOver ? '#3b82f6' : '#E3E7ED'}`, borderRadius: '12px', padding: '10px 14px', cursor: isMobile ? 'default' : 'grab', userSelect: 'none', opacity: openDragIdx === idx ? 0.6 : 1, transition: 'all 0.12s' }}>
-                <span style={{ fontSize: '15px', fontWeight: '900', color: '#0E1726', minWidth: '26px' }}>#{idx+1}</span>
+                <span style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726', minWidth: '26px' }}>#{idx+1}</span>
                 <img src={`https://flagcdn.com/w80/${code}.png`} style={{ height: '30px', borderRadius: '3px', objectFit: 'cover' }} alt="" />
                 <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', flex: 1 }}>{locale === 'fr' ? country.fr : country.en}</span>
                 {isMobile ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                     <button onClick={() => moveOpenItem(idx, -1)} disabled={idx === 0}
-                      style={{ width: '30px', height: '24px', backgroundColor: idx === 0 ? '#EEF1F5' : '#0E1726', color: idx === 0 ? '#C9D0DA' : 'white', border: 'none', borderRadius: '6px', cursor: idx === 0 ? 'default' : 'pointer', fontSize: '13px', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>↑</button>
+                      style={{ width: '30px', height: '24px', backgroundColor: idx === 0 ? '#EEF1F5' : '#0E1726', color: idx === 0 ? '#C9D0DA' : 'white', border: 'none', borderRadius: '6px', cursor: idx === 0 ? 'default' : 'pointer', fontSize: '13px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>↑</button>
                     <button onClick={() => moveOpenItem(idx, +1)} disabled={idx === openOrder.length - 1}
-                      style={{ width: '30px', height: '24px', backgroundColor: idx === openOrder.length - 1 ? '#EEF1F5' : '#0E1726', color: idx === openOrder.length - 1 ? '#C9D0DA' : 'white', border: 'none', borderRadius: '6px', cursor: idx === openOrder.length - 1 ? 'default' : 'pointer', fontSize: '13px', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>↓</button>
+                      style={{ width: '30px', height: '24px', backgroundColor: idx === openOrder.length - 1 ? '#EEF1F5' : '#0E1726', color: idx === openOrder.length - 1 ? '#C9D0DA' : 'white', border: 'none', borderRadius: '6px', cursor: idx === openOrder.length - 1 ? 'default' : 'pointer', fontSize: '13px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>↓</button>
                   </div>
                 ) : (
                   <span style={{ color: '#8A94A6', fontSize: '16px' }}>⠿</span>
@@ -511,7 +511,7 @@ export default function FlagRanker() {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
           <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
             <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
-            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726', textAlign: 'center' }}>
               {t('Quit the game?', 'Quitter la partie ?')}
             </h3>
             <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
@@ -519,7 +519,7 @@ export default function FlagRanker() {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <button onClick={() => { setShowQuitConfirm(false); logScore(totalScore); setScreen('end') }}
-                style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+                style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                 {t('Quit & save', 'Quitter et sauvegarder')}
               </button>
               <button onClick={() => setShowQuitConfirm(false)}
@@ -548,7 +548,7 @@ export default function FlagRanker() {
           </div>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <div style={S.scorePill}>
-              <div style={{ fontSize: '20px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px' }}>{totalScore}</div>
+              <div style={{ fontSize: '20px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px' }}>{totalScore}</div>
               <div style={{ fontSize: '10px', color: '#A9B4C6' }}>total</div>
             </div>
             <button onClick={() => setShowQuitConfirm(true)} aria-label="Quitter" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(14,23,38,0.08)', border: '1px solid #E3E7ED', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#8A94A6' }}><GameIcon name="close" size={17} color="#8A94A6" /></button>
@@ -577,7 +577,7 @@ export default function FlagRanker() {
             <div>
               <div style={S.panelLabel}>
                 {selectedSlot !== null
-                  ? t(`Slot #${selectedSlot + 1} selected — now tap the flag above`, `Slot #${selectedSlot + 1} sélectionné — tape le drapeau ci-dessus`)
+                  ? t(`Slot #${selectedSlot + 1} selected. Now tap the flag above`, `Slot #${selectedSlot + 1} sélectionné. Tape le drapeau ci-dessus`)
                   : t('Tap a slot to select it', 'Tape un slot pour le sélectionner')}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -591,7 +591,7 @@ export default function FlagRanker() {
                         border: taken ? '2px solid #0E1726' : isSelected ? '2px solid #A9B4C6' : '2px solid #E3E7ED',
                         backgroundColor: taken ? '#0E1726' : isSelected ? '#EFF6FF' : 'white',
                         boxShadow: isSelected ? '0 0 0 3px rgba(158,183,229,0.25)' : 'none' }}>
-                      <div style={{ width: '30px', height: '30px', borderRadius: '7px', backgroundColor: taken ? 'rgba(255,255,255,0.15)' : isSelected ? '#BFDBFE' : '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '900', color: taken ? 'white' : '#0E1726', flexShrink: 0 }}>#{slotIdx+1}</div>
+                      <div style={{ width: '30px', height: '30px', borderRadius: '7px', backgroundColor: taken ? 'rgba(255,255,255,0.15)' : isSelected ? '#BFDBFE' : '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '800', color: taken ? 'white' : '#0E1726', flexShrink: 0 }}>#{slotIdx+1}</div>
                       {taken ? (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
                           <img src={`https://flagcdn.com/w80/${placed.country.code}.png`} style={{ height: '26px', borderRadius: '3px', objectFit: 'cover' }} alt="" />
@@ -634,7 +634,7 @@ export default function FlagRanker() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     {Object.entries(placements).map(([slot, { country, attr }]) => (
                       <div key={slot} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 8px', backgroundColor: 'white', borderRadius: '7px', border: '1px solid #E3E7ED' }}>
-                        <span style={{ fontSize: '10px', fontWeight: '900', color: '#0E1726', minWidth: '14px' }}>#{+slot+1}</span>
+                        <span style={{ fontSize: '10px', fontWeight: '800', color: '#0E1726', minWidth: '14px' }}>#{+slot+1}</span>
                         <img src={`https://flagcdn.com/w40/${country.code}.png`} style={{ height: '13px', borderRadius: '2px' }} alt="" />
                         <span style={{ fontSize: '10px', color: '#566173', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{locale === 'fr' ? country.fr : country.en}</span>
                         <span style={{ fontSize: '11px' }}>{attr.icon}</span>
@@ -662,7 +662,7 @@ export default function FlagRanker() {
                         border: `2px solid ${taken ? '#0E1726' : isOver ? '#A9B4C6' : '#E3E7ED'}`,
                         backgroundColor: taken ? '#0E1726' : isOver ? '#EFF6FF' : 'white',
                         transform: isOver && !taken ? 'scale(1.01)' : 'scale(1)', transition: 'all 0.12s' }}>
-                      <div style={{ width: '30px', height: '30px', borderRadius: '7px', backgroundColor: taken ? 'rgba(255,255,255,0.15)' : isOver ? '#BFDBFE' : '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '900', color: taken ? 'white' : '#0E1726', flexShrink: 0 }}>#{slotIdx+1}</div>
+                      <div style={{ width: '30px', height: '30px', borderRadius: '7px', backgroundColor: taken ? 'rgba(255,255,255,0.15)' : isOver ? '#BFDBFE' : '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '800', color: taken ? 'white' : '#0E1726', flexShrink: 0 }}>#{slotIdx+1}</div>
                       {taken ? (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
                           <img src={`https://flagcdn.com/w80/${placed.country.code}.png`} style={{ height: '26px', borderRadius: '3px', objectFit: 'cover' }} alt="" />
@@ -694,7 +694,7 @@ export default function FlagRanker() {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', alignItems: 'flex-end' }}>
           <div style={{ width: '100%', backgroundColor: 'white', borderRadius: '20px 20px 0 0', padding: '24px 20px', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
             <div style={{ width: '36px', height: '4px', backgroundColor: '#E3E7ED', borderRadius: '99px', margin: '0 auto 20px' }} />
-            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: '#0E1726', textAlign: 'center' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726', textAlign: 'center' }}>
               {t('Quit the game?', 'Quitter la partie ?')}
             </h3>
             <p style={{ margin: '0 0 24px', fontSize: '14px', color: '#566173', lineHeight: 1.6, textAlign: 'center' }}>
@@ -702,7 +702,7 @@ export default function FlagRanker() {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <button onClick={() => { setShowQuitConfirm(false); logScore(totalScore); setScreen('end') }}
-                style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '900', cursor: 'pointer' }}>
+                style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                 {t('Quit & save', 'Quitter et sauvegarder')}
               </button>
               <button onClick={() => setShowQuitConfirm(false)}
@@ -720,17 +720,17 @@ export default function FlagRanker() {
 const S = {
   page:       { minHeight: '100dvh', backgroundColor: '#F6F7F9', fontFamily: 'var(--font-body, system-ui)', paddingTop: '28px', paddingBottom: '48px' },
   card:       { maxWidth: '480px', margin: '0 auto', backgroundColor: 'white', borderRadius: '20px', border: '1px solid #E3E7ED', padding: '36px 32px', textAlign: 'center', boxShadow: '0 8px 32px rgba(0,0,0,0.07)' },
-  title:      { fontSize: '28px', fontWeight: '900', color: '#0E1726', margin: '0 0 8px', letterSpacing: '-1px' },
+  title:      { fontSize: '28px', fontWeight: '800', color: '#0E1726', margin: '0 0 8px', letterSpacing: '-1px' },
   header:     { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px', gap: '12px' },
   roundLabel: { fontSize: '11px', fontWeight: '700', color: '#A9B4C6', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '3px' },
-  pageTitle:  { fontSize: '22px', fontWeight: '900', color: '#0E1726', margin: 0, letterSpacing: '-0.5px' },
+  pageTitle:  { fontSize: '22px', fontWeight: '800', color: '#0E1726', margin: 0, letterSpacing: '-0.5px' },
   scorePill:  { backgroundColor: '#0E1726', borderRadius: '12px', padding: '10px 14px', textAlign: 'center', flexShrink: 0 },
   panelLabel: { fontSize: '10px', fontWeight: '800', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' },
   flagCard:   { backgroundColor: 'white', borderRadius: '12px', border: '1px solid #E3E7ED', overflow: 'hidden', userSelect: 'none' },
   flagImg:    { width: '100%', aspectRatio: '3/2', objectFit: 'contain', display: 'block', backgroundColor: '#F6F7F9', padding: '6px' },
   resultCard: { backgroundColor: 'white', borderRadius: '12px', border: '1px solid #E3E7ED', borderLeft: '4px solid', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '12px' },
   resultFlag: { height: '30px', borderRadius: '3px', objectFit: 'cover', flexShrink: 0 },
-  ptsBadge:   { borderRadius: '7px', padding: '5px 10px', fontSize: '13px', fontWeight: '900', color: 'white', flexShrink: 0 },
+  ptsBadge:   { borderRadius: '7px', padding: '5px 10px', fontSize: '13px', fontWeight: '800', color: 'white', flexShrink: 0 },
   btn:        { backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '12px', padding: '13px 28px', fontSize: '15px', fontWeight: '800', cursor: 'pointer', letterSpacing: '-0.3px' },
   btnSec:     { backgroundColor: 'white', color: '#0E1726', border: '2px solid #0E1726', borderRadius: '12px', padding: '11px 22px', fontSize: '14px', fontWeight: '800', cursor: 'pointer' },
 }

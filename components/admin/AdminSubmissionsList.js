@@ -13,7 +13,7 @@ const STATUS_COLORS = {
   pending:  { bg: '#fefce8', color: '#854d0e', border: '#fde68a' },
   accepted: { bg: '#f0fdf4', color: '#166534', border: '#bbf7d0' },
   rejected: { bg: '#fef2f2', color: '#991b1b', border: '#fecaca' },
-  manual_review: { bg: '#FEF3C7', color: '#92400E', border: '#F4B400' },
+  manual_review: { bg: '#FEF3C7', color: '#7A4B00', border: '#F4B400' },
 }
 
 const FLAG_TYPE_LABELS = {
@@ -35,7 +35,7 @@ export default function AdminSubmissionsList({ submissions, locale }) {
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
             <div style={{ fontSize: '12px', fontWeight: '700', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>Admin</div>
-            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '900', color: 'white' }}>
+            <h1 style={{ margin: 0, fontSize: '24px', fontWeight: '800', color: 'white' }}>
               {t('Flag Submissions', 'Soumissions de drapeaux')}
             </h1>
           </div>
@@ -58,13 +58,13 @@ export default function AdminSubmissionsList({ submissions, locale }) {
         {/* Stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px', marginBottom: '28px' }}>
           {[
-            { label: t('Manual review', 'Forçage manuel'), value: submissions.filter(s => s.status === 'manual_review').length, color: '#92400E', bg: '#FEF3C7' },
+            { label: t('Manual review', 'Forçage manuel'), value: submissions.filter(s => s.status === 'manual_review').length, color: '#7A4B00', bg: '#FEF3C7' },
             { label: t('Pending', 'En attente'),  value: submissions.filter(s => s.status === 'pending').length,  color: '#854d0e', bg: '#fefce8' },
             { label: t('Accepted', 'Acceptées'),  value: submissions.filter(s => s.status === 'accepted').length, color: '#166534', bg: '#f0fdf4' },
             { label: t('Rejected', 'Refusées'),   value: submissions.filter(s => s.status === 'rejected').length, color: '#991b1b', bg: '#fef2f2' },
           ].map(s => (
             <div key={s.label} style={{ backgroundColor: s.bg, borderRadius: '12px', padding: '16px 20px', border: `1px solid ${C.border}` }}>
-              <div style={{ fontSize: '28px', fontWeight: '900', color: s.color }}>{s.value}</div>
+              <div style={{ fontSize: '28px', fontWeight: '800', color: s.color }}>{s.value}</div>
               <div style={{ fontSize: '12px', fontWeight: '600', color: C.muted, marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{s.label}</div>
             </div>
           ))}
@@ -95,15 +95,15 @@ export default function AdminSubmissionsList({ submissions, locale }) {
                     <span style={{ flexShrink: 0, minWidth: '64px', textAlign: 'center', padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', backgroundColor: '#EEF1F5', color: '#0E1726' }}>{FLAG_TYPE_LABELS[s.flag_type]?.[locale === 'fr' ? 'fr' : 'en'] || s.flag_type}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '15px', fontWeight: '800', color: C.navy, marginBottom: '3px' }}>
-                        {s.label_en || s.name || '—'}
+                        {s.label_en || s.name || '-'}
                       </div>
                       <div style={{ fontSize: '12px', color: C.muted, display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                         <span>{s.flag_type}</span>
-                        <span>·</span>
+                        <span>|</span>
                         <span>{s.entity_code}</span>
-                        <span>·</span>
+                        <span>|</span>
                         <span>by {s.profiles?.username || 'Unknown'}</span>
-                        <span>·</span>
+                        <span>|</span>
                         <span>{new Date(s.created_at).toLocaleDateString()}</span>
                       </div>
                     </div>

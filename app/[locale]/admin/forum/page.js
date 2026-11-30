@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import AdminForumCategories from '@/components/admin/AdminForumCategories'
 
 export const metadata = {
-  title: 'Forum | Admin - KnowFlags',
+  title: 'Forum | Admin - Knowflags',
   robots: { index: false, follow: false },
 }
 

@@ -151,8 +151,8 @@ export default function Hero() {
               </h2>
               <p style={{ margin: 0, maxWidth: '560px', fontSize: '16px', lineHeight: 1.6, color: '#566173' }}>
                 {isFr
-                  ? 'Un nouveau drapeau chaque jour — découvrez son histoire, son symbolisme et ses récits.'
-                  : 'A new flag every day — explore its history, symbolism and the stories behind it.'}
+                  ? 'Un nouveau drapeau chaque jour : découvrez son histoire, son symbolisme et ses récits.'
+                  : 'A new flag every day: explore its history, symbolism and the stories behind it.'}
               </p>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
                 <Link prefetch={false} href={detailLink}

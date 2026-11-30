@@ -52,7 +52,7 @@ export default function CountryFlagsSection({ countryIso2 }) {
   return (
     <section style={{ marginTop: '48px', fontFamily: 'var(--font-body)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-        <h2 style={{ margin: 0, fontSize: '22px', fontWeight: '900', color: '#0E1726', fontFamily: 'var(--font-display)' }}>
+        <h2 style={{ margin: 0, fontSize: '22px', fontWeight: '800', color: '#0E1726', fontFamily: 'var(--font-display)' }}>
           {t('Sub-national Flags', 'Drapeaux Infranationaux')}
         </h2>
 

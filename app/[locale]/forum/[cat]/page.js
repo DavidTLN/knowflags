@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
       ? `Discussions sur ${name} : questions, découvertes et échanges entre passionnés de drapeaux et de géographie.`
       : `Discussions about ${name}: questions, discoveries and exchanges between flag and geography enthusiasts.`)
 
-  const title = `${name} - Forum KnowFlags`
+  const title = `${name} - Forum Knowflags`
 
   return {
     title,
@@ -74,7 +74,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       locale: isFr ? 'fr_FR' : 'en_US',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },

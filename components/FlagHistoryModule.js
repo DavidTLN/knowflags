@@ -145,7 +145,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
 
   return (
     <section style={{ marginTop: '48px' }}>
-      <h2 style={{ fontSize: '22px', fontWeight: '900', color: '#0E1726', margin: '0 0 4px', letterSpacing: '-0.5px' }}>
+      <h2 style={{ fontSize: '22px', fontWeight: '800', color: '#0E1726', margin: '0 0 4px', letterSpacing: '-0.5px' }}>
         {t('Flag Evolution', 'Évolution du drapeau')}
       </h2>
       <p style={{ fontSize: '13px', color: '#566173', margin: '0 0 20px' }}>
@@ -178,7 +178,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
               <div style={{ fontSize: '13px', fontWeight: '800', color: '#0E1726', marginBottom: '4px' }}>
                 {label(selected)}
                 {!selected.date_end && (
-                  <span style={{ marginLeft: '8px', fontSize: '10px', fontWeight: '700', backgroundColor: '#dcfce7', color: '#166534', padding: '2px 7px', borderRadius: '99px' }}>
+                  <span style={{ marginLeft: '8px', fontSize: '10px', fontWeight: '700', backgroundColor: '#DCF3E6', color: '#166534', padding: '2px 7px', borderRadius: '99px' }}>
                     {t('Current', 'Actuel')}
                   </span>
                 )}
@@ -242,7 +242,7 @@ export default function FlagHistoryModule({ countryCode, countryName, initialFla
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: '13px', fontWeight: '700', color: isSelected ? '#FFFFFF' : '#0E1726' }}>{lbl}</span>
                       {isCurrent && (
-                        <span style={{ fontSize: '10px', fontWeight: '700', backgroundColor: isSelected ? 'rgba(255,255,255,0.18)' : '#dcfce7', color: isSelected ? '#FFFFFF' : '#166534', padding: '1px 6px', borderRadius: '99px' }}>
+                        <span style={{ fontSize: '10px', fontWeight: '700', backgroundColor: isSelected ? 'rgba(255,255,255,0.18)' : '#DCF3E6', color: isSelected ? '#FFFFFF' : '#166534', padding: '1px 6px', borderRadius: '99px' }}>
                           {t('Current', 'Actuel')}
                         </span>
                       )}

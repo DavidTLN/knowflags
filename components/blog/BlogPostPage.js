@@ -85,7 +85,7 @@ function RichText({ node }) {
     case 'paragraph':
       return <p style={{ margin: '0 0 20px', lineHeight: 1.8, color: C.text }}>{children}</p>
     case 'heading-1':
-      return <h1 style={{ fontSize: '32px', fontWeight: 900, color: C.navy, margin: '36px 0 16px', letterSpacing: '-0.02em' }}>{children}</h1>
+      return <h1 style={{ fontSize: '32px', fontWeight: 800, color: C.navy, margin: '36px 0 16px', letterSpacing: '-0.02em' }}>{children}</h1>
     case 'heading-2':
       return <h2 style={{ fontSize: '26px', fontWeight: 800, color: C.navy, margin: '32px 0 14px', letterSpacing: '-0.02em' }}>{children}</h2>
     case 'heading-3':
@@ -134,7 +134,7 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
           <div style={{ color: C.light, marginBottom: '16px', display: 'flex', justifyContent: 'center' }}>
             <IconDocument size={48} />
           </div>
-          <h1 style={{ color: C.navy, fontWeight: 900, fontSize: '22px', margin: '0 0 16px' }}>
+          <h1 style={{ color: C.navy, fontWeight: 800, fontSize: '22px', margin: '0 0 16px' }}>
             {t('Article not found', 'Article introuvable')}
           </h1>
           <Link prefetch={false} href={`/${locale}/blog`} style={{

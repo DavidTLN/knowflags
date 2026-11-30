@@ -209,7 +209,7 @@ export default function ForumThread({ category, parent, topic, initialPosts, loc
 
           {/* Titre en grand */}
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
-            <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: 900, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#FFFFFF' }}>{topic.title}</h1>
+            <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#FFFFFF' }}>{topic.title}</h1>
             {isClosed && <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', backgroundColor: 'rgba(214,40,40,0.2)', color: '#FCA5A5', padding: '3px 9px', borderRadius: '9999px', marginTop: '6px' }}>{t('Closed', 'Clôturé')}</span>}
             {topic.is_resolved && <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', backgroundColor: 'rgba(22,163,74,0.2)', color: '#86EFAC', padding: '3px 9px', borderRadius: '9999px', marginTop: '6px' }}>{t('Solved', 'Résolu')}</span>}
           </div>

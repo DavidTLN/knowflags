@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Le jeu du camembert - Devine le drapeau d’après ses couleurs | KnowFlags'
-    : 'The Camembert Game - Guess the Flag from its Colour Chart | KnowFlags'
+    ? 'Le jeu du camembert - Devine le drapeau d’après ses couleurs | Knowflags'
+    : 'The Camembert Game - Guess the Flag from its Colour Chart | Knowflags'
   const description = isFr
     ? 'Un camembert montre la part de chaque couleur d’un drapeau. Trouve le pays en 3 essais, le plus vite possible.'
     : 'A pie chart shows how much of each colour a flag uses. Find the country in 3 guesses, as fast as you can.'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/${locale}/games/camembert`,
-      siteName: 'KnowFlags',
+      siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }],
       type: 'website',
     },
@@ -45,7 +45,7 @@ export default async function CamembertPage({ params }) {
       : 'Guess the flag from its colour distribution, in 3 guesses.',
     url: `${BASE_URL}/${locale}/games/camembert`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

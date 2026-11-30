@@ -22,8 +22,8 @@ import {
 } from '@/lib/dailyFlag'
 
 const C = {
-  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldDark: '#92400E',
-  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldDark: '#7A4B00',
+  green: '#12804A', greenLight: '#DCF3E6', red: '#D62828', redLight: '#FEE2E2',
   bg: '#F6F7F9', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
@@ -350,11 +350,7 @@ export default function DailyFlag() {
             {isArchive ? t('Back to the game', 'Retour à la partie') : t('Flag of the day', 'Drapeau du jour')}
           </button>
           <div>
-            <p style={{ margin: '0 0 6px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.green, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: C.green, borderRadius: '2px' }} />
-              {t('Archive', 'Archives')}
-            </p>
-            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 900, color: C.navy, letterSpacing: '-0.02em' }}>{t('Previous days', 'Jours précédents')}</h1>
+            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em' }}>{t('Previous days', 'Jours précédents')}</h1>
             <p style={{ margin: '6px 0 0', fontSize: '15px', lineHeight: 1.6, color: C.muted }}>
               {t(
                 'Play the flags you missed. Each finished day gets a check. Days caught up later do not count in your streak.',
@@ -384,7 +380,7 @@ export default function DailyFlag() {
               <p style={{ margin: '0 0 4px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.gold }}>
                 {isArchive ? t('Flag of the day | archive', 'Drapeau du jour | archives') : t('Flag of the day', 'Drapeau du jour')}
               </p>
-              <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 900, letterSpacing: '-0.02em', color: 'white' }}>
+              <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 800, letterSpacing: '-0.02em', color: 'white' }}>
                 {t('No.', 'n°')} {number} | {dateLabel}
               </h1>
             </div>
@@ -511,7 +507,7 @@ export default function DailyFlag() {
           </p>
           <img src={`https://flagcdn.com/w320/${day.iso}.png`} alt={nameOf(day.iso)}
             style={{ width: '180px', height: 'auto', borderRadius: '6px', boxShadow: '0 2px 8px rgba(14,23,38,0.15)' }} />
-          <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 900, color: C.navy, letterSpacing: '-0.02em' }}>{nameOf(day.iso)}</h1>
+          <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em' }}>{nameOf(day.iso)}</h1>
           {fact && <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: C.muted }}>{locale === 'fr' ? fact.fact_fr : fact.fact_en}</p>}
           <Link prefetch={false} href={`/${locale}/countries/${day.iso}`} style={{ fontSize: '13px', fontWeight: 700, color: C.navy, minHeight: '44px', display: 'flex', alignItems: 'center' }}>
             {t('See the country page', 'Voir la fiche du pays')}
@@ -526,7 +522,7 @@ export default function DailyFlag() {
             [`${stats.winRate} %`, t('win rate', 'réussite')],
           ].map(([v, l]) => (
             <div key={l} style={{ ...card, boxShadow: 'none', padding: '10px 4px', textAlign: 'center' }}>
-              <div style={{ fontSize: '22px', fontWeight: 900, color: C.navy }}>{v}</div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: C.navy }}>{v}</div>
               <div style={{ fontSize: '11px', color: C.muted }}>{l}</div>
             </div>
           ))}
@@ -546,7 +542,7 @@ export default function DailyFlag() {
             })}
           </div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: C.muted }}>KnowFlags #{number} | {day.won ? guessCount : 'X'}/{DAILY_MAX_GUESSES}</span>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: C.muted }}>Knowflags #{number} | {day.won ? guessCount : 'X'}/{DAILY_MAX_GUESSES}</span>
             <button type="button" onClick={share}
               style={{ minHeight: '44px', borderRadius: '10px', border: 'none', backgroundColor: C.navy, color: 'white', fontSize: '14px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontFamily: 'inherit', transition: 'background-color 0.12s ease' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" /></svg>
@@ -563,8 +559,7 @@ export default function DailyFlag() {
 
         {board.length > 0 && (
           <section style={{ ...card, padding: '14px 16px' }}>
-            <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.green, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: C.green, borderRadius: '2px' }} />
+            <p style={{ margin: '0 0 8px', fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: C.muted }}>
               {t("Today's ranking", 'Classement du jour')}
             </p>
             <ol style={{ margin: 0, padding: 0, listStyle: 'none' }}>
@@ -580,8 +575,7 @@ export default function DailyFlag() {
         )}
 
         <section style={{ ...card, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <p style={{ margin: 0, fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.green, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ display: 'inline-block', width: '20px', height: '2px', backgroundColor: C.green, borderRadius: '2px' }} />
+          <p style={{ margin: 0, fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: C.muted }}>
             {t('Previous days', 'Jours précédents')}
           </p>
           {calendar}

@@ -7,7 +7,7 @@ const BASE_URL = 'https://knowflags.com'
 export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
-  const title = isFr ? 'Drapeau du jour, un nouveau drapeau chaque jour | KnowFlags' : 'Flag of the Day, a new flag every day | KnowFlags'
+  const title = isFr ? 'Drapeau du jour, un nouveau drapeau chaque jour | Knowflags' : 'Flag of the Day, a new flag every day | Knowflags'
   const description = isFr
     ? 'Un drapeau mystère par jour, le même pour tout le monde. 5 essais pour le trouver, une série à entretenir et un résultat à partager.'
     : 'One mystery flag a day, the same for everyone. 5 guesses to find it, a streak to keep and a result to share.'
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
     description,
     alternates: pageAlternates(locale, '/games/daily'),
     openGraph: {
-      title, description, url: `${BASE_URL}/${locale}/games/daily`, siteName: 'KnowFlags',
+      title, description, url: `${BASE_URL}/${locale}/games/daily`, siteName: 'Knowflags',
       images: [{ url: '/og-image.png', width: 1200, height: 630 }], type: 'website',
     },
   }
@@ -30,7 +30,7 @@ export default async function DailyPage({ params }) {
     name: locale === 'fr' ? 'Drapeau du jour' : 'Flag of the Day',
     url: `${BASE_URL}/${locale}/games/daily`,
     genre: 'Educational',
-    publisher: { '@type': 'Organization', name: 'KnowFlags', url: BASE_URL },
+    publisher: { '@type': 'Organization', name: 'Knowflags', url: BASE_URL },
   }
   return (
     <>

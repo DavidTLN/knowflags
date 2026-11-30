@@ -34,8 +34,8 @@ const STREAK_STEP = 10      // bonus de série : +10 par drapeau d'affilée au-d
 const STREAK_CAP = 50
 
 const C = {
-  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldLight: '#FEF3C7', goldDark: '#92400E',
-  green: '#12804A', greenLight: '#DCFCE7', red: '#D62828', redLight: '#FEE2E2',
+  navy: '#0E1726', navyLight: '#1F2B40', gold: '#F4B400', goldLight: '#FEF3C7', goldDark: '#7A4B00',
+  green: '#12804A', greenLight: '#DCF3E6', red: '#D62828', redLight: '#FEE2E2',
   bg: '#F6F7F9', bgAlt: '#FAFBFC', surface: '#FFFFFF', secondary: '#EEF1F5',
   border: 'rgba(14,23,38,0.12)', borderSolid: '#E3E7ED',
   text: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
@@ -332,7 +332,7 @@ export default function CamembertGame() {
 
   const title = t('The Camembert Game', 'Le jeu du camembert')
   const pieLabel = (iso) => t('Colour chart: ', 'Répartition des couleurs : ') + PALETTES[iso].map(s => `${Math.round(s[1])}%`).join(', ')
-  const overline = (color) => ({ margin: 0, fontSize: '11px', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color })
+  const overline = (color) => ({ margin: 0, fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: color === C.green ? C.muted : color })
   const chip = (active) => ({
     padding: '0 14px', minHeight: '36px', borderRadius: '9999px', fontSize: '13px', fontWeight: 600,
     border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`,
@@ -371,7 +371,7 @@ export default function CamembertGame() {
               <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{t('Games', 'Jeux')}</Link>
               <span style={{ color: C.steel }}> / {title}</span>
             </nav>
-            <h1 style={{ margin: 0, fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 900, letterSpacing: '-0.02em', color: 'white' }}>{title}</h1>
+            <h1 style={{ margin: 0, fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'white' }}>{title}</h1>
             <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.5, color: 'rgba(255,255,255,0.7)' }}>
               {t('Guess the flag from how much of each colour it uses.', 'Devine le drapeau à partir de la part de chacune de ses couleurs.')}
             </p>
@@ -438,17 +438,17 @@ export default function CamembertGame() {
             <GameIcon name="trophy" size={34} color={C.gold} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={overline(C.green)}>{title}</p>
-              <h1 style={{ margin: 0, fontSize: '26px', fontWeight: 900, color: C.navy, letterSpacing: '-0.02em' }}>{nf(score)} pts</h1>
+              <h1 style={{ margin: 0, fontSize: '26px', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em' }}>{nf(score)} pts</h1>
             </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', flexShrink: 0 }}>
             {[
               [found, t('flags found', 'drapeaux trouvés')],
               [bestStreak, t('best streak', 'meilleure série')],
-              [Number.isFinite(fastest) ? `${nf(fastest, 1)} s` : '—', t('fastest', 'le plus rapide')],
+              [Number.isFinite(fastest) ? `${nf(fastest, 1)} s` : '-', t('fastest', 'le plus rapide')],
             ].map(([v, l]) => (
               <div key={l} style={{ backgroundColor: C.surface, borderRadius: '12px', border: `1px solid ${C.border}`, padding: '10px 6px', textAlign: 'center' }}>
-                <div style={{ fontSize: '20px', fontWeight: 900, color: C.navy }}>{v}</div>
+                <div style={{ fontSize: '20px', fontWeight: 800, color: C.navy }}>{v}</div>
                 <div style={{ fontSize: '11px', color: C.muted }}>{l}</div>
               </div>
             ))}
@@ -549,7 +549,7 @@ export default function CamembertGame() {
               )}
               {!training && !last.found && <div style={{ fontSize: '12px', fontWeight: 600, opacity: 0.85 }}>{isOver ? t('No hearts left', 'Plus de cœurs') : t('One heart lost', 'Un cœur perdu')}</div>}
             </div>
-            {!training && last.found && <span style={{ fontSize: '17px', fontWeight: 900 }}>+{nf(last.points)}</span>}
+            {!training && last.found && <span style={{ fontSize: '17px', fontWeight: 800 }}>+{nf(last.points)}</span>}
           </div>
         )}
 

@@ -2,8 +2,8 @@ import { Suspense } from 'react'
 import LoginPage from '@/components/auth/LoginPage'
 
 export const metadata = {
-  title: 'Sign In | KnowFlags',
-  description: 'Sign in to KnowFlags to save your scores and track your progress.',
+  title: 'Sign In | Knowflags',
+  description: 'Sign in to Knowflags to save your scores and track your progress.',
 }
 
 // LoginPage lit useSearchParams : sur une page rendue statiquement, Next exige

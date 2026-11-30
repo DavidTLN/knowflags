@@ -165,7 +165,7 @@ function LeaderboardRow({ entry, rank, isMe, game, locale }) {
         {entry.played_at && <div style={{ fontSize: '11px', color: '#C9D0DA', marginTop: '1px' }}>{new Date(entry.played_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</div>}
       </div>
       <div style={{ textAlign: 'right', flexShrink: 0 }}>
-        <div style={{ fontSize: '20px', fontWeight: '900', color: rank === 1 ? '#d97706' : '#0E1726', lineHeight: 1 }}>{(entry.score || 0).toLocaleString()}</div>
+        <div style={{ fontSize: '20px', fontWeight: '800', color: rank === 1 ? '#d97706' : '#0E1726', lineHeight: 1 }}>{(entry.score || 0).toLocaleString()}</div>
         <div style={{ fontSize: '10px', color: '#8A94A6', marginTop: '2px' }}>pts</div>
       </div>
     </div>
@@ -256,11 +256,11 @@ export default function LeaderboardPage() {
       {/* Hero */}
       <div style={{ backgroundColor: '#0E1726', padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-          <h1 style={{ margin: '0 0 8px', fontSize: '36px', fontWeight: '900', color: 'white', letterSpacing: '-0.5px' }}>
+          <h1 style={{ margin: '0 0 8px', fontSize: '36px', fontWeight: '800', color: 'white', letterSpacing: '-0.5px' }}>
             {t('Leaderboard', 'Classement')}
           </h1>
           <p style={{ margin: 0, fontSize: '15px', color: 'rgba(255,255,255,0.6)' }}>
-            {t('Top 30 players on KnowFlags', 'Top 30 joueurs sur KnowFlags')}
+            {t('Top 30 players on Knowflags', 'Top 30 joueurs sur Knowflags')}
           </p>
         </div>
       </div>
@@ -344,7 +344,7 @@ export default function LeaderboardPage() {
                 )}
 
                 {isCurrent && (
-                  <span style={{ fontSize: '10px', backgroundColor: '#dcfce7', color: '#166534', padding: '2px 8px', borderRadius: '99px', fontWeight: '700', flexShrink: 0 }}>
+                  <span style={{ fontSize: '10px', backgroundColor: '#DCF3E6', color: '#166534', padding: '2px 8px', borderRadius: '99px', fontWeight: '700', flexShrink: 0 }}>
                     {t('Live', 'En cours')}
                   </span>
                 )}
@@ -395,7 +395,7 @@ export default function LeaderboardPage() {
                 {entries.find(e => e.user_id === myUserId)?.score?.toLocaleString()} pts
               </div>
             </div>
-            <div style={{ fontSize: '24px', fontWeight: '900', color: '#A9B4C6' }}>#{myRank}</div>
+            <div style={{ fontSize: '24px', fontWeight: '800', color: '#A9B4C6' }}>#{myRank}</div>
           </div>
         )}
 
@@ -413,7 +413,7 @@ export default function LeaderboardPage() {
           ) : entries.length === 0 ? (
             <div style={{ padding: '64px 24px', textAlign: 'center' }}>
               <p style={{ fontSize: '16px', fontWeight: '700', color: '#0E1726', margin: '0 0 6px' }}>
-                {isCurrent ? t('No scores yet — be first!', 'Aucun score — soyez le premier !') : t('No scores recorded', 'Aucun score enregistré')}
+                {isCurrent ? t('No scores yet. Be the first!', 'Aucun score. Soyez le premier !') : t('No scores recorded', 'Aucun score enregistré')}
               </p>
               {isCurrent && (
                 <Link prefetch={false} href={`/${locale}/games`} style={{ display: 'inline-block', marginTop: '16px', padding: '12px 24px', backgroundColor: '#0E1726', color: 'white', borderRadius: '10px', fontWeight: '700', fontSize: '14px', textDecoration: 'none' }}>
@@ -431,9 +431,9 @@ export default function LeaderboardPage() {
         {/* Footer note */}
         <p style={{ textAlign: 'center', fontSize: '12px', color: '#8A94A6', marginTop: '16px' }}>
           {activeTab !== 'alltime' && isCurrent
-            ? t('Live rankings — updated in real time', 'Classement en direct — mis à jour en temps réel')
+            ? t('Live rankings, updated in real time', 'Classement en direct, mis à jour en temps réel')
             : activeTab !== 'alltime'
-              ? t('Historical snapshot — scores frozen at end of period', 'Snapshot historique — scores figés en fin de période')
+              ? t('Historical snapshot: scores frozen at the end of the period', 'Instantané historique : scores figés en fin de période')
               : t('Global all-time rankings', 'Classement mondial tous les temps')
           }
         </p>

@@ -72,7 +72,7 @@ function TopicRow({ topic, locale, isLast }) {
               <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', backgroundColor: '#FEE2E2', color: '#D62828', padding: '2px 7px', borderRadius: '9999px' }}>{t('Closed', 'Clôturé')}</span>
             )}
             {topic.is_resolved && (
-              <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', backgroundColor: '#DCFCE7', color: C.green, padding: '2px 7px', borderRadius: '9999px' }}>{t('Solved', 'Résolu')}</span>
+              <span style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', backgroundColor: '#DCF3E6', color: C.green, padding: '2px 7px', borderRadius: '9999px' }}>{t('Solved', 'Résolu')}</span>
             )}
           </div>
           <p style={{ margin: '2px 0 0', fontSize: '12px', color: C.muted }}>
@@ -144,7 +144,7 @@ export default function ForumCategory({ category, topics, stats, locale }) {
               <ForumIcon name={category.icon} size={24} />
             </span>
             <div style={{ minWidth: 0 }}>
-              <h1 style={{ margin: '0 0 6px', fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: 900, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#FFFFFF' }}>{name}</h1>
+              <h1 style={{ margin: '0 0 6px', fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.15, color: '#FFFFFF' }}>{name}</h1>
               {desc && <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.5 }}>{desc}</p>}
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap', fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>
                 <CatMetaItem icon="doc">{s.topicCount} {s.topicCount === 1 ? t('topic', 'sujet') : t('topics', 'sujets')}</CatMetaItem>

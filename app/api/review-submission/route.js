@@ -322,8 +322,8 @@ async function notifyAuthor(supabase, sub, action, adminNote) {
       : (fr ? `Votre soumission « ${name} » n’a pas été retenue` : `Your submission "${name}" was not accepted`)
 
     const intro = accepted
-      ? (fr ? 'Merci pour votre contribution. Votre drapeau est maintenant publié sur KnowFlags.'
-            : 'Thank you for your contribution. Your flag is now live on KnowFlags.')
+      ? (fr ? 'Merci pour votre contribution. Votre drapeau est maintenant publié sur Knowflags.'
+            : 'Thank you for your contribution. Your flag is now live on Knowflags.')
       : (fr ? 'Merci pour votre contribution. Après examen, nous ne pouvons pas la publier pour le moment.'
             : 'Thank you for your contribution. After review, we cannot publish it for now.')
 
@@ -334,7 +334,7 @@ async function notifyAuthor(supabase, sub, action, adminNote) {
     const html = `
 <div style="font-family:Inter,Arial,sans-serif;background:#F6F7F9;padding:32px 16px">
   <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid rgba(14,23,38,0.12)">
-    <div style="background:#0E1726;color:#FFFFFF;padding:20px 24px;font-size:18px;font-weight:800">KnowFlags</div>
+    <div style="background:#0E1726;color:#FFFFFF;padding:20px 24px;font-size:18px;font-weight:800">Knowflags</div>
     <div style="padding:24px;color:#0E1726;font-size:15px;line-height:1.6">
       <p style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0E1726">${esc(name)}</p>
       <p style="margin:0 0 16px">${intro}</p>
@@ -350,7 +350,7 @@ async function notifyAuthor(supabase, sub, action, adminNote) {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM || 'KnowFlags <notifications@knowflags.com>',
+        from: process.env.RESEND_FROM || 'Knowflags <notifications@knowflags.com>',
         to: [author.email],
         subject,
         html,

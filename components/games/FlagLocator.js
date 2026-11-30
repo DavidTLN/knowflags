@@ -316,10 +316,7 @@ export default function FlagLocator() {
     return (
       <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: DS.bg, padding: '24px 16px 48px', fontFamily: 'var(--font-body)' }}>
         <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.15em', color: DS.green, margin: '0 0 6px' }}>
-            {t('Geography Game', 'Jeu de géographie')}
-          </p>
-          <h1 style={{ fontSize: '32px', fontWeight: 900, color: DS.navy, letterSpacing: '-0.02em', margin: '0 0 8px' }}>FlagLocator</h1>
+          <h1 style={{ fontSize: '32px', fontWeight: 800, color: DS.navy, letterSpacing: '-0.02em', margin: '0 0 8px' }}>FlagLocator</h1>
           <p style={{ fontSize: '15px', color: DS.muted, lineHeight: 1.6, margin: '0 0 24px' }}>
             {t('See a flag, tap the right country on the map, then confirm. Fastest with fewest errors wins.',
                'Tu vois un drapeau, touche le bon pays sur la carte, puis valide. Le plus rapide avec le moins d\u2019erreurs gagne.')}
@@ -379,7 +376,7 @@ export default function FlagLocator() {
     return (
       <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: DS.bg, padding: '40px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-body)' }}>
         <div style={{ maxWidth: '420px', width: '100%', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '26px', fontWeight: 900, color: DS.navy, margin: '0 0 4px' }}>
+          <h2 style={{ fontSize: '26px', fontWeight: 800, color: DS.navy, margin: '0 0 4px' }}>
             {found.length === targets.length ? t('Completed!', 'Terminé !') : t('Game over', 'Partie terminée')}
           </h2>
           <p style={{ color: DS.muted, margin: '0 0 24px' }}>
@@ -412,7 +409,7 @@ export default function FlagLocator() {
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.12em', color: DS.gold, textTransform: 'uppercase' }}>{t('Find on the map', 'Trouve sur la carte')}</div>
-          <div style={{ fontSize: '18px', fontWeight: 900, lineHeight: 1.1 }}>
+          <div style={{ fontSize: '18px', fontWeight: 800, lineHeight: 1.1 }}>
             {t('Which country?', 'Quel pays ?')}
           </div>
         </div>
@@ -477,7 +474,7 @@ export default function FlagLocator() {
               <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.1em', color: DS.muted, textTransform: 'uppercase' }}>
                 {t('Your pick', 'Ton choix')}
               </div>
-              <div style={{ fontSize: '16px', fontWeight: 900, color: DS.navy, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: DS.navy, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {showName
                   ? nameOf(selected)
                   : t('Country selected', 'Pays sélectionné')}
@@ -532,7 +529,7 @@ function Chip({ active, onClick, children }) {
 function Stat({ label, value, color }) {
   return (
     <div style={{ backgroundColor: DS.surface, border: `1px solid ${DS.border}`, borderRadius: '12px', padding: '12px 8px' }}>
-      <div style={{ fontSize: '18px', fontWeight: 900, color: color || DS.navy }}>{value}</div>
+      <div style={{ fontSize: '18px', fontWeight: 800, color: color || DS.navy }}>{value}</div>
       <div style={{ fontSize: '10px', fontWeight: 700, color: DS.muted, textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '2px' }}>{label}</div>
     </div>
   )

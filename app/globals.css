@@ -12,7 +12,7 @@
   /* ── Blog figures ────────────────────────────────────────────────────────────
      Blog images are transparent; this is the background painted behind them
      (covers, cards, in-article figures). Change it here, every image follows. */
-  --blog-figure-bg:       var(--color-sunken);   /* #EEF1F5 · alt: var(--color-brand) */
+  --blog-figure-bg:       var(--color-ink);      /* #0E1726 dark blue · alt: var(--color-sunken) */
   --blog-figure-pad:      24px;
   --blog-figure-pad-card: 4%;
 

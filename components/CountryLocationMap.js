@@ -292,7 +292,8 @@ export default function CountryLocationMap({ country, locale = 'en' }) {
   const mapBox = (
     <div style={full
       ? { position: 'fixed', inset: 0, zIndex: 1000, backgroundColor: C.sea }
-      : { position: 'relative', width: '100%', height: isMobile ? '300px' : '460px', backgroundColor: C.sea, borderRadius: isMobile ? 0 : '12px', overflow: 'hidden', flexShrink: 0 }}>
+      // isolation keeps Leaflet's internal z-indexes (400+) inside the map, so the sticky chapter bar stays on top
+      : { position: 'relative', isolation: 'isolate', width: '100%', height: isMobile ? '300px' : '460px', backgroundColor: C.sea, borderRadius: isMobile ? 0 : '12px', overflow: 'hidden', flexShrink: 0 }}>
       <div ref={mapEl} style={{ position: 'absolute', inset: 0, backgroundColor: C.sea }} aria-label={t(`Map of ${name} and neighbouring countries`, `Carte de ${name} et des pays voisins`)} role="region" />
       {!ready && (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.muted, fontSize: '13px' }}>

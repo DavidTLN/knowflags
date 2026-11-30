@@ -90,8 +90,8 @@ Always add a sans-serif fallback after a font variable:
   `0 0 0 3px rgba(36,72,216,0.15)`.
 - **Header**: ink, 60–64px, logo + Knowflags wordmark, text links, search, gold
   "Suggest flag" button, Sign in. Mobile: burger menu with Suggest flag inside.
-- **Footer**: ink, logo, copyright "Knowflags", language, "Pay me a coffee" (gold),
-  Instagram and X.
+- **Footer**: ink, logo, copyright "Knowflags", language, "Pay me a coffee" (gold).
+  No social media links until official accounts exist.
 - **Flag of the day card**: ink card, gold "Flag of the day | n° X" label, mystery
   flag, "Can you find today's flag?", 5 guess bars, gold Play button. Always above
   the fold on the home page.

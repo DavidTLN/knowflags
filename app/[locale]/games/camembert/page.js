@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Le jeu du camembert — Devine le drapeau d’après ses couleurs | KnowFlags'
-    : 'The Camembert Game — Guess the Flag from its Colour Chart | KnowFlags'
+    ? 'Le jeu du camembert - Devine le drapeau d’après ses couleurs | KnowFlags'
+    : 'The Camembert Game - Guess the Flag from its Colour Chart | KnowFlags'
   const description = isFr
     ? 'Un camembert montre la part de chaque couleur d’un drapeau. Trouve le pays en 3 essais, le plus vite possible.'
     : 'A pie chart shows how much of each colour a flag uses. Find the country in 3 guesses, as fast as you can.'

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'  // page d'action, pas de cache
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
-  return { title: locale === 'fr' ? 'Nouveau sujet — Forum' : 'New topic — Forum' }
+  return { title: locale === 'fr' ? 'Nouveau sujet - Forum' : 'New topic - Forum' }
 }
 
 export default async function Page({ params }) {

@@ -12,7 +12,7 @@ import { redirect } from 'next/navigation'
 import AdminForumModeration from '@/components/admin/AdminForumModeration'
 
 export const metadata = {
-  title: 'Forum moderation | Admin — KnowFlags',
+  title: 'Forum moderation | Admin - KnowFlags',
   robots: { index: false, follow: false },
 }
 

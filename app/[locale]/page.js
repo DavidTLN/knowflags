@@ -20,11 +20,11 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
 
   const title = isFr
-    ? 'KnowFlags — Explorez le monde à travers les drapeaux'
-    : 'KnowFlags — Explore the World Through Flags'
+    ? 'KnowFlags - Explorez le monde à travers les drapeaux'
+    : 'KnowFlags - Explore the World Through Flags'
   const description = isFr
-    ? 'Quiz de drapeaux, cartes interactives, faits sur les pays — apprenez la géographie en jouant sur KnowFlags.'
-    : 'Flag quizzes, interactive maps, country facts — learn world geography while playing on KnowFlags.'
+    ? 'Quiz de drapeaux, cartes interactives, faits sur les pays - apprenez la géographie en jouant sur KnowFlags.'
+    : 'Flag quizzes, interactive maps, country facts - learn world geography while playing on KnowFlags.'
   const url = `${BASE_URL}/${locale}`
 
   return {

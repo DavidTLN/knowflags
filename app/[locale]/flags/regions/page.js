@@ -11,8 +11,8 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
 
   const title = isFr
-    ? 'Drapeaux régionaux — États, provinces, cantons et régions'
-    : 'Regional flags — states, provinces, cantons and regions'
+    ? 'Drapeaux régionaux - États, provinces, cantons et régions'
+    : 'Regional flags - states, provinces, cantons and regions'
   const description = isFr
     ? 'Découvrez les drapeaux des États, provinces, cantons et régions du monde entier : filtrez par pays, couleurs et symboles.'
     : 'Browse the flags of states, provinces, cantons and regions worldwide: filter by country, colours and symbols.'

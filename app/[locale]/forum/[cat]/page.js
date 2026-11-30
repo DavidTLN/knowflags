@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
       ? `Discussions sur ${name} : questions, découvertes et échanges entre passionnés de drapeaux et de géographie.`
       : `Discussions about ${name}: questions, discoveries and exchanges between flag and geography enthusiasts.`)
 
-  const title = `${name} — Forum KnowFlags`
+  const title = `${name} - Forum KnowFlags`
 
   return {
     title,

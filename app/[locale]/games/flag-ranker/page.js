@@ -7,11 +7,11 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Flag Rank — Classe les Drapeaux | KnowFlags'
-    : 'Flag Rank — Rank the Flags | KnowFlags'
+    ? 'Flag Rank - Classe les Drapeaux | KnowFlags'
+    : 'Flag Rank - Rank the Flags | KnowFlags'
   const description = isFr
-    ? 'Classez les pays par population, superficie ou PIB — juste avec leur drapeau.'
-    : 'Rank countries by population, area or GDP — just from their flag.'
+    ? 'Classez les pays par population, superficie ou PIB - juste avec leur drapeau.'
+    : 'Rank countries by population, area or GDP - just from their flag.'
   return {
     title,
     description,

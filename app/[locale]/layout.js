@@ -74,10 +74,10 @@ const GTM_LOADER_JS =
 
 export const metadata = {
   title: {
-    default:  'KnowFlags — Explore the World Through Flags',
+    default:  'KnowFlags - Explore the World Through Flags',
     template: '%s | KnowFlags',
   },
-  description: 'Flag quizzes, country facts and interactive maps — learn world geography on KnowFlags.',
+  description: 'Flag quizzes, country facts and interactive maps - learn world geography on KnowFlags.',
   metadataBase: new URL(BASE_URL),
   openGraph: {
     siteName: 'KnowFlags',

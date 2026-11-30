@@ -10,8 +10,8 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
 
   const title = isFr
-    ? 'Jeux de Drapeaux — Quiz, Dessin, Révélation'
-    : 'Flag Games — Quiz, Drawing, Reveal & More'
+    ? 'Jeux de Drapeaux - Quiz, Dessin, Révélation'
+    : 'Flag Games - Quiz, Drawing, Reveal & More'
   const description = isFr
     ? 'Découvrez tous nos jeux de drapeaux : quiz, dessin, devinettes, capitales et classements. Apprenez la géographie en jouant.'
     : 'Explore all our flag games: quiz, drawing, clues, capitals and rankings. Learn geography while playing.'

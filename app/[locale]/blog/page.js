@@ -14,8 +14,8 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
 
   const title = isFr
-    ? 'Blog — Drapeaux, vexillologie et géographie'
-    : 'Blog — Flags, vexillology and geography'
+    ? 'Blog - Drapeaux, vexillologie et géographie'
+    : 'Blog - Flags, vexillology and geography'
   const description = isFr
     ? "Articles sur les drapeaux du monde : histoire, symbolique, anecdotes et vexillologie. Comprendre ce que racontent les drapeaux."
     : 'Articles about the flags of the world: history, symbolism, stories and vexillology. Understand what flags actually say.'

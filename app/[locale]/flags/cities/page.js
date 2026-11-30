@@ -20,8 +20,8 @@ export async function generateMetadata({ params }) {
   const isFr = locale === 'fr'
 
   const title = isFr
-    ? 'Drapeaux des villes du monde — liste et filtres'
-    : 'City flags of the world — list and filters'
+    ? 'Drapeaux des villes du monde - liste et filtres'
+    : 'City flags of the world - list and filters'
   const description = isFr
     ? 'Découvrez les drapeaux des villes du monde entier : filtrez par pays, continent, couleurs et symboles.'
     : 'Browse city flags from around the world: filter by country, continent, colours and symbols.'

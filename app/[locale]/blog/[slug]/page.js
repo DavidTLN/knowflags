@@ -1,3 +1,4 @@
+import { plainDashes } from '@/lib/seo'
 // app/[locale]/blog/[slug]/page.js
 
 import { getPostBySlug, getAllSlugs, getAllPosts } from '@/lib/contentful'
@@ -25,12 +26,14 @@ export async function generateMetadata({ params }) {
   try {
     const post = await getPostBySlug(slug, locale)
     if (!post) return {}
+    const title = plainDashes(post.title)
+    const description = plainDashes(post.excerpt)
     return {
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       openGraph: {
-        title: post.title,
-        description: post.excerpt,
+        title,
+        description,
         images: post.coverImage ? [post.coverImage] : [],
       },
     }

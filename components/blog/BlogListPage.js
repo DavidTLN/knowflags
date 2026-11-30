@@ -45,7 +45,7 @@ function ArticleCard({ post, locale }) {
           </div>
         ) : (
           <div style={{ width: '100%', aspectRatio: '16/9', backgroundColor: '#0E1726', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <span style={{ fontSize: '40px' }}>🌍</span>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4" /><path d="M5 4h12l-2 4 2 4H5" /></svg>
           </div>
         )}
 
@@ -131,9 +131,8 @@ export default function BlogListPage({ posts }) {
       <div style={{ backgroundColor: '#0E1726', padding: '56px 24px 48px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-            <span style={{ fontSize: '28px' }}>📖</span>
             <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#FEB12F' }}>
-              {t('KnowFlags Blog', 'Blog KnowFlags')}
+              {t('Knowflags Blog', 'Blog Knowflags')}
             </span>
           </div>
           <h1 style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: '900', color: '#fff', letterSpacing: '-1px', lineHeight: 1.1 }}>
@@ -174,7 +173,7 @@ export default function BlogListPage({ posts }) {
 
         {filtered.length === 0 && (
           <div style={{ textAlign: 'center', padding: '80px 0', color: '#6B7587' }}>
-            <div style={{ fontSize: '40px', marginBottom: '12px' }}>🔍</div>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginBottom: '12px' }}><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
             <div style={{ fontSize: '18px', fontWeight: '700' }}>{t('No articles found', 'Aucun article trouvé')}</div>
           </div>
         )}
@@ -204,7 +203,7 @@ export default function BlogListPage({ posts }) {
               <div style={{ padding: isMobile ? '24px 20px' : '36px' }}>
                 <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
                   <span style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff', backgroundColor: '#FEB12F', padding: '4px 10px', borderRadius: '99px' }}>
-                    ✨ {t('Featured', 'À la une')}
+                    {t('Featured', 'À la une')}
                   </span>
 
                 </div>

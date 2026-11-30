@@ -39,8 +39,8 @@ export async function generateMetadata({ params }) {
 
   const name = isFr ? data.fr : data.en
   const title = isFr
-    ? `Drapeaux d'${name} — ${data.count} pays`
-    : `Flags of ${name} — ${data.count} countries`
+    ? `Drapeaux d'${name} - ${data.count} pays`
+    : `Flags of ${name} - ${data.count} countries`
   const description = isFr
     ? `Explorez les ${data.count} drapeaux des pays d'${name} : histoire, couleurs, symboles et anecdotes sur chaque drapeau.`
     : `Explore the ${data.count} flags of ${name}: history, colours, symbols and stories behind each flag.`

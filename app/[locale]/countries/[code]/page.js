@@ -123,8 +123,8 @@ export async function generateMetadata({ params }) {
 
   const name = isFr ? country.fr : country.en
   const title = isFr
-    ? `Drapeau ${name} — signification, couleurs et histoire`
-    : `Flag of ${name} — meaning, colours and history`
+    ? `Drapeau ${name} - signification, couleurs et histoire`
+    : `Flag of ${name} - meaning, colours and history`
   const description = isFr
     ? `Découvrez le drapeau ${name} : signification des couleurs et des symboles, proportions, date d'adoption, histoire et chiffres clés.`
     : `Explore the flag of ${name}: colour and symbol meanings, proportions, adoption date, history and key figures.`

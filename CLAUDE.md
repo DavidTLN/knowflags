@@ -39,6 +39,17 @@ and `lib/ds.js`). In short:
   ChapterBar, GamesCTA): full-width blocks only. The flag history always uses the
   existing `FlagTimeline` component (Flag evolution).
 
+## Meta titles and descriptions
+
+- Never use the em dash (—) or en dash (–) in a meta title, meta description,
+  Open Graph or Twitter text. Use a plain hyphen with spaces (" - ") or rewrite
+  the sentence. Em dashes make the snippets look machine-written.
+- Text that comes from Contentful or from members (blog title and excerpt,
+  forum topics) goes through `plainDashes()` from `lib/seo.js` before it is
+  used in metadata.
+- Prefer avoiding dashes altogether in new copy when a comma or a shorter
+  sentence works.
+
 ## Country facts (quiz data)
 
 `country_facts` feed a guess-the-country quiz: never name the country, its

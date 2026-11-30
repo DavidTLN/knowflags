@@ -28,8 +28,8 @@ export async function generateMetadata({ params }) {
     const where = country ? `, ${country}` : ''
 
     const title = isFr
-      ? `Drapeau de ${name}${where} — couleurs et signification | KnowFlags`
-      : `${name} Flag${where} — Colors & Meaning | KnowFlags`
+      ? `Drapeau de ${name}${where} - couleurs et signification | KnowFlags`
+      : `${name} Flag${where} - Colors & Meaning | KnowFlags`
     const description = isFr
       ? `Découvrez le drapeau de ${name}${where} : couleurs, symboles et signification.`
       : `Explore the flag of ${name}${where}: colors, symbols and meaning.`

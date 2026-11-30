@@ -1,3 +1,4 @@
+import { plainDashes } from '@/lib/seo'
 // app/[locale]/forum/[cat]/[topic]/page.js
 //
 // SERVER Component. Charge le sujet, ses messages (approuvés, non supprimés),
@@ -127,12 +128,12 @@ export async function generateMetadata({ params }) {
 
   const first = data.posts.find(p => p.is_first_post) || data.posts[0]
   const description =
-    plain(first?.body, 155) ||
+    plainDashes(plain(first?.body, 155)) ||
     (isFr
       ? `Discussion dans ${categoryName} sur le forum KnowFlags.`
       : `Discussion in ${categoryName} on the KnowFlags forum.`)
 
-  const title = `${data.topic.title} — ${categoryName} | Forum KnowFlags`
+  const title = plainDashes(`${data.topic.title} - ${categoryName} | Forum KnowFlags`)
   const indexable = isIndexable(data)
 
   return {

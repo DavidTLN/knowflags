@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   const g = groupByKey(group)
   if (!g) return {}
   const isFr = locale === 'fr'
-  const title = isFr ? `Drapeaux : ${g.fr}` : `${g.en} flags`
+  const title = isFr ? (/^drapeaux/i.test(g.fr) ? g.fr : `Drapeaux : ${g.fr}`) : (/flags/i.test(g.en) ? g.en : `${g.en} flags`)
   const description = isFr ? g.descFr : g.descEn
   const path = `/flags/${g.key}`
   return {

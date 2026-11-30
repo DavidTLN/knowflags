@@ -19,6 +19,7 @@ and `lib/ds.js`). In short:
 - Section titles are plain (28px, weight 700). No green overline with a dash.
 - No emoji in the UI; SVG line icons only when they help. Empty states use an SVG.
 - The name is written **Knowflags** in visible UI.
+- Separators: " | " or "-", never "·"; no em dash in visible text.
 - Never reintroduce the retired palette: `#F4F1E6`, `#16324F`, `#0B1F3B`,
   `#E2DDD5`, `#E2E8F0`, `#94A3B8`, `#64748B`.
 
@@ -34,7 +35,8 @@ and `lib/ds.js`). In short:
 - Games listed in several places must stay in sync (`HIDDEN_GAMES` in Header.js,
   GamesPage.js, GamesModule.js, LeaderboardPage.js, ProfilePage.js). Game card
   illustrations live in `components/games/GameArt.js`; no difficulty labels.
-- The country page is a stack of blocks; the flag history always uses the
+- Flag detail pages (country, region, city) use `components/detail/` (DetailHero,
+  ChapterBar, GamesCTA): full-width blocks only. The flag history always uses the
   existing `FlagTimeline` component (Flag evolution).
 
 ## Country facts (quiz data)

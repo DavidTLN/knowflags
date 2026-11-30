@@ -92,7 +92,7 @@ Always add a sans-serif fallback after a font variable:
   "Suggest flag" button, Sign in. Mobile: burger menu with Suggest flag inside.
 - **Footer**: ink, logo, copyright "Knowflags", language, "Pay me a coffee" (gold),
   Instagram and X.
-- **Flag of the day card**: ink card, gold "Flag of the day · n° X" label, mystery
+- **Flag of the day card**: ink card, gold "Flag of the day | n° X" label, mystery
   flag, "Can you find today's flag?", 5 guess bars, gold Play button. Always above
   the fold on the home page.
 - **Game card**: illustration (`components/games/GameArt.js`), game name, one line
@@ -105,7 +105,21 @@ Always add a sans-serif fallback after a font variable:
 - Bilingual EN/FR on every string: `t('English', 'Français')`.
 - Game screens: full height `calc(100dvh - 60px)`, ink background during play,
   light end screen.
-- Country page: blocks one after another (hero, quick facts, description, design &
-  symbolism with Pantone values and symbol images, etiquette, did you know, flag
-  evolution, map, subnational flags, more from the region, continents). The flag
-  history always uses the existing Flag evolution component (`FlagTimeline`).
+- Flag detail pages (country, region, city) share one template:
+  `components/detail/DetailHero.js` (white band: breadcrumb and flag on the left;
+  codes line with "Report an issue" on the same row, the name alone as h1, lead,
+  quick facts grid on the right), then the sticky `ChapterBar` (one pill per block,
+  wrap each block in `ChapterAnchor`), then full-width blocks one after another.
+  No half-width blocks.
+- Country page order: design (description, design & symbolism), flag evolution,
+  etiquette & protocol, map, subnational flags (regions/cities tabs + search), did
+  you know, `GamesCTA` (links to the games page), more from the region, continents.
+  The flag history always uses the existing Flag evolution component (`FlagTimeline`).
+- Region and city pages keep their own blocks (about, colours & symbols, where it
+  belongs, cities, twin towns, did you know, other regions) in the same template.
+
+## Writing rules
+
+- Separator between short items: " | " (or a simple "-"). Never "·".
+- No em dash in visible text; use a colon, a full stop or parentheses instead.
+  Year ranges use a hyphen: 1889-1960.

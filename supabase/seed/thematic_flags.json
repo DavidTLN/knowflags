@@ -1,0 +1,2864 @@
+[
+ {
+  "slug": "rainbow-pride-flag",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "lgbtq",
+  "name_en": "Rainbow Pride flag",
+  "name_fr": "Drapeau arc-en-ciel des fiertés",
+  "summary_en": "The best-known symbol of the LGBTQ+ movement, flown at Pride marches around the world.",
+  "summary_fr": "Le symbole le plus connu du mouvement LGBTQ+, hissé lors des marches des fiertés du monde entier.",
+  "description_en": "Six horizontal stripes of red, orange, yellow, green, blue and violet stand for the diversity of the community. It is not tied to any state and is used freely by groups, cities and individuals.",
+  "description_fr": "Six bandes horizontales rouge, orange, jaune, verte, bleue et violette évoquent la diversité de la communauté. Il n’appartient à aucun État et il est utilisé librement par les associations, les villes et les particuliers.",
+  "history_en": "Artist Gilbert Baker designed the first rainbow flag for the San Francisco Gay Freedom Day parade of 25 June 1978, at the request of activist Harvey Milk. The original had eight stripes, including hot pink and turquoise. Hot pink was dropped because the fabric was hard to find, then turquoise in 1979, giving the six-stripe version used today. Baker never trademarked it, which helped it spread worldwide.",
+  "history_fr": "L’artiste Gilbert Baker a créé le premier drapeau arc-en-ciel pour la parade du Gay Freedom Day de San Francisco, le 25 juin 1978, à la demande du militant Harvey Milk. L’original comptait huit bandes, dont un rose vif et un turquoise. Le rose a disparu faute de tissu disponible, puis le turquoise en 1979, d’où la version à six bandes utilisée aujourd’hui. Baker ne l’a jamais déposé, ce qui a facilité sa diffusion mondiale.",
+  "adopted_year": 1978,
+  "designer": "Gilbert Baker",
+  "colors": [
+   "red",
+   "orange",
+   "yellow",
+   "green",
+   "blue",
+   "purple"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Rainbow flag (LGBT)",
+    "url": "https://en.wikipedia.org/wiki/Rainbow_flag_(LGBT)"
+   }
+  ],
+  "image_url": "/flags/thematic/rainbow-pride-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 10
+ },
+ {
+  "slug": "pan-african-flag",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "pan_national",
+  "name_en": "Pan-African flag",
+  "name_fr": "Drapeau panafricain",
+  "summary_en": "Red, black and green tricolour of the Pan-African movement, also called the UNIA or Black Liberation flag.",
+  "summary_fr": "Tricolore rouge, noir et vert du mouvement panafricain, aussi appelé drapeau de l’UNIA ou de la libération noire.",
+  "description_en": "Red stands for the blood shared by people of African descent, black for the people themselves and green for the natural wealth of Africa. Its colours inspired the flags of several African states, such as Kenya and Malawi.",
+  "description_fr": "Le rouge représente le sang partagé par les personnes d’ascendance africaine, le noir le peuple lui-même et le vert la richesse naturelle de l’Afrique. Ses couleurs ont inspiré les drapeaux de plusieurs États africains, comme le Kenya et le Malawi.",
+  "history_en": "The flag was adopted on 13 August 1920 by the Universal Negro Improvement Association (UNIA), founded by Marcus Garvey, at its convention in New York. Garvey promoted pride, self-reliance and unity among people of African descent worldwide. The flag became an emblem of Black liberation movements throughout the 20th century.",
+  "history_fr": "Le drapeau a été adopté le 13 août 1920 par l’Universal Negro Improvement Association (UNIA), fondée par Marcus Garvey, lors de sa convention à New York. Garvey prônait la fierté, l’autonomie et l’unité des personnes d’ascendance africaine dans le monde. Le drapeau est devenu l’emblème des mouvements de libération noire tout au long du XXe siècle.",
+  "adopted_year": 1920,
+  "designer": "Universal Negro Improvement Association",
+  "colors": [
+   "red",
+   "black",
+   "green"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Pan-African flag",
+    "url": "https://en.wikipedia.org/wiki/Pan-African_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/pan-african-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 20
+ },
+ {
+  "slug": "flag-of-the-arab-revolt",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "pan_national",
+  "name_en": "Flag of the Arab Revolt",
+  "name_fr": "Drapeau de la Grande Révolte arabe",
+  "summary_en": "Black, green and white stripes with a red triangle: the source of the Pan-Arab colours.",
+  "summary_fr": "Bandes noire, verte et blanche avec un triangle rouge : l’origine des couleurs panarabes.",
+  "description_en": "Each colour recalls a historical Arab dynasty: black for the Abbasids, green for the Fatimids, white for the Umayyads and red for the Hashemites. Variations of this design are found today in the flags of Jordan, Palestine, Sudan, Kuwait and the UAE.",
+  "description_fr": "Chaque couleur rappelle une dynastie arabe : le noir les Abbassides, le vert les Fatimides, le blanc les Omeyyades et le rouge les Hachémites. On retrouve des variantes de ce dessin dans les drapeaux actuels de la Jordanie, de la Palestine, du Soudan, du Koweït et des Émirats arabes unis.",
+  "history_en": "The flag was flown during the Arab Revolt launched in 1916 by Sharif Hussein of Mecca against the Ottoman Empire. Its design is usually credited to the British diplomat Mark Sykes. After the war it became the model for the flags of the new Arab states created by the Hashemites and for the wider Pan-Arab movement.",
+  "history_fr": "Le drapeau a flotté pendant la révolte arabe lancée en 1916 par le chérif Hussein de La Mecque contre l’Empire ottoman. Son dessin est généralement attribué au diplomate britannique Mark Sykes. Après la guerre, il a servi de modèle aux drapeaux des nouveaux États arabes fondés par les Hachémites et au mouvement panarabe.",
+  "adopted_year": 1916,
+  "designer": "Mark Sykes (attributed)",
+  "colors": [
+   "black",
+   "green",
+   "white",
+   "red"
+  ],
+  "temporal_status": "historical",
+  "official_status": "official",
+  "geo_scope": "regional",
+  "usage": [
+   "military",
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Flag of the Arab Revolt",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_the_Arab_Revolt"
+   }
+  ],
+  "image_url": "/flags/thematic/flag-of-the-arab-revolt.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 30
+ },
+ {
+  "slug": "peace-flag",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "peace",
+  "name_en": "Rainbow peace flag",
+  "name_fr": "Drapeau arc-en-ciel de la paix",
+  "summary_en": "Seven rainbow stripes with the word PACE (\"peace\" in Italian), the emblem of the peace movement.",
+  "summary_fr": "Sept bandes arc-en-ciel et le mot PACE (« paix » en italien), emblème du mouvement pacifiste.",
+  "description_en": "Unlike the Pride flag, it has seven stripes and starts with violet at the top. It is widely hung from balconies in Italy and appears at anti-war demonstrations across Europe.",
+  "description_fr": "Contrairement au drapeau des fiertés, il compte sept bandes et commence par le violet en haut. Il est très présent aux balcons en Italie et lors des manifestations contre la guerre en Europe.",
+  "history_en": "The flag first appeared at the Perugia-Assisi peace march organised in 1961 by the Italian philosopher Aldo Capitini. It became massively popular in 2002 and 2003 with the \"Pace da tutti i balconi\" (peace from every balcony) campaign against the war in Iraq.",
+  "history_fr": "Le drapeau est apparu lors de la marche pour la paix Pérouse-Assise organisée en 1961 par le philosophe italien Aldo Capitini. Il est devenu très populaire en 2002 et 2003 avec la campagne « Pace da tutti i balconi » (la paix à tous les balcons) contre la guerre en Irak.",
+  "adopted_year": 1961,
+  "designer": "Aldo Capitini (march organiser)",
+  "colors": [
+   "purple",
+   "blue",
+   "green",
+   "yellow",
+   "orange",
+   "red",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Peace flag",
+    "url": "https://en.wikipedia.org/wiki/Peace_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/peace-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 40
+ },
+ {
+  "slug": "red-flag",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "ideology",
+  "name_en": "Red flag",
+  "name_fr": "Drapeau rouge",
+  "summary_en": "A plain red flag, the historic symbol of socialism, communism and the labour movement.",
+  "summary_fr": "Un drapeau rouge uni, symbole historique du socialisme, du communisme et du mouvement ouvrier.",
+  "description_en": "Red recalls the blood of workers and revolutionaries. Plain or charged with emblems such as the hammer and sickle, it was used by many socialist states and is still carried at labour demonstrations, notably on 1 May.",
+  "description_fr": "Le rouge évoque le sang des travailleurs et des révolutionnaires. Uni ou chargé d’emblèmes comme la faucille et le marteau, il a été utilisé par de nombreux États socialistes et reste présent dans les manifestations ouvrières, notamment le 1er mai.",
+  "history_en": "Under the French Revolution, a red flag was the signal for martial law; after the 1791 Champ de Mars massacre, radicals took it up as a symbol of the people’s cause. It was raised during the revolutions of 1848 and by the Paris Commune in 1871, then adopted by socialist parties and trade unions across Europe.",
+  "history_fr": "Sous la Révolution française, le drapeau rouge signalait la loi martiale ; après la fusillade du Champ-de-Mars en 1791, les radicaux l’ont repris comme symbole de la cause du peuple. Il a été levé lors des révolutions de 1848 et par la Commune de Paris en 1871, puis adopté par les partis socialistes et les syndicats d’Europe.",
+  "colors": [
+   "red"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Red flag (politics)",
+    "url": "https://en.wikipedia.org/wiki/Red_flag_(politics)"
+   }
+  ],
+  "image_url": "/flags/thematic/red-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 50
+ },
+ {
+  "slug": "black-flag-anarchism",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "ideology",
+  "name_en": "Black flag of anarchism",
+  "name_fr": "Drapeau noir de l’anarchisme",
+  "summary_en": "A plain black flag, symbol of anarchism and the rejection of all national flags.",
+  "summary_fr": "Un drapeau noir uni, symbole de l’anarchisme et du refus de tout drapeau national.",
+  "description_en": "Its plainness is the message: no country, no emblem, no ruler. Diagonally split versions combine black with red (anarcho-syndicalism) or green (green anarchism).",
+  "description_fr": "Sa sobriété est le message : ni pays, ni emblème, ni maître. Des versions coupées en diagonale associent le noir au rouge (anarcho-syndicalisme) ou au vert (anarchisme vert).",
+  "history_en": "The French anarchist Louise Michel carried a black flag at a demonstration of unemployed workers in Paris in March 1883, a moment often cited as the start of its use by anarchists. It spread across the anarchist movement in Europe and the Americas in the following decades.",
+  "history_fr": "L’anarchiste française Louise Michel a brandi un drapeau noir lors d’une manifestation de chômeurs à Paris en mars 1883, moment souvent cité comme le début de son usage anarchiste. Il s’est diffusé dans le mouvement anarchiste en Europe et dans les Amériques au cours des décennies suivantes.",
+  "adopted_year": 1883,
+  "colors": [
+   "black"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Anarchist symbolism",
+    "url": "https://en.wikipedia.org/wiki/Anarchist_symbolism"
+   }
+  ],
+  "image_url": "/flags/thematic/black-flag-anarchism.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 60
+ },
+ {
+  "slug": "estelada",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "independence",
+  "country_code": "es",
+  "name_en": "Estelada (Catalan independence flag)",
+  "name_fr": "Estelada (drapeau indépendantiste catalan)",
+  "summary_en": "The Catalan senyera with a blue triangle and a white star, used by supporters of Catalan independence.",
+  "summary_fr": "La senyera catalane avec un triangle bleu et une étoile blanche, utilisée par les partisans de l’indépendance de la Catalogne.",
+  "description_en": "It adds to the official yellow and red stripes of Catalonia a blue triangle with a white star, inspired by the flags of Cuba and Puerto Rico. A red-star version (estelada vermella) is associated with left-wing independence movements. It has no official status.",
+  "description_fr": "Elle ajoute aux bandes jaunes et rouges officielles de la Catalogne un triangle bleu orné d’une étoile blanche, inspiré des drapeaux de Cuba et de Porto Rico. Une version à étoile rouge (estelada vermella) est associée aux mouvements indépendantistes de gauche. Elle n’a aucun statut officiel.",
+  "history_en": "The estelada is usually credited to Vicenç Albert Ballester around 1918, at a time when Catalan nationalists followed the independence of Cuba with interest. It remained marginal for decades and became a common sight during the large independence demonstrations of the 2010s.",
+  "history_fr": "L’estelada est généralement attribuée à Vicenç Albert Ballester vers 1918, à une époque où les nationalistes catalans suivaient avec intérêt l’indépendance de Cuba. Restée marginale pendant des décennies, elle est devenue courante lors des grandes manifestations indépendantistes des années 2010.",
+  "adopted_year": 1918,
+  "designer": "Vicenç Albert Ballester (attributed)",
+  "colors": [
+   "yellow",
+   "red",
+   "blue",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "regional",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Estelada",
+    "url": "https://en.wikipedia.org/wiki/Estelada"
+   }
+  ],
+  "image_url": "/flags/thematic/estelada.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 70
+ },
+ {
+  "slug": "suffragette-colours",
+  "umbrella": "identity",
+  "category": "movements",
+  "subtype": "feminist",
+  "name_en": "Suffragette colours (WSPU)",
+  "name_fr": "Couleurs des suffragettes (WSPU)",
+  "summary_en": "Purple, white and green: the colours of the British women’s suffrage movement.",
+  "summary_fr": "Violet, blanc et vert : les couleurs du mouvement britannique pour le droit de vote des femmes.",
+  "description_en": "Purple stood for dignity, white for purity and green for hope. The colours were worn on sashes, badges and banners, and are still used today by feminist movements.",
+  "description_fr": "Le violet symbolisait la dignité, le blanc la pureté et le vert l’espoir. Ces couleurs étaient portées sur des écharpes, des badges et des bannières, et restent utilisées par les mouvements féministes.",
+  "history_en": "The Women’s Social and Political Union (WSPU), founded by Emmeline Pankhurst in 1903, adopted the colours in 1908. They were chosen by Emmeline Pethick-Lawrence for the large Hyde Park rally of 21 June 1908, which gathered several hundred thousand people. Women in the UK won the vote in stages, in 1918 and 1928.",
+  "history_fr": "La Women’s Social and Political Union (WSPU), fondée par Emmeline Pankhurst en 1903, a adopté ces couleurs en 1908. Elles ont été choisies par Emmeline Pethick-Lawrence pour le grand rassemblement de Hyde Park du 21 juin 1908, qui a réuni plusieurs centaines de milliers de personnes. Les Britanniques ont obtenu le droit de vote par étapes, en 1918 puis en 1928.",
+  "adopted_year": 1908,
+  "designer": "Emmeline Pethick-Lawrence",
+  "colors": [
+   "purple",
+   "white",
+   "green"
+  ],
+  "temporal_status": "historical",
+  "official_status": "unofficial",
+  "geo_scope": "national",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Women%27s Social and Political Union",
+    "url": "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union"
+   }
+  ],
+  "image_url": "/flags/thematic/suffragette-colours.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 80
+ },
+ {
+  "slug": "kurdish-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "ethnic",
+  "name_en": "Kurdish flag (Ala Rengîn)",
+  "name_fr": "Drapeau kurde (Ala Rengîn)",
+  "summary_en": "Red, white and green stripes with a golden sun: the flag of the Kurdish people.",
+  "summary_fr": "Bandes rouge, blanche et verte avec un soleil doré : le drapeau du peuple kurde.",
+  "description_en": "The sun with 21 rays recalls Newroz, the Kurdish new year celebrated on 21 March. The flag is used by Kurds across Turkey, Iraq, Iran and Syria and in the diaspora, and is the official flag of the Kurdistan Region of Iraq.",
+  "description_fr": "Le soleil à 21 rayons rappelle Newroz, le nouvel an kurde célébré le 21 mars. Le drapeau est utilisé par les Kurdes de Turquie, d’Irak, d’Iran et de Syrie ainsi que par la diaspora, et c’est le drapeau officiel de la région du Kurdistan irakien.",
+  "history_en": "A first version was used by the Xoybûn (Khoyboun) organisation during the Ararat rebellion of 1927 to 1930. The design later became the common flag of Kurdish nationalism and was made official by the Kurdistan Region of Iraq in 1992.",
+  "history_fr": "Une première version a été utilisée par l’organisation Xoybûn lors de la révolte de l’Ararat de 1927 à 1930. Le dessin est ensuite devenu le drapeau commun du nationalisme kurde et a été officialisé par la région du Kurdistan irakien en 1992.",
+  "adopted_year": 1927,
+  "colors": [
+   "red",
+   "white",
+   "green",
+   "yellow"
+  ],
+  "official_status": "official",
+  "geo_scope": "regional",
+  "usage": [
+   "civil",
+   "governmental"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Flag of Kurdistan",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Kurdistan"
+   }
+  ],
+  "image_url": "/flags/thematic/kurdish-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 90
+ },
+ {
+  "slug": "amazigh-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "indigenous",
+  "name_en": "Amazigh (Berber) flag",
+  "name_fr": "Drapeau amazigh (berbère)",
+  "summary_en": "Blue, green and yellow bands with the red Tifinagh letter yaz, symbol of the Amazigh peoples of North Africa.",
+  "summary_fr": "Bandes bleue, verte et jaune avec la lettre tifinagh yaz en rouge, symbole des peuples amazighs d’Afrique du Nord.",
+  "description_en": "Blue stands for the Mediterranean and the Atlantic, green for the mountains and fields, yellow for the Sahara. The red letter yaz, meaning \"free man\", stands for resistance and life. It is flown from Morocco to Libya and in the diaspora.",
+  "description_fr": "Le bleu représente la Méditerranée et l’Atlantique, le vert les montagnes et les champs, le jaune le Sahara. La lettre rouge yaz, qui signifie « homme libre », symbolise la résistance et la vie. Il flotte du Maroc à la Libye et dans la diaspora.",
+  "history_en": "The flag was designed in the 1970s within the Berber Academy (Agraw Imazighen) in Paris, a cultural association promoting Amazigh identity and the Tifinagh script. It was adopted by the World Amazigh Congress in 1997.",
+  "history_fr": "Le drapeau a été conçu dans les années 1970 au sein de l’Académie berbère (Agraw Imazighen) à Paris, association culturelle qui promouvait l’identité amazighe et l’écriture tifinagh. Il a été adopté par le Congrès mondial amazigh en 1997.",
+  "adopted_year": 1997,
+  "colors": [
+   "blue",
+   "green",
+   "yellow",
+   "red"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "regional",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Berber flag",
+    "url": "https://en.wikipedia.org/wiki/Berber_flag"
+   }
+  ],
+  "sort_order": 100
+ },
+ {
+  "slug": "romani-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "ethnic",
+  "name_en": "Romani flag",
+  "name_fr": "Drapeau rom",
+  "summary_en": "Blue sky, green earth and a red wheel: the flag of the Romani people.",
+  "summary_fr": "Ciel bleu, terre verte et roue rouge : le drapeau du peuple rom.",
+  "description_en": "The blue and green halves stand for heaven and earth. The red sixteen-spoke wheel, or chakra, recalls the Indian origins of the Romani people and their history of travel.",
+  "description_fr": "Les moitiés bleue et verte représentent le ciel et la terre. La roue rouge à seize rayons, ou chakra, rappelle l’origine indienne du peuple rom et son histoire de voyages.",
+  "history_en": "The flag was adopted at the first World Romani Congress, held near London in April 1971, which also chose 8 April as International Romani Day and \"Gelem, Gelem\" as the anthem. The blue and green field had already been used by Romani associations in the 1930s.",
+  "history_fr": "Le drapeau a été adopté lors du premier Congrès mondial rom, réuni près de Londres en avril 1971, qui a aussi fait du 8 avril la Journée internationale des Roms et de « Gelem, Gelem » l’hymne. Le fond bleu et vert était déjà utilisé par des associations roms dans les années 1930.",
+  "adopted_year": 1971,
+  "designer": "World Romani Congress",
+  "colors": [
+   "blue",
+   "green",
+   "red"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "international",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Romani flag",
+    "url": "https://en.wikipedia.org/wiki/Romani_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/romani-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 110
+ },
+ {
+  "slug": "sami-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "indigenous",
+  "name_en": "Sámi flag",
+  "name_fr": "Drapeau sami",
+  "summary_en": "The flag of the Sámi, the Indigenous people of northern Norway, Sweden, Finland and Russia.",
+  "summary_fr": "Le drapeau des Samis, peuple autochtone du nord de la Norvège, de la Suède, de la Finlande et de la Russie.",
+  "description_en": "Its colours come from the traditional Sámi costume, the gákti. The circle evokes the sun (red) and the moon (blue) and is inspired by drums used by Sámi shamans.",
+  "description_fr": "Ses couleurs viennent du costume traditionnel sami, le gákti. Le cercle évoque le soleil (rouge) et la lune (bleu) et s’inspire des tambours des chamanes samis.",
+  "history_en": "Designed by the artist Astrid Båhl, it was chosen from a competition and adopted at the Nordic Sámi Conference in Åre, Sweden, on 15 August 1986. It is flown on Sámi National Day, 6 February.",
+  "history_fr": "Dessiné par l’artiste Astrid Båhl, il a été retenu à l’issue d’un concours et adopté lors de la Conférence sami nordique d’Åre, en Suède, le 15 août 1986. Il est hissé lors de la fête nationale sami, le 6 février.",
+  "adopted_year": 1986,
+  "designer": "Astrid Båhl",
+  "colors": [
+   "red",
+   "blue",
+   "green",
+   "yellow"
+  ],
+  "official_status": "official",
+  "geo_scope": "regional",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Sámi flag",
+    "url": "https://en.wikipedia.org/wiki/Sámi_flag"
+   }
+  ],
+  "sort_order": 120
+ },
+ {
+  "slug": "australian-aboriginal-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "indigenous",
+  "country_code": "au",
+  "name_en": "Australian Aboriginal flag",
+  "name_fr": "Drapeau aborigène d’Australie",
+  "summary_en": "Black, red and a yellow sun: the flag of Aboriginal Australians and one of the official flags of Australia.",
+  "summary_fr": "Noir, rouge et un soleil jaune : le drapeau des Aborigènes d’Australie, l’un des drapeaux officiels du pays.",
+  "description_en": "Black stands for the Aboriginal people, red for the earth and its spiritual relationship with them, and the yellow circle for the sun, giver of life.",
+  "description_fr": "Le noir représente le peuple aborigène, le rouge la terre et le lien spirituel qui l’unit à elle, le cercle jaune le soleil, source de vie.",
+  "history_en": "Luritja artist Harold Thomas designed the flag in 1971; it was first raised on National Aborigines Day in Adelaide that July. It flew at the Aboriginal Tent Embassy in Canberra in 1972 and was proclaimed an official flag of Australia in 1995. In 2022 its copyright was transferred to the Commonwealth so that anyone can use it freely.",
+  "history_fr": "L’artiste luritja Harold Thomas a dessiné le drapeau en 1971 ; il a été levé pour la première fois lors de la Journée nationale des Aborigènes à Adélaïde en juillet. Il a flotté à l’Ambassade aborigène sous tente de Canberra en 1972 et a été proclamé drapeau officiel de l’Australie en 1995. En 2022, ses droits d’auteur ont été cédés au Commonwealth afin que chacun puisse l’utiliser librement.",
+  "adopted_year": 1971,
+  "designer": "Harold Thomas",
+  "colors": [
+   "black",
+   "red",
+   "yellow"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "civil",
+   "governmental"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Australian Aboriginal flag",
+    "url": "https://en.wikipedia.org/wiki/Australian_Aboriginal_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/australian-aboriginal-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 130
+ },
+ {
+  "slug": "tino-rangatiratanga-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "indigenous",
+  "country_code": "nz",
+  "name_en": "Tino Rangatiratanga flag (Māori)",
+  "name_fr": "Drapeau Tino Rangatiratanga (maori)",
+  "summary_en": "Black, white and red with a koru spiral, the national Māori flag of New Zealand.",
+  "summary_fr": "Noir, blanc et rouge avec une spirale koru, le drapeau maori national de Nouvelle-Zélande.",
+  "description_en": "Black evokes Te Korekore, the realm of potential; red, Te Whei Ao, the coming into being; white, Te Ao Mārama, the realm of being and light. The koru, an unfurling fern frond, symbolises renewal. \"Tino rangatiratanga\" means self-determination.",
+  "description_fr": "Le noir évoque Te Korekore, le domaine du potentiel ; le rouge, Te Whei Ao, le passage à l’existence ; le blanc, Te Ao Mārama, le monde de la lumière. Le koru, une fronde de fougère qui se déroule, symbolise le renouveau. « Tino rangatiratanga » signifie autodétermination.",
+  "history_en": "Designed in 1989 by Hiraina Marsden, Jan Dobson and Linda Munn for a competition organised by the activist group Te Kawariki, it was first flown in 1990. In 2009 the New Zealand government recognised it as the preferred national Māori flag, flown alongside the national flag on Waitangi Day.",
+  "history_fr": "Dessiné en 1989 par Hiraina Marsden, Jan Dobson et Linda Munn pour un concours organisé par le groupe militant Te Kawariki, il a flotté pour la première fois en 1990. En 2009, le gouvernement néo-zélandais l’a reconnu comme drapeau maori national, hissé aux côtés du drapeau national le jour de Waitangi.",
+  "adopted_year": 1990,
+  "designer": "Hiraina Marsden, Jan Dobson, Linda Munn",
+  "colors": [
+   "black",
+   "white",
+   "red"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Tino rangatiratanga",
+    "url": "https://en.wikipedia.org/wiki/Tino_rangatiratanga"
+   }
+  ],
+  "sort_order": 140
+ },
+ {
+  "slug": "esperanto-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "linguistic",
+  "name_en": "Esperanto flag",
+  "name_fr": "Drapeau de l’espéranto",
+  "summary_en": "A green flag with a white canton and a green star, emblem of the Esperanto language community.",
+  "summary_fr": "Un drapeau vert avec un canton blanc et une étoile verte, emblème de la communauté de l’espéranto.",
+  "description_en": "Green stands for hope, white for peace and neutrality, and the five points of the green star (verda stelo) for the five inhabited continents. It belongs to a language, not to a country.",
+  "description_fr": "Le vert représente l’espoir, le blanc la paix et la neutralité, et les cinq branches de l’étoile verte (verda stelo) les cinq continents habités. Il appartient à une langue, non à un pays.",
+  "history_en": "Esperanto was published in 1887 by L. L. Zamenhof as an easy international language. The green star was in use by the 1890s, and the flag was adopted at the first World Esperanto Congress in Boulogne-sur-Mer in 1905.",
+  "history_fr": "L’espéranto a été publié en 1887 par L. L. Zamenhof comme langue internationale facile à apprendre. L’étoile verte était utilisée dès les années 1890, et le drapeau a été adopté lors du premier Congrès mondial d’espéranto à Boulogne-sur-Mer en 1905.",
+  "adopted_year": 1905,
+  "colors": [
+   "green",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Esperanto symbols",
+    "url": "https://en.wikipedia.org/wiki/Esperanto_symbols"
+   }
+  ],
+  "image_url": "/flags/thematic/esperanto-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 150
+ },
+ {
+  "slug": "acadian-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "cultural",
+  "country_code": "ca",
+  "name_en": "Acadian flag",
+  "name_fr": "Drapeau acadien",
+  "summary_en": "The French tricolour with a golden star: the flag of the Acadians of Canada.",
+  "summary_fr": "Le tricolore français avec une étoile dorée : le drapeau des Acadiens du Canada.",
+  "description_en": "The tricolour recalls the French origins of the Acadians. The gold star, Stella Maris, is the star of the Virgin Mary, patron saint of Acadia, and refers to the papal colours. It is flown on 15 August, National Acadian Day.",
+  "description_fr": "Le tricolore rappelle les origines françaises des Acadiens. L’étoile dorée, Stella Maris, est l’étoile de la Vierge Marie, patronne de l’Acadie, et évoque les couleurs pontificales. Il est hissé le 15 août, jour de la fête nationale de l’Acadie.",
+  "history_en": "The flag was adopted at the second Acadian National Convention in Miscouche, Prince Edward Island, on 15 August 1884, on the proposal of Father Marcel-François Richard. It expressed the survival of a community that had been deported by the British between 1755 and 1763.",
+  "history_fr": "Le drapeau a été adopté lors de la deuxième Convention nationale acadienne à Miscouche, sur l’Île-du-Prince-Édouard, le 15 août 1884, sur proposition de l’abbé Marcel-François Richard. Il exprimait la survie d’un peuple déporté par les Britanniques entre 1755 et 1763.",
+  "adopted_year": 1884,
+  "designer": "Marcel-François Richard",
+  "colors": [
+   "blue",
+   "white",
+   "red",
+   "yellow"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "regional",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Flag of Acadia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Acadia"
+   }
+  ],
+  "image_url": "/flags/thematic/acadian-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 160
+ },
+ {
+  "slug": "transgender-pride-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "gender_identity",
+  "name_en": "Transgender Pride flag",
+  "name_fr": "Drapeau des fiertés trans",
+  "summary_en": "Light blue, pink and white stripes representing transgender people.",
+  "summary_fr": "Bandes bleu clair, rose et blanche représentant les personnes trans.",
+  "description_en": "Blue and pink are the colours traditionally given to baby boys and girls; white represents people who are transitioning, intersex or non-binary. The pattern is symmetrical so that the flag is always the right way up.",
+  "description_fr": "Le bleu et le rose sont les couleurs traditionnellement associées aux garçons et aux filles ; le blanc représente les personnes en transition, intersexes ou non binaires. Le motif est symétrique pour que le drapeau soit toujours dans le bon sens.",
+  "history_en": "American activist and US Navy veteran Monica Helms created the flag in 1999. It was first flown at a Pride parade in Phoenix, Arizona, in 2000. Helms donated the original flag to the Smithsonian National Museum of American History in 2014.",
+  "history_fr": "La militante américaine Monica Helms, vétérane de l’US Navy, a créé le drapeau en 1999. Il a flotté pour la première fois lors d’une marche des fiertés à Phoenix, en Arizona, en 2000. Helms a donné le drapeau original au Smithsonian National Museum of American History en 2014.",
+  "adopted_year": 1999,
+  "designer": "Monica Helms",
+  "colors": [
+   "blue",
+   "pink",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Transgender flag",
+    "url": "https://en.wikipedia.org/wiki/Transgender_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/transgender-pride-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 170
+ },
+ {
+  "slug": "bisexual-pride-flag",
+  "umbrella": "identity",
+  "category": "identity",
+  "subtype": "sexual_orientation",
+  "name_en": "Bisexual Pride flag",
+  "name_fr": "Drapeau des fiertés bisexuelles",
+  "summary_en": "Magenta, lavender and royal blue stripes representing bisexual people.",
+  "summary_fr": "Bandes magenta, lavande et bleu roi représentant les personnes bisexuelles.",
+  "description_en": "Magenta represents attraction to the same gender, blue attraction to a different gender, and the overlapping lavender band attraction to both.",
+  "description_fr": "Le magenta représente l’attirance pour le même genre, le bleu l’attirance pour un genre différent, et la bande lavande qui les relie l’attirance pour les deux.",
+  "history_en": "Michael Page designed the flag in 1998 to give bisexual people their own symbol within the wider LGBTQ+ community. It was first unveiled at the first anniversary party of the BiCafe website on 5 December 1998.",
+  "history_fr": "Michael Page a dessiné le drapeau en 1998 pour donner aux personnes bisexuelles leur propre symbole au sein de la communauté LGBTQ+. Il a été dévoilé lors du premier anniversaire du site BiCafe, le 5 décembre 1998.",
+  "adopted_year": 1998,
+  "designer": "Michael Page",
+  "colors": [
+   "pink",
+   "purple",
+   "blue"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Bisexual pride flag",
+    "url": "https://en.wikipedia.org/wiki/Bisexual_pride_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/bisexual-pride-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 180
+ },
+ {
+  "slug": "buddhist-flag",
+  "umbrella": "identity",
+  "category": "religious",
+  "subtype": "religion",
+  "name_en": "Buddhist flag",
+  "name_fr": "Drapeau bouddhiste",
+  "summary_en": "Six vertical bands in five colours, the international flag of Buddhism.",
+  "summary_fr": "Six bandes verticales en cinq couleurs, le drapeau international du bouddhisme.",
+  "description_en": "The colours are those of the aura said to have shone around the Buddha after his enlightenment: blue, yellow, red, white and orange. The sixth band, combining all five, stands for the truth of his teaching.",
+  "description_fr": "Les couleurs sont celles de l’aura qui aurait entouré le Bouddha après son éveil : bleu, jaune, rouge, blanc et orange. La sixième bande, qui réunit les cinq, représente la vérité de son enseignement.",
+  "history_en": "The flag was designed in 1885 by a committee in Colombo, Sri Lanka, during a Buddhist revival; the American Henry Steel Olcott suggested changing its long streamer shape to a national flag size. It was adopted as the international Buddhist flag by the World Fellowship of Buddhists in 1950.",
+  "history_fr": "Le drapeau a été conçu en 1885 par un comité de Colombo, au Sri Lanka, pendant un renouveau bouddhiste ; l’Américain Henry Steel Olcott a proposé de lui donner le format d’un drapeau national au lieu d’une longue banderole. Il a été adopté comme drapeau bouddhiste international par la Fraternité mondiale des bouddhistes en 1950.",
+  "adopted_year": 1885,
+  "colors": [
+   "blue",
+   "yellow",
+   "red",
+   "white",
+   "orange"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "ceremonial",
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Buddhist flag",
+    "url": "https://en.wikipedia.org/wiki/Buddhist_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/buddhist-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 190
+ },
+ {
+  "slug": "christian-flag",
+  "umbrella": "identity",
+  "category": "religious",
+  "subtype": "religion",
+  "name_en": "Christian flag",
+  "name_fr": "Drapeau chrétien",
+  "summary_en": "A white flag with a red Latin cross on a blue canton, used mainly by Protestant churches.",
+  "summary_fr": "Un drapeau blanc avec une croix latine rouge sur un canton bleu, utilisé surtout par des Églises protestantes.",
+  "description_en": "White stands for peace and purity, blue for faith and fidelity, and the red cross for the sacrifice of Christ. It is designed to belong to no nation or denomination.",
+  "description_fr": "Le blanc représente la paix et la pureté, le bleu la foi et la fidélité, et la croix rouge le sacrifice du Christ. Il a été conçu pour n’appartenir à aucune nation ni dénomination.",
+  "history_en": "Charles C. Overton, a Sunday school superintendent in Brooklyn, New York, improvised the idea in a speech on 26 September 1897. He and Ralph Diffendorfer promoted the design, which was adopted by the Federal Council of Churches in the United States in 1942.",
+  "history_fr": "Charles C. Overton, directeur d’école du dimanche à Brooklyn, à New York, en a improvisé l’idée lors d’un discours le 26 septembre 1897. Avec Ralph Diffendorfer, il a promu le dessin, adopté par le Federal Council of Churches aux États-Unis en 1942.",
+  "adopted_year": 1897,
+  "designer": "Charles C. Overton",
+  "colors": [
+   "white",
+   "blue",
+   "red"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "ceremonial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Christian flag",
+    "url": "https://en.wikipedia.org/wiki/Christian_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/christian-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 200
+ },
+ {
+  "slug": "nishan-sahib",
+  "umbrella": "identity",
+  "category": "religious",
+  "subtype": "ceremonial",
+  "name_en": "Nishan Sahib",
+  "name_fr": "Nishan Sahib",
+  "summary_en": "The triangular saffron flag that flies above every Sikh gurdwara.",
+  "summary_fr": "Le drapeau triangulaire safran qui flotte au-dessus de chaque gurdwara sikh.",
+  "description_en": "It bears the Khanda, a double-edged sword in a circle between two curved swords. Its high pole, wrapped in cloth, shows from afar that the gurdwara welcomes everyone with food and shelter.",
+  "description_fr": "Il porte le Khanda, une épée à double tranchant dans un cercle entre deux épées courbes. Son grand mât, entouré de tissu, signale de loin que le gurdwara accueille chacun avec repas et abri.",
+  "history_en": "Guru Hargobind, the sixth Sikh Guru, is credited with first raising a flag at the Akal Takht in Amritsar in the early 17th century. The cloth and the pole covering are renewed every year during the Vaisakhi festival.",
+  "history_fr": "Guru Hargobind, sixième guru sikh, aurait levé le premier drapeau à l’Akal Takht d’Amritsar au début du XVIIe siècle. Le tissu et la gaine du mât sont renouvelés chaque année lors de la fête de Vaisakhi.",
+  "colors": [
+   "orange",
+   "blue"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "ceremonial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Nishan Sahib",
+    "url": "https://en.wikipedia.org/wiki/Nishan_Sahib"
+   }
+  ],
+  "sort_order": 210
+ },
+ {
+  "slug": "jain-flag",
+  "umbrella": "identity",
+  "category": "religious",
+  "subtype": "religion",
+  "name_en": "Jain flag",
+  "name_fr": "Drapeau jaïn",
+  "summary_en": "Five horizontal stripes representing the five supreme beings of Jainism.",
+  "summary_fr": "Cinq bandes horizontales représentant les cinq êtres suprêmes du jaïnisme.",
+  "description_en": "Each colour stands for one of the Pañca-Parameṣṭhi (the five supreme beings) and for one of the five vows of Jainism, including non-violence (ahimsa). The centre carries traditional Jain symbols.",
+  "description_fr": "Chaque couleur représente l’un des Pañca-Parameṣṭhi (les cinq êtres suprêmes) et l’un des cinq vœux du jaïnisme, dont la non-violence (ahimsa). Le centre porte des symboles jaïns traditionnels.",
+  "history_en": "The flag was agreed upon by the different Jain communities in 1974, for the celebrations of the 2,500th anniversary of the nirvana of Mahavira, the 24th Tirthankara.",
+  "history_fr": "Le drapeau a été adopté d’un commun accord par les différentes communautés jaïnes en 1974, pour les célébrations du 2500e anniversaire du nirvana de Mahavira, le 24e Tirthankara.",
+  "adopted_year": 1974,
+  "colors": [
+   "white",
+   "red",
+   "yellow",
+   "green",
+   "blue"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "ceremonial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Jain flag",
+    "url": "https://en.wikipedia.org/wiki/Jain_flag"
+   }
+  ],
+  "sort_order": 220
+ },
+ {
+  "slug": "white-ensign",
+  "umbrella": "institutions",
+  "category": "governmental",
+  "subtype": "naval_ensign",
+  "country_code": "gb",
+  "name_en": "White Ensign (Royal Navy)",
+  "name_fr": "White Ensign (Royal Navy)",
+  "summary_en": "The St George’s Cross with the Union Flag in the canton, flown by ships of the Royal Navy.",
+  "summary_fr": "La croix de saint Georges avec l’Union Jack en canton, arborée par les navires de la Royal Navy.",
+  "description_en": "An ensign is the flag that shows a ship’s nationality, flown at the stern. The White Ensign identifies British warships and shore establishments; variants are used by several Commonwealth navies.",
+  "description_fr": "Un pavillon (ensign) indique la nationalité d’un navire et se hisse à la poupe. Le White Ensign identifie les navires de guerre et les bases de la Royal Navy ; des variantes sont utilisées par plusieurs marines du Commonwealth.",
+  "history_en": "The Royal Navy was long divided into red, white and blue squadrons, each with its own ensign. In 1864 the squadron system was abolished: the White Ensign was reserved for the Royal Navy, the Red Ensign for merchant ships and the Blue Ensign for government and auxiliary vessels.",
+  "history_fr": "La Royal Navy était autrefois divisée en escadres rouge, blanche et bleue, chacune avec son pavillon. En 1864, ce système a été supprimé : le White Ensign a été réservé à la Royal Navy, le Red Ensign aux navires marchands et le Blue Ensign aux navires gouvernementaux et auxiliaires.",
+  "adopted_year": 1864,
+  "colors": [
+   "white",
+   "red",
+   "blue"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "military"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: White Ensign",
+    "url": "https://en.wikipedia.org/wiki/White_Ensign"
+   }
+  ],
+  "image_url": "/flags/thematic/white-ensign.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 230
+ },
+ {
+  "slug": "red-ensign",
+  "umbrella": "institutions",
+  "category": "governmental",
+  "subtype": "civil_ensign",
+  "country_code": "gb",
+  "name_en": "Red Ensign (British civil ensign)",
+  "name_fr": "Red Ensign (pavillon civil britannique)",
+  "summary_en": "A red flag with the Union Flag in the canton, flown by British merchant and private vessels.",
+  "summary_fr": "Un drapeau rouge avec l’Union Jack en canton, arboré par les navires marchands et privés britanniques.",
+  "description_en": "Nicknamed the \"Red Duster\" by sailors, it is the civil ensign of the United Kingdom. Many territories add their badge in the fly, as Bermuda does on its national flag.",
+  "description_fr": "Surnommé « Red Duster » par les marins, c’est le pavillon civil du Royaume-Uni. De nombreux territoires y ajoutent leur blason au battant, comme les Bermudes sur leur drapeau national.",
+  "history_en": "A red ensign was in use from the 17th century. Since the 1864 reform it has been reserved for merchant and private ships, and the Merchant Shipping Act makes it the proper colours of British merchant vessels.",
+  "history_fr": "Un pavillon rouge est utilisé depuis le XVIIe siècle. Depuis la réforme de 1864, il est réservé aux navires marchands et privés, et la loi sur la marine marchande en fait les couleurs officielles des navires marchands britanniques.",
+  "adopted_year": 1864,
+  "colors": [
+   "red",
+   "white",
+   "blue"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "civil",
+   "commercial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Red Ensign",
+    "url": "https://en.wikipedia.org/wiki/Red_Ensign"
+   }
+  ],
+  "image_url": "/flags/thematic/red-ensign.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 240
+ },
+ {
+  "slug": "royal-standard-uk",
+  "umbrella": "institutions",
+  "category": "governmental",
+  "subtype": "royal_standard",
+  "country_code": "gb",
+  "name_en": "Royal Standard of the United Kingdom",
+  "name_fr": "Étendard royal du Royaume-Uni",
+  "summary_en": "The banner of the royal arms, flown only where the sovereign is present.",
+  "summary_fr": "La bannière des armoiries royales, hissée uniquement là où se trouve le souverain.",
+  "description_en": "Its quarters show the three lions of England (twice), the lion rampant of Scotland and the harp of Ireland. It is never flown at half-mast, because the monarchy is continuous: there is always a sovereign.",
+  "description_fr": "Ses quartiers montrent les trois lions d’Angleterre (deux fois), le lion dressé d’Écosse et la harpe d’Irlande. Il n’est jamais mis en berne, car la monarchie est continue : il y a toujours un souverain.",
+  "history_en": "A banner of the royal arms has been used for centuries, changing as kingdoms were united. The current arrangement dates from 1837, when Hanover separated from the British crown at the accession of Queen Victoria. In Scotland a version with the Scottish arms in first place is used.",
+  "history_fr": "Une bannière des armoiries royales est utilisée depuis des siècles et a évolué au fil de l’union des royaumes. La disposition actuelle date de 1837, lorsque le Hanovre s’est séparé de la couronne britannique à l’avènement de la reine Victoria. En Écosse, une version plaçant les armes écossaises en premier est utilisée.",
+  "adopted_year": 1837,
+  "colors": [
+   "red",
+   "yellow",
+   "blue"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "ceremonial",
+   "governmental"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Royal Standard of the United Kingdom",
+    "url": "https://en.wikipedia.org/wiki/Royal_Standard_of_the_United_Kingdom"
+   }
+  ],
+  "sort_order": 250
+ },
+ {
+  "slug": "us-presidential-flag",
+  "umbrella": "institutions",
+  "category": "governmental",
+  "subtype": "presidential_standard",
+  "country_code": "us",
+  "name_en": "Flag of the President of the United States",
+  "name_fr": "Drapeau du président des États-Unis",
+  "summary_en": "The presidential coat of arms on a dark blue field with fifty stars.",
+  "summary_fr": "Les armoiries présidentielles sur un fond bleu foncé entouré de cinquante étoiles.",
+  "description_en": "It is displayed in the Oval Office, on the presidential car and at events attended by the president. The ring of stars matches the number of states.",
+  "description_fr": "Il est présent dans le Bureau ovale, sur la voiture présidentielle et lors des événements auxquels assiste le président. Le cercle d’étoiles correspond au nombre d’États.",
+  "history_en": "A presidential flag was introduced in 1882 for naval use. Its modern form was set by President Truman’s executive order of 1945, which turned the eagle’s head toward the olive branch of peace. The ring of 50 stars dates from 1960, after Hawaii joined the Union.",
+  "history_fr": "Un drapeau présidentiel a été introduit en 1882 pour la marine. Sa forme moderne a été fixée par un décret du président Truman en 1945, qui a tourné la tête de l’aigle vers le rameau d’olivier, symbole de paix. Le cercle de 50 étoiles date de 1960, après l’entrée d’Hawaï dans l’Union.",
+  "adopted_year": 1945,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "governmental",
+   "ceremonial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Flag of the president of the United States",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_the_president_of_the_United_States"
+   }
+  ],
+  "sort_order": 260
+ },
+ {
+  "slug": "east-india-company-flag",
+  "umbrella": "institutions",
+  "category": "sports",
+  "subtype": "company",
+  "country_code": "gb",
+  "name_en": "Flag of the East India Company",
+  "name_fr": "Drapeau de la Compagnie des Indes orientales",
+  "summary_en": "Red and white stripes with the Union Flag in the canton, flown by the British East India Company.",
+  "summary_fr": "Bandes rouges et blanches avec l’Union Jack en canton, arboré par la Compagnie britannique des Indes orientales.",
+  "description_en": "One of the most famous company flags in history. Its striped design is often compared with the Grand Union Flag of the American Revolution, though historians debate any direct link.",
+  "description_fr": "L’un des drapeaux d’entreprise les plus célèbres de l’histoire. Son dessin rayé est souvent comparé au Grand Union Flag de la Révolution américaine, même si les historiens débattent d’un lien direct.",
+  "history_en": "The East India Company received its royal charter in 1600 and became a major trading and then ruling power in India. Its flag changed with the British union flag; the version with the 1801 Union Flag was used until the company was dissolved in 1874.",
+  "history_fr": "La Compagnie des Indes orientales a obtenu sa charte royale en 1600 et est devenue une grande puissance commerciale, puis politique, en Inde. Son drapeau a suivi les évolutions de l’Union Jack ; la version avec l’Union Jack de 1801 a été utilisée jusqu’à la dissolution de la compagnie en 1874.",
+  "adopted_year": 1801,
+  "colors": [
+   "red",
+   "white",
+   "blue"
+  ],
+  "temporal_status": "historical",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "commercial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Flag of the East India Company",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_the_East_India_Company"
+   }
+  ],
+  "image_url": "/flags/thematic/east-india-company-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 270
+ },
+ {
+  "slug": "hudsons-bay-company-flag",
+  "umbrella": "institutions",
+  "category": "sports",
+  "subtype": "company",
+  "country_code": "ca",
+  "name_en": "Flag of the Hudson’s Bay Company",
+  "name_fr": "Drapeau de la Compagnie de la baie d’Hudson",
+  "summary_en": "A British Red Ensign with the white letters HBC, the flag of the oldest company in North America.",
+  "summary_fr": "Un Red Ensign britannique avec les lettres blanches HBC, le drapeau de la plus ancienne entreprise d’Amérique du Nord.",
+  "description_en": "For two centuries the flag flew over fur-trading posts across a huge part of what is now Canada. The company joked that HBC stood for \"Here Before Christ\".",
+  "description_fr": "Pendant deux siècles, il a flotté sur les comptoirs de traite des fourrures d’une immense partie du Canada actuel. On disait en plaisantant que HBC signifiait « Here Before Christ » (« là avant le Christ »).",
+  "history_en": "The Hudson’s Bay Company was chartered by King Charles II in 1670 and given control of Rupert’s Land, the Hudson Bay drainage basin. The company handed this territory over to Canada in 1870 and later became a retailer.",
+  "history_fr": "La Compagnie de la baie d’Hudson a reçu sa charte du roi Charles II en 1670, avec le contrôle de la Terre de Rupert, le bassin de la baie d’Hudson. Elle a cédé ce territoire au Canada en 1870, puis est devenue une chaîne de grands magasins.",
+  "adopted_year": 1682,
+  "colors": [
+   "red",
+   "white",
+   "blue"
+  ],
+  "temporal_status": "historical",
+  "official_status": "official",
+  "geo_scope": "regional",
+  "usage": [
+   "commercial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Hudson%27s Bay Company",
+    "url": "https://en.wikipedia.org/wiki/Hudson%27s_Bay_Company"
+   }
+  ],
+  "image_url": "/flags/thematic/hudsons-bay-company-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 280
+ },
+ {
+  "slug": "dutch-east-india-company-flag",
+  "umbrella": "institutions",
+  "category": "sports",
+  "subtype": "company",
+  "country_code": "nl",
+  "name_en": "Flag of the Dutch East India Company (VOC)",
+  "name_fr": "Drapeau de la Compagnie néerlandaise des Indes orientales (VOC)",
+  "summary_en": "The Dutch orange, white and blue tricolour with the VOC monogram.",
+  "summary_fr": "Le tricolore néerlandais orange, blanc et bleu avec le monogramme VOC.",
+  "description_en": "The monogram of the Vereenigde Oostindische Compagnie is often called the first corporate logo. Each chamber of the company added its own initial above it, such as A for Amsterdam.",
+  "description_fr": "Le monogramme de la Vereenigde Oostindische Compagnie est souvent présenté comme le premier logo d’entreprise. Chaque chambre de la compagnie ajoutait son initiale au-dessus, comme A pour Amsterdam.",
+  "history_en": "Founded in 1602, the VOC was one of the first companies to issue shares to the public. It ran a trading network across Asia from its base in Batavia (now Jakarta) until its dissolution in 1799.",
+  "history_fr": "Fondée en 1602, la VOC a été l’une des premières sociétés à émettre des actions dans le public. Elle a dirigé un réseau commercial à travers l’Asie depuis sa base de Batavia (aujourd’hui Jakarta) jusqu’à sa dissolution en 1799.",
+  "adopted_year": 1602,
+  "colors": [
+   "orange",
+   "white",
+   "blue"
+  ],
+  "temporal_status": "historical",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "commercial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Dutch East India Company",
+    "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+   }
+  ],
+  "sort_order": 290
+ },
+ {
+  "slug": "blue-peter",
+  "umbrella": "special",
+  "category": "functional",
+  "subtype": "maritime_signal",
+  "name_en": "Blue Peter (signal flag P)",
+  "name_fr": "Blue Peter (pavillon P)",
+  "summary_en": "A blue flag with a white square: \"all persons should report on board, the vessel is about to sail\".",
+  "summary_fr": "Un pavillon bleu avec un carré blanc : « tout le monde à bord, le navire va appareiller ».",
+  "description_en": "It is the letter P of the International Code of Signals, in which each flag stands for a letter and a standard message. At sea, P also means that the ship’s nets have come fast upon an obstruction when flown by fishing vessels.",
+  "description_fr": "C’est la lettre P du Code international des signaux, où chaque pavillon correspond à une lettre et à un message type. En mer, P signifie aussi, sur un bateau de pêche, que ses filets sont accrochés à un obstacle.",
+  "history_en": "Signal flags were standardised in the British Commercial Code of Signals of 1857, which became the International Code of Signals. The current version was adopted by the International Maritime Organization in 1965. The Blue Peter gave its name to the famous BBC children’s programme launched in 1958.",
+  "history_fr": "Les pavillons de signalisation ont été normalisés par le Commercial Code of Signals britannique de 1857, devenu le Code international des signaux. La version actuelle a été adoptée par l’Organisation maritime internationale en 1965. Le Blue Peter a donné son nom à une célèbre émission jeunesse de la BBC lancée en 1958.",
+  "adopted_year": 1857,
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "civil",
+   "military"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: International maritime signal flags",
+    "url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
+   }
+  ],
+  "image_url": "/flags/thematic/blue-peter.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 300
+ },
+ {
+  "slug": "quarantine-flag-q",
+  "umbrella": "special",
+  "category": "functional",
+  "subtype": "maritime_signal",
+  "name_en": "Flag Q (Quebec)",
+  "name_fr": "Pavillon Q (Québec)",
+  "summary_en": "A plain yellow flag: \"my vessel is healthy and I request free pratique\".",
+  "summary_fr": "Un pavillon jaune uni : « mon navire est sain et je demande la libre pratique ».",
+  "description_en": "Flown by a ship arriving in a foreign port, it asks the health authorities for permission to land. Historically a yellow flag warned of disease on board, which earned it the name \"yellow jack\".",
+  "description_fr": "Hissé par un navire arrivant dans un port étranger, il demande aux autorités sanitaires l’autorisation de débarquer. Autrefois, un pavillon jaune signalait une maladie à bord, d’où son surnom de « yellow jack ».",
+  "history_en": "Quarantine at sea dates back to the plague epidemics of the 14th century in Venice and Ragusa (Dubrovnik). The meaning of flag Q was set by the International Code of Signals.",
+  "history_fr": "La quarantaine maritime remonte aux épidémies de peste du XIVe siècle à Venise et à Raguse (Dubrovnik). La signification du pavillon Q a été fixée par le Code international des signaux.",
+  "colors": [
+   "yellow"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "civil",
+   "military"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: International maritime signal flags",
+    "url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
+   }
+  ],
+  "image_url": "/flags/thematic/quarantine-flag-q.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 310
+ },
+ {
+  "slug": "chequered-flag",
+  "umbrella": "special",
+  "category": "functional",
+  "subtype": "racing",
+  "name_en": "Chequered flag",
+  "name_fr": "Drapeau à damier",
+  "summary_en": "Black and white squares: the end of a motor race, waved first for the winner.",
+  "summary_fr": "Des carrés noirs et blancs : la fin d’une course automobile, agité d’abord pour le vainqueur.",
+  "description_en": "It is part of a family of racing flags with precise meanings: yellow for danger, red to stop the race, blue to let a faster car pass. \"Taking the chequered flag\" has become a phrase for winning.",
+  "description_fr": "Il fait partie d’une famille de drapeaux de course aux sens précis : jaune pour un danger, rouge pour arrêter la course, bleu pour laisser passer une voiture plus rapide. « Voir le drapeau à damier » est devenu synonyme de victoire.",
+  "history_en": "Its origin is debated. A photograph of the 1906 Vanderbilt Cup shows it in use, and one popular theory links it to the chequered flags used to signal meal times at 19th-century horse races and bicycle races in the American Midwest.",
+  "history_fr": "Son origine est débattue. Une photographie de la Vanderbilt Cup de 1906 en montre déjà l’usage, et une théorie répandue le relie aux drapeaux à damier qui annonçaient les repas lors des courses de chevaux et de vélos du Midwest américain au XIXe siècle.",
+  "colors": [
+   "black",
+   "white"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Racing flags",
+    "url": "https://en.wikipedia.org/wiki/Racing_flags"
+   }
+  ],
+  "image_url": "/flags/thematic/chequered-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 320
+ },
+ {
+  "slug": "white-flag",
+  "umbrella": "special",
+  "category": "functional",
+  "subtype": "symbolic",
+  "name_en": "White flag",
+  "name_fr": "Drapeau blanc",
+  "summary_en": "The international sign of truce, ceasefire or surrender.",
+  "summary_fr": "Le signe international de la trêve, du cessez-le-feu ou de la reddition.",
+  "description_en": "Under the laws of war, a person approaching under a white flag to negotiate must not be attacked, and misusing it to deceive the enemy is a war crime.",
+  "description_fr": "Selon le droit de la guerre, une personne qui s’avance sous un drapeau blanc pour négocier ne doit pas être attaquée, et en abuser pour tromper l’ennemi est un crime de guerre.",
+  "history_en": "The Roman historian Tacitus mentions a white flag of surrender in the 1st century, and it was used in ancient China. Its protection was written into the Hague Conventions of 1899 and 1907 and the Geneva Conventions.",
+  "history_fr": "L’historien romain Tacite mentionne un drapeau blanc de reddition au Ier siècle, et il était utilisé dans la Chine ancienne. Sa protection a été inscrite dans les conventions de La Haye de 1899 et 1907 puis dans les conventions de Genève.",
+  "colors": [
+   "white"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "military"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: White flag",
+    "url": "https://en.wikipedia.org/wiki/White_flag"
+   }
+  ],
+  "image_url": "/flags/thematic/white-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 330
+ },
+ {
+  "slug": "jolly-roger",
+  "umbrella": "special",
+  "category": "functional",
+  "subtype": "symbolic",
+  "name_en": "Jolly Roger",
+  "name_fr": "Jolly Roger (pavillon pirate)",
+  "summary_en": "The skull and crossbones on black, the flag of pirates.",
+  "summary_fr": "La tête de mort et les tibias croisés sur fond noir, le pavillon des pirates.",
+  "description_en": "Raised when attacking, it told the crew of a merchant ship that surrender would be rewarded and resistance punished. Many pirates had their own version, with skeletons, hourglasses or swords. Today it is used by submarine crews returning from missions and in popular culture.",
+  "description_fr": "Hissé lors d’une attaque, il annonçait à l’équipage d’un navire marchand que la reddition serait épargnée et la résistance punie. Beaucoup de pirates avaient leur propre version, avec squelettes, sabliers ou épées. Il est aujourd’hui utilisé par des équipages de sous-marins au retour de mission et dans la culture populaire.",
+  "history_en": "The skull and crossbones appeared on pirate flags in the early 18th century, during the \"golden age of piracy\" in the Caribbean and the Atlantic. The French pirate Emanuel Wynne is often cited as one of the first to use it, around 1700.",
+  "history_fr": "La tête de mort et les tibias croisés sont apparus sur les pavillons pirates au début du XVIIIe siècle, pendant l’« âge d’or de la piraterie » dans les Caraïbes et l’Atlantique. Le pirate français Emanuel Wynne est souvent cité comme l’un des premiers à l’utiliser, vers 1700.",
+  "adopted_year": 1700,
+  "colors": [
+   "black",
+   "white"
+  ],
+  "temporal_status": "historical",
+  "official_status": "unofficial",
+  "geo_scope": "international",
+  "usage": [
+   "military"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Jolly Roger",
+    "url": "https://en.wikipedia.org/wiki/Jolly_Roger"
+   }
+  ],
+  "image_url": "/flags/thematic/jolly-roger.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 340
+ },
+ {
+  "slug": "lifeguard-flag",
+  "umbrella": "special",
+  "category": "functional",
+  "subtype": "warning",
+  "name_en": "Red and yellow lifeguard flag",
+  "name_fr": "Drapeau rouge et jaune des sauveteurs",
+  "summary_en": "Half red, half yellow: swim between these flags, a lifeguard is watching.",
+  "summary_fr": "Moitié rouge, moitié jaune : baignez-vous entre ces drapeaux, un sauveteur surveille.",
+  "description_en": "Used in Australia, the United Kingdom, New Zealand and many other countries. A pair of these flags marks the safest stretch of beach, patrolled by lifeguards. A plain red flag means danger, no swimming.",
+  "description_fr": "Utilisé en Australie, au Royaume-Uni, en Nouvelle-Zélande et dans de nombreux autres pays. Une paire de ces drapeaux délimite la zone de plage la plus sûre, surveillée par des sauveteurs. Un drapeau rouge uni signifie danger, baignade interdite.",
+  "history_en": "Surf lifesaving clubs developed in Australia in the early 20th century, starting at Bondi Beach in 1907. Their red and yellow colours became the standard for patrolled beaches, and the International Life Saving Federation promotes this flag worldwide.",
+  "history_fr": "Les clubs de sauvetage côtier se sont développés en Australie au début du XXe siècle, à partir de Bondi Beach en 1907. Leurs couleurs rouge et jaune sont devenues la norme des plages surveillées, et la Fédération internationale de sauvetage promeut ce drapeau dans le monde.",
+  "colors": [
+   "red",
+   "yellow"
+  ],
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Lifeguard",
+    "url": "https://en.wikipedia.org/wiki/Lifeguard"
+   }
+  ],
+  "image_url": "/flags/thematic/lifeguard-flag.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 350
+ },
+ {
+  "slug": "royal-banner-of-scotland",
+  "umbrella": "special",
+  "category": "ceremonial",
+  "subtype": "heraldic",
+  "country_code": "gb",
+  "name_en": "Royal Banner of Scotland (Lion Rampant)",
+  "name_fr": "Bannière royale d’Écosse (Lion dressé)",
+  "summary_en": "A red lion rampant on gold within a double red border: the banner of the Scottish royal arms.",
+  "summary_fr": "Un lion rouge dressé sur fond or dans une double bordure rouge : la bannière des armes royales d’Écosse.",
+  "description_en": "A banner of arms reproduces a coat of arms on a flag. Legally it belongs to the monarch, but it is widely waved by Scottish sports fans.",
+  "description_fr": "Une bannière d’armes reproduit des armoiries sur un drapeau. Juridiquement, elle appartient au monarque, mais elle est très utilisée par les supporters écossais.",
+  "history_en": "The lion rampant was used by Scottish kings from the reign of Alexander II in the 13th century. An Act of the Scottish Parliament of 1672 restricts its use to the sovereign and certain officers of state.",
+  "history_fr": "Le lion dressé est utilisé par les rois d’Écosse depuis le règne d’Alexandre II au XIIIe siècle. Une loi du Parlement écossais de 1672 en réserve l’usage au souverain et à certains grands officiers.",
+  "colors": [
+   "yellow",
+   "red"
+  ],
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "ceremonial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Royal Banner of Scotland",
+    "url": "https://en.wikipedia.org/wiki/Royal_Banner_of_Scotland"
+   }
+  ],
+  "sort_order": 360
+ },
+ {
+  "slug": "oriflamme",
+  "umbrella": "special",
+  "category": "ceremonial",
+  "subtype": "historical_banner",
+  "country_code": "fr",
+  "name_en": "Oriflamme",
+  "name_fr": "Oriflamme",
+  "summary_en": "The red battle banner of the kings of France, kept at the Abbey of Saint-Denis.",
+  "summary_fr": "La bannière de bataille rouge des rois de France, conservée à l’abbaye de Saint-Denis.",
+  "description_en": "Raising the oriflamme meant that no prisoners would be taken. The word comes from the Latin aurea flamma, \"golden flame\".",
+  "description_fr": "Lever l’oriflamme signifiait qu’aucun prisonnier ne serait épargné. Le mot vient du latin aurea flamma, « flamme d’or ».",
+  "history_en": "Kings of France took the banner from Saint-Denis before going to war from the 12th century, starting with Louis VI in 1124. Its last recorded use in battle was at Agincourt in 1415.",
+  "history_fr": "Les rois de France allaient chercher la bannière à Saint-Denis avant de partir en guerre dès le XIIe siècle, à commencer par Louis VI en 1124. Sa dernière utilisation attestée au combat remonte à Azincourt, en 1415.",
+  "adopted_year": 1124,
+  "colors": [
+   "red"
+  ],
+  "temporal_status": "historical",
+  "official_status": "official",
+  "geo_scope": "national",
+  "usage": [
+   "military",
+   "ceremonial"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Oriflamme",
+    "url": "https://en.wikipedia.org/wiki/Oriflamme"
+   }
+  ],
+  "sort_order": 370
+ },
+ {
+  "slug": "principality-of-sealand",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "micronation",
+  "reality": "conceptual",
+  "name_en": "Flag of Sealand",
+  "name_fr": "Drapeau de Sealand",
+  "summary_en": "Red and black divided by a white diagonal: the flag of a micronation on a wartime sea fort.",
+  "summary_fr": "Rouge et noir séparés par une diagonale blanche : le drapeau d’une micronation installée sur un fort maritime.",
+  "description_en": "Sealand is not recognised by any state. Its flag, along with passports, coins and stamps, is part of how the micronation presents itself as a country.",
+  "description_fr": "Sealand n’est reconnue par aucun État. Son drapeau, comme ses passeports, ses pièces et ses timbres, fait partie de la manière dont la micronation se présente comme un pays.",
+  "history_en": "In 1967 Paddy Roy Bates occupied HM Fort Roughs, a Second World War anti-aircraft platform off the coast of Suffolk, and declared it the Principality of Sealand. His family has run it ever since.",
+  "history_fr": "En 1967, Paddy Roy Bates a occupé HM Fort Roughs, une plateforme antiaérienne de la Seconde Guerre mondiale au large du Suffolk, et l’a proclamée Principauté de Sealand. Sa famille la dirige depuis.",
+  "adopted_year": 1967,
+  "colors": [
+   "red",
+   "white",
+   "black"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "local",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Principality of Sealand",
+    "url": "https://en.wikipedia.org/wiki/Principality_of_Sealand"
+   }
+  ],
+  "image_url": "/flags/thematic/principality-of-sealand.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 380
+ },
+ {
+  "slug": "republic-of-molossia",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "micronation",
+  "reality": "conceptual",
+  "name_en": "Flag of Molossia",
+  "name_fr": "Drapeau de Molossia",
+  "summary_en": "Blue, white and green stripes: the flag of a tiny micronation in Nevada.",
+  "summary_fr": "Bandes bleue, blanche et verte : le drapeau d’une minuscule micronation du Nevada.",
+  "description_en": "Molossia occupies a few acres near Dayton, Nevada, and welcomes visitors with a customs post, a \"national\" bank and its own time zone. It is a playful project, not a recognised state.",
+  "description_fr": "Molossia occupe quelques hectares près de Dayton, dans le Nevada, et accueille les visiteurs avec un poste de douane, une banque « nationale » et son propre fuseau horaire. C’est un projet ludique, pas un État reconnu.",
+  "history_en": "Kevin Baugh and a friend founded the micronation in 1977 as a teenage game under the name Grand Republic of Vuldstein; it later became the Republic of Molossia, with Baugh as its self-styled president.",
+  "history_fr": "Kevin Baugh et un ami ont fondé la micronation en 1977, par jeu d’adolescents, sous le nom de Grande République de Vuldstein ; elle est ensuite devenue la République de Molossia, avec Baugh comme président autoproclamé.",
+  "adopted_year": 1977,
+  "designer": "Kevin Baugh",
+  "colors": [
+   "blue",
+   "white",
+   "green"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "local",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Republic of Molossia",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_Molossia"
+   }
+  ],
+  "image_url": "/flags/thematic/republic-of-molossia.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 390
+ },
+ {
+  "slug": "flag-of-mars",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "conceptual",
+  "reality": "conceptual",
+  "name_en": "Flag of Mars",
+  "name_fr": "Drapeau de Mars",
+  "summary_en": "A red, green and blue tricolour imagining the future of the red planet.",
+  "summary_fr": "Un tricolore rouge, vert et bleu qui imagine l’avenir de la planète rouge.",
+  "description_en": "The three colours tell a story: red for Mars as it is, green for a Mars with life, blue for a Mars with oceans. They echo the \"Red Mars, Green Mars, Blue Mars\" trilogy by Kim Stanley Robinson.",
+  "description_fr": "Les trois couleurs racontent une histoire : le rouge pour Mars aujourd’hui, le vert pour une Mars habitée, le bleu pour une Mars couverte d’océans. Elles font écho à la trilogie « Mars la rouge, Mars la verte, Mars la bleue » de Kim Stanley Robinson.",
+  "history_en": "The planetary scientist Pascal Lee designed it in 1998 as part of a Mars research project. It has been used by the Mars Society and in Mars analogue research stations.",
+  "history_fr": "Le planétologue Pascal Lee l’a dessiné en 1998 dans le cadre d’un projet de recherche sur Mars. Il est utilisé par la Mars Society et dans des stations de recherche simulant la vie sur Mars.",
+  "adopted_year": 1998,
+  "designer": "Pascal Lee",
+  "colors": [
+   "red",
+   "green",
+   "blue"
+  ],
+  "official_status": "unofficial",
+  "geo_scope": "global",
+  "usage": [
+   "civil"
+  ],
+  "sources": [
+   {
+    "label": "Wikipedia: Flag of Mars",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Mars"
+   }
+  ],
+  "image_url": "/flags/thematic/flag-of-mars.svg",
+  "image_credit": "Knowflags drawing of a public-domain design",
+  "sort_order": 400
+ },
+ {
+  "slug": "galactic-empire",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "film",
+  "reality": "fictional",
+  "name_en": "Galactic Empire",
+  "name_fr": "Empire galactique",
+  "summary_en": "The emblem of the authoritarian regime ruled by Emperor Palpatine.",
+  "summary_fr": "L’emblème du régime autoritaire dirigé par l’empereur Palpatine.",
+  "description_en": "The Imperial crest, a six-spoked symbol in a circle, appears on uniforms, ships and banners. Its design was inspired by real-world military insignia to make the Empire feel like a cold, organised state.",
+  "description_fr": "Le blason impérial, un symbole à six branches dans un cercle, figure sur les uniformes, les vaisseaux et les bannières. Il s’inspire d’insignes militaires réels pour faire de l’Empire un État froid et organisé.",
+  "fiction_universe": "Star Wars",
+  "fiction_media": [
+   "film"
+  ],
+  "fiction_entity": "empire",
+  "canonicity": "canonical",
+  "first_appearance": "Star Wars (1977)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in movies",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+   }
+  ],
+  "sort_order": 410
+ },
+ {
+  "slug": "rebel-alliance",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "film",
+  "reality": "fictional",
+  "name_en": "Rebel Alliance",
+  "name_fr": "Alliance rebelle",
+  "summary_en": "The starbird of the Alliance to Restore the Republic.",
+  "summary_fr": "L’oiseau stellaire de l’Alliance pour restaurer la République.",
+  "description_en": "The red starbird, often compared to a phoenix, stands for hope and the rebirth of the Republic. It became one of the most recognisable symbols of the saga.",
+  "description_fr": "L’oiseau stellaire rouge, souvent comparé à un phénix, symbolise l’espoir et la renaissance de la République. C’est l’un des symboles les plus reconnaissables de la saga.",
+  "fiction_universe": "Star Wars",
+  "fiction_media": [
+   "film"
+  ],
+  "fiction_entity": "faction",
+  "canonicity": "canonical",
+  "first_appearance": "Star Wars (1977)",
+  "colors": [
+   "red"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in movies",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+   }
+  ],
+  "sort_order": 420
+ },
+ {
+  "slug": "house-stark",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "tv",
+  "reality": "fictional",
+  "name_en": "House Stark",
+  "name_fr": "Maison Stark",
+  "summary_en": "A grey direwolf on a white field: the sigil of the Lords of Winterfell.",
+  "summary_fr": "Un loup géant gris sur fond blanc : l’emblème des seigneurs de Winterfell.",
+  "description_en": "The words of House Stark are \"Winter is Coming\". In George R. R. Martin’s world, every noble house has a sigil and words, displayed on banners in battle and at court.",
+  "description_fr": "La devise de la maison Stark est « L’hiver vient ». Dans l’univers de George R. R. Martin, chaque grande maison possède un emblème et une devise, déployés sur des bannières à la guerre comme à la cour.",
+  "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+  "fiction_media": [
+   "tv",
+   "book"
+  ],
+  "fiction_entity": "house",
+  "canonicity": "canonical",
+  "first_appearance": "A Game of Thrones (1996)",
+  "colors": [
+   "grey",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 430
+ },
+ {
+  "slug": "house-targaryen",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "tv",
+  "reality": "fictional",
+  "name_en": "House Targaryen",
+  "name_fr": "Maison Targaryen",
+  "summary_en": "A red three-headed dragon on black: the sigil of the dragonlords.",
+  "summary_fr": "Un dragon rouge à trois têtes sur fond noir : l’emblème des seigneurs des dragons.",
+  "description_en": "The three heads recall Aegon the Conqueror and his two sister-wives, who united the Seven Kingdoms with their dragons. The house words are \"Fire and Blood\".",
+  "description_fr": "Les trois têtes rappellent Aegon le Conquérant et ses deux sœurs et épouses, qui ont unifié les Sept Couronnes avec leurs dragons. La devise de la maison est « Feu et Sang ».",
+  "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+  "fiction_media": [
+   "tv",
+   "book"
+  ],
+  "fiction_entity": "house",
+  "canonicity": "canonical",
+  "first_appearance": "A Game of Thrones (1996)",
+  "colors": [
+   "red",
+   "black"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 440
+ },
+ {
+  "slug": "house-lannister",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "tv",
+  "reality": "fictional",
+  "name_en": "House Lannister",
+  "name_fr": "Maison Lannister",
+  "summary_en": "A golden lion on crimson: the sigil of the richest house of Westeros.",
+  "summary_fr": "Un lion d’or sur fond cramoisi : l’emblème de la maison la plus riche de Westeros.",
+  "description_en": "The official words are \"Hear Me Roar!\", but the unofficial saying \"A Lannister always pays his debts\" is better known.",
+  "description_fr": "La devise officielle est « Je rugis ! », mais l’adage officieux « Un Lannister paie toujours ses dettes » est plus connu.",
+  "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+  "fiction_media": [
+   "tv",
+   "book"
+  ],
+  "fiction_entity": "house",
+  "canonicity": "canonical",
+  "first_appearance": "A Game of Thrones (1996)",
+  "colors": [
+   "red",
+   "yellow"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 450
+ },
+ {
+  "slug": "united-federation-of-planets",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "tv",
+  "reality": "fictional",
+  "name_en": "United Federation of Planets",
+  "name_fr": "Fédération des planètes unies",
+  "summary_en": "The interstellar union of Earth, Vulcan and many other worlds.",
+  "summary_fr": "L’union interstellaire de la Terre, de Vulcain et de nombreux autres mondes.",
+  "description_en": "Its emblem shows a star field framed by laurel branches, a nod to the emblem of the United Nations. Starfleet, its exploration and defence service, operates the starship Enterprise.",
+  "description_fr": "Son emblème montre un champ d’étoiles encadré de branches de laurier, clin d’œil à l’emblème des Nations unies. Starfleet, son service d’exploration et de défense, exploite le vaisseau Enterprise.",
+  "fiction_universe": "Star Trek",
+  "fiction_media": [
+   "tv",
+   "film"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Star Trek (1966)",
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 460
+ },
+ {
+  "slug": "gondor",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "book",
+  "reality": "fictional",
+  "name_en": "Gondor",
+  "name_fr": "Gondor",
+  "summary_en": "The White Tree, seven stars and a crown on black: the banner of the King of Gondor.",
+  "summary_fr": "L’Arbre blanc, sept étoiles et une couronne sur fond noir : la bannière du roi du Gondor.",
+  "description_en": "In the novel, Arwen weaves this royal banner for Aragorn, who unfurls it at the Battle of the Pelennor Fields. The steward’s banner, by contrast, was plain white.",
+  "description_fr": "Dans le roman, Arwen tisse cette bannière royale pour Aragorn, qui la déploie lors de la bataille des champs du Pelennor. La bannière des intendants, elle, était entièrement blanche.",
+  "fiction_universe": "The Lord of the Rings",
+  "fiction_media": [
+   "book",
+   "film"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "The Lord of the Rings (1954)",
+  "colors": [
+   "black",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 470
+ },
+ {
+  "slug": "republic-of-gilead",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "book",
+  "reality": "fictional",
+  "name_en": "Republic of Gilead",
+  "name_fr": "République de Gilead",
+  "summary_en": "The totalitarian theocracy that replaces the United States in Margaret Atwood’s novel.",
+  "summary_fr": "La théocratie totalitaire qui remplace les États-Unis dans le roman de Margaret Atwood.",
+  "description_en": "The 2017 TV series gave Gilead a visual identity of its own. The red cloaks and white bonnets of the handmaids became a real-world protest symbol for women’s rights.",
+  "description_fr": "La série de 2017 a donné à Gilead une identité visuelle propre. Les capes rouges et les coiffes blanches des servantes sont devenues un symbole de manifestation réel pour les droits des femmes.",
+  "fiction_universe": "The Handmaid’s Tale",
+  "fiction_media": [
+   "book",
+   "tv"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "The Handmaid’s Tale (1985)",
+  "colors": [
+   "red"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 480
+ },
+ {
+  "slug": "mockingjay",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "book",
+  "reality": "fictional",
+  "name_en": "Mockingjay (District 13 rebellion)",
+  "name_fr": "Geai moqueur (rébellion du district 13)",
+  "summary_en": "The mockingjay, symbol of the rebellion against the Capitol of Panem.",
+  "summary_fr": "Le geai moqueur, symbole de la rébellion contre le Capitole de Panem.",
+  "description_en": "The mockingjay pin worn by Katniss Everdeen becomes the emblem of the uprising. The three-finger salute from the films has been used in real protests, notably in Thailand and Myanmar.",
+  "description_fr": "La broche du geai moqueur portée par Katniss Everdeen devient l’emblème du soulèvement. Le salut à trois doigts des films a été repris dans de vraies manifestations, notamment en Thaïlande et en Birmanie.",
+  "fiction_universe": "The Hunger Games",
+  "fiction_media": [
+   "book",
+   "film"
+  ],
+  "fiction_entity": "faction",
+  "canonicity": "canonical",
+  "first_appearance": "The Hunger Games (2008)",
+  "colors": [
+   "yellow"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 490
+ },
+ {
+  "slug": "gryffindor",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "book",
+  "reality": "fictional",
+  "name_en": "Gryffindor",
+  "name_fr": "Gryffondor",
+  "summary_en": "A golden lion on scarlet: the banner of the Hogwarts house of the brave.",
+  "summary_fr": "Un lion d’or sur fond écarlate : la bannière de la maison des courageux de Poudlard.",
+  "description_en": "The four houses of Hogwarts each have an animal and colours: Gryffindor’s lion, Slytherin’s serpent, Ravenclaw’s eagle and Hufflepuff’s badger. Their banners hang in the Great Hall.",
+  "description_fr": "Les quatre maisons de Poudlard ont chacune un animal et des couleurs : le lion de Gryffondor, le serpent de Serpentard, l’aigle de Serdaigle et le blaireau de Poufsouffle. Leurs bannières ornent la Grande Salle.",
+  "fiction_universe": "Harry Potter",
+  "fiction_media": [
+   "book",
+   "film"
+  ],
+  "fiction_entity": "house",
+  "canonicity": "canonical",
+  "first_appearance": "Harry Potter and the Philosopher’s Stone (1997)",
+  "colors": [
+   "red",
+   "yellow"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 500
+ },
+ {
+  "slug": "slytherin",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "book",
+  "reality": "fictional",
+  "name_en": "Slytherin",
+  "name_fr": "Serpentard",
+  "summary_en": "A silver serpent on green: the banner of the house of the ambitious.",
+  "summary_fr": "Un serpent d’argent sur fond vert : la bannière de la maison des ambitieux.",
+  "description_en": "Founded by Salazar Slytherin, the house values ambition and cunning. Its green and silver banners face Gryffindor’s scarlet and gold in the House Cup.",
+  "description_fr": "Fondée par Salazar Serpentard, la maison valorise l’ambition et la ruse. Ses bannières vert et argent font face à l’écarlate et or de Gryffondor dans la coupe des Quatre Maisons.",
+  "fiction_universe": "Harry Potter",
+  "fiction_media": [
+   "book",
+   "film"
+  ],
+  "fiction_entity": "house",
+  "canonicity": "canonical",
+  "first_appearance": "Harry Potter and the Philosopher’s Stone (1997)",
+  "colors": [
+   "green",
+   "grey"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 510
+ },
+ {
+  "slug": "wakanda",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "comic",
+  "reality": "fictional",
+  "name_en": "Wakanda",
+  "name_fr": "Wakanda",
+  "summary_en": "The hidden, technologically advanced African kingdom of the Black Panther.",
+  "summary_fr": "Le royaume africain caché et très avancé de Black Panther.",
+  "description_en": "Created by Stan Lee and Jack Kirby, Wakanda owes its wealth to vibranium. The 2018 film made the \"Wakanda forever\" salute famous worldwide.",
+  "description_fr": "Créé par Stan Lee et Jack Kirby, le Wakanda doit sa richesse au vibranium. Le film de 2018 a rendu célèbre dans le monde entier le salut « Wakanda forever ».",
+  "fiction_universe": "Marvel",
+  "fiction_media": [
+   "comic",
+   "film"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Fantastic Four #52 (1966)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books and comics",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 520
+ },
+ {
+  "slug": "latveria",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "comic",
+  "reality": "fictional",
+  "name_en": "Latveria",
+  "name_fr": "Latvérie",
+  "summary_en": "The small Eastern European country ruled by Doctor Doom.",
+  "summary_fr": "Le petit pays d’Europe de l’Est gouverné par le Docteur Fatalis.",
+  "description_en": "Latveria is presented as a monarchy in the Balkans, with its capital at Doomstadt. It is one of the best-known fictional countries in comics.",
+  "description_fr": "La Latvérie est présentée comme une monarchie des Balkans, avec Doomstadt pour capitale. C’est l’un des pays fictifs les plus connus de la bande dessinée.",
+  "fiction_universe": "Marvel",
+  "fiction_media": [
+   "comic"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Fantastic Four #5 (1962)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books and comics",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 530
+ },
+ {
+  "slug": "syldavia",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "comic",
+  "reality": "fictional",
+  "name_en": "Syldavia",
+  "name_fr": "Syldavie",
+  "summary_en": "The small Balkan kingdom of the Tintin albums, rival of Borduria.",
+  "summary_fr": "Le petit royaume balkanique des albums de Tintin, rival de la Bordurie.",
+  "description_en": "Hergé gave Syldavia a full history, a language and a royal order, the Order of the Black Pelican. The country returns in the Moon albums, where it launches a rocket.",
+  "description_fr": "Hergé a doté la Syldavie d’une histoire, d’une langue et d’un ordre royal, l’ordre du Pélican noir. Le pays revient dans les albums lunaires, où il lance une fusée.",
+  "fiction_universe": "The Adventures of Tintin",
+  "fiction_media": [
+   "comic"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "King Ottokar’s Sceptre (1939)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books and comics",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 540
+ },
+ {
+  "slug": "ankh-morpork",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "book",
+  "reality": "fictional",
+  "name_en": "Ankh-Morpork",
+  "name_fr": "Ankh-Morpork",
+  "summary_en": "The great, smelly city-state at the heart of Terry Pratchett’s Discworld.",
+  "summary_fr": "La grande cité-État malodorante au cœur du Disque-monde de Terry Pratchett.",
+  "description_en": "Ruled by the Patrician Lord Vetinari, the city is a parody of London and of all big cities. Its coat of arms and motto play on heraldic conventions.",
+  "description_fr": "Dirigée par le Patricien Lord Vetinari, la ville parodie Londres et toutes les grandes métropoles. Ses armoiries et sa devise jouent avec les codes de l’héraldique.",
+  "fiction_universe": "Discworld",
+  "fiction_media": [
+   "book"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "The Colour of Magic (1983)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in books",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+   }
+  ],
+  "sort_order": 550
+ },
+ {
+  "slug": "new-california-republic",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "video_game",
+  "reality": "fictional",
+  "name_en": "New California Republic",
+  "name_fr": "Nouvelle République de Californie",
+  "summary_en": "A two-headed bear: the flag of a post-apocalyptic republic in the Fallout series.",
+  "summary_fr": "Un ours à deux têtes : le drapeau d’une république post-apocalyptique de la série Fallout.",
+  "description_en": "The flag parodies the real flag of California, with a two-headed bear mutated by radiation. The NCR is a major faction of Fallout: New Vegas (2010).",
+  "description_fr": "Le drapeau parodie le vrai drapeau de la Californie, avec un ours à deux têtes muté par les radiations. La RNC est une faction majeure de Fallout: New Vegas (2010).",
+  "fiction_universe": "Fallout",
+  "fiction_media": [
+   "video_game"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Fallout 2 (1998)",
+  "colors": [
+   "white",
+   "red",
+   "brown"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in games",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+   }
+  ],
+  "sort_order": 560
+ },
+ {
+  "slug": "arstotzka",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "video_game",
+  "reality": "fictional",
+  "name_en": "Arstotzka",
+  "name_fr": "Arstotzka",
+  "summary_en": "The grim communist state where the player works as a border inspector.",
+  "summary_fr": "L’austère État communiste où le joueur travaille comme inspecteur à la frontière.",
+  "description_en": "Created by Lucas Pope, the game takes place in 1982. \"Glory to Arstotzka\" became a famous internet catchphrase.",
+  "description_fr": "Créé par Lucas Pope, le jeu se déroule en 1982. « Gloire à l’Arstotzka » est devenu une formule célèbre sur internet.",
+  "fiction_universe": "Papers, Please",
+  "fiction_media": [
+   "video_game"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Papers, Please (2013)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in games",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+   }
+  ],
+  "sort_order": 570
+ },
+ {
+  "slug": "super-earth",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "video_game",
+  "reality": "fictional",
+  "name_en": "Super Earth",
+  "name_fr": "Super Terre",
+  "summary_en": "The satirical \"managed democracy\" defended by the Helldivers.",
+  "summary_fr": "La « démocratie gérée » satirique défendue par les Helldivers.",
+  "description_en": "Helldivers 2 (2024) turned Super Earth’s over-the-top patriotism into a community joke, with players planting its flag on liberated planets.",
+  "description_fr": "Helldivers 2 (2024) a fait du patriotisme outrancier de Super Terre une blague communautaire, les joueurs plantant son drapeau sur les planètes libérées.",
+  "fiction_universe": "Helldivers",
+  "fiction_media": [
+   "video_game"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Helldivers (2015)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in games",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+   }
+  ],
+  "sort_order": 580
+ },
+ {
+  "slug": "osea",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "video_game",
+  "reality": "fictional",
+  "name_en": "Osea",
+  "name_fr": "Osea",
+  "summary_en": "A major federation of the Strangereal world in the Ace Combat series.",
+  "summary_fr": "Une grande fédération du monde de Strangereal dans la série Ace Combat.",
+  "description_en": "Ace Combat takes place on Strangereal, an alternative Earth with its own continents and countries, each with detailed flags, often recreated by fans.",
+  "description_fr": "Ace Combat se déroule sur Strangereal, une Terre alternative avec ses propres continents et pays, chacun doté de drapeaux détaillés, souvent recréés par les fans.",
+  "fiction_universe": "Ace Combat",
+  "fiction_media": [
+   "video_game"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Ace Combat 5: The Unsung War (2004)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in games",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+   }
+  ],
+  "sort_order": 590
+ },
+ {
+  "slug": "straw-hat-pirates",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "anime",
+  "reality": "fictional",
+  "name_en": "Straw Hat Pirates",
+  "name_fr": "Équipage du Chapeau de paille",
+  "summary_en": "A grinning skull wearing a straw hat: the Jolly Roger of Monkey D. Luffy’s crew.",
+  "summary_fr": "Une tête de mort souriante coiffée d’un chapeau de paille : le pavillon pirate de l’équipage de Monkey D. Luffy.",
+  "description_en": "In Eiichiro Oda’s manga, each pirate crew has its own Jolly Roger. Since 2025 the Straw Hat flag has been carried by young protesters in several countries, including Indonesia and Nepal, as a symbol of freedom against corruption.",
+  "description_fr": "Dans le manga d’Eiichiro Oda, chaque équipage pirate a son propre pavillon. Depuis 2025, le drapeau du Chapeau de paille est brandi par de jeunes manifestants dans plusieurs pays, dont l’Indonésie et le Népal, comme symbole de liberté contre la corruption.",
+  "fiction_universe": "One Piece",
+  "fiction_media": [
+   "anime",
+   "comic"
+  ],
+  "fiction_entity": "ship",
+  "canonicity": "canonical",
+  "first_appearance": "One Piece chapter 1 (1997)",
+  "colors": [
+   "black",
+   "white",
+   "yellow"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 600
+ },
+ {
+  "slug": "survey-corps",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "anime",
+  "reality": "fictional",
+  "name_en": "Survey Corps",
+  "name_fr": "Bataillon d’exploration",
+  "summary_en": "The Wings of Freedom, blue and white wings crossed: emblem of the soldiers who venture beyond the walls.",
+  "summary_fr": "Les Ailes de la liberté, des ailes bleue et blanche croisées : l’emblème des soldats qui s’aventurent au-delà des murs.",
+  "description_en": "In Hajime Isayama’s story, the Survey Corps explores outside the walls protecting humanity from the Titans. Its emblem symbolises freedom and is one of the most popular fictional insignia.",
+  "description_fr": "Dans l’histoire de Hajime Isayama, le Bataillon d’exploration sort des murs qui protègent l’humanité des Titans. Son emblème symbolise la liberté et compte parmi les insignes fictifs les plus populaires.",
+  "fiction_universe": "Attack on Titan",
+  "fiction_media": [
+   "anime",
+   "comic"
+  ],
+  "fiction_entity": "military",
+  "canonicity": "canonical",
+  "first_appearance": "Attack on Titan chapter 1 (2009)",
+  "colors": [
+   "blue",
+   "white"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 610
+ },
+ {
+  "slug": "fire-nation",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "anime",
+  "reality": "fictional",
+  "name_en": "Fire Nation",
+  "name_fr": "Nation du Feu",
+  "summary_en": "A stylised flame on red: the emblem of the imperial nation of firebenders.",
+  "summary_fr": "Une flamme stylisée sur fond rouge : l’emblème de la nation impériale des maîtres du feu.",
+  "description_en": "The series divides its world into four nations based on the elements. The Fire Nation’s war of conquest drives the plot of the three seasons.",
+  "description_fr": "La série divise son monde en quatre nations fondées sur les éléments. La guerre de conquête de la Nation du Feu est le fil rouge des trois saisons.",
+  "fiction_universe": "Avatar: The Last Airbender",
+  "fiction_media": [
+   "anime",
+   "tv"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Avatar: The Last Airbender (2005)",
+  "colors": [
+   "red"
+  ],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 620
+ },
+ {
+  "slug": "principality-of-zeon",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "anime",
+  "reality": "fictional",
+  "name_en": "Principality of Zeon",
+  "name_fr": "Principauté de Zeon",
+  "summary_en": "The space colony state at war with the Earth Federation in Gundam.",
+  "summary_fr": "L’État des colonies spatiales en guerre contre la Fédération terrienne dans Gundam.",
+  "description_en": "The One Year War between Zeon and the Earth Federation is the founding conflict of the Gundam franchise, one of the best-known in Japanese animation.",
+  "description_fr": "La guerre d’un an entre Zeon et la Fédération terrienne est le conflit fondateur de la franchise Gundam, l’une des plus connues de l’animation japonaise.",
+  "fiction_universe": "Mobile Suit Gundam",
+  "fiction_media": [
+   "anime"
+  ],
+  "fiction_entity": "nation",
+  "canonicity": "canonical",
+  "first_appearance": "Mobile Suit Gundam (1979)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sources": [
+   {
+    "label": "FOTW: fictional flags in television shows",
+    "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+   }
+  ],
+  "sort_order": 630
+ },
+ {
+  "slug": "scp-foundation",
+  "umbrella": "special",
+  "category": "fictional",
+  "subtype": "internet",
+  "reality": "fictional",
+  "name_en": "SCP Foundation",
+  "name_fr": "Fondation SCP",
+  "summary_en": "The secret organisation that \"secures, contains and protects\" anomalies in collaborative internet fiction.",
+  "summary_fr": "L’organisation secrète qui « sécurise, contient et protège » les anomalies, dans une fiction collaborative en ligne.",
+  "description_en": "The SCP wiki is written by thousands of contributors under a Creative Commons licence. Its emblem, three arrows pointing inward around a circle, is used by fans worldwide.",
+  "description_fr": "Le wiki SCP est écrit par des milliers de contributeurs sous licence Creative Commons. Son emblème, trois flèches pointées vers un cercle, est repris par les fans du monde entier.",
+  "fiction_universe": "SCP Foundation",
+  "fiction_media": [
+   "internet"
+  ],
+  "fiction_entity": "organisation",
+  "canonicity": "canonical",
+  "first_appearance": "SCP-173 (2007)",
+  "colors": [],
+  "official_status": "unofficial",
+  "usage": [
+   "civil"
+  ],
+  "temporal_status": "current",
+  "sort_order": 640
+ },
+ {
+  "slug": "un",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "peace_security",
+  "name_en": "United Nations (UN)",
+  "name_fr": "Nations Unies (ONU)",
+  "summary_en": "The primary international organisation maintaining peace, security, and cooperation between nations.",
+  "summary_fr": "L'organisation internationale principale pour le maintien de la paix, la sécurité et la coopération.",
+  "founded_year": 1945,
+  "member_count": 193,
+  "headquarters_en": "New York, USA",
+  "headquarters_fr": "New York, États-Unis",
+  "image_url": "/flags/organisations/un.svg",
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1000
+ },
+ {
+  "slug": "eu",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "political_economic",
+  "name_en": "European Union (EU)",
+  "name_fr": "Union Européenne (UE)",
+  "summary_en": "A political and economic union of European countries with shared governance and open borders.",
+  "summary_fr": "Union politique et économique de pays européens avec une gouvernance partagée et des frontières ouvertes.",
+  "founded_year": 1993,
+  "member_count": 27,
+  "headquarters_en": "Brussels, Belgium",
+  "headquarters_fr": "Bruxelles, Belgique",
+  "image_url": "/flags/organisations/eu.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1010
+ },
+ {
+  "slug": "nato",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "defence",
+  "name_en": "NATO",
+  "name_fr": "OTAN",
+  "summary_en": "A military alliance committed to the collective defence and security of its member states.",
+  "summary_fr": "Une alliance militaire engagée dans la défense collective et la sécurité de ses États membres.",
+  "founded_year": 1949,
+  "member_count": 32,
+  "headquarters_en": "Brussels, Belgium",
+  "headquarters_fr": "Bruxelles, Belgique",
+  "image_url": "/flags/organisations/nato.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1020
+ },
+ {
+  "slug": "au",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "continental",
+  "name_en": "African Union (AU)",
+  "name_fr": "Union Africaine (UA)",
+  "summary_en": "A continental union promoting solidarity, sovereignty and integration across African nations.",
+  "summary_fr": "Une union continentale promouvant la solidarité, la souveraineté et l'intégration des nations africaines.",
+  "founded_year": 2002,
+  "member_count": 55,
+  "headquarters_en": "Addis Ababa, Ethiopia",
+  "headquarters_fr": "Addis-Abeba, Éthiopie",
+  "image_url": "/flags/organisations/au.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1030
+ },
+ {
+  "slug": "asean",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "regional",
+  "name_en": "ASEAN",
+  "name_fr": "ASEAN",
+  "summary_en": "A regional organisation promoting economic growth, social progress and stability in Southeast Asia.",
+  "summary_fr": "Une organisation régionale promouvant la croissance économique et la stabilité en Asie du Sud-Est.",
+  "founded_year": 1967,
+  "member_count": 10,
+  "headquarters_en": "Jakarta, Indonesia",
+  "headquarters_fr": "Jakarta, Indonésie",
+  "image_url": "/flags/organisations/asean.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1040
+ },
+ {
+  "slug": "arab-league",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "regional",
+  "name_en": "Arab League (AL)",
+  "name_fr": "Ligue Arabe (LA)",
+  "summary_en": "A regional organisation of Arab states in and around North Africa, the Horn of Africa, and Arabia.",
+  "summary_fr": "Organisation régionale des États arabes d'Afrique du Nord et du Moyen-Orient.",
+  "founded_year": 1945,
+  "member_count": 22,
+  "headquarters_en": "Cairo, Egypt",
+  "headquarters_fr": "Le Caire, Égypte",
+  "image_url": "/flags/organisations/arab-league.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1050
+ },
+ {
+  "slug": "commonwealth",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "political_economic",
+  "name_en": "Commonwealth of Nations (CW)",
+  "name_fr": "Commonwealth des Nations (CW)",
+  "summary_en": "A political association of 56 member states, mostly former territories of the British Empire.",
+  "summary_fr": "Association politique de 56 États membres, principalement d'anciens territoires de l'Empire britannique.",
+  "founded_year": 1931,
+  "member_count": 56,
+  "headquarters_en": "London, UK",
+  "headquarters_fr": "Londres, Royaume-Uni",
+  "image_url": "/flags/organisations/commonwealth.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1060
+ },
+ {
+  "slug": "francophonie",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "culture",
+  "name_en": "Organisation internationale de la Francophonie (OIF)",
+  "name_fr": "Organisation internationale de la Francophonie (OIF)",
+  "summary_en": "An international organisation representing countries and regions where French is an official or customary language.",
+  "summary_fr": "Organisation internationale représentant les pays et régions où le français est langue officielle ou d'usage.",
+  "founded_year": 1970,
+  "member_count": 88,
+  "headquarters_en": "Paris, France",
+  "headquarters_fr": "Paris, France",
+  "image_url": "/flags/organisations/francophonie.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1070
+ },
+ {
+  "slug": "cplp",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "culture",
+  "name_en": "Community of Portuguese Language Countries (CPLP)",
+  "name_fr": "Communauté des Pays de Langue Portugaise (CPLP)",
+  "summary_en": "An international organisation of Portuguese-speaking countries across four continents.",
+  "summary_fr": "Organisation internationale des pays lusophones répartis sur quatre continents.",
+  "founded_year": 1996,
+  "member_count": 9,
+  "headquarters_en": "Lisbon, Portugal",
+  "headquarters_fr": "Lisbonne, Portugal",
+  "image_url": "/flags/organisations/cplp.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1080
+ },
+ {
+  "slug": "mercosur",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "Mercosur (MERCOSUR)",
+  "name_fr": "Mercosur (MERCOSUR)",
+  "summary_en": "A South American trade bloc promoting free movement of goods, people, and currency.",
+  "summary_fr": "Bloc commercial sud-américain promouvant la libre circulation des biens, des personnes et des devises.",
+  "founded_year": 1991,
+  "member_count": 7,
+  "headquarters_en": "Montevideo, Uruguay",
+  "headquarters_fr": "Montevideo, Uruguay",
+  "image_url": "/flags/organisations/mercosur.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1090
+ },
+ {
+  "slug": "unasur",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "regional",
+  "name_en": "Union of South American Nations (UNASUR)",
+  "name_fr": "Union des Nations Sud-Américaines (UNASUR)",
+  "summary_en": "A regional organisation integrating South American nations politically and economically.",
+  "summary_fr": "Organisation régionale intégrant politiquement et économiquement les nations sud-américaines.",
+  "founded_year": 2008,
+  "member_count": 12,
+  "headquarters_en": "Quito, Ecuador",
+  "headquarters_fr": "Quito, Équateur",
+  "image_url": "/flags/organisations/unasur.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1100
+ },
+ {
+  "slug": "andean",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "Andean Community (CAN)",
+  "name_fr": "Communauté Andine (CAN)",
+  "summary_en": "A South American trade bloc promoting integration among Andean nations: Bolivia, Colombia, Ecuador, Peru.",
+  "summary_fr": "Bloc commercial sud-américain promouvant l'intégration des nations andines.",
+  "founded_year": 1969,
+  "member_count": 4,
+  "headquarters_en": "Lima, Peru",
+  "headquarters_fr": "Lima, Pérou",
+  "image_url": "/flags/organisations/andean.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1110
+ },
+ {
+  "slug": "eac",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "continental",
+  "name_en": "East African Community (EAC)",
+  "name_fr": "Communauté de l’Afrique de l’Est (CAE)",
+  "summary_en": "A regional intergovernmental organisation of East African countries promoting integration and development.",
+  "summary_fr": "Organisation intergouvernementale régionale des pays d’Afrique de l’Est promouvant l’intégration.",
+  "founded_year": 2000,
+  "member_count": 8,
+  "headquarters_en": "Arusha, Tanzania",
+  "headquarters_fr": "Arusha, Tanzanie",
+  "image_url": "/flags/organisations/eac.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1120
+ },
+ {
+  "slug": "uemoa",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "West African Economic and Monetary Union (WAEMU)",
+  "name_fr": "Union Économique et Monétaire Ouest-Africaine (UEMOA)",
+  "summary_en": "An organisation of eight West African states promoting economic integration and a common currency (CFA franc).",
+  "summary_fr": "Organisation de huit États ouest-africains promouvant l'intégration économique et le franc CFA.",
+  "founded_year": 1994,
+  "member_count": 8,
+  "headquarters_en": "Ouagadougou, Burkina Faso",
+  "headquarters_fr": "Ouagadougou, Burkina Faso",
+  "image_url": "/flags/organisations/uemoa.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1130
+ },
+ {
+  "slug": "benelux",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "regional",
+  "name_en": "Benelux Union (BENELUX)",
+  "name_fr": "Union Benelux (BENELUX)",
+  "summary_en": "A political and economic union of Belgium, Netherlands and Luxembourg.",
+  "summary_fr": "Union politique et économique de la Belgique, des Pays-Bas et du Luxembourg.",
+  "founded_year": 1944,
+  "member_count": 3,
+  "headquarters_en": "Brussels, Belgium",
+  "headquarters_fr": "Bruxelles, Belgique",
+  "image_url": "/flags/organisations/benelux.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1140
+ },
+ {
+  "slug": "nordic",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "regional",
+  "name_en": "Nordic Council (NC)",
+  "name_fr": "Conseil Nordique (CN)",
+  "summary_en": "A forum for parliamentary cooperation between the Nordic countries: Denmark, Finland, Iceland, Norway, Sweden.",
+  "summary_fr": "Forum de coopération parlementaire entre les pays nordiques : Danemark, Finlande, Islande, Norvège, Suède.",
+  "founded_year": 1952,
+  "member_count": 5,
+  "headquarters_en": "Copenhagen, Denmark",
+  "headquarters_fr": "Copenhague, Danemark",
+  "image_url": "/flags/organisations/nordic.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1150
+ },
+ {
+  "slug": "esa",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "science",
+  "name_en": "European Space Agency (ESA)",
+  "name_fr": "Agence Spatiale Européenne (ASE)",
+  "summary_en": "An intergovernmental organisation dedicated to the exploration of space with 22 member states.",
+  "summary_fr": "Organisation intergouvernementale dédiée à l'exploration spatiale avec 22 États membres.",
+  "founded_year": 1975,
+  "member_count": 22,
+  "headquarters_en": "Paris, France",
+  "headquarters_fr": "Paris, France",
+  "image_url": "/flags/organisations/esa.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1160
+ },
+ {
+  "slug": "imo",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "transport",
+  "name_en": "International Maritime Organization (IMO)",
+  "name_fr": "Organisation Maritime Internationale (OMI)",
+  "summary_en": "A UN specialised agency responsible for regulating shipping and preventing marine pollution.",
+  "summary_fr": "Agence spécialisée de l'ONU responsable de la réglementation du transport maritime.",
+  "founded_year": 1948,
+  "member_count": 175,
+  "headquarters_en": "London, UK",
+  "headquarters_fr": "Londres, Royaume-Uni",
+  "image_url": "/flags/organisations/imo.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1170
+ },
+ {
+  "slug": "icc",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "justice",
+  "name_en": "International Criminal Court (ICC)",
+  "name_fr": "Cour Pénale Internationale (CPI)",
+  "summary_en": "The only permanent international court with jurisdiction to prosecute individuals for genocide, war crimes and crimes against humanity.",
+  "summary_fr": "La seule cour internationale permanente chargée de poursuivre les crimes de guerre, génocides et crimes contre l'humanité.",
+  "founded_year": 2002,
+  "member_count": 124,
+  "headquarters_en": "The Hague, Netherlands",
+  "headquarters_fr": "La Haye, Pays-Bas",
+  "image_url": "/flags/organisations/icc.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1180
+ },
+ {
+  "slug": "interpol",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "justice",
+  "name_en": "Interpol (INTERPOL)",
+  "name_fr": "Interpol (INTERPOL)",
+  "summary_en": "The world's largest international police organisation, facilitating worldwide police cooperation.",
+  "summary_fr": "La plus grande organisation internationale de police au monde, facilitant la coopération policière mondiale.",
+  "founded_year": 1923,
+  "member_count": 196,
+  "headquarters_en": "Lyon, France",
+  "headquarters_fr": "Lyon, France",
+  "image_url": "/flags/organisations/interpol.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1190
+ },
+ {
+  "slug": "imf",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "International Monetary Fund (IMF)",
+  "name_fr": "Fonds Monétaire International (FMI)",
+  "summary_en": "An international financial institution providing loans, economic surveillance, and technical assistance to member countries.",
+  "summary_fr": "Institution financière internationale accordant des prêts et une assistance technique aux pays membres.",
+  "founded_year": 1944,
+  "member_count": 190,
+  "headquarters_en": "Washington D.C., USA",
+  "headquarters_fr": "Washington D.C., États-Unis",
+  "image_url": "/flags/organisations/imf.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1200
+ },
+ {
+  "slug": "ilo",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "social",
+  "name_en": "International Labour Organization (ILO)",
+  "name_fr": "Organisation Internationale du Travail (OIT)",
+  "summary_en": "A UN agency setting international labour standards and promoting decent work and social protection.",
+  "summary_fr": "Agence de l'ONU établissant les normes internationales du travail et promouvant le travail décent.",
+  "founded_year": 1919,
+  "member_count": 187,
+  "headquarters_en": "Geneva, Switzerland",
+  "headquarters_fr": "Genève, Suisse",
+  "image_url": "/flags/organisations/ilo.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1210
+ },
+ {
+  "slug": "oecd",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "OECD",
+  "name_fr": "OCDE",
+  "summary_en": "An international organisation working to build better policies for better lives through economic analysis and cooperation.",
+  "summary_fr": "Organisation internationale travaillant à de meilleures politiques grâce à l'analyse économique et la coopération.",
+  "founded_year": 1961,
+  "member_count": 38,
+  "headquarters_en": "Paris, France",
+  "headquarters_fr": "Paris, France",
+  "image_url": "/flags/organisations/oecd.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1220
+ },
+ {
+  "slug": "wto",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "World Trade Organization (WTO)",
+  "name_fr": "Organisation Mondiale du Commerce (OMC)",
+  "summary_en": "The only global organisation dealing with the rules of trade between nations.",
+  "summary_fr": "La seule organisation mondiale traitant des règles du commerce entre les nations.",
+  "founded_year": 1995,
+  "member_count": 164,
+  "headquarters_en": "Geneva, Switzerland",
+  "headquarters_fr": "Genève, Suisse",
+  "image_url": "/flags/organisations/wto.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1230
+ },
+ {
+  "slug": "unesco",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "culture",
+  "name_en": "UNESCO",
+  "name_fr": "UNESCO",
+  "summary_en": "Promotes international collaboration in education, sciences, and culture.",
+  "summary_fr": "Promeut la coopération internationale en matière d'éducation, de sciences et de culture.",
+  "founded_year": 1945,
+  "member_count": 194,
+  "headquarters_en": "Paris, France",
+  "headquarters_fr": "Paris, France",
+  "image_url": "/flags/organisations/unesco.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1240
+ },
+ {
+  "slug": "who",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "health",
+  "name_en": "World Health Organization (WHO)",
+  "name_fr": "Organisation Mondiale de la Santé (OMS)",
+  "summary_en": "The United Nations agency directing international health and providing health leadership globally.",
+  "summary_fr": "L'agence des Nations Unies dirigeant la santé internationale et fournissant un leadership mondial.",
+  "founded_year": 1948,
+  "member_count": 194,
+  "headquarters_en": "Geneva, Switzerland",
+  "headquarters_fr": "Genève, Suisse",
+  "image_url": "/flags/organisations/who.svg",
+  "official_status": "official",
+  "geo_scope": "global",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1250
+ },
+ {
+  "slug": "uefa",
+  "umbrella": "institutions",
+  "category": "sports",
+  "subtype": "sports_federation",
+  "name_en": "UEFA",
+  "name_fr": "UEFA",
+  "summary_en": "The governing body of European football, organising the Champions League and Euro championship.",
+  "summary_fr": "L'organe directeur du football européen, organisant la Ligue des Champions et l'Euro.",
+  "founded_year": 1954,
+  "member_count": 55,
+  "headquarters_en": "Nyon, Switzerland",
+  "headquarters_fr": "Nyon, Suisse",
+  "image_url": "/flags/organisations/uefa.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "civil"
+  ],
+  "sort_order": 1260
+ },
+ {
+  "slug": "fifa",
+  "umbrella": "institutions",
+  "category": "sports",
+  "subtype": "sports_federation",
+  "name_en": "FIFA",
+  "name_fr": "FIFA",
+  "summary_en": "The international governing body of association football worldwide.",
+  "summary_fr": "L'instance internationale dirigeante du football dans le monde.",
+  "founded_year": 1904,
+  "member_count": 211,
+  "headquarters_en": "Zurich, Switzerland",
+  "headquarters_fr": "Zurich, Suisse",
+  "image_url": "/flags/organisations/fifa.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "civil"
+  ],
+  "sort_order": 1270
+ },
+ {
+  "slug": "ioc",
+  "umbrella": "institutions",
+  "category": "sports",
+  "subtype": "sports_federation",
+  "name_en": "Olympic flag (IOC)",
+  "name_fr": "Drapeau olympique (CIO)",
+  "summary_en": "The guardian of the Olympic Games and the leader of the Olympic Movement worldwide.",
+  "summary_fr": "Le gardien des Jeux Olympiques et le leader du Mouvement olympique mondial.",
+  "founded_year": 1894,
+  "member_count": 206,
+  "headquarters_en": "Lausanne, Switzerland",
+  "headquarters_fr": "Lausanne, Suisse",
+  "image_url": "/flags/organisations/ioc.svg",
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "civil"
+  ],
+  "sort_order": 1280,
+  "history_en": "Pierre de Coubertin, founder of the modern Olympic Games, designed the flag in 1913: five interlaced rings in blue, yellow, black, green and red on white. With the white background, these colours could reproduce every national flag of the time. It was first flown at the Olympic Games in Antwerp in 1920.",
+  "history_fr": "Pierre de Coubertin, fondateur des Jeux olympiques modernes, a dessiné le drapeau en 1913 : cinq anneaux entrelacés bleu, jaune, noir, vert et rouge sur fond blanc. Avec le blanc du fond, ces couleurs permettaient de reproduire tous les drapeaux nationaux de l’époque. Il a flotté pour la première fois aux Jeux d’Anvers en 1920.",
+  "adopted_year": 1913,
+  "designer": "Pierre de Coubertin",
+  "colors": [
+   "white",
+   "blue",
+   "yellow",
+   "black",
+   "green",
+   "red"
+  ]
+ },
+ {
+  "slug": "g20",
+  "umbrella": "institutions",
+  "category": "international",
+  "subtype": "trade",
+  "name_en": "G20",
+  "name_fr": "G20",
+  "summary_en": "A forum of 19 countries and the EU, representing the world's major economies.",
+  "summary_fr": "Forum de 19 pays et l'UE, représentant les principales économies mondiales.",
+  "founded_year": 1999,
+  "member_count": 20,
+  "headquarters_en": "Rotating presidency",
+  "headquarters_fr": "Présidence tournante",
+  "image_url": null,
+  "official_status": "official",
+  "geo_scope": "international",
+  "usage": [
+   "governmental"
+  ],
+  "sort_order": 1290
+ }
+]

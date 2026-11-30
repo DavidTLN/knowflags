@@ -103,13 +103,19 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
   ].filter(Boolean)
 
   const flag = (
-    <div style={{ aspectRatio: '3 / 2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ position: 'relative', aspectRatio: '3 / 2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {row.image_url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={row.image_url} alt={t(`Flag: ${name}`, `Drapeau : ${name}`)}
           style={{ width: '82%', height: '82%', objectFit: 'contain', filter: 'drop-shadow(0 6px 18px rgba(14,23,38,0.18))' }} />
       ) : (
         <FlagPlaceholder size={64} label={isFiction ? t('Image not available yet', 'Image pas encore disponible') : t('Image coming soon', 'Image à venir')} />
+      )}
+      {row.image_url && row.image_credit && row.image_source_url && (
+        <a href={row.image_source_url} target="_blank" rel="noopener noreferrer"
+          style={{ position: 'absolute', right: '10px', bottom: '8px', maxWidth: 'calc(100% - 20px)', padding: '3px 8px', borderRadius: '9999px', backgroundColor: 'rgba(255,255,255,0.85)', color: MUTED, fontSize: '11px', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {t('Image', 'Image')}: {row.image_credit}
+        </a>
       )}
     </div>
   )
@@ -156,8 +162,8 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
               )}
               {isFiction && (
                 <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: MUTED }}>
-                  {t('Fictional flags and emblems belong to their creators. Knowflags describes them for reference and only shows an image when a free or licensed version is available.',
-                     'Les drapeaux et emblèmes de fiction appartiennent à leurs créateurs. Knowflags les décrit à titre de référence et n’affiche une image que si une version libre ou autorisée existe.')}
+                  {t('Fictional flags and emblems belong to their creators. Knowflags describes them for reference and only shows an image when a freely licensed version exists, usually a reconstruction shared on Wikimedia Commons.',
+                     'Les drapeaux et emblèmes de fiction appartiennent à leurs créateurs. Knowflags les décrit à titre de référence et n’affiche une image que si une version sous licence libre existe, en général une reconstitution partagée sur Wikimedia Commons.')}
                 </p>
               )}
             </Section>

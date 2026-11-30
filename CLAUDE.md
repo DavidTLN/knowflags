@@ -57,8 +57,9 @@ fictional flags live in `public.thematic_flags` (3 umbrellas x 3 categories,
 taxonomy in `lib/thematicFlags.js`). Pages: `/flags/beliefs`, `/flags/institutions`,
 `/flags/special` and `/flags/<group>/<slug>`. Suggestions use flag_type `thematic`
 (classification in `submissions.metadata.thematic`) and are inserted on approval.
-Never draw or upload copyrighted fictional artwork; fictional flags without a free
-image show a placeholder.
+Never draw or upload copyrighted fictional artwork. Fictional flag images come only
+from Wikimedia Commons (free licences), hotlinked with `image_credit` (author |
+licence | Wikimedia Commons) and `image_source_url`; without one, a placeholder shows.
 
 ## Country facts (quiz data)
 

@@ -93,6 +93,8 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
       if (nq && !(norm(r.name_en).includes(nq) || norm(r.name_fr).includes(nq) || norm(r.fiction_universe).includes(nq))) return false
       return true
     })
+      // Flags with an image first, then the original order
+      .sort((a, b) => Number(!!b.image_url) - Number(!!a.image_url))
   }, [inCat, type, source, entity, q, isFiction])
 
   const pickCat = (c) => { setCat(c); setType(''); setSource(''); setEntity('') }

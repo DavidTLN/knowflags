@@ -1,0 +1,4855 @@
+{
+ "rows": [
+  {
+   "slug": "galactic-republic",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "Galactic Republic",
+   "name_fr": "République galactique",
+   "summary_en": "The democratic union of star systems that came before the Empire.",
+   "summary_fr": "L’union démocratique de systèmes stellaires qui a précédé l’Empire.",
+   "description_en": "Governed by the Senate on Coruscant and protected by the Jedi, the Republic is turned into the Galactic Empire by Palpatine at the end of the Clone Wars.",
+   "description_fr": "Gouvernée par le Sénat sur Coruscant et protégée par les Jedi, la République devient l’Empire galactique sous Palpatine à la fin de la guerre des clones.",
+   "fiction_universe": "Star Wars",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Star Wars: Episode I (1999)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3000,
+   "commons_file": "Flag of the Galactic Republic"
+  },
+  {
+   "slug": "confederacy-of-independent-systems",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "Confederacy of Independent Systems",
+   "name_fr": "Confédération des systèmes indépendants",
+   "summary_en": "The Separatists, who left the Republic and fought it in the Clone Wars.",
+   "summary_fr": "Les Séparatistes, qui ont quitté la République et l’ont combattue pendant la guerre des clones.",
+   "description_en": "Led by Count Dooku and backed by trade guilds such as the Trade Federation, the Confederacy fields armies of battle droids.",
+   "description_fr": "Menée par le comte Dooku et soutenue par des guildes commerciales comme la Fédération du commerce, la Confédération aligne des armées de droïdes de combat.",
+   "fiction_universe": "Star Wars",
+   "fiction_media": [
+    "film",
+    "tv"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Star Wars: Episode II (2002)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3010,
+   "commons_file": "Flag of the Confederacy of Independent Systems"
+  },
+  {
+   "slug": "first-order",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "First Order",
+   "name_fr": "Premier Ordre",
+   "summary_en": "The military regime that rose from the remains of the Empire.",
+   "summary_fr": "Le régime militaire né des restes de l’Empire.",
+   "description_en": "Commanded by Supreme Leader Snoke and then Kylo Ren, the First Order is the main enemy of the sequel trilogy. Its emblem reworks the Imperial crest.",
+   "description_fr": "Commandé par le Suprême Leader Snoke puis par Kylo Ren, le Premier Ordre est l’ennemi principal de la troisième trilogie. Son emblème reprend le blason impérial.",
+   "fiction_universe": "Star Wars",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Star Wars: The Force Awakens (2015)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3020,
+   "commons_file": "Flag of the First Order"
+  },
+  {
+   "slug": "new-republic",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "New Republic",
+   "name_fr": "Nouvelle République",
+   "summary_en": "The government restored after the fall of the Empire.",
+   "summary_fr": "Le gouvernement rétabli après la chute de l’Empire.",
+   "description_en": "Founded by the leaders of the Rebel Alliance, the New Republic is the setting of The Mandalorian and is destroyed by the First Order in The Force Awakens.",
+   "description_fr": "Fondée par les dirigeants de l’Alliance rebelle, la Nouvelle République sert de cadre à The Mandalorian et est détruite par le Premier Ordre dans Le Réveil de la Force.",
+   "fiction_universe": "Star Wars",
+   "fiction_media": [
+    "film",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Star Wars: The Force Awakens (2015)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3030,
+   "commons_file": "New Republic flag from The Mandalorian (2023)"
+  },
+  {
+   "slug": "mandalorians",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Mandalorian clans",
+   "name_fr": "Clans mandaloriens",
+   "summary_en": "The warrior culture of Mandalore and its clans.",
+   "summary_fr": "La culture guerrière de Mandalore et ses clans.",
+   "description_en": "Recognisable by their beskar armour, Mandalorians are organised in clans and factions with their own signets, such as the mythosaur skull. The Mandalorian (2019) made them central to the saga.",
+   "description_fr": "Reconnaissables à leur armure en beskar, les Mandaloriens sont organisés en clans et factions dotés de leurs propres emblèmes, comme le crâne de mythosaure. The Mandalorian (2019) les a placés au cœur de la saga.",
+   "fiction_universe": "Star Wars",
+   "fiction_media": [
+    "tv",
+    "film"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Star Wars Holiday Special (1978)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3040,
+   "commons_file": null
+  },
+  {
+   "slug": "house-baratheon",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Baratheon",
+   "name_fr": "Maison Baratheon",
+   "summary_en": "A black crowned stag on gold: the sigil of the lords of Storm’s End.",
+   "summary_fr": "Un cerf noir couronné sur fond or : l’emblème des seigneurs d’Accalmie.",
+   "description_en": "The house words are \"Ours is the Fury\". Robert Baratheon takes the Iron Throne after the fall of the Targaryens.",
+   "description_fr": "La devise de la maison est « Nôtre est la fureur ». Robert Baratheon s’empare du Trône de fer après la chute des Targaryen.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3050,
+   "commons_file": "Baratheon Flag"
+  },
+  {
+   "slug": "house-greyjoy",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Greyjoy",
+   "name_fr": "Maison Greyjoy",
+   "summary_en": "A golden kraken on black: the sigil of the Iron Islands.",
+   "summary_fr": "Un kraken d’or sur fond noir : l’emblème des îles de Fer.",
+   "description_en": "The house words are \"We Do Not Sow\". The Greyjoys rule a seafaring people known for raiding the coasts.",
+   "description_fr": "La devise de la maison est « Nous ne semons pas ». Les Greyjoy règnent sur un peuple de marins réputé pour ses pillages.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3060,
+   "commons_file": "Greyjoy Flag"
+  },
+  {
+   "slug": "house-tyrell",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Tyrell",
+   "name_fr": "Maison Tyrell",
+   "summary_en": "A golden rose on green: the sigil of Highgarden.",
+   "summary_fr": "Une rose d’or sur fond vert : l’emblème de Hautjardin.",
+   "description_en": "The house words are \"Growing Strong\". The Tyrells rule the Reach, the most fertile region of Westeros.",
+   "description_fr": "La devise de la maison est « Plus haut, plus fort ». Les Tyrell gouvernent le Bief, la région la plus fertile de Westeros.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3070,
+   "commons_file": "Tyrell Flag"
+  },
+  {
+   "slug": "house-martell",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Martell",
+   "name_fr": "Maison Martell",
+   "summary_en": "A red sun pierced by a golden spear: the sigil of Dorne.",
+   "summary_fr": "Un soleil rouge transpercé d’une lance d’or : l’emblème de Dorne.",
+   "description_en": "The house words are \"Unbowed, Unbent, Unbroken\". Dorne is the only kingdom that the Targaryens never conquered by force.",
+   "description_fr": "La devise de la maison est « Insoumis, invaincus, intacts ». Dorne est le seul royaume que les Targaryen n’ont jamais conquis par la force.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3080,
+   "commons_file": "Martell Flag"
+  },
+  {
+   "slug": "house-arryn",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Arryn",
+   "name_fr": "Maison Arryn",
+   "summary_en": "A white moon and falcon on sky blue: the sigil of the Eyrie.",
+   "summary_fr": "Une lune et un faucon blancs sur fond bleu ciel : l’emblème des Eyrié.",
+   "description_en": "The house words are \"As High as Honor\". The Arryns rule the Vale from a castle perched on a mountain.",
+   "description_fr": "La devise de la maison est « Aussi haut que l’honneur ». Les Arryn gouvernent le Val depuis un château perché sur une montagne.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3090,
+   "commons_file": "Arryn flag"
+  },
+  {
+   "slug": "house-tully",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Tully",
+   "name_fr": "Maison Tully",
+   "summary_en": "A silver leaping trout on blue and red: the sigil of Riverrun.",
+   "summary_fr": "Une truite d’argent bondissante sur fond bleu et rouge : l’emblème de Vivesaigues.",
+   "description_en": "The house words are \"Family, Duty, Honor\". Catelyn Stark was born a Tully.",
+   "description_fr": "La devise de la maison est « Famille, Devoir, Honneur ». Catelyn Stark est née Tully.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3100,
+   "commons_file": "Tully Flag"
+  },
+  {
+   "slug": "house-bolton",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "House Bolton",
+   "name_fr": "Maison Bolton",
+   "summary_en": "A flayed man on pink: the grim sigil of the Dreadfort.",
+   "summary_fr": "Un écorché sur fond rose : le sinistre emblème de Fort-Terreur.",
+   "description_en": "The house words are \"Our Blades Are Sharp\". The Boltons are infamous for flaying their enemies, a practice their sigil recalls.",
+   "description_fr": "La devise de la maison est « Nos lames sont acérées ». Les Bolton sont tristement célèbres pour écorcher leurs ennemis, ce que rappelle leur emblème.",
+   "fiction_universe": "Game of Thrones / A Song of Ice and Fire",
+   "fiction_media": [
+    "tv",
+    "book"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "A Game of Thrones (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3110,
+   "commons_file": null
+  },
+  {
+   "slug": "klingon-empire",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Klingon Empire",
+   "name_fr": "Empire klingon",
+   "summary_en": "The warrior empire of the Klingons, first enemies then allies of the Federation.",
+   "summary_fr": "L’empire guerrier des Klingons, d’abord ennemis puis alliés de la Fédération.",
+   "description_en": "Its trefoil emblem is one of the best-known symbols of the franchise. The Klingons even have a constructed language created by Marc Okrand.",
+   "description_fr": "Son emblème en trèfle est l’un des symboles les plus connus de la franchise. Les Klingons ont même une langue construite, créée par Marc Okrand.",
+   "fiction_universe": "Star Trek",
+   "fiction_media": [
+    "tv",
+    "film"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Star Trek: Errand of Mercy (1967)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3120,
+   "commons_file": "Klingon Empire Flag"
+  },
+  {
+   "slug": "romulan-star-empire",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Romulan Star Empire",
+   "name_fr": "Empire stellaire romulien",
+   "summary_en": "The secretive empire of the Romulans, distant cousins of the Vulcans.",
+   "summary_fr": "L’empire secret des Romuliens, lointains cousins des Vulcains.",
+   "description_en": "Its emblem shows a bird of prey holding two planets, Romulus and Remus, in its claws.",
+   "description_fr": "Son emblème montre un oiseau de proie tenant dans ses serres deux planètes, Romulus et Remus.",
+   "fiction_universe": "Star Trek",
+   "fiction_media": [
+    "tv",
+    "film"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Star Trek: Balance of Terror (1966)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3130,
+   "commons_file": null
+  },
+  {
+   "slug": "cardassian-union",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Cardassian Union",
+   "name_fr": "Union cardassienne",
+   "summary_en": "The militaristic state that occupied Bajor, central to Deep Space Nine.",
+   "summary_fr": "L’État militariste qui a occupé Bajor, central dans Deep Space Nine.",
+   "description_en": "The Cardassian occupation and its aftermath drive much of the story of Star Trek: Deep Space Nine (1993 to 1999).",
+   "description_fr": "L’occupation cardassienne et ses suites nourrissent une grande partie de l’intrigue de Star Trek: Deep Space Nine (1993 à 1999).",
+   "fiction_universe": "Star Trek",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Star Trek: The Next Generation (1991)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3140,
+   "commons_file": null
+  },
+  {
+   "slug": "terran-empire",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Terran Empire",
+   "name_fr": "Empire terrien",
+   "summary_en": "The brutal mirror-universe version of humanity.",
+   "summary_fr": "La version brutale de l’humanité dans l’univers miroir.",
+   "description_en": "In the mirror universe, Earth built a cruel empire instead of the Federation. Its emblem shows a dagger through the Earth.",
+   "description_fr": "Dans l’univers miroir, la Terre a bâti un empire cruel au lieu de la Fédération. Son emblème montre une dague transperçant la Terre.",
+   "fiction_universe": "Star Trek",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Star Trek: Mirror, Mirror (1967)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3150,
+   "commons_file": null
+  },
+  {
+   "slug": "united-earth",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "United Earth",
+   "name_fr": "Terre unie",
+   "summary_en": "The world government of Earth before the Federation.",
+   "summary_fr": "Le gouvernement mondial de la Terre avant la Fédération.",
+   "description_en": "Shown in Star Trek: Enterprise, United Earth sends the first warp 5 starship into space and later co-founds the Federation.",
+   "description_fr": "Présentée dans Star Trek: Enterprise, la Terre unie envoie le premier vaisseau de distorsion 5 dans l’espace puis cofonde la Fédération.",
+   "fiction_universe": "Star Trek",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Star Trek: Enterprise (2001)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3160,
+   "commons_file": "Flag of United Earth (Star Trek Enterprise)"
+  },
+  {
+   "slug": "rohan",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Rohan",
+   "name_fr": "Rohan",
+   "summary_en": "A white horse running on green: the banner of the Riders of Rohan.",
+   "summary_fr": "Un cheval blanc au galop sur fond vert : la bannière des Cavaliers du Rohan.",
+   "description_en": "Tolkien describes the horse-lords’ banner as a white horse upon green. Rohan’s cavalry decides the Battle of the Pelennor Fields.",
+   "description_fr": "Tolkien décrit la bannière des seigneurs des chevaux comme un cheval blanc sur champ vert. La cavalerie du Rohan décide de la bataille des champs du Pelennor.",
+   "fiction_universe": "The Lord of the Rings",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Two Towers (1954)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3170,
+   "commons_file": "Flag of the Kingdom of Rohan"
+  },
+  {
+   "slug": "mordor",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Mordor",
+   "name_fr": "Mordor",
+   "summary_en": "The Red Eye of Sauron, emblem of the Dark Lord’s armies.",
+   "summary_fr": "L’Œil rouge de Sauron, emblème des armées du Seigneur des ténèbres.",
+   "description_en": "Orcs of Mordor carry the Lidless Eye painted on their shields and banners, a sign of Sauron’s constant watch.",
+   "description_fr": "Les orques du Mordor portent l’Œil sans paupière sur leurs boucliers et bannières, signe de la surveillance constante de Sauron.",
+   "fiction_universe": "The Lord of the Rings",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Fellowship of the Ring (1954)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3180,
+   "commons_file": "Flag of Mordor"
+  },
+  {
+   "slug": "isengard",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Isengard",
+   "name_fr": "Isengard",
+   "summary_en": "The White Hand of Saruman on black.",
+   "summary_fr": "La Main blanche de Saroumane sur fond noir.",
+   "description_en": "The Uruk-hai of Isengard bear Saruman’s white hand, which Tolkien contrasts with the Red Eye of Mordor.",
+   "description_fr": "Les Uruk-hai d’Isengard arborent la main blanche de Saroumane, que Tolkien oppose à l’Œil rouge du Mordor.",
+   "fiction_universe": "The Lord of the Rings",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Two Towers (1954)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3190,
+   "commons_file": "Flag of Isengard"
+  },
+  {
+   "slug": "numenor",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Númenor",
+   "name_fr": "Númenor",
+   "summary_en": "The island kingdom of Men that sank beneath the sea.",
+   "summary_fr": "Le royaume insulaire des Hommes englouti par la mer.",
+   "description_en": "Gondor and Arnor were founded by survivors of Númenor. The island appears in The Rings of Power (2022).",
+   "description_fr": "Le Gondor et l’Arnor ont été fondés par des survivants de Númenor. L’île apparaît dans Les Anneaux de pouvoir (2022).",
+   "fiction_universe": "The Lord of the Rings",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Silmarillion (1977)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3200,
+   "commons_file": "Flag of Númenor"
+  },
+  {
+   "slug": "panem",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Panem",
+   "name_fr": "Panem",
+   "summary_en": "The nation built on the ruins of North America, ruled by the Capitol.",
+   "summary_fr": "La nation bâtie sur les ruines de l’Amérique du Nord, dominée par le Capitole.",
+   "description_en": "Panem is divided into districts that must send two children each year to the Hunger Games. Its name comes from the Latin \"panem et circenses\", bread and circuses.",
+   "description_fr": "Panem est divisé en districts qui doivent envoyer chaque année deux enfants aux Hunger Games. Son nom vient du latin « panem et circenses », du pain et des jeux.",
+   "fiction_universe": "The Hunger Games",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Hunger Games (2008)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3210,
+   "commons_file": "Flag of Panem"
+  },
+  {
+   "slug": "the-capitol",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "The Capitol",
+   "name_fr": "Le Capitole",
+   "summary_en": "The wealthy city that rules Panem with an iron fist.",
+   "summary_fr": "La ville opulente qui gouverne Panem d’une main de fer.",
+   "description_en": "Led by President Snow, the Capitol stages the Hunger Games as a reminder of its power over the districts.",
+   "description_fr": "Dirigé par le président Snow, le Capitole organise les Hunger Games pour rappeler son pouvoir aux districts.",
+   "fiction_universe": "The Hunger Games",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Hunger Games (2008)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3220,
+   "commons_file": null
+  },
+  {
+   "slug": "district-13",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "District 13",
+   "name_fr": "District 13",
+   "summary_en": "The hidden district that leads the rebellion against the Capitol.",
+   "summary_fr": "Le district caché qui mène la rébellion contre le Capitole.",
+   "description_en": "Thought destroyed, District 13 survives underground and uses Katniss Everdeen as the face of the uprising.",
+   "description_fr": "Que l’on croyait détruit, le district 13 survit sous terre et fait de Katniss Everdeen le visage du soulèvement.",
+   "fiction_universe": "The Hunger Games",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Catching Fire (2009)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3230,
+   "commons_file": null
+  },
+  {
+   "slug": "united-nations-the-expanse",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "United Nations of Earth",
+   "name_fr": "Nations unies de la Terre",
+   "summary_en": "The government of Earth and the Moon in The Expanse.",
+   "summary_fr": "Le gouvernement de la Terre et de la Lune dans The Expanse.",
+   "description_en": "In the books by James S. A. Corey, the United Nations has become Earth’s single government, rival of Mars and of the Belt.",
+   "description_fr": "Dans les livres de James S. A. Corey, les Nations unies sont devenues le gouvernement unique de la Terre, rival de Mars et de la Ceinture.",
+   "fiction_universe": "The Expanse",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Leviathan Wakes (2011)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3240,
+   "commons_file": "Flag of the United Nations (The Expanse)"
+  },
+  {
+   "slug": "martian-congressional-republic",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Martian Congressional Republic",
+   "name_fr": "République parlementaire martienne",
+   "summary_en": "The independent and highly militarised republic of Mars.",
+   "summary_fr": "La république indépendante et très militarisée de Mars.",
+   "description_en": "Mars dedicates itself to terraforming the planet and keeps a powerful navy, a constant source of tension with Earth.",
+   "description_fr": "Mars se consacre à la terraformation de la planète et entretient une puissante flotte, source permanente de tension avec la Terre.",
+   "fiction_universe": "The Expanse",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Leviathan Wakes (2011)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3250,
+   "commons_file": "Flag of the Martian Congressional Republic"
+  },
+  {
+   "slug": "outer-planets-alliance",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Outer Planets Alliance",
+   "name_fr": "Alliance des planètes extérieures",
+   "summary_en": "The political and militant movement of the Belters.",
+   "summary_fr": "Le mouvement politique et militant des Ceinturiens.",
+   "description_en": "The OPA speaks for the people of the asteroid belt and the outer moons, exploited by Earth and Mars. Its split-circle symbol is widely seen in the series.",
+   "description_fr": "L’APE parle au nom des habitants de la ceinture d’astéroïdes et des lunes extérieures, exploités par la Terre et Mars. Son symbole de cercle fendu est omniprésent dans la série.",
+   "fiction_universe": "The Expanse",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Leviathan Wakes (2011)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3260,
+   "commons_file": null
+  },
+  {
+   "slug": "free-navy",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Free Navy",
+   "name_fr": "Free Navy",
+   "summary_en": "The radical Belter force led by Marco Inaros.",
+   "summary_fr": "La force ceinturienne radicale menée par Marco Inaros.",
+   "description_en": "The Free Navy bombards Earth with asteroids in Nemesis Games, one of the turning points of the saga.",
+   "description_fr": "La Free Navy bombarde la Terre avec des astéroïdes dans Les Jeux de Némésis, l’un des tournants de la saga.",
+   "fiction_universe": "The Expanse",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Nemesis Games (2015)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3270,
+   "commons_file": null
+  },
+  {
+   "slug": "hogwarts",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Hogwarts",
+   "name_fr": "Poudlard",
+   "summary_en": "The school of witchcraft and wizardry, with its four-house crest.",
+   "summary_fr": "L’école de sorcellerie et son blason aux quatre maisons.",
+   "description_en": "The Hogwarts crest combines the lion, the serpent, the eagle and the badger of the four houses around a large H, with the motto \"Draco dormiens nunquam titillandus\".",
+   "description_fr": "Le blason de Poudlard réunit le lion, le serpent, l’aigle et le blaireau des quatre maisons autour d’un grand H, avec la devise « Draco dormiens nunquam titillandus ».",
+   "fiction_universe": "Harry Potter",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "organisation",
+   "canonicity": "canonical",
+   "first_appearance": "Harry Potter and the Philosopher’s Stone (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3280,
+   "commons_file": null
+  },
+  {
+   "slug": "ravenclaw",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Ravenclaw",
+   "name_fr": "Serdaigle",
+   "summary_en": "The Hogwarts house of the wise, with an eagle as its emblem.",
+   "summary_fr": "La maison des sages de Poudlard, avec un aigle pour emblème.",
+   "description_en": "Founded by Rowena Ravenclaw, the house values intelligence and wit. Its colours are blue and bronze in the books.",
+   "description_fr": "Fondée par Rowena Serdaigle, la maison valorise l’intelligence et l’esprit. Ses couleurs sont le bleu et le bronze dans les livres.",
+   "fiction_universe": "Harry Potter",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "Harry Potter and the Philosopher’s Stone (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3290,
+   "commons_file": null
+  },
+  {
+   "slug": "hufflepuff",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Hufflepuff",
+   "name_fr": "Poufsouffle",
+   "summary_en": "The Hogwarts house of the loyal, with a badger as its emblem.",
+   "summary_fr": "La maison des loyaux de Poudlard, avec un blaireau pour emblème.",
+   "description_en": "Founded by Helga Hufflepuff, the house values loyalty, patience and hard work. Its colours are yellow and black.",
+   "description_fr": "Fondée par Helga Poufsouffle, la maison valorise la loyauté, la patience et le travail. Ses couleurs sont le jaune et le noir.",
+   "fiction_universe": "Harry Potter",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "Harry Potter and the Philosopher’s Stone (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3300,
+   "commons_file": null
+  },
+  {
+   "slug": "house-atreides",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "House Atreides",
+   "name_fr": "Maison Atréides",
+   "summary_en": "The noble house of Paul Atreides, with a red hawk as its emblem.",
+   "summary_fr": "La maison noble de Paul Atréides, avec un faucon rouge pour emblème.",
+   "description_en": "In Frank Herbert’s novel, House Atreides receives the desert planet Arrakis, source of the spice, and falls into a trap set by its rivals.",
+   "description_fr": "Dans le roman de Frank Herbert, la maison Atréides reçoit la planète désertique Arrakis, source de l’épice, et tombe dans un piège tendu par ses rivaux.",
+   "fiction_universe": "Dune",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "Dune (1965)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3310,
+   "commons_file": null
+  },
+  {
+   "slug": "house-harkonnen",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "House Harkonnen",
+   "name_fr": "Maison Harkonnen",
+   "summary_en": "The cruel rivals of the Atreides, with a blue griffin as their emblem.",
+   "summary_fr": "Les cruels rivaux des Atréides, avec un griffon bleu pour emblème.",
+   "description_en": "Ruled by Baron Vladimir Harkonnen from the industrial world of Giedi Prime, the house plots the fall of the Atreides.",
+   "description_fr": "Dirigée par le baron Vladimir Harkonnen depuis le monde industriel de Giedi Prime, la maison complote la chute des Atréides.",
+   "fiction_universe": "Dune",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "house",
+   "canonicity": "canonical",
+   "first_appearance": "Dune (1965)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3320,
+   "commons_file": null
+  },
+  {
+   "slug": "house-corrino",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "House Corrino",
+   "name_fr": "Maison Corrino",
+   "summary_en": "The imperial house that rules the known universe in Dune.",
+   "summary_fr": "La maison impériale qui règne sur l’univers connu dans Dune.",
+   "description_en": "Emperor Shaddam IV and his Sardaukar troops secretly support the Harkonnens against the Atreides.",
+   "description_fr": "L’empereur Shaddam IV et ses troupes Sardaukar soutiennent en secret les Harkonnen contre les Atréides.",
+   "fiction_universe": "Dune",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Dune (1965)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3330,
+   "commons_file": null
+  },
+  {
+   "slug": "zamunda",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "Zamunda",
+   "name_fr": "Zamunda",
+   "summary_en": "The rich African kingdom of Prince Akeem.",
+   "summary_fr": "Le riche royaume africain du prince Akeem.",
+   "description_en": "In the comedy with Eddie Murphy, the heir to the throne of Zamunda travels to Queens, New York, to find a bride. The sequel came out in 2021.",
+   "description_fr": "Dans la comédie avec Eddie Murphy, l’héritier du trône de Zamunda part à Queens, à New York, pour trouver une épouse. La suite est sortie en 2021.",
+   "fiction_universe": "Coming to America",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Coming to America (1988)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3340,
+   "commons_file": null
+  },
+  {
+   "slug": "genovia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Genovia",
+   "name_fr": "Genovia",
+   "summary_en": "The small European principality of Princess Mia Thermopolis.",
+   "summary_fr": "La petite principauté européenne de la princesse Mia Thermopolis.",
+   "description_en": "Created by Meg Cabot, Genovia is set between France and Italy. The 2001 film starring Anne Hathaway and Julie Andrews made it famous.",
+   "description_fr": "Créée par Meg Cabot, Genovia se situe entre la France et l’Italie. Le film de 2001 avec Anne Hathaway et Julie Andrews l’a rendue célèbre.",
+   "fiction_universe": "The Princess Diaries",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Princess Diaries (2000)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3350,
+   "commons_file": "Flag of Genovia"
+  },
+  {
+   "slug": "wadiya",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "Wadiya",
+   "name_fr": "Wadiya",
+   "summary_en": "The satirical North African dictatorship of Admiral General Aladeen.",
+   "summary_fr": "La dictature nord-africaine satirique de l’amiral général Aladeen.",
+   "description_en": "Sacha Baron Cohen’s comedy mocks dictators, their absurd decrees and their cult of personality.",
+   "description_fr": "La comédie de Sacha Baron Cohen se moque des dictateurs, de leurs décrets absurdes et de leur culte de la personnalité.",
+   "fiction_universe": "The Dictator",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Dictator (2012)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3360,
+   "commons_file": "Flag of Wadiya"
+  },
+  {
+   "slug": "japanese-pacific-states",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Japanese Pacific States",
+   "name_fr": "États japonais du Pacifique",
+   "summary_en": "The Japanese-ruled west of America in an alternate history where the Axis won the war.",
+   "summary_fr": "L’ouest de l’Amérique sous domination japonaise, dans une uchronie où l’Axe a gagné la guerre.",
+   "description_en": "Philip K. Dick’s novel imagines North America divided between Japan and Germany. The 2015 series gave each power its own flags.",
+   "description_fr": "Le roman de Philip K. Dick imagine l’Amérique du Nord partagée entre le Japon et l’Allemagne. La série de 2015 a donné ses propres drapeaux à chaque puissance.",
+   "fiction_universe": "The Man in the High Castle",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Man in the High Castle (1962)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 3370,
+   "commons_file": "JPS flag"
+  },
+  {
+   "slug": "east-india-trading-company",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "East India Trading Company",
+   "name_fr": "Compagnie des Indes orientales (Pirates des Caraïbes)",
+   "summary_en": "The ruthless trading company that hunts pirates in the films.",
+   "summary_fr": "L’impitoyable compagnie commerciale qui traque les pirates dans les films.",
+   "description_en": "Led by Lord Cutler Beckett, the company is a fictional take on the real East India Company and wants to wipe out piracy.",
+   "description_fr": "Dirigée par lord Cutler Beckett, cette compagnie est une version fictive de la vraie Compagnie des Indes et veut éradiquer la piraterie.",
+   "fiction_universe": "Pirates of the Caribbean",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "corporation",
+   "canonicity": "canonical",
+   "first_appearance": "Pirates of the Caribbean: Dead Man’s Chest (2006)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3380,
+   "commons_file": "Flag of the East India Trading Company"
+  },
+  {
+   "slug": "black-pearl",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "Black Pearl",
+   "name_fr": "Black Pearl",
+   "summary_en": "The ship of Captain Jack Sparrow and its Jolly Roger.",
+   "summary_fr": "Le navire du capitaine Jack Sparrow et son pavillon pirate.",
+   "description_en": "With its black sails, the Black Pearl is said to be the fastest ship in the Caribbean. It sails under several captains, including Barbossa.",
+   "description_fr": "Avec ses voiles noires, le Black Pearl passe pour le navire le plus rapide des Caraïbes. Il navigue sous plusieurs capitaines, dont Barbossa.",
+   "fiction_universe": "Pirates of the Caribbean",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "ship",
+   "canonicity": "canonical",
+   "first_appearance": "Pirates of the Caribbean: The Curse of the Black Pearl (2003)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3390,
+   "commons_file": null
+  },
+  {
+   "slug": "twelve-colonies",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Twelve Colonies of Kobol",
+   "name_fr": "Douze Colonies de Kobol",
+   "summary_en": "The human worlds destroyed by the Cylons at the start of the series.",
+   "summary_fr": "Les mondes humains détruits par les Cylons au début de la série.",
+   "description_en": "After the attack, the survivors flee aboard the Galactica in search of the lost thirteenth colony, Earth. The 2004 remake made the series a classic.",
+   "description_fr": "Après l’attaque, les survivants fuient à bord du Galactica à la recherche de la treizième colonie perdue, la Terre. Le remake de 2004 en a fait un classique.",
+   "fiction_universe": "Battlestar Galactica",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Battlestar Galactica (1978)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3400,
+   "commons_file": null
+  },
+  {
+   "slug": "unit-doctor-who",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "UNIT",
+   "name_fr": "UNIT",
+   "summary_en": "The military organisation that defends Earth against alien threats.",
+   "summary_fr": "L’organisation militaire qui défend la Terre contre les menaces extraterrestres.",
+   "description_en": "Often helped by the Doctor, UNIT appears in the series from the late 1960s, notably with Brigadier Lethbridge-Stewart.",
+   "description_fr": "Souvent aidée par le Docteur, UNIT apparaît dans la série dès la fin des années 1960, notamment avec le brigadier Lethbridge-Stewart.",
+   "fiction_universe": "Doctor Who",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Doctor Who: The Invasion (1968)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3410,
+   "commons_file": null
+  },
+  {
+   "slug": "planetary-union",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Planetary Union",
+   "name_fr": "Union planétaire",
+   "summary_en": "The interstellar alliance of The Orville, a tribute to Star Trek.",
+   "summary_fr": "L’alliance interstellaire de The Orville, hommage à Star Trek.",
+   "description_en": "Created by Seth MacFarlane, the series follows an exploration ship of the Union, mixing comedy and science fiction.",
+   "description_fr": "Créée par Seth MacFarlane, la série suit un vaisseau d’exploration de l’Union, entre comédie et science-fiction.",
+   "fiction_universe": "The Orville",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Orville (2017)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3420,
+   "commons_file": null
+  },
+  {
+   "slug": "earth-futurama",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Earth (Futurama)",
+   "name_fr": "Terre (Futurama)",
+   "summary_en": "The flag of a united Earth in the year 3000.",
+   "summary_fr": "Le drapeau d’une Terre unifiée en l’an 3000.",
+   "description_en": "In Matt Groening’s series, Earth is a single nation whose president is the head of Richard Nixon kept in a jar.",
+   "description_fr": "Dans la série de Matt Groening, la Terre est une seule nation dont le président est la tête de Richard Nixon conservée dans un bocal.",
+   "fiction_universe": "Futurama",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Futurama (1999)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3430,
+   "commons_file": "Futurama Earth Flag"
+  },
+  {
+   "slug": "democratic-order-of-planets",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Democratic Order of Planets",
+   "name_fr": "Ordre démocratique des planètes",
+   "summary_en": "The galactic federation of Futurama, known as DOOP.",
+   "summary_fr": "La fédération galactique de Futurama, surnommée DOOP.",
+   "description_en": "A parody of Star Trek’s Federation and of the United Nations, DOOP commands the clumsy Zapp Brannigan.",
+   "description_fr": "Parodie de la Fédération de Star Trek et des Nations unies, le DOOP compte dans ses rangs le maladroit Zapp Brannigan.",
+   "fiction_universe": "Futurama",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Futurama (1999)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3440,
+   "commons_file": null
+  },
+  {
+   "slug": "springfield-simpsons",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Springfield",
+   "name_fr": "Springfield",
+   "summary_en": "The hometown of the Simpson family.",
+   "summary_fr": "La ville de la famille Simpson.",
+   "description_en": "Springfield’s state is never named, a running joke of the series. Several episodes show the town’s flag and coat of arms.",
+   "description_fr": "L’État de Springfield n’est jamais nommé, un gag récurrent de la série. Plusieurs épisodes montrent le drapeau et les armoiries de la ville.",
+   "fiction_universe": "The Simpsons",
+   "fiction_media": [
+    "tv"
+   ],
+   "fiction_entity": "place",
+   "canonicity": "canonical",
+   "first_appearance": "The Simpsons (1989)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3450,
+   "commons_file": "Springfield Flag"
+  },
+  {
+   "slug": "resources-development-administration",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "film",
+   "name_en": "Resources Development Administration",
+   "name_fr": "Resources Development Administration",
+   "summary_en": "The mining company that exploits the moon Pandora.",
+   "summary_fr": "La compagnie minière qui exploite la lune Pandora.",
+   "description_en": "In James Cameron’s films, the RDA wants the precious mineral unobtanium and clashes with the Na’vi.",
+   "description_fr": "Dans les films de James Cameron, la RDA convoite le précieux minerai unobtanium et s’oppose aux Na’vi.",
+   "fiction_universe": "Avatar",
+   "fiction_media": [
+    "film"
+   ],
+   "fiction_entity": "corporation",
+   "canonicity": "canonical",
+   "first_appearance": "Avatar (2009)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in movies",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%28.html"
+    }
+   ],
+   "sort_order": 3460,
+   "commons_file": null
+  },
+  {
+   "slug": "firefly-alliance",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Alliance (Firefly)",
+   "name_fr": "Alliance (Firefly)",
+   "summary_en": "The interplanetary government that won the war against the Independents.",
+   "summary_fr": "Le gouvernement interplanétaire qui a gagné la guerre contre les Indépendants.",
+   "description_en": "Joss Whedon’s series follows former Browncoats, veterans of the losing side, who live on the margins of the Alliance.",
+   "description_fr": "La série de Joss Whedon suit d’anciens Browncoats, vétérans du camp vaincu, qui vivent en marge de l’Alliance.",
+   "fiction_universe": "Firefly",
+   "fiction_media": [
+    "tv",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Firefly (2002)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3470,
+   "commons_file": "Flag of Alliance (Firefly)"
+  },
+  {
+   "slug": "independent-planets",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "tv",
+   "name_en": "Independent Planets (Browncoats)",
+   "name_fr": "Planètes indépendantes (Browncoats)",
+   "summary_en": "The side that lost the Unification War in Firefly.",
+   "summary_fr": "Le camp vaincu de la guerre d’Unification dans Firefly.",
+   "description_en": "Fans of the series adopted the name Browncoats and carry this flag at conventions.",
+   "description_fr": "Les fans de la série ont adopté le nom de Browncoats et brandissent ce drapeau dans les conventions.",
+   "fiction_universe": "Firefly",
+   "fiction_media": [
+    "tv",
+    "film"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Firefly (2002)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3480,
+   "commons_file": "Flag of Independent Planets"
+  },
+  {
+   "slug": "caesars-legion",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Caesar’s Legion",
+   "name_fr": "Légion de César",
+   "summary_en": "A slaver army modelled on ancient Rome, with a golden bull as its emblem.",
+   "summary_fr": "Une armée esclavagiste calquée sur la Rome antique, avec un taureau d’or pour emblème.",
+   "description_en": "Led by Caesar, the Legion fights the New California Republic for control of the Hoover Dam.",
+   "description_fr": "Menée par César, la Légion dispute à la Nouvelle République de Californie le contrôle du barrage Hoover.",
+   "fiction_universe": "Fallout",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Fallout: New Vegas (2010)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3490,
+   "commons_file": "Flag of Caesars Legion"
+  },
+  {
+   "slug": "enclave",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Enclave",
+   "name_fr": "Enclave",
+   "summary_en": "The remnant of the pre-war United States government.",
+   "summary_fr": "Le reste du gouvernement américain d’avant-guerre.",
+   "description_en": "The Enclave sees itself as the legitimate heir of the United States and wants to purify the wasteland, making it a recurring villain.",
+   "description_fr": "L’Enclave se voit comme l’héritière légitime des États-Unis et veut purifier les terres désolées, ce qui en fait un ennemi récurrent.",
+   "fiction_universe": "Fallout",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Fallout 2 (1998)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3500,
+   "commons_file": "Flag of the Enclave (Fallout)"
+  },
+  {
+   "slug": "brotherhood-of-steel",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Brotherhood of Steel",
+   "name_fr": "Confrérie de l’Acier",
+   "summary_en": "A techno-religious military order that hoards pre-war technology.",
+   "summary_fr": "Un ordre militaire techno-religieux qui accumule la technologie d’avant-guerre.",
+   "description_en": "Recognisable by its power armour, the Brotherhood appears in most Fallout games and in the 2024 TV series.",
+   "description_fr": "Reconnaissable à ses armures assistées, la Confrérie apparaît dans la plupart des jeux Fallout et dans la série de 2024.",
+   "fiction_universe": "Fallout",
+   "fiction_media": [
+    "video_game",
+    "tv"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Fallout (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3510,
+   "commons_file": null
+  },
+  {
+   "slug": "imperial-legion",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Imperial Legion",
+   "name_fr": "Légion impériale",
+   "summary_en": "The army of the Cyrodiilic Empire in The Elder Scrolls.",
+   "summary_fr": "L’armée de l’Empire cyrodiilien dans The Elder Scrolls.",
+   "description_en": "In Skyrim (2011), the Legion fights the Stormcloak rebellion. Its banner shows the red dragon of the Empire.",
+   "description_fr": "Dans Skyrim (2011), la Légion combat la rébellion des Sombrages. Sa bannière arbore le dragon rouge de l’Empire.",
+   "fiction_universe": "The Elder Scrolls",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "The Elder Scrolls: Arena (1994)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3520,
+   "commons_file": null
+  },
+  {
+   "slug": "stormcloaks",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Stormcloaks",
+   "name_fr": "Sombrages",
+   "summary_en": "The Nord rebels fighting for Skyrim’s independence.",
+   "summary_fr": "Les rebelles nordiques qui luttent pour l’indépendance de Bordeciel.",
+   "description_en": "Led by Ulfric Stormcloak, they use the blue bear of Windhelm as their banner. The player can join them or the Imperial Legion.",
+   "description_fr": "Menés par Ulfric Sombrage, ils prennent pour bannière l’ours bleu de Vendeaume. Le joueur peut les rejoindre ou s’engager dans la Légion impériale.",
+   "fiction_universe": "The Elder Scrolls",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "The Elder Scrolls V: Skyrim (2011)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3530,
+   "commons_file": null
+  },
+  {
+   "slug": "aldmeri-dominion",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Aldmeri Dominion",
+   "name_fr": "Domaine aldmeri",
+   "summary_en": "The empire of the High Elves, enemy of the Empire in Skyrim.",
+   "summary_fr": "L’empire des Hauts-Elfes, ennemi de l’Empire dans Skyrim.",
+   "description_en": "The Thalmor who lead the Dominion banned the worship of Talos, which sparked the civil war in Skyrim.",
+   "description_fr": "Les Thalmor qui dirigent le Domaine ont interdit le culte de Talos, ce qui a déclenché la guerre civile de Bordeciel.",
+   "fiction_universe": "The Elder Scrolls",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "The Elder Scrolls V: Skyrim (2011)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3540,
+   "commons_file": null
+  },
+  {
+   "slug": "unsc",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "UNSC",
+   "name_fr": "UNSC",
+   "summary_en": "The United Nations Space Command, humanity’s armed force in Halo.",
+   "summary_fr": "Le United Nations Space Command, la force armée de l’humanité dans Halo.",
+   "description_en": "The Master Chief, hero of the series, is a Spartan super-soldier of the UNSC.",
+   "description_fr": "Le Master Chief, héros de la série, est un super-soldat Spartan de l’UNSC.",
+   "fiction_universe": "Halo",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Halo: Combat Evolved (2001)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3550,
+   "commons_file": null
+  },
+  {
+   "slug": "covenant",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Covenant",
+   "name_fr": "Covenant",
+   "summary_en": "The alliance of alien species waging a holy war against humanity.",
+   "summary_fr": "L’alliance d’espèces extraterrestres qui mène une guerre sainte contre l’humanité.",
+   "description_en": "Led by the Prophets, the Covenant believes the Halo rings will bring them salvation.",
+   "description_fr": "Dirigé par les Prophètes, le Covenant croit que les anneaux Halo lui apporteront le salut.",
+   "fiction_universe": "Halo",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Halo: Combat Evolved (2001)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3560,
+   "commons_file": null
+  },
+  {
+   "slug": "banished",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Banished",
+   "name_fr": "Parias",
+   "summary_en": "A mercenary faction that broke away from the Covenant.",
+   "summary_fr": "Une faction de mercenaires qui a rompu avec le Covenant.",
+   "description_en": "Led by the Brute warlord Atriox, the Banished are the main enemy of Halo Infinite (2021).",
+   "description_fr": "Menés par le chef de guerre Brute Atriox, les Parias sont l’ennemi principal de Halo Infinite (2021).",
+   "fiction_universe": "Halo",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Halo Wars 2 (2017)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3570,
+   "commons_file": null
+  },
+  {
+   "slug": "kolechia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Kolechia",
+   "name_fr": "Kolechia",
+   "summary_en": "One of the neighbours of Arstotzka in Papers, Please.",
+   "summary_fr": "L’un des voisins de l’Arstotzka dans Papers, Please.",
+   "description_en": "The player checks the papers of travellers from Kolechia at the Grestin border crossing, each country having its own passport and seal.",
+   "description_fr": "Le joueur contrôle les papiers des voyageurs venus de Kolechia au poste-frontière de Grestin, chaque pays ayant son passeport et son sceau.",
+   "fiction_universe": "Papers, Please",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Papers, Please (2013)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3580,
+   "commons_file": null
+  },
+  {
+   "slug": "obristan",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Obristan",
+   "name_fr": "Obristan",
+   "summary_en": "One of the neighbours of Arstotzka in Papers, Please.",
+   "summary_fr": "L’un des voisins de l’Arstotzka dans Papers, Please.",
+   "description_en": "The player checks the papers of travellers from Obristan at the Grestin border crossing, each country having its own passport and seal.",
+   "description_fr": "Le joueur contrôle les papiers des voyageurs venus de Obristan au poste-frontière de Grestin, chaque pays ayant son passeport et son sceau.",
+   "fiction_universe": "Papers, Please",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Papers, Please (2013)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3590,
+   "commons_file": null
+  },
+  {
+   "slug": "republia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Republia",
+   "name_fr": "Republia",
+   "summary_en": "One of the neighbours of Arstotzka in Papers, Please.",
+   "summary_fr": "L’un des voisins de l’Arstotzka dans Papers, Please.",
+   "description_en": "The player checks the papers of travellers from Republia at the Grestin border crossing, each country having its own passport and seal.",
+   "description_fr": "Le joueur contrôle les papiers des voyageurs venus de Republia au poste-frontière de Grestin, chaque pays ayant son passeport et son sceau.",
+   "fiction_universe": "Papers, Please",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Papers, Please (2013)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3600,
+   "commons_file": null
+  },
+  {
+   "slug": "antegria",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Antegria",
+   "name_fr": "Antegria",
+   "summary_en": "One of the neighbours of Arstotzka in Papers, Please.",
+   "summary_fr": "L’un des voisins de l’Arstotzka dans Papers, Please.",
+   "description_en": "The player checks the papers of travellers from Antegria at the Grestin border crossing, each country having its own passport and seal.",
+   "description_fr": "Le joueur contrôle les papiers des voyageurs venus de Antegria au poste-frontière de Grestin, chaque pays ayant son passeport et son sceau.",
+   "fiction_universe": "Papers, Please",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Papers, Please (2013)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3610,
+   "commons_file": null
+  },
+  {
+   "slug": "impor",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Impor",
+   "name_fr": "Impor",
+   "summary_en": "One of the neighbours of Arstotzka in Papers, Please.",
+   "summary_fr": "L’un des voisins de l’Arstotzka dans Papers, Please.",
+   "description_en": "The player checks the papers of travellers from Impor at the Grestin border crossing, each country having its own passport and seal.",
+   "description_fr": "Le joueur contrôle les papiers des voyageurs venus de Impor au poste-frontière de Grestin, chaque pays ayant son passeport et son sceau.",
+   "fiction_universe": "Papers, Please",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Papers, Please (2013)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3620,
+   "commons_file": null
+  },
+  {
+   "slug": "yuktobania",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Yuktobania",
+   "name_fr": "Yuktobanie",
+   "summary_en": "The great eastern rival of Osea in Ace Combat 5.",
+   "summary_fr": "La grande rivale orientale d’Osea dans Ace Combat 5.",
+   "description_en": "Strangereal, the world of Ace Combat, has its own continents and nations, each with a detailed flag.",
+   "description_fr": "Strangereal, le monde d’Ace Combat, possède ses propres continents et nations, chacune dotée d’un drapeau détaillé.",
+   "fiction_universe": "Ace Combat",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Ace Combat series",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3630,
+   "commons_file": "Flag of Yuktobania"
+  },
+  {
+   "slug": "belka",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Belka",
+   "name_fr": "Belka",
+   "summary_en": "The northern principality behind several wars of the Strangereal world.",
+   "summary_fr": "La principauté du Nord à l’origine de plusieurs guerres du monde de Strangereal.",
+   "description_en": "Strangereal, the world of Ace Combat, has its own continents and nations, each with a detailed flag.",
+   "description_fr": "Strangereal, le monde d’Ace Combat, possède ses propres continents et nations, chacune dotée d’un drapeau détaillé.",
+   "fiction_universe": "Ace Combat",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Ace Combat series",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3640,
+   "commons_file": "Flag of the Principality of Belka"
+  },
+  {
+   "slug": "erusea",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Erusea",
+   "name_fr": "Erusea",
+   "summary_en": "The continental power fought in Ace Combat 04 and 7.",
+   "summary_fr": "La puissance continentale combattue dans Ace Combat 04 et 7.",
+   "description_en": "Strangereal, the world of Ace Combat, has its own continents and nations, each with a detailed flag.",
+   "description_fr": "Strangereal, le monde d’Ace Combat, possède ses propres continents et nations, chacune dotée d’un drapeau détaillé.",
+   "fiction_universe": "Ace Combat",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Ace Combat series",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3650,
+   "commons_file": "Flag of the Federal Republic of Erusea"
+  },
+  {
+   "slug": "emmeria",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Emmeria",
+   "name_fr": "Emmeria",
+   "summary_en": "The republic invaded by Estovakia in Ace Combat 6.",
+   "summary_fr": "La république envahie par l’Estovakie dans Ace Combat 6.",
+   "description_en": "Strangereal, the world of Ace Combat, has its own continents and nations, each with a detailed flag.",
+   "description_fr": "Strangereal, le monde d’Ace Combat, possède ses propres continents et nations, chacune dotée d’un drapeau détaillé.",
+   "fiction_universe": "Ace Combat",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Ace Combat series",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3660,
+   "commons_file": "Flag of the Republic of Emmeria"
+  },
+  {
+   "slug": "new-united-states",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "New United States of America",
+   "name_fr": "Nouveaux États-Unis d’Amérique",
+   "summary_en": "The rebuilt federal government of a fragmented America in 2077.",
+   "summary_fr": "Le gouvernement fédéral reconstitué d’une Amérique fragmentée en 2077.",
+   "description_en": "Led by President Rosalind Myers, the NUSA tries to reunify the country and plays a key role in the Phantom Liberty expansion (2023).",
+   "description_fr": "Dirigés par la présidente Rosalind Myers, les NUSA tentent de réunifier le pays et jouent un rôle clé dans l’extension Phantom Liberty (2023).",
+   "fiction_universe": "Cyberpunk 2077",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Cyberpunk 2077 (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3670,
+   "commons_file": null
+  },
+  {
+   "slug": "night-city",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Night City",
+   "name_fr": "Night City",
+   "summary_en": "The corporate megacity of the Cyberpunk universe.",
+   "summary_fr": "La mégapole des corporations de l’univers Cyberpunk.",
+   "description_en": "Created for Mike Pondsmith’s tabletop game, Night City is a free city dominated by megacorporations such as Arasaka.",
+   "description_fr": "Créée pour le jeu de rôle de Mike Pondsmith, Night City est une cité libre dominée par des mégacorporations comme Arasaka.",
+   "fiction_universe": "Cyberpunk 2077",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "place",
+   "canonicity": "canonical",
+   "first_appearance": "Cyberpunk (1988)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3680,
+   "commons_file": null
+  },
+  {
+   "slug": "combine",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Combine",
+   "name_fr": "Cartel",
+   "summary_en": "The alien empire that occupies Earth in Half-Life 2.",
+   "summary_fr": "L’empire extraterrestre qui occupe la Terre dans Half-Life 2.",
+   "description_en": "From City 17, the Combine controls humanity through propaganda and the Civil Protection police.",
+   "description_fr": "Depuis City 17, le Cartel contrôle l’humanité par la propagande et la police de la Protection civile.",
+   "fiction_universe": "Half-Life",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Half-Life 2 (2004)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3690,
+   "commons_file": null
+  },
+  {
+   "slug": "half-life-resistance",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Resistance (Lambda)",
+   "name_fr": "Résistance (Lambda)",
+   "summary_en": "The human resistance against the Combine, under the lambda symbol.",
+   "summary_fr": "La résistance humaine contre le Cartel, sous le symbole lambda.",
+   "description_en": "The orange lambda, taken from the logo of the game, marks the hideouts of the rebels who help Gordon Freeman.",
+   "description_fr": "Le lambda orange, tiré du logo du jeu, signale les cachettes des rebelles qui aident Gordon Freeman.",
+   "fiction_universe": "Half-Life",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Half-Life 2 (2004)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3700,
+   "commons_file": null
+  },
+  {
+   "slug": "systems-alliance",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Systems Alliance",
+   "name_fr": "Alliance des systèmes",
+   "summary_en": "The government and armed forces of humanity in Mass Effect.",
+   "summary_fr": "Le gouvernement et les forces armées de l’humanité dans Mass Effect.",
+   "description_en": "Commander Shepard, the hero of the trilogy, is an officer of the Alliance navy.",
+   "description_fr": "Le commandant Shepard, héros de la trilogie, est un officier de la marine de l’Alliance.",
+   "fiction_universe": "Mass Effect",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Mass Effect (2007)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3710,
+   "commons_file": null
+  },
+  {
+   "slug": "cerberus",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Cerberus",
+   "name_fr": "Cerberus",
+   "summary_en": "A secret pro-human organisation led by the Illusive Man.",
+   "summary_fr": "Une organisation secrète pro-humaine dirigée par l’Homme trouble.",
+   "description_en": "Cerberus brings Shepard back to life in Mass Effect 2 before becoming an enemy in Mass Effect 3.",
+   "description_fr": "Cerberus ramène Shepard à la vie dans Mass Effect 2 avant de devenir un ennemi dans Mass Effect 3.",
+   "fiction_universe": "Mass Effect",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "organisation",
+   "canonicity": "canonical",
+   "first_appearance": "Mass Effect (2007)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3720,
+   "commons_file": null
+  },
+  {
+   "slug": "global-defense-initiative",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Global Defense Initiative",
+   "name_fr": "Global Defense Initiative",
+   "summary_en": "The UN-backed military force of Command & Conquer.",
+   "summary_fr": "La force militaire soutenue par l’ONU de Command & Conquer.",
+   "description_en": "The GDI fights the Brotherhood of Nod for control of Tiberium, an alien crystal that spreads across Earth.",
+   "description_fr": "La GDI combat la Confrérie du Nod pour le contrôle du Tiberium, un cristal extraterrestre qui se répand sur la Terre.",
+   "fiction_universe": "Command & Conquer",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Command & Conquer (1995)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3730,
+   "commons_file": null
+  },
+  {
+   "slug": "brotherhood-of-nod",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Brotherhood of Nod",
+   "name_fr": "Confrérie du Nod",
+   "summary_en": "The cult and army of the prophet Kane.",
+   "summary_fr": "La secte et l’armée du prophète Kane.",
+   "description_en": "Its red scorpion tail emblem is one of the icons of real-time strategy games.",
+   "description_fr": "Son emblème en queue de scorpion rouge est l’une des icônes des jeux de stratégie en temps réel.",
+   "fiction_universe": "Command & Conquer",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Command & Conquer (1995)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3740,
+   "commons_file": null
+  },
+  {
+   "slug": "kyrat",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Kyrat",
+   "name_fr": "Kyrat",
+   "summary_en": "The Himalayan kingdom ruled by Pagan Min in Far Cry 4.",
+   "summary_fr": "Le royaume himalayen dirigé par Pagan Min dans Far Cry 4.",
+   "description_en": "Kyrat is torn between the tyrant Pagan Min and the rebel Golden Path movement.",
+   "description_fr": "Le Kyrat est déchiré entre le tyran Pagan Min et le mouvement rebelle du Sentier d’or.",
+   "fiction_universe": "Far Cry",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Far Cry 4 (2014)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3750,
+   "commons_file": null
+  },
+  {
+   "slug": "yara",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Yara",
+   "name_fr": "Yara",
+   "summary_en": "The Caribbean island ruled by the dictator Antón Castillo in Far Cry 6.",
+   "summary_fr": "L’île caribéenne dirigée par le dictateur Antón Castillo dans Far Cry 6.",
+   "description_en": "Yara is inspired by Cuba. The player joins the guerrilla group Libertad against the regime.",
+   "description_fr": "Yara s’inspire de Cuba. Le joueur rejoint la guérilla Libertad contre le régime.",
+   "fiction_universe": "Far Cry",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Far Cry 6 (2021)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3760,
+   "commons_file": "Flag of Yara under Gabriel Castillo"
+  },
+  {
+   "slug": "edens-gate",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Eden’s Gate",
+   "name_fr": "La Porte d’Éden",
+   "summary_en": "The doomsday cult of Joseph Seed in rural Montana.",
+   "summary_fr": "La secte apocalyptique de Joseph Seed dans le Montana rural.",
+   "description_en": "The cult’s cross-shaped symbol is painted across Hope County, the setting of Far Cry 5.",
+   "description_fr": "Le symbole en forme de croix de la secte est peint partout dans le comté de Hope, cadre de Far Cry 5.",
+   "fiction_universe": "Far Cry",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "organisation",
+   "canonicity": "canonical",
+   "first_appearance": "Far Cry 5 (2018)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3770,
+   "commons_file": "Far Cry 5 flag"
+  },
+  {
+   "slug": "panau",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Panau",
+   "name_fr": "Panau",
+   "summary_en": "The Southeast Asian island nation of Just Cause 2.",
+   "summary_fr": "La nation insulaire d’Asie du Sud-Est de Just Cause 2.",
+   "description_en": "Rico Rodriguez is sent to overthrow the dictator Baby Panay, who rules the archipelago.",
+   "description_fr": "Rico Rodriguez est envoyé pour renverser le dictateur Baby Panay, qui règne sur l’archipel.",
+   "fiction_universe": "Just Cause",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Just Cause 2 (2010)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3780,
+   "commons_file": "Flag of Panau"
+  },
+  {
+   "slug": "medici",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Medici",
+   "name_fr": "Medici",
+   "summary_en": "The Mediterranean island republic of Just Cause 3.",
+   "summary_fr": "La république insulaire méditerranéenne de Just Cause 3.",
+   "description_en": "Rico returns to his homeland to free it from General Di Ravello.",
+   "description_fr": "Rico revient sur sa terre natale pour la libérer du général Di Ravello.",
+   "fiction_universe": "Just Cause",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Just Cause 3 (2015)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3790,
+   "commons_file": "Drapeau Medici"
+  },
+  {
+   "slug": "solis",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Solís",
+   "name_fr": "Solís",
+   "summary_en": "The South American country of Just Cause 4.",
+   "summary_fr": "Le pays sud-américain de Just Cause 4.",
+   "description_en": "Solís is controlled by the Black Hand, a private army that Rico fights across jungles, deserts and storms.",
+   "description_fr": "Solís est contrôlé par la Main noire, une armée privée que Rico affronte dans la jungle, le désert et les tempêtes.",
+   "fiction_universe": "Just Cause",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Just Cause 4 (2018)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3800,
+   "commons_file": null
+  },
+  {
+   "slug": "sordland",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Sordland",
+   "name_fr": "Sordland",
+   "summary_en": "The fragile republic governed by the player in Suzerain.",
+   "summary_fr": "La fragile république gouvernée par le joueur dans Suzerain.",
+   "description_en": "As President Anton Rayne, the player chooses between reform and authoritarianism, with consequences on the economy and on neighbours.",
+   "description_fr": "Dans le rôle du président Anton Rayne, le joueur choisit entre réformes et autoritarisme, avec des conséquences sur l’économie et les voisins.",
+   "fiction_universe": "Suzerain",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Suzerain (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3810,
+   "commons_file": null
+  },
+  {
+   "slug": "rizia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Rizia",
+   "name_fr": "Rizia",
+   "summary_en": "The kingdom neighbouring Sordland, ruled by a young king.",
+   "summary_fr": "Le royaume voisin du Sordland, dirigé par un jeune roi.",
+   "description_en": "The Rizia expansion puts the player in the role of King Romus Toras, facing a court and a constitution.",
+   "description_fr": "L’extension Rizia place le joueur dans le rôle du roi Romus Toras, face à une cour et une constitution.",
+   "fiction_universe": "Suzerain",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Suzerain: Kingdom of Rizia",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3820,
+   "commons_file": null
+  },
+  {
+   "slug": "mondstadt",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Mondstadt",
+   "name_fr": "Mondstadt",
+   "summary_en": "The city of freedom, inspired by medieval Germany, protected by the wind god.",
+   "summary_fr": "La cité de la liberté, inspirée de l’Allemagne médiévale, protégée par le dieu du vent.",
+   "description_en": "Teyvat, the world of Genshin Impact, has seven nations, each tied to an element and an Archon. Each has its own emblem.",
+   "description_fr": "Teyvat, le monde de Genshin Impact, compte sept nations, chacune liée à un élément et à un Archon. Chacune a son propre emblème.",
+   "fiction_universe": "Genshin Impact",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Genshin Impact (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3830,
+   "commons_file": null
+  },
+  {
+   "slug": "liyue",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Liyue",
+   "name_fr": "Liyue",
+   "summary_en": "The harbour of contracts, inspired by China, protected by the geo god.",
+   "summary_fr": "Le port des contrats, inspiré de la Chine, protégé par le dieu de la terre.",
+   "description_en": "Teyvat, the world of Genshin Impact, has seven nations, each tied to an element and an Archon. Each has its own emblem.",
+   "description_fr": "Teyvat, le monde de Genshin Impact, compte sept nations, chacune liée à un élément et à un Archon. Chacune a son propre emblème.",
+   "fiction_universe": "Genshin Impact",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Genshin Impact (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3840,
+   "commons_file": null
+  },
+  {
+   "slug": "inazuma",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Inazuma",
+   "name_fr": "Inazuma",
+   "summary_en": "The island nation of eternity, inspired by Japan, ruled by the electro god.",
+   "summary_fr": "La nation insulaire de l’éternité, inspirée du Japon, gouvernée par la divinité de l’électricité.",
+   "description_en": "Teyvat, the world of Genshin Impact, has seven nations, each tied to an element and an Archon. Each has its own emblem.",
+   "description_fr": "Teyvat, le monde de Genshin Impact, compte sept nations, chacune liée à un élément et à un Archon. Chacune a son propre emblème.",
+   "fiction_universe": "Genshin Impact",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Genshin Impact (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3850,
+   "commons_file": null
+  },
+  {
+   "slug": "sumeru",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Sumeru",
+   "name_fr": "Sumeru",
+   "summary_en": "The nation of wisdom, inspired by South Asia and the Middle East, home of the dendro god.",
+   "summary_fr": "La nation de la sagesse, inspirée de l’Asie du Sud et du Moyen-Orient, patrie de la divinité de la nature.",
+   "description_en": "Teyvat, the world of Genshin Impact, has seven nations, each tied to an element and an Archon. Each has its own emblem.",
+   "description_fr": "Teyvat, le monde de Genshin Impact, compte sept nations, chacune liée à un élément et à un Archon. Chacune a son propre emblème.",
+   "fiction_universe": "Genshin Impact",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Genshin Impact (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3860,
+   "commons_file": null
+  },
+  {
+   "slug": "alliance-warcraft",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Alliance",
+   "name_fr": "Alliance",
+   "summary_en": "The faction of humans, dwarves, night elves and their allies.",
+   "summary_fr": "La faction des humains, des nains, des elfes de la nuit et de leurs alliés.",
+   "description_en": "Its blue and gold lion banner comes from the kingdom of Stormwind. Every World of Warcraft player chooses between the Alliance and the Horde.",
+   "description_fr": "Sa bannière bleu et or au lion vient du royaume de Hurlevent. Chaque joueur de World of Warcraft choisit entre l’Alliance et la Horde.",
+   "fiction_universe": "World of Warcraft",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Warcraft II (1995)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3870,
+   "commons_file": null
+  },
+  {
+   "slug": "horde-warcraft",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Horde",
+   "name_fr": "Horde",
+   "summary_en": "The faction of orcs, trolls, tauren and their allies.",
+   "summary_fr": "La faction des orcs, des trolls, des taurens et de leurs alliés.",
+   "description_en": "Its red banner with a black emblem gathers peoples rejected by the Alliance. \"For the Horde!\" is its battle cry.",
+   "description_fr": "Sa bannière rouge à l’emblème noir rassemble des peuples rejetés par l’Alliance. « Pour la Horde ! » est son cri de guerre.",
+   "fiction_universe": "World of Warcraft",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Warcraft: Orcs & Humans (1994)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3880,
+   "commons_file": null
+  },
+  {
+   "slug": "imperium-of-man",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Imperium of Man",
+   "name_fr": "Imperium de l’Humanité",
+   "summary_en": "The vast, grim human empire of the 41st millennium.",
+   "summary_fr": "Le vaste et sombre empire humain du 41e millénaire.",
+   "description_en": "Ruled in the name of the Emperor on the Golden Throne, it uses the double-headed aquila as its emblem. Its Space Marine chapters each have their own heraldry.",
+   "description_fr": "Gouverné au nom de l’Empereur sur le Trône d’or, il a pour emblème l’aquila bicéphale. Ses chapitres de Space Marines ont chacun leur propre héraldique.",
+   "fiction_universe": "Warhammer 40,000",
+   "fiction_media": [
+    "video_game",
+    "book"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Warhammer 40,000: Rogue Trader (1987)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3890,
+   "commons_file": null
+  },
+  {
+   "slug": "hyrule",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Hyrule",
+   "name_fr": "Hyrule",
+   "summary_en": "The kingdom of Princess Zelda, with its royal crest.",
+   "summary_fr": "Le royaume de la princesse Zelda et son blason royal.",
+   "description_en": "The Royal Crest of Hyrule combines a bird and the Triforce, the sacred relic at the heart of the series.",
+   "description_fr": "Le blason royal d’Hyrule associe un oiseau et la Triforce, la relique sacrée au cœur de la série.",
+   "fiction_universe": "The Legend of Zelda",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Legend of Zelda (1986)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3900,
+   "commons_file": "Flag of Hyrule (The Wind Waker)"
+  },
+  {
+   "slug": "columbia-bioshock",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Columbia",
+   "name_fr": "Columbia",
+   "summary_en": "The flying city of BioShock Infinite, steeped in American exceptionalism.",
+   "summary_fr": "La cité volante de BioShock Infinite, imprégnée d’exceptionnalisme américain.",
+   "description_en": "Launched by the prophet Zachary Comstock, Columbia secedes from the United States and drifts through the sky. The game is set in 1912.",
+   "description_fr": "Lancée par le prophète Zachary Comstock, Columbia fait sécession des États-Unis et dérive dans le ciel. Le jeu se déroule en 1912.",
+   "fiction_universe": "BioShock Infinite",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "place",
+   "canonicity": "canonical",
+   "first_appearance": "BioShock Infinite (2013)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3910,
+   "commons_file": "Flag of Columbia (BioShock Infinite)"
+  },
+  {
+   "slug": "tropico",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Tropico",
+   "name_fr": "Tropico",
+   "summary_en": "The Caribbean island where the player rules as El Presidente.",
+   "summary_fr": "L’île caribéenne où le joueur règne en tant qu’El Presidente.",
+   "description_en": "The series of city-building games satirises Cold War banana republics.",
+   "description_fr": "Cette série de jeux de gestion fait la satire des républiques bananières de la guerre froide.",
+   "fiction_universe": "Tropico",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Tropico (2001)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3920,
+   "commons_file": "Flag of Tropico"
+  },
+  {
+   "slug": "chernarus",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "video_game",
+   "name_en": "Chernarus",
+   "name_fr": "Tchernarus",
+   "summary_en": "The post-Soviet country of ArmA II and DayZ.",
+   "summary_fr": "Le pays post-soviétique d’ArmA II et de DayZ.",
+   "description_en": "Its map, based on a real part of the Czech Republic, became famous as the setting of the zombie survival game DayZ.",
+   "description_fr": "Sa carte, inspirée d’une vraie région de Tchéquie, est devenue célèbre comme cadre du jeu de survie DayZ.",
+   "fiction_universe": "Arma / DayZ",
+   "fiction_media": [
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "ArmA II (2009)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in games",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic@.html"
+    }
+   ],
+   "sort_order": 3930,
+   "commons_file": "Flag of Chernarus"
+  },
+  {
+   "slug": "world-government-one-piece",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "World Government",
+   "name_fr": "Gouvernement mondial",
+   "summary_en": "The alliance of kingdoms that rules the world of One Piece.",
+   "summary_fr": "L’alliance de royaumes qui gouverne le monde de One Piece.",
+   "description_en": "Controlled in secret by the Five Elders, it hides the history of the Void Century and commands the Marines.",
+   "description_fr": "Contrôlé en secret par les Cinq Doyens, il cache l’histoire du Siècle oublié et commande la Marine.",
+   "fiction_universe": "One Piece",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "One Piece (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3940,
+   "commons_file": null
+  },
+  {
+   "slug": "marines-one-piece",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Marines",
+   "name_fr": "Marine",
+   "summary_en": "The navy of the World Government, sworn enemy of pirates.",
+   "summary_fr": "La marine du Gouvernement mondial, ennemie jurée des pirates.",
+   "description_en": "Its gull emblem appears on ships and coats. Luffy’s grandfather, Garp, is one of its legendary heroes.",
+   "description_fr": "Son emblème à la mouette orne navires et manteaux. Le grand-père de Luffy, Garp, en est l’un des héros légendaires.",
+   "fiction_universe": "One Piece",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "One Piece (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3950,
+   "commons_file": null
+  },
+  {
+   "slug": "whitebeard-pirates",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Whitebeard Pirates",
+   "name_fr": "Équipage de Barbe Blanche",
+   "summary_en": "The crew of Edward Newgate, once the strongest pirate in the world.",
+   "summary_fr": "L’équipage d’Edward Newgate, autrefois le pirate le plus fort du monde.",
+   "description_en": "Its Jolly Roger shows a skull with a white crescent moustache. The war at Marineford is one of the turning points of the manga.",
+   "description_fr": "Son pavillon montre une tête de mort à la moustache blanche en croissant. La guerre de Marineford est l’un des tournants du manga.",
+   "fiction_universe": "One Piece",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "ship",
+   "canonicity": "canonical",
+   "first_appearance": "One Piece (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3960,
+   "commons_file": null
+  },
+  {
+   "slug": "revolutionary-army",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Revolutionary Army",
+   "name_fr": "Armée révolutionnaire",
+   "summary_en": "The movement led by Monkey D. Dragon to overthrow the World Government.",
+   "summary_fr": "Le mouvement mené par Monkey D. Dragon pour renverser le Gouvernement mondial.",
+   "description_en": "Luffy’s father heads this army, which supports uprisings against oppressive kingdoms.",
+   "description_fr": "Le père de Luffy dirige cette armée, qui soutient les soulèvements contre les royaumes oppresseurs.",
+   "fiction_universe": "One Piece",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "One Piece (1997)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3970,
+   "commons_file": null
+  },
+  {
+   "slug": "marley",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Marley",
+   "name_fr": "Mahr",
+   "summary_en": "The empire beyond the sea that uses Titans as weapons.",
+   "summary_fr": "L’empire d’outre-mer qui utilise les Titans comme armes.",
+   "description_en": "The revelation of Marley changes the whole meaning of the story: the enemy is not only the Titans but other humans.",
+   "description_fr": "La révélation de Mahr change tout le sens de l’histoire : l’ennemi n’est pas seulement les Titans mais d’autres humains.",
+   "fiction_universe": "Attack on Titan",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Attack on Titan chapter 91 (2017)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3980,
+   "commons_file": null
+  },
+  {
+   "slug": "eldia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Eldia",
+   "name_fr": "Eldia",
+   "summary_en": "The people who can turn into Titans, and their former empire.",
+   "summary_fr": "Le peuple capable de se transformer en Titans, et son ancien empire.",
+   "description_en": "Eldians living in Marley must wear an armband with a star, a sign of their persecution.",
+   "description_fr": "Les Eldiens vivant à Mahr doivent porter un brassard à étoile, signe de leur persécution.",
+   "fiction_universe": "Attack on Titan",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Attack on Titan (2009)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 3990,
+   "commons_file": null
+  },
+  {
+   "slug": "garrison-regiment",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Garrison Regiment",
+   "name_fr": "Garnison",
+   "summary_en": "The soldiers who guard the walls, with a two-rose emblem.",
+   "summary_fr": "Les soldats qui gardent les murs, avec un emblème à deux roses.",
+   "description_en": "Alongside the Survey Corps and the Military Police, the Garrison is one of the three branches of the army inside the walls.",
+   "description_fr": "Avec le Bataillon d’exploration et les Brigades spéciales, la Garnison est l’une des trois branches de l’armée à l’intérieur des murs.",
+   "fiction_universe": "Attack on Titan",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "military",
+   "canonicity": "canonical",
+   "first_appearance": "Attack on Titan (2009)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4000,
+   "commons_file": null
+  },
+  {
+   "slug": "hidden-leaf-village",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Hidden Leaf Village",
+   "name_fr": "Village caché de Konoha",
+   "summary_en": "The ninja village of Naruto Uzumaki, with its leaf symbol.",
+   "summary_fr": "Le village ninja de Naruto Uzumaki, et son symbole de feuille.",
+   "description_en": "Each hidden village has its symbol engraved on the forehead protectors of its ninjas. Konoha is led by the Hokage.",
+   "description_fr": "Chaque village caché a son symbole gravé sur le bandeau frontal de ses ninjas. Konoha est dirigé par le Hokage.",
+   "fiction_universe": "Naruto",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "place",
+   "canonicity": "canonical",
+   "first_appearance": "Naruto (1999)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4010,
+   "commons_file": null
+  },
+  {
+   "slug": "earth-kingdom",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Earth Kingdom",
+   "name_fr": "Royaume de la Terre",
+   "summary_en": "The vast kingdom of earthbenders, with Ba Sing Se as its capital.",
+   "summary_fr": "Le vaste royaume des maîtres de la terre, avec Ba Sing Se pour capitale.",
+   "description_en": "The world of Avatar is split into four nations based on the elements, each with its own emblem used on flags, clothing and ships.",
+   "description_fr": "Le monde d’Avatar est divisé en quatre nations fondées sur les éléments, chacune avec un emblème présent sur les drapeaux, les vêtements et les navires.",
+   "fiction_universe": "Avatar: The Last Airbender",
+   "fiction_media": [
+    "anime",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Avatar: The Last Airbender (2005)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4020,
+   "commons_file": null
+  },
+  {
+   "slug": "water-tribes",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Water Tribes",
+   "name_fr": "Tribus de l’Eau",
+   "summary_en": "The polar peoples of waterbenders, home of Katara and Sokka.",
+   "summary_fr": "Les peuples polaires des maîtres de l’eau, d’où viennent Katara et Sokka.",
+   "description_en": "The world of Avatar is split into four nations based on the elements, each with its own emblem used on flags, clothing and ships.",
+   "description_fr": "Le monde d’Avatar est divisé en quatre nations fondées sur les éléments, chacune avec un emblème présent sur les drapeaux, les vêtements et les navires.",
+   "fiction_universe": "Avatar: The Last Airbender",
+   "fiction_media": [
+    "anime",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Avatar: The Last Airbender (2005)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4030,
+   "commons_file": null
+  },
+  {
+   "slug": "air-nomads",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Air Nomads",
+   "name_fr": "Nomades de l’Air",
+   "summary_en": "The monks of the air temples, wiped out by the Fire Nation except for Aang.",
+   "summary_fr": "Les moines des temples de l’air, exterminés par la Nation du Feu à l’exception d’Aang.",
+   "description_en": "The world of Avatar is split into four nations based on the elements, each with its own emblem used on flags, clothing and ships.",
+   "description_fr": "Le monde d’Avatar est divisé en quatre nations fondées sur les éléments, chacune avec un emblème présent sur les drapeaux, les vêtements et les navires.",
+   "fiction_universe": "Avatar: The Last Airbender",
+   "fiction_media": [
+    "anime",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Avatar: The Last Airbender (2005)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4040,
+   "commons_file": null
+  },
+  {
+   "slug": "united-republic-of-nations",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "United Republic of Nations",
+   "name_fr": "République unie des nations",
+   "summary_en": "The multinational state founded by Aang and Zuko, with Republic City as its capital.",
+   "summary_fr": "L’État multinational fondé par Aang et Zuko, avec Republic City pour capitale.",
+   "description_en": "The sequel series shows a modern, industrial world where benders and non-benders live together.",
+   "description_fr": "La série suivante montre un monde moderne et industriel où maîtres des éléments et non-maîtres vivent ensemble.",
+   "fiction_universe": "The Legend of Korra",
+   "fiction_media": [
+    "anime",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Legend of Korra (2012)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4050,
+   "commons_file": null
+  },
+  {
+   "slug": "holy-britannian-empire",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Holy Britannian Empire",
+   "name_fr": "Saint-Empire de Britannia",
+   "summary_en": "The superpower that conquers Japan in Code Geass.",
+   "summary_fr": "La superpuissance qui conquiert le Japon dans Code Geass.",
+   "description_en": "Prince Lelouch vi Britannia turns against his own empire as Zero, the masked leader of the Black Knights.",
+   "description_fr": "Le prince Lelouch vi Britannia se retourne contre son propre empire sous le masque de Zero, chef des Chevaliers noirs.",
+   "fiction_universe": "Code Geass",
+   "fiction_media": [
+    "anime"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "Code Geass (2006)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4060,
+   "commons_file": "Holy Britannian Empire"
+  },
+  {
+   "slug": "black-knights",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Black Knights",
+   "name_fr": "Chevaliers noirs",
+   "summary_en": "The resistance group led by Zero against Britannia.",
+   "summary_fr": "Le groupe de résistance mené par Zero contre Britannia.",
+   "description_en": "Presented as defenders of the weak, the Black Knights become an army that shakes the empire.",
+   "description_fr": "Présentés comme les défenseurs des faibles, les Chevaliers noirs deviennent une armée qui ébranle l’empire.",
+   "fiction_universe": "Code Geass",
+   "fiction_media": [
+    "anime"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "Code Geass (2006)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4070,
+   "commons_file": null
+  },
+  {
+   "slug": "earth-federation-gundam",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Earth Federation",
+   "name_fr": "Fédération terrienne",
+   "summary_en": "The world government that fights Zeon in Gundam.",
+   "summary_fr": "Le gouvernement mondial qui combat Zeon dans Gundam.",
+   "description_en": "The pilot Amuro Ray fights for the Federation aboard the RX-78-2 Gundam, the original mobile suit of the franchise.",
+   "description_fr": "Le pilote Amuro Ray combat pour la Fédération aux commandes du RX-78-2 Gundam, le mobile suit original de la franchise.",
+   "fiction_universe": "Mobile Suit Gundam",
+   "fiction_media": [
+    "anime"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Mobile Suit Gundam (1979)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4080,
+   "commons_file": "Flag of the Earth Federation (Mobile Suit Gundam)"
+  },
+  {
+   "slug": "amestris",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Amestris",
+   "name_fr": "Amestris",
+   "summary_en": "The military state where the Elric brothers practise alchemy.",
+   "summary_fr": "L’État militaire où les frères Elric pratiquent l’alchimie.",
+   "description_en": "Ruled by Führer King Bradley, Amestris hides a terrible secret linked to its circular shape on the map.",
+   "description_fr": "Dirigé par le généralissime King Bradley, Amestris cache un terrible secret lié à sa forme circulaire sur la carte.",
+   "fiction_universe": "Fullmetal Alchemist",
+   "fiction_media": [
+    "anime",
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Fullmetal Alchemist (2001)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4090,
+   "commons_file": "Flag of Amestris"
+  },
+  {
+   "slug": "team-rocket",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Team Rocket",
+   "name_fr": "Team Rocket",
+   "summary_en": "The criminal organisation that wants to steal Pokémon, with a red R as its logo.",
+   "summary_fr": "L’organisation criminelle qui veut voler des Pokémon, avec un R rouge pour logo.",
+   "description_en": "Led by Giovanni in the games, it is best known in the anime through the comic trio Jessie, James and Meowth.",
+   "description_fr": "Dirigée par Giovanni dans les jeux, elle est surtout connue dans l’anime grâce au trio comique Jessie, James et Miaouss.",
+   "fiction_universe": "Pokémon",
+   "fiction_media": [
+    "anime",
+    "video_game"
+   ],
+   "fiction_entity": "organisation",
+   "canonicity": "canonical",
+   "first_appearance": "Pokémon Red and Green (1996)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4100,
+   "commons_file": null
+  },
+  {
+   "slug": "borduria",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Borduria",
+   "name_fr": "Bordurie",
+   "summary_en": "The authoritarian neighbour and rival of Syldavia.",
+   "summary_fr": "Le voisin autoritaire et rival de la Syldavie.",
+   "description_en": "Under the dictator Kûrvi-Tasch, Borduria is Hergé’s satire of totalitarian states. Its flag changed across the albums.",
+   "description_fr": "Sous le dictateur Plekszy-Gladz, la Bordurie est la satire hergéenne des États totalitaires. Son drapeau change au fil des albums.",
+   "fiction_universe": "The Adventures of Tintin",
+   "fiction_media": [
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "King Ottokar’s Sceptre (1939)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4110,
+   "commons_file": "Flag of Borduria"
+  },
+  {
+   "slug": "san-theodoros",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "San Theodoros",
+   "name_fr": "San Theodoros",
+   "summary_en": "The South American republic of endless coups in Tintin.",
+   "summary_fr": "La république sud-américaine des coups d’État à répétition dans Tintin.",
+   "description_en": "General Alcazar and General Tapioca take turns in power. Tintin returns there in Tintin and the Picaros (1976).",
+   "description_fr": "Les généraux Alcazar et Tapioca s’y succèdent au pouvoir. Tintin y revient dans Tintin et les Picaros (1976).",
+   "fiction_universe": "The Adventures of Tintin",
+   "fiction_media": [
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Broken Ear (1937)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4120,
+   "commons_file": "Flag of San Theodoros"
+  },
+  {
+   "slug": "khemed",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Khemed",
+   "name_fr": "Khemed",
+   "summary_en": "The oil-rich Arab emirate of Emir Ben Kalish Ezab.",
+   "summary_fr": "L’émirat arabe riche en pétrole de l’émir Ben Kalish Ezab.",
+   "description_en": "Khemed is the setting of Land of Black Gold and The Red Sea Sharks, with the unforgettable little prince Abdallah.",
+   "description_fr": "Le Khemed sert de cadre à Tintin au pays de l’or noir et à Coke en stock, avec l’inoubliable petit prince Abdallah.",
+   "fiction_universe": "The Adventures of Tintin",
+   "fiction_media": [
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Land of Black Gold (1950)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4130,
+   "commons_file": "Flag of Khemed"
+  },
+  {
+   "slug": "candy-kingdom",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "anime",
+   "name_en": "Candy Kingdom",
+   "name_fr": "Royaume des Bonbons",
+   "summary_en": "The sweet kingdom of Princess Bubblegum in the Land of Ooo.",
+   "summary_fr": "Le royaume sucré de Princesse Chewing-gum, au pays de Ooo.",
+   "description_en": "Finn and Jake often defend the Candy Kingdom, whose citizens are made of sweets.",
+   "description_fr": "Finn et Jake défendent souvent le Royaume des Bonbons, dont les habitants sont faits de friandises.",
+   "fiction_universe": "Adventure Time",
+   "fiction_media": [
+    "anime",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Adventure Time (2010)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in television shows",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic%5E.html"
+    }
+   ],
+   "sort_order": 4140,
+   "commons_file": null
+  },
+  {
+   "slug": "oceania-1984",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Oceania",
+   "name_fr": "Océania",
+   "summary_en": "The superstate of Big Brother and the Party, where Winston Smith lives.",
+   "summary_fr": "Le super-État de Big Brother et du Parti, où vit Winston Smith.",
+   "description_en": "Orwell never describes their flags: the images shown here are later reconstructions. The three powers change alliances, and the Party rewrites history each time.",
+   "description_fr": "Orwell ne décrit jamais leurs drapeaux : les images présentées ici sont des reconstitutions. Les trois puissances changent d’alliances, et le Parti réécrit l’histoire à chaque fois.",
+   "fiction_universe": "Nineteen Eighty-Four",
+   "fiction_media": [
+    "book"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "reconstructed",
+   "first_appearance": "Nineteen Eighty-Four (1949)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4150,
+   "commons_file": "Oceania Flag"
+  },
+  {
+   "slug": "eurasia-1984",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Eurasia",
+   "name_fr": "Eurasia",
+   "summary_en": "The superstate covering Europe and Russia, in permanent war with Oceania.",
+   "summary_fr": "Le super-État couvrant l’Europe et la Russie, en guerre permanente avec Océania.",
+   "description_en": "Orwell never describes their flags: the images shown here are later reconstructions. The three powers change alliances, and the Party rewrites history each time.",
+   "description_fr": "Orwell ne décrit jamais leurs drapeaux : les images présentées ici sont des reconstitutions. Les trois puissances changent d’alliances, et le Parti réécrit l’histoire à chaque fois.",
+   "fiction_universe": "Nineteen Eighty-Four",
+   "fiction_media": [
+    "book"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "reconstructed",
+   "first_appearance": "Nineteen Eighty-Four (1949)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4160,
+   "commons_file": "Eurasia 1984 flag"
+  },
+  {
+   "slug": "eastasia-1984",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Eastasia",
+   "name_fr": "Estasia",
+   "summary_en": "The third superstate of Orwell’s world, centred on China.",
+   "summary_fr": "Le troisième super-État du monde d’Orwell, centré sur la Chine.",
+   "description_en": "Orwell never describes their flags: the images shown here are later reconstructions. The three powers change alliances, and the Party rewrites history each time.",
+   "description_fr": "Orwell ne décrit jamais leurs drapeaux : les images présentées ici sont des reconstitutions. Les trois puissances changent d’alliances, et le Parti réécrit l’histoire à chaque fois.",
+   "fiction_universe": "Nineteen Eighty-Four",
+   "fiction_media": [
+    "book"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "reconstructed",
+   "first_appearance": "Nineteen Eighty-Four (1949)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4170,
+   "commons_file": "Eastasia 1984 flag"
+  },
+  {
+   "slug": "genosha",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Genosha",
+   "name_fr": "Genosha",
+   "summary_en": "The island nation where mutants were enslaved, later ruled by Magneto.",
+   "summary_fr": "La nation insulaire où les mutants étaient asservis, plus tard dirigée par Magnéto.",
+   "description_en": "Genosha was created as an allegory of apartheid South Africa.",
+   "description_fr": "Genosha a été créée comme une allégorie de l’Afrique du Sud de l’apartheid.",
+   "fiction_universe": "Marvel",
+   "fiction_media": [
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Uncanny X-Men #235 (1988)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4180,
+   "commons_file": "Flag of Genosha"
+  },
+  {
+   "slug": "krakoa",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Krakoa",
+   "name_fr": "Krakoa",
+   "summary_en": "The living island that became the mutant nation in 2019.",
+   "summary_fr": "L’île vivante devenue la nation mutante en 2019.",
+   "description_en": "In the House of X era, Krakoa offers a home to all mutants, with its own language and laws.",
+   "description_fr": "À l’époque de House of X, Krakoa accueille tous les mutants, avec sa propre langue et ses propres lois.",
+   "fiction_universe": "Marvel",
+   "fiction_media": [
+    "comic"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Giant-Size X-Men #1 (1975)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4190,
+   "commons_file": null
+  },
+  {
+   "slug": "themyscira",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Themyscira",
+   "name_fr": "Themyscira",
+   "summary_en": "The hidden island of the Amazons, homeland of Wonder Woman.",
+   "summary_fr": "L’île cachée des Amazones, patrie de Wonder Woman.",
+   "description_en": "Created by William Moulton Marston, Paradise Island was later named Themyscira. The 2017 film shows it as a Mediterranean paradise.",
+   "description_fr": "Créée par William Moulton Marston, l’île du Paradis a ensuite pris le nom de Themyscira. Le film de 2017 la montre comme un paradis méditerranéen.",
+   "fiction_universe": "DC Comics",
+   "fiction_media": [
+    "comic",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "All Star Comics #8 (1941)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4200,
+   "commons_file": null
+  },
+  {
+   "slug": "kahndaq",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Kahndaq",
+   "name_fr": "Kahndaq",
+   "summary_en": "The Middle Eastern kingdom of Black Adam.",
+   "summary_fr": "Le royaume du Moyen-Orient de Black Adam.",
+   "description_en": "Black Adam, its ancient champion, is the anti-hero of the 2022 film with Dwayne Johnson.",
+   "description_fr": "Black Adam, son ancien champion, est l’anti-héros du film de 2022 avec Dwayne Johnson.",
+   "fiction_universe": "DC Comics",
+   "fiction_media": [
+    "comic",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "DC Comics",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4210,
+   "commons_file": null
+  },
+  {
+   "slug": "kasnia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "comic",
+   "name_en": "Kasnia",
+   "name_fr": "Kasnia",
+   "summary_en": "An Eastern European country that keeps appearing in DC stories.",
+   "summary_fr": "Un pays d’Europe de l’Est qui revient souvent dans les histoires de DC.",
+   "description_en": "Kasnia is a convenient setting for coups and secret operations in DC comics and series such as Batman Beyond.",
+   "description_fr": "Kasnia sert de décor commode pour des coups d’État et des opérations secrètes dans les comics et séries DC comme Batman Beyond.",
+   "fiction_universe": "DC Comics",
+   "fiction_media": [
+    "comic",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "DC Comics",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books and comics",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4220,
+   "commons_file": "Flag of Kasnia (DC Comics)"
+  },
+  {
+   "slug": "andor-wot",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Andor",
+   "name_fr": "Andor",
+   "summary_en": "The kingdom of the white lion, ruled by its queens from Caemlyn.",
+   "summary_fr": "Le royaume au lion blanc, gouverné par ses reines depuis Caemlyn.",
+   "description_en": "Robert Jordan’s saga gives each nation and noble house its banner. The 2021 TV series brought them to the screen.",
+   "description_fr": "La saga de Robert Jordan donne à chaque nation et maison noble sa bannière. La série de 2021 les a portées à l’écran.",
+   "fiction_universe": "The Wheel of Time",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Eye of the World (1990)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4230,
+   "commons_file": "Flag of Andor"
+  },
+  {
+   "slug": "tar-valon",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Tar Valon",
+   "name_fr": "Tar Valon",
+   "summary_en": "The island city of the Aes Sedai and the White Tower.",
+   "summary_fr": "La cité insulaire des Aes Sedai et de la Tour blanche.",
+   "description_en": "Robert Jordan’s saga gives each nation and noble house its banner. The 2021 TV series brought them to the screen.",
+   "description_fr": "La saga de Robert Jordan donne à chaque nation et maison noble sa bannière. La série de 2021 les a portées à l’écran.",
+   "fiction_universe": "The Wheel of Time",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Eye of the World (1990)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4240,
+   "commons_file": "Flag of Tar Valon"
+  },
+  {
+   "slug": "seanchan",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Seanchan",
+   "name_fr": "Seanchan",
+   "summary_en": "The empire from across the ocean that returns to conquer the west.",
+   "summary_fr": "L’empire d’outre-océan qui revient conquérir l’ouest.",
+   "description_en": "Robert Jordan’s saga gives each nation and noble house its banner. The 2021 TV series brought them to the screen.",
+   "description_fr": "La saga de Robert Jordan donne à chaque nation et maison noble sa bannière. La série de 2021 les a portées à l’écran.",
+   "fiction_universe": "The Wheel of Time",
+   "fiction_media": [
+    "book",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Eye of the World (1990)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4250,
+   "commons_file": "Flag of Seanchan"
+  },
+  {
+   "slug": "narnia",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Narnia",
+   "name_fr": "Narnia",
+   "summary_en": "The magical land of talking animals, created by Aslan.",
+   "summary_fr": "Le pays magique des animaux qui parlent, créé par Aslan.",
+   "description_en": "In C. S. Lewis’s books, the red lion of Narnia is the emblem of the High King Peter and of the kingdom.",
+   "description_fr": "Dans les livres de C. S. Lewis, le lion rouge de Narnia est l’emblème du grand roi Peter et du royaume.",
+   "fiction_universe": "The Chronicles of Narnia",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Lion, the Witch and the Wardrobe (1950)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4260,
+   "commons_file": "Flag of Narnia"
+  },
+  {
+   "slug": "calormen",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Calormen",
+   "name_fr": "Calormen",
+   "summary_en": "The great southern empire of the Narnia books, ruled by the Tisroc.",
+   "summary_fr": "Le grand empire du Sud des livres de Narnia, gouverné par le Tisroc.",
+   "description_en": "Calormen is the setting of The Horse and His Boy, in which two runaways flee north to Narnia.",
+   "description_fr": "Calormen sert de cadre au Cheval et son écuyer, où deux fugitifs s’enfuient vers Narnia.",
+   "fiction_universe": "The Chronicles of Narnia",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "empire",
+   "canonicity": "canonical",
+   "first_appearance": "The Horse and His Boy (1954)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4270,
+   "commons_file": "Bandiera calormen"
+  },
+  {
+   "slug": "archenland",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Archenland",
+   "name_fr": "Archenland",
+   "summary_en": "The mountain kingdom between Narnia and Calormen.",
+   "summary_fr": "Le royaume montagneux entre Narnia et Calormen.",
+   "description_en": "Archenland is a close ally of Narnia; Prince Cor, hero of The Horse and His Boy, becomes its king.",
+   "description_fr": "L’Archenland est un proche allié de Narnia ; le prince Cor, héros du Cheval et son écuyer, en devient le roi.",
+   "fiction_universe": "The Chronicles of Narnia",
+   "fiction_media": [
+    "book"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Horse and His Boy (1954)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4280,
+   "commons_file": "Flag of Archenland (Narnia)"
+  },
+  {
+   "slug": "alethkar",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Alethkar",
+   "name_fr": "Alethkar",
+   "summary_en": "The warlike kingdom at the heart of Brandon Sanderson’s saga.",
+   "summary_fr": "Le royaume guerrier au cœur de la saga de Brandon Sanderson.",
+   "description_en": "The Alethi highprinces wage war on the Shattered Plains, each house with its own glyphs and colours.",
+   "description_fr": "Les hauts-princes alethis font la guerre dans les Plaines brisées, chaque maison avec ses glyphes et ses couleurs.",
+   "fiction_universe": "The Stormlight Archive",
+   "fiction_media": [
+    "book"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Way of Kings (2010)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4290,
+   "commons_file": null
+  },
+  {
+   "slug": "nilfgaard",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Nilfgaard",
+   "name_fr": "Nilfgaard",
+   "summary_en": "The expansionist southern empire, with a golden sun as its emblem.",
+   "summary_fr": "L’empire expansionniste du Sud, avec un soleil d’or pour emblème.",
+   "description_en": "Andrzej Sapkowski’s novels, the CD Projekt Red games and the Netflix series share these kingdoms, torn between the Northern Realms and Nilfgaard.",
+   "description_fr": "Les romans d’Andrzej Sapkowski, les jeux de CD Projekt Red et la série Netflix partagent ces royaumes, déchirés entre les royaumes du Nord et Nilfgaard.",
+   "fiction_universe": "The Witcher",
+   "fiction_media": [
+    "book",
+    "video_game",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Witcher short stories (1986)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4300,
+   "commons_file": null
+  },
+  {
+   "slug": "temeria",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Temeria",
+   "name_fr": "Témérie",
+   "summary_en": "The northern kingdom of the white lilies, ruled by King Foltest.",
+   "summary_fr": "Le royaume du Nord aux lys blancs, gouverné par le roi Foltest.",
+   "description_en": "Andrzej Sapkowski’s novels, the CD Projekt Red games and the Netflix series share these kingdoms, torn between the Northern Realms and Nilfgaard.",
+   "description_fr": "Les romans d’Andrzej Sapkowski, les jeux de CD Projekt Red et la série Netflix partagent ces royaumes, déchirés entre les royaumes du Nord et Nilfgaard.",
+   "fiction_universe": "The Witcher",
+   "fiction_media": [
+    "book",
+    "video_game",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Witcher short stories (1986)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4310,
+   "commons_file": "Temeria flag"
+  },
+  {
+   "slug": "redania",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Redania",
+   "name_fr": "Rédanie",
+   "summary_en": "The powerful northern kingdom of the white eagle, ruled from Tretogor.",
+   "summary_fr": "Le puissant royaume du Nord à l’aigle blanc, gouverné depuis Tretogor.",
+   "description_en": "Andrzej Sapkowski’s novels, the CD Projekt Red games and the Netflix series share these kingdoms, torn between the Northern Realms and Nilfgaard.",
+   "description_fr": "Les romans d’Andrzej Sapkowski, les jeux de CD Projekt Red et la série Netflix partagent ces royaumes, déchirés entre les royaumes du Nord et Nilfgaard.",
+   "fiction_universe": "The Witcher",
+   "fiction_media": [
+    "book",
+    "video_game",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Witcher short stories (1986)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4320,
+   "commons_file": "Redania flag"
+  },
+  {
+   "slug": "kaedwen",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Kaedwen",
+   "name_fr": "Kaedwen",
+   "summary_en": "The harsh northern kingdom of King Henselt, bordering the Blue Mountains.",
+   "summary_fr": "Le rude royaume du Nord du roi Henselt, au pied des montagnes Bleues.",
+   "description_en": "Andrzej Sapkowski’s novels, the CD Projekt Red games and the Netflix series share these kingdoms, torn between the Northern Realms and Nilfgaard.",
+   "description_fr": "Les romans d’Andrzej Sapkowski, les jeux de CD Projekt Red et la série Netflix partagent ces royaumes, déchirés entre les royaumes du Nord et Nilfgaard.",
+   "fiction_universe": "The Witcher",
+   "fiction_media": [
+    "book",
+    "video_game",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Witcher short stories (1986)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4330,
+   "commons_file": null
+  },
+  {
+   "slug": "skellige",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Skellige",
+   "name_fr": "Skellige",
+   "summary_en": "The archipelago of seafaring clans, inspired by the Vikings.",
+   "summary_fr": "L’archipel des clans de marins, inspiré des Vikings.",
+   "description_en": "Andrzej Sapkowski’s novels, the CD Projekt Red games and the Netflix series share these kingdoms, torn between the Northern Realms and Nilfgaard.",
+   "description_fr": "Les romans d’Andrzej Sapkowski, les jeux de CD Projekt Red et la série Netflix partagent ces royaumes, déchirés entre les royaumes du Nord et Nilfgaard.",
+   "fiction_universe": "The Witcher",
+   "fiction_media": [
+    "book",
+    "video_game",
+    "tv"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Witcher short stories (1986)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4340,
+   "commons_file": null
+  },
+  {
+   "slug": "land-of-oz",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "book",
+   "name_en": "Land of Oz",
+   "name_fr": "Pays d’Oz",
+   "summary_en": "The magical land of the Emerald City, imagined by L. Frank Baum.",
+   "summary_fr": "Le pays magique de la Cité d’émeraude, imaginé par L. Frank Baum.",
+   "description_en": "Baum wrote fourteen Oz books; the 1939 film with Judy Garland made Dorothy’s journey world-famous.",
+   "description_fr": "Baum a écrit quatorze livres sur Oz ; le film de 1939 avec Judy Garland a rendu célèbre dans le monde entier le voyage de Dorothy.",
+   "fiction_universe": "The Wonderful Wizard of Oz",
+   "fiction_media": [
+    "book",
+    "film"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "The Wonderful Wizard of Oz (1900)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags in books",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic_.html"
+    }
+   ],
+   "sort_order": 4350,
+   "commons_file": "Oz flag"
+  },
+  {
+   "slug": "kaiserreich-combined-syndicates",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "internet",
+   "name_en": "Combined Syndicates of America (Kaiserreich)",
+   "name_fr": "Syndicats combinés d’Amérique (Kaiserreich)",
+   "summary_en": "A socialist America in the alternate history of the Kaiserreich mod.",
+   "summary_fr": "Une Amérique socialiste dans l’uchronie du mod Kaiserreich.",
+   "description_en": "Kaiserreich, a fan-made mod for Hearts of Iron, imagines a world where Germany won the First World War. Each nation has detailed fan-designed flags.",
+   "description_fr": "Kaiserreich, un mod de fans pour Hearts of Iron, imagine un monde où l’Allemagne a gagné la Première Guerre mondiale. Chaque nation a des drapeaux détaillés créés par les fans.",
+   "fiction_universe": "Kaiserreich",
+   "fiction_media": [
+    "internet",
+    "video_game"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "Kaiserreich mod (2005)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic.html"
+    }
+   ],
+   "sort_order": 4360,
+   "commons_file": "Combined Syndicates Flag for Kaiserreich"
+  },
+  {
+   "slug": "the-new-order",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "internet",
+   "name_en": "The New Order: Last Days of Europe",
+   "name_fr": "The New Order: Last Days of Europe",
+   "summary_en": "A fan-made alternate-history mod set in a dark 1960s.",
+   "summary_fr": "Un mod de fans uchronique situé dans des années 1960 sombres.",
+   "description_en": "Like Kaiserreich, it is a Hearts of Iron IV mod known for its writing and its many fictional factions and flags.",
+   "description_fr": "Comme Kaiserreich, c’est un mod de Hearts of Iron IV connu pour son écriture et ses nombreuses factions et drapeaux fictifs.",
+   "fiction_universe": "The New Order",
+   "fiction_media": [
+    "internet",
+    "video_game"
+   ],
+   "fiction_entity": "faction",
+   "canonicity": "canonical",
+   "first_appearance": "The New Order mod (2020)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic.html"
+    }
+   ],
+   "sort_order": 4370,
+   "commons_file": null
+  },
+  {
+   "slug": "nationstates",
+   "umbrella": "special",
+   "category": "fictional",
+   "subtype": "internet",
+   "name_en": "NationStates",
+   "name_fr": "NationStates",
+   "summary_en": "The online game where players create and run their own nations.",
+   "summary_fr": "Le jeu en ligne où les joueurs créent et dirigent leur propre nation.",
+   "description_en": "Created by Max Barry in 2002, NationStates hosts hundreds of thousands of player-made nations, each with its own flag.",
+   "description_fr": "Créé par Max Barry en 2002, NationStates accueille des centaines de milliers de nations créées par les joueurs, chacune avec son drapeau.",
+   "fiction_universe": "NationStates",
+   "fiction_media": [
+    "internet"
+   ],
+   "fiction_entity": "nation",
+   "canonicity": "canonical",
+   "first_appearance": "NationStates (2002)",
+   "reality": "fictional",
+   "official_status": "unofficial",
+   "temporal_status": "current",
+   "usage": [
+    "civil"
+   ],
+   "colors": [],
+   "sources": [
+    {
+     "label": "FOTW: fictional flags",
+     "url": "https://www.crwflags.com/FOTW/FLAGS/fic.html"
+    }
+   ],
+   "sort_order": 4380,
+   "commons_file": null
+  }
+ ],
+ "existing_images": [
+  {
+   "slug": "galactic-empire",
+   "commons_file": "Flag of the First Galactic Empire"
+  },
+  {
+   "slug": "rebel-alliance",
+   "commons_file": "Flag of the Rebel Alliance"
+  },
+  {
+   "slug": "house-stark",
+   "commons_file": "Stark flag"
+  },
+  {
+   "slug": "house-lannister",
+   "commons_file": "Lannister Flag"
+  },
+  {
+   "slug": "united-federation-of-planets",
+   "commons_file": "United Federation of Planets Flag"
+  },
+  {
+   "slug": "gondor",
+   "commons_file": "Flag of the Kings of Gondor"
+  },
+  {
+   "slug": "republic-of-gilead",
+   "commons_file": "Republic of Gilead Flag"
+  },
+  {
+   "slug": "wakanda",
+   "commons_file": "Flag of Wakanda"
+  },
+  {
+   "slug": "latveria",
+   "commons_file": "Flag of Latveria"
+  },
+  {
+   "slug": "syldavia",
+   "commons_file": "Syldavia"
+  },
+  {
+   "slug": "new-california-republic",
+   "commons_file": "Flag of the New California Republic"
+  },
+  {
+   "slug": "osea",
+   "commons_file": "Flag of the Osean Federation"
+  },
+  {
+   "slug": "straw-hat-pirates",
+   "commons_file": "Straw Hat Pirates' Jolly Roger"
+  }
+ ]
+}

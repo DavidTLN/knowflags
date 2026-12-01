@@ -533,6 +533,7 @@ export default function FlagTemplateBuilder({ locale = 'fr', countryName = 'Fran
     // Drapeau sans symbole : on tire au hasard dans le vivier fourni par le jeu
     // plutot que de reposer toujours la meme etoile.
     const pick = fallbackChoices && fallbackChoices.length
+      // eslint-disable-next-line react-hooks/purity -- runs in an event handler or timer, not during render
       ? [fallbackChoices[Math.floor(Math.random() * fallbackChoices.length)]]
       : [null]
     const urls = offered.length ? offered : pick
@@ -550,6 +551,7 @@ export default function FlagTemplateBuilder({ locale = 'fr', countryName = 'Fran
     const off = placed.length * 0.05
     const next = [...placed, {
       url, fx: Math.min(0.85, 0.4 + off), fy: Math.min(0.85, 0.4 + off), scale: 1, rot: 0,
+      // eslint-disable-next-line react-hooks/purity -- runs in an event handler or timer, not during render
       key: 'k' + Date.now() + '_' + placed.length,
     }]
     pushPlaced(next, next.length - 1)

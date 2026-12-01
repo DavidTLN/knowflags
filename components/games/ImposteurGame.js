@@ -106,12 +106,6 @@ export default function ImposteurGame() {
     })
   }, [])
 
-  useEffect(() => {
-    if (phase !== 'playing') return
-    if (timeLeft <= 0) { handlePick(null); return }
-    const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [phase, timeLeft, current])
 
   function startGame() {
     // Build rounds
@@ -164,6 +158,17 @@ export default function ImposteurGame() {
       })
     } catch {}
   }
+
+  // Effects sit after the functions they call (react-hooks lint)
+  useEffect(() => {
+    if (phase !== 'playing') return
+    // Time out from the timer callback, not synchronously in the effect
+    const timer = setTimeout(() => {
+      setTimeLeft(t => t - 1)
+      if (timeLeft <= 1) handlePick(null)
+    }, 1000)
+    return () => clearTimeout(timer)
+  }, [phase, timeLeft, current])
 
   if (loading) return (
     <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F6F7F9' }}>

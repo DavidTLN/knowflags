@@ -127,19 +127,6 @@ export default function FlagReveal() {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  useEffect(() => {
-    const supabase = createClient()
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
-      if (session?.user) loadStats(session.user.id)
-    })
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
-      setUser(session?.user ?? null)
-      if (session?.user) loadStats(session.user.id)
-    })
-    loadLeaderboard()
-    return () => subscription.unsubscribe()
-  }, [])
 
   async function loadStats(userId) {
     const supabase = createClient()
@@ -217,19 +204,11 @@ export default function FlagReveal() {
     else { setGameState('lost'); saveStats(false, 0) }
   }
 
-  useEffect(() => {
-    if (!difficulty) return
-    trackGameStart('flag-reveal', () => ({ difficulty, modeKey: 'flag_reveal' }))
-    setGameHistory([])
-    startNewFlag()
-    startSessionTimer()
-    return () => stopSessionTimer()
-  }, [difficulty])
 
-  useEffect(() => { if (imageLoaded) drawCanvas() }, [imageLoaded, revealedTiles])
 
   function startSessionTimer() {
     clearInterval(timerRef2.current)
+    // eslint-disable-next-line react-hooks/purity -- runs in an event handler or timer, not during render
     sessionStart.current = Date.now()
     timerRef2.current = setInterval(() => setElapsed(Math.floor((Date.now() - sessionStart.current) / 1000)), 1000)
   }
@@ -336,6 +315,7 @@ export default function FlagReveal() {
       revealAll()
       const newStreak = streak + 1; setStreak(newStreak); setGameState('won')
       const targetFacts = allFacts[target.code]
+      // eslint-disable-next-line react-hooks/purity -- runs in an event handler or timer, not during render
       if (targetFacts && targetFacts.length > 0) setRevealFact(targetFacts[Math.floor(Math.random()*targetFacts.length)])
       if (difficulty !== 'easy') {
         const basePts = GUESS_POINTS[newGuesses.length] ?? 10
@@ -354,6 +334,7 @@ export default function FlagReveal() {
         if (newLives <= 0) { endGame() }
         else {
           const targetFacts = allFacts[target.code]
+          // eslint-disable-next-line react-hooks/purity -- runs in an event handler or timer, not during render
           if (targetFacts && targetFacts.length > 0) setRevealFact(targetFacts[Math.floor(Math.random()*targetFacts.length)])
           setGameState('lost'); await saveStats(false, 0)
         }
@@ -407,6 +388,32 @@ export default function FlagReveal() {
       {gameState === 'gameover' ? t('playAgain') : isDone ? t('nextFlag') : locale === 'fr' ? 'Drapeau suivant' : 'Next flag'}
     </button>
   )
+
+  // Effects sit after the functions they call (react-hooks lint)
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null)
+      if (session?.user) loadStats(session.user.id)
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
+      setUser(session?.user ?? null)
+      if (session?.user) loadStats(session.user.id)
+    })
+    loadLeaderboard()
+    return () => subscription.unsubscribe()
+  }, [])
+
+  useEffect(() => {
+    if (!difficulty) return
+    trackGameStart('flag-reveal', () => ({ difficulty, modeKey: 'flag_reveal' }))
+    setGameHistory([])
+    startNewFlag()
+    startSessionTimer()
+    return () => stopSessionTimer()
+  }, [difficulty])
+
+  useEffect(() => { if (imageLoaded) drawCanvas() }, [imageLoaded, revealedTiles])
 
   // ── LOADING ──────────────────────────────────────────────────────────────────
   if (countriesLoading) return <PageLoader label={locale === 'fr' ? 'Chargement des drapeaux…' : 'Loading flags…'} />

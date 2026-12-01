@@ -119,18 +119,6 @@ export default function CapitalCity() {
     return () => clearTimeout(timeout)
   }, [])
 
-  useEffect(() => {
-    const supabase = createClient()
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      const u = session?.user ?? null; setUser(u)
-      if (u) await loadBestScores(supabase, u.id)
-    })
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_e, s) => {
-      const u = s?.user ?? null; setUser(u)
-      if (u) await loadBestScores(createClient(), u.id)
-    })
-    return () => subscription.unsubscribe()
-  }, [])
 
   async function loadBestScores(supabase, userId) {
     const { data } = await supabase.from('game_scores').select('mode, best_streak').eq('user_id', userId).like('mode', 'capital_city_%')
@@ -220,12 +208,6 @@ export default function CapitalCity() {
     startSessionTimer()
   }
 
-  useEffect(() => {
-    if (screen !== SCREEN.PLAYING || answered !== null || !question) return
-    if (timer <= 0) { handleAnswer(null); return }
-    timerRef.current = setTimeout(() => setTimer(t => t - 1), 1000)
-    return () => clearTimeout(timerRef.current)
-  }, [timer, screen, answered, question])
 
   function handleAnswer(selected) {
     clearTimeout(timerRef.current)
@@ -284,6 +266,30 @@ export default function CapitalCity() {
   }
 
   const C = { navy: '#0E1726', cream: '#F6F7F9', green: '#426A5A', red: '#C0392B', border: '#E3E7ED', muted: '#566173' }
+
+  // Effects sit after the functions they call (react-hooks lint)
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      const u = session?.user ?? null; setUser(u)
+      if (u) await loadBestScores(supabase, u.id)
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_e, s) => {
+      const u = s?.user ?? null; setUser(u)
+      if (u) await loadBestScores(createClient(), u.id)
+    })
+    return () => subscription.unsubscribe()
+  }, [])
+
+  useEffect(() => {
+    if (screen !== SCREEN.PLAYING || answered !== null || !question) return
+    // Time out from the timer callback, not synchronously in the effect
+    timerRef.current = setTimeout(() => {
+      setTimer(t => t - 1)
+      if (timer <= 1) handleAnswer(null)
+    }, 1000)
+    return () => clearTimeout(timerRef.current)
+  }, [timer, screen, answered, question])
 
   // ── LOADING ────────────────────────────────────────────────────────────────
   if (countriesLoading) return <PageLoader label={locale === 'fr' ? 'Chargement…' : 'Loading…'} />
@@ -374,7 +380,7 @@ export default function CapitalCity() {
         )}
         {isAnswered && answered.isCorrect && (
           <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '15px', fontWeight: '700', color: '#4ade80' }}>
-            <GameIcon name="check" size={16} color="#4ade80" strokeWidth={2.6} /> {t('Correct!', 'Correct !')} <GameIcon name="flame" filled size={15} color="#4ade80" /> {streakRef.current}
+            <GameIcon name="check" size={16} color="#4ade80" strokeWidth={2.6} /> {t('Correct!', 'Correct !')} <GameIcon name="flame" filled size={15} color="#4ade80" /> {streak}
           </div>
         )}
       </>

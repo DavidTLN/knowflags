@@ -14,7 +14,7 @@
 // mais le score, lui, est conserve — c'est ce qui compte.
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { savePendingScore } from '@/lib/pendingScore'
 
 const DS = {
@@ -35,7 +35,6 @@ export default function GuestSaveCTA({
   compact = false, // une ligne : titre + « Se connecter » (écrans de jeu sans défilement)
 }) {
   const t = (en, fr) => (locale === 'fr' ? fr : en)
-  const [stored, setStored] = useState(false)
 
   // On met le score de cote des l'affichage de l'invitation, pas au clic :
   // l'utilisateur peut tres bien se connecter depuis le menu plutot que par
@@ -43,7 +42,6 @@ export default function GuestSaveCTA({
   useEffect(() => {
     if (user || !score || score <= 0) return
     savePendingScore({ game, mode, score, bestStreak, correct, played, label })
-    setStored(true)
   }, [user, score, game, mode, bestStreak, correct, played, label])
 
   if (user || !score || score <= 0) return null
@@ -87,11 +85,9 @@ export default function GuestSaveCTA({
              `Conserve tes ${score.toLocaleString()} points`)}
         </p>
         <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
-          {stored
-            ? t('Sign in and this game joins the leaderboard.',
-                'Connecte-toi et cette partie rejoint le classement.')
-            : t('Sign in to appear on the leaderboard.',
-                'Connecte-toi pour apparaître au classement.')}
+          {/* The effect above has already put the score aside */}
+          {t('Sign in and this game joins the leaderboard.',
+             'Connecte-toi et cette partie rejoint le classement.')}
         </p>
       </div>
 

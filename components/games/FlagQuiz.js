@@ -206,12 +206,6 @@ export default function FlagQuiz() {
     setTimer(TIMER_SECONDS)
   }
 
-  useEffect(() => {
-    if (screen !== SCREEN.PLAYING || answered !== null || !question) return
-    if (timer <= 0) { handleAnswer(null); return }
-    timerRef.current = setTimeout(() => setTimer(t => t - 1), 1000)
-    return () => clearTimeout(timerRef.current)
-  }, [timer, screen, answered, question])
 
   function handleAnswer(selected) {
     clearTimeout(timerRef.current)
@@ -245,6 +239,17 @@ export default function FlagQuiz() {
     }
     setTimeout(() => makeNextQuestion(), isCorrect ? 1400 : 2000)
   }
+
+  // Effects sit after the functions they call (react-hooks lint)
+  useEffect(() => {
+    if (screen !== SCREEN.PLAYING || answered !== null || !question) return
+    // Time out from the timer callback, not synchronously in the effect
+    timerRef.current = setTimeout(() => {
+      setTimer(t => t - 1)
+      if (timer <= 1) handleAnswer(null)
+    }, 1000)
+    return () => clearTimeout(timerRef.current)
+  }, [timer, screen, answered, question])
 
   // ── LOADING ────────────────────────────────────────────────────────────────
   if (countriesLoading) {

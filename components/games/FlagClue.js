@@ -293,7 +293,7 @@ export default function FlagClue() {
             style={{ padding: '12px 16px', borderRadius: '12px', border: `2px solid ${border}`, backgroundColor: bg, color, fontSize: isClueMode ? '14px' : '13px', fontWeight: '700', cursor: answered ? 'default' : 'pointer', textAlign: 'left', transition: 'all 0.15s', lineHeight: 1.5, WebkitTapHighlightColor: 'transparent', touchAction: 'manipulation' }}>
             {isClueMode
               ? <span>{locale === 'fr' ? opt.name_fr : opt.name_en}</span>
-              : <span>"{locale === 'fr' ? opt.fact_fr : opt.fact_en}"</span>}
+              : <span>&ldquo;{locale === 'fr' ? opt.fact_fr : opt.fact_en}&rdquo;</span>}
           </button>
         )
       })}
@@ -342,7 +342,7 @@ export default function FlagClue() {
                   {t('Which country?', 'Quel pays ?')}
                 </div>
                 <div style={{ fontSize: '15px', color: 'white', lineHeight: 1.7, fontStyle: 'italic', borderLeft: '3px solid #8b5cf6', paddingLeft: '12px' }}>
-                  "{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}"
+                  &ldquo;{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}&rdquo;
                 </div>
                 {answered && (
                   <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -440,7 +440,7 @@ export default function FlagClue() {
                 {t('Which country does this describe?', 'Quel pays cela décrit-il ?')}
               </div>
               <div style={{ fontSize: '16px', color: '#0E1726', lineHeight: 1.7, fontStyle: 'italic', borderLeft: '3px solid #8b5cf6', paddingLeft: '14px' }}>
-                "{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}"
+                &ldquo;{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}&rdquo;
               </div>
               {answered && (
                 <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', backgroundColor: answered === 'correct' ? '#f0fdf4' : '#fef2f2', borderRadius: '10px', border: `1px solid ${answered === 'correct' ? '#bbf7d0' : '#fecaca'}` }}>
@@ -478,7 +478,7 @@ export default function FlagClue() {
             return (
               <button key={i} onClick={() => handleAnswer(opt)} disabled={!!answered}
                 style={{ padding: '12px 16px', borderRadius: '12px', border: `2px solid ${border}`, backgroundColor: bg, color, fontSize: isClueMode ? '14px' : '13px', fontWeight: '700', cursor: answered ? 'default' : 'pointer', textAlign: 'left', transition: 'all 0.15s', lineHeight: 1.5 }}>
-                {isClueMode ? <span>{locale === 'fr' ? opt.name_fr : opt.name_en}</span> : <span>"{locale === 'fr' ? opt.fact_fr : opt.fact_en}"</span>}
+                {isClueMode ? <span>{locale === 'fr' ? opt.name_fr : opt.name_en}</span> : <span>&ldquo;{locale === 'fr' ? opt.fact_fr : opt.fact_en}&rdquo;</span>}
               </button>
             )
           })}

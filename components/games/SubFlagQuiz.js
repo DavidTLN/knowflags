@@ -68,12 +68,6 @@ export default function SubFlagQuiz() {
     })
   }, [])
 
-  useEffect(() => {
-    if (phase !== 'playing') return
-    if (timeLeft <= 0) { handleAnswer(null); return }
-    const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [phase, timeLeft, current])
 
   function startGame() {
     setCurrent(0); setScore(0); setStreak(0); setBestStreak(0)
@@ -117,6 +111,17 @@ export default function SubFlagQuiz() {
       }, { onConflict: 'user_id,mode' })
     } catch {}
   }
+
+  // Effects sit after the functions they call (react-hooks lint)
+  useEffect(() => {
+    if (phase !== 'playing') return
+    // Time out from the timer callback, not synchronously in the effect
+    const timer = setTimeout(() => {
+      setTimeLeft(t => t - 1)
+      if (timeLeft <= 1) handleAnswer(null)
+    }, 1000)
+    return () => clearTimeout(timer)
+  }, [phase, timeLeft, current])
 
   if (loading) return <PageLoader label={t('Loading…', 'Chargement…')} />
 

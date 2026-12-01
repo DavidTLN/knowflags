@@ -329,7 +329,7 @@ export default function GarticPhoneGame() {
 
       <div style={{ backgroundColor: '#f8f5ed', padding: '12px 24px', borderBottom: '1px solid #E3E7ED' }}>
         <p style={{ margin: 0, fontSize: '14px', color: '#566173', fontStyle: 'italic', textAlign: 'center' }}>
-          "{description}"
+          &ldquo;{description}&rdquo;
         </p>
       </div>
 

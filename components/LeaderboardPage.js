@@ -247,6 +247,7 @@ export default function LeaderboardPage() {
     setLoading(false)
   }, [activeTab, periodKey, game, myUserId])
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- data fetch: the loading flag is set before the request starts
   useEffect(() => { fetchLeaderboard() }, [fetchLeaderboard])
 
   // leaderboard_view : a l'affichage et a chaque changement de jeu ou de periode.

@@ -5,6 +5,7 @@ import GameIcon from '@/components/games/GameIcon'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
+import { GameSetup, SetupSection, ModeCards, RulesList } from '@/components/games/GameSetup'
 
 const MAX_LIVES    = 3
 const TIMER_SECS   = 15
@@ -170,69 +171,23 @@ export default function FlagClue() {
 
   // ── INTRO ──────────────────────────────────────────────────────────────────
   if (screen === 'intro') {
-    const MODES = [
-      { id: 'clue2flag', icon: '💡', en: 'Clue → Country', fr: 'Anecdote → Pays', color: '#8b5cf6',
-        descEn: 'Read a fact. Guess the country. The flag stays hidden until you answer!',
-        descFr: "Lisez une anecdote. Devinez le pays. Le drapeau reste masqué jusqu'à votre réponse !" },
-      { id: 'flag2clue', icon: '🏳️', en: 'Country → Clue', fr: 'Pays → Anecdote', color: '#0ea5e9',
-        descEn: 'See a country name and flag. Which of the 4 facts is true?',
-        descFr: "Voyez un nom de pays et son drapeau. Quelle anecdote est vraie ?" },
-    ]
+    if (loading) return <PageLoader label={t('Loading facts…', 'Chargement des anecdotes…')} />
     return (
-      <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body, system-ui)', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ flex: 1, overflowY: 'auto', padding: '24px 16px 8px' }}>
-          <div style={{ maxWidth: '480px', margin: '0 auto' }}>
-            {loading ? (
-              <PageLoader inline label={t('Loading facts…', 'Chargement des anecdotes…')} />
-            ) : (
-              <>
-                <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                  <div style={{ fontSize: '44px', marginBottom: '8px' }}>🔍</div>
-                  <h1 style={{ fontSize: '26px', fontWeight: '800', color: '#0E1726', margin: '0 0 6px', letterSpacing: '-1px' }}>FlagClue</h1>
-                  <p style={{ fontSize: '13px', color: '#566173', margin: 0, lineHeight: 1.6 }}>
-                    {t('Test your knowledge of flags and countries through fun facts!', 'Testez vos connaissances sur les drapeaux et pays grâce à des anecdotes !')}
-                  </p>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
-                  {MODES.map(m => (
-                    <button key={m.id} onClick={() => setPendingMode(m.id)}
-                      style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderRadius: '14px', border: `2px solid ${pendingMode === m.id ? m.color : '#E3E7ED'}`, backgroundColor: pendingMode === m.id ? `${m.color}15` : 'white', cursor: 'pointer', transition: 'all 0.15s' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1 }}>
-                        <span style={{ fontSize: '26px' }}>{m.icon}</span>
-                        <div style={{ textAlign: 'left' }}>
-                          <div style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726' }}>{locale === 'fr' ? m.fr : m.en}</div>
-                          <div style={{ fontSize: '12px', color: '#566173', marginTop: '2px', lineHeight: 1.4 }}>{locale === 'fr' ? m.descFr : m.descEn}</div>
-                        </div>
-                      </div>
-                      <div style={{ width: '28px', height: '28px', borderRadius: '7px', backgroundColor: pendingMode === m.id ? m.color : '#E3E7ED', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '12px', flexShrink: 0 }}>▶</div>
-                    </button>
-                  ))}
-                </div>
-                <div style={{ backgroundColor: 'white', borderRadius: '12px', border: '1px solid #E3E7ED', padding: '14px 16px' }}>
-                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '8px' }}>{t('Rules', 'Règles')}</div>
-                  {[
-                    { icon: '⏱️', en: `${TIMER_SECS}s per question: faster = more points`, fr: `${TIMER_SECS}s par question : plus rapide = plus de points` },
-                    { icon: '❤️', en: `${MAX_LIVES} lives: a wrong answer or timeout costs 1`, fr: `${MAX_LIVES} vies : mauvaise réponse ou timeout = −1 vie` },
-                    { icon: '🔥', en: 'Build streaks for bonus points', fr: 'Enchaînez les bonnes réponses pour des bonus' },
-                    { icon: '🙈', en: 'Clue mode: no flag shown until you answer!', fr: "Mode anecdote : drapeau masqué jusqu'à votre réponse !" },
-                  ].map((r, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#566173', padding: '3px 0' }}>
-                      <span>{r.icon}</span><span>{locale === 'fr' ? r.fr : r.en}</span>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-        {!loading && (
-          <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED' }}>
-            <button onClick={() => startGame(pendingMode)} style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: '#0E1726', color: 'white', fontSize: '16px', fontWeight: '800', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
-              {t('Start Game', 'Lancer le jeu')}
-            </button>
-          </div>
-        )}
-      </div>
+      <GameSetup locale={locale} title="FlagClue"
+        description={t('Test your knowledge of flags and countries through facts.', 'Teste tes connaissances sur les drapeaux et les pays grâce à des anecdotes.')}
+        onPlay={() => startGame(pendingMode)}>
+        <RulesList items={[
+          t(`${TIMER_SECS} s per question: faster means more points`, `${TIMER_SECS} s par question : plus vite, plus de points`),
+          t(`${MAX_LIVES} lives: a wrong answer or a timeout costs one`, `${MAX_LIVES} vies : une erreur ou un temps écoulé en coûte une`),
+          t('Streaks earn bonus points', 'Les séries rapportent des bonus'),
+        ]} />
+        <SetupSection label={t('Mode', 'Mode')}>
+          <ModeCards value={pendingMode} onChange={setPendingMode} options={[
+            { key: 'clue2flag', icon: 'bulb', label: t('Clue to country', 'Anecdote vers pays'), desc: t('Read a fact, guess the country. The flag stays hidden.', 'Lis une anecdote, devine le pays. Le drapeau reste caché.') },
+            { key: 'flag2clue', icon: 'flag', label: t('Country to clue', 'Pays vers anecdote'), desc: t('See a country: which of 4 facts is true?', 'Vois un pays : laquelle des 4 anecdotes est vraie ?') },
+          ]} />
+        </SetupSection>
+      </GameSetup>
     )
   }
 
@@ -257,7 +212,7 @@ export default function FlagClue() {
               {[
                 { label: t('Correct', 'Correctes'), value: `${correctCount}/${total}`, color: '#426A5A', bg: '#f0fdf4', border: '#bbf7d0' },
                 { label: t('Accuracy', 'Précision'), value: `${pct}%`,                color: '#0E1726', bg: 'white',   border: '#E3E7ED' },
-                { label: t('Best streak', 'Meilleure série'), value: `🔥${bestStreak}`, color: '#806D40', bg: '#fefce8', border: '#fde68a' },
+                { label: t('Best streak', 'Meilleure série'), value: `${bestStreak}`, color: '#806D40', bg: '#fefce8', border: '#fde68a' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 8px', textAlign: 'center' }}>
                   <div style={{ fontSize: '18px', fontWeight: '800', color: s.color }}>{s.value}</div>
@@ -381,7 +336,7 @@ export default function FlagClue() {
             {isClueMode ? (
               <>
                 <div style={{ fontSize: '10px', fontWeight: '800', color: '#a78bfa', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
-                  💡 {t('Which country?', 'Quel pays ?')}
+                  {t('Which country?', 'Quel pays ?')}
                 </div>
                 <div style={{ fontSize: '15px', color: 'white', lineHeight: 1.7, fontStyle: 'italic', borderLeft: '3px solid #8b5cf6', paddingLeft: '12px' }}>
                   "{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}"
@@ -403,7 +358,7 @@ export default function FlagClue() {
             ) : (
               <>
                 <div style={{ fontSize: '10px', fontWeight: '800', color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
-                  🏳️ {t('Which fact is true?', 'Quelle anecdote est vraie ?')}
+                  {t('Which fact is true?', 'Quelle anecdote est vraie ?')}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <img src={`https://flagcdn.com/w160/${question.correct.iso_code}.png`} alt="" style={{ height: '42px', borderRadius: '6px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.1)', flexShrink: 0 }} />
@@ -479,7 +434,7 @@ export default function FlagClue() {
           {isClueMode ? (
             <>
               <div style={{ fontSize: '11px', fontWeight: '800', color: '#8b5cf6', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
-                💡 {t('Which country does this describe?', 'Quel pays cela décrit-il ?')}
+                {t('Which country does this describe?', 'Quel pays cela décrit-il ?')}
               </div>
               <div style={{ fontSize: '16px', color: '#0E1726', lineHeight: 1.7, fontStyle: 'italic', borderLeft: '3px solid #8b5cf6', paddingLeft: '14px' }}>
                 "{locale === 'fr' ? question.fact.fact_fr : question.fact.fact_en}"
@@ -490,7 +445,7 @@ export default function FlagClue() {
                   <div>
                     <div style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726' }}>{locale === 'fr' ? question.correct.name_fr : question.correct.name_en}</div>
                     <div style={{ fontSize: '12px', color: '#566173', marginTop: '2px' }}>
-                      {answered === 'correct' ? t('✅ Correct!', '✅ Correct !') : answered === 'timeout' ? t("⏱️ Time's up!", '⏱️ Temps écoulé !') : t("❌ That was the answer", "❌ C'était la bonne réponse")}
+                      {answered === 'correct' ? t('Correct!', 'Correct !') : answered === 'timeout' ? t("Time's up!", 'Temps écoulé !') : t("That was the answer", "C'était la bonne réponse")}
                     </div>
                   </div>
                 </div>
@@ -499,7 +454,7 @@ export default function FlagClue() {
           ) : (
             <>
               <div style={{ fontSize: '11px', fontWeight: '800', color: '#0ea5e9', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
-                🏳️ {t('Which fact is true about this country?', 'Quelle anecdote est vraie sur ce pays ?')}
+                {t('Which fact is true about this country?', 'Quelle anecdote est vraie sur ce pays ?')}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                 <img src={`https://flagcdn.com/w160/${question.correct.iso_code}.png`} alt="" style={{ height: '52px', borderRadius: '6px', objectFit: 'cover', border: '1px solid #E3E7ED', flexShrink: 0 }} />
@@ -537,7 +492,7 @@ export default function FlagClue() {
       {showQuitConfirm && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
           <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '28px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.2)' }}>
-            <div style={{ fontSize: '36px', marginBottom: '12px' }}>🚪</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}><GameIcon name="door" size={34} color="#0E1726" /></div>
             <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726' }}>
               {t('Quit the game?', 'Quitter la partie ?')}
             </h3>

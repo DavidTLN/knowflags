@@ -4,6 +4,9 @@ import { useState, useEffect } from 'react'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import Link from 'next/link'
+import PageLoader from '@/components/PageLoader'
+import GameIcon from '@/components/games/GameIcon'
+import { GameSetup, RulesList, GameOver, PlayBar, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
 
 const TOTAL_ROUNDS = 10
 const TIME_PER_ROUND = 20
@@ -112,97 +115,53 @@ export default function SubFlagQuiz() {
     } catch {}
   }
 
-  if (loading) return (
-    <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F6F7F9' }}>
-      <p style={{ color: '#0E1726', fontSize: '18px', fontWeight: '700' }}>{t('Loading…', 'Chargement…')}</p>
-    </div>
-  )
+  if (loading) return <PageLoader label={t('Loading…', 'Chargement…')} />
 
   if (questions.length < 4) return (
     <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F6F7F9', flexDirection: 'column', gap: '16px', padding: '24px', textAlign: 'center' }}>
-      <span style={{ fontSize: '48px' }}>🗺️</span>
+      <GameIcon name="map" size={44} color={GC.muted} />
       <p style={{ color: '#0E1726', fontSize: '18px', fontWeight: '700' }}>
         {t('Not enough subnational flag data yet.', 'Pas encore assez de drapeaux infranationaux.')}
       </p>
       <p style={{ color: '#566173', fontSize: '14px' }}>
         {t('This game needs data in the subnational_flags table.', 'Ce jeu nécessite des données dans la table subnational_flags.')}
       </p>
-      <Link prefetch={false} href={`/${locale}/games`} style={{ color: '#4a7fd4', fontWeight: '700' }}>← {t('Back to games', 'Retour aux jeux')}</Link>
+      <Link prefetch={false} href={`/${locale}/games`} style={{ color: GC.brand, fontWeight: '700' }}>{t('Back to games', 'Retour aux jeux')}</Link>
     </div>
   )
 
   if (phase === 'intro') return (
-    <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
-      <div style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
-        <div style={{ fontSize: '64px', marginBottom: '16px' }}>🗺️</div>
-        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0E1726', margin: '0 0 12px' }}>SubFlag Quiz</h1>
-        <p style={{ fontSize: '16px', color: '#566173', margin: '0 0 32px', lineHeight: 1.6 }}>
-          {t('You see a regional or city flag. Find which country it belongs to!', 'Vous voyez un drapeau régional ou de ville. Trouvez à quel pays il appartient !')}
-        </p>
-        <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '20px', marginBottom: '32px', textAlign: 'left' }}>
-          <div style={{ display: 'flex', gap: '12px', marginBottom: '12px' }}>
-            <span style={{ fontSize: '20px' }}>⏱</span>
-            <span style={{ fontSize: '14px', color: '#566173' }}>{t(`${TIME_PER_ROUND}s per flag`, `${TIME_PER_ROUND}s par drapeau`)}</span>
-          </div>
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <span style={{ fontSize: '20px' }}>🎯</span>
-            <span style={{ fontSize: '14px', color: '#566173' }}>{t(`${TOTAL_ROUNDS} rounds`, `${TOTAL_ROUNDS} manches`)}</span>
-          </div>
-        </div>
-        <button onClick={startGame} style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '12px', fontSize: '18px', fontWeight: '800', cursor: 'pointer' }}>
-          {t('Start', 'Commencer')}
-        </button>
-      </div>
-    </div>
+    <GameSetup locale={locale} title="SubFlag Quiz"
+      description={t('You see a regional or city flag. Find the country it belongs to.', 'Tu vois un drapeau de région ou de ville. Trouve son pays.')}
+      onPlay={startGame}>
+      <RulesList items={[t(`${TIME_PER_ROUND} s per flag`, `${TIME_PER_ROUND} s par drapeau`), t(`${TOTAL_ROUNDS} rounds`, `${TOTAL_ROUNDS} manches`)]} />
+    </GameSetup>
   )
 
   if (phase === 'gameover') return (
-    <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: 'max(24px, env(safe-area-inset-top))', paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
-      <div style={{ maxWidth: '520px', width: '100%', textAlign: 'center' }}>
-        <div style={{ fontSize: '64px', marginBottom: '16px' }}>{score >= 100 ? '🏆' : '🎖️'}</div>
-        <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#0E1726', margin: '0 0 8px' }}>{t('Game Over!', 'Partie terminée !')}</h1>
-        <p style={{ fontSize: '48px', fontWeight: '800', color: '#4a7fd4', margin: '16px 0' }}>{score} pts</p>
-        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '32px' }}>
-          <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '16px 24px' }}>
-            <div style={{ fontSize: '24px', fontWeight: '800', color: '#0E1726' }}>{results.filter(r => r.correct).length}/{TOTAL_ROUNDS}</div>
-            <div style={{ fontSize: '12px', color: '#566173' }}>{t('Correct', 'Corrects')}</div>
-          </div>
-          <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '16px 24px' }}>
-            <div style={{ fontSize: '24px', fontWeight: '800', color: '#0E1726' }}>{bestStreak}</div>
-            <div style={{ fontSize: '12px', color: '#566173' }}>{t('Best streak', 'Meilleure série')}</div>
-          </div>
-        </div>
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <button onClick={startGame} style={{ flex: 1, padding: '14px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '12px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
-            {t('Play again', 'Rejouer')}
-          </button>
-          <Link prefetch={false} href={`/${locale}/games`} style={{ flex: 1, padding: '14px', backgroundColor: 'white', color: '#0E1726', border: '2px solid #0E1726', borderRadius: '12px', fontSize: '16px', fontWeight: '800', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            {t('Games', 'Jeux')}
-          </Link>
-        </div>
-      </div>
-    </div>
+    <GameOver locale={locale} title="SubFlag Quiz" headline={`${score} pts`}
+      stats={[[`${results.filter(r => r.correct).length}/${TOTAL_ROUNDS}`, t('correct', 'bonnes')], [bestStreak, t('best streak', 'meilleure série')]]}
+      onPlayAgain={startGame} />
   )
 
   const q = questions[current]
   const progress = (current / questions.length) * 100
 
   return (
-    <div style={{ minHeight: '100dvh', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ backgroundColor: '#0E1726', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', textDecoration: 'none' }}>← {t('Games', 'Jeux')}</Link>
-        <span style={{ color: 'white', fontWeight: '800', fontSize: '16px' }}>SubFlag Quiz</span>
-        <span style={{ color: '#A9B4C6', fontWeight: '700', fontSize: '16px' }}>{score} pts</span>
-      </div>
+    <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: '#F6F7F9', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
+      <style>{GAME_CSS}</style>
+      <PlayBar locale={locale} onQuit={() => setPhase('intro')}
+        center={<span style={{ color: 'white', fontWeight: 800, fontSize: '15px' }}>SubFlag Quiz</span>}
+        right={<span style={pillStyle(false)}>{score} pts</span>} />
       <div style={{ height: '4px', backgroundColor: '#E3E7ED' }}>
-        <div style={{ height: '100%', backgroundColor: '#4a7fd4', width: `${progress}%`, transition: 'width 0.3s' }} />
+        <div style={{ height: '100%', backgroundColor: '#2448D8', width: `${progress}%`, transition: 'width 0.3s' }} />
       </div>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', gap: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', maxWidth: '480px' }}>
           <span style={{ fontSize: '14px', color: '#566173', fontWeight: '600' }}>{current + 1} / {questions.length}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {streak >= 3 && <span style={{ fontSize: '12px', fontWeight: '700', backgroundColor: '#fef3c7', color: '#d97706', padding: '2px 8px', borderRadius: '99px' }}>🔥 x{streak}</span>}
-            <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: `3px solid ${timeLeft <= 5 ? '#ef4444' : '#4a7fd4'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '16px', color: timeLeft <= 5 ? '#ef4444' : '#0E1726' }}>
+            {streak >= 3 && <span style={{ fontSize: '12px', fontWeight: '700', backgroundColor: '#fef3c7', color: '#7A4B00', padding: '2px 8px', borderRadius: '99px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}><GameIcon name="flame" filled size={12} />×{streak}</span>}
+            <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: `3px solid ${timeLeft <= 5 ? '#ef4444' : '#2448D8'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '16px', color: timeLeft <= 5 ? '#ef4444' : '#0E1726' }}>
               {phase === 'playing' ? timeLeft : '–'}
             </div>
           </div>

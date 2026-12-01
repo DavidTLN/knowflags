@@ -6,6 +6,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
+import { GameSetup, SetupSection, ModeCards, RulesList, GameOver, HistoryRow, PlayBar, Hearts, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
 
 function normalize(str) {
   return str.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -48,6 +49,7 @@ export default function FlagReveal() {
   const [revealedTiles, setRevealedTiles] = useState(new Set())
   const [howToPlayOpen, setHowToPlayOpen] = useState(false)
   const [difficulty, setDifficulty] = useState(null)
+  const [pendingDiff, setPendingDiff] = useState('normal')
   const [suggestions, setSuggestions] = useState([])
   const [activeIdx, setActiveIdx] = useState(0)
   const activeIdxRef = useRef(0)
@@ -64,7 +66,6 @@ export default function FlagReveal() {
   const [score, setScore] = useState(0)
   const [lastPts, setLastPts] = useState(null)
   const [elapsed, setElapsed] = useState(0)
-  const [showQuitTip, setShowQuitTip] = useState(false)
   const [showQuitConfirm, setShowQuitConfirm] = useState(false)
   // history for game over screen
   const [gameHistory, setGameHistory] = useState([]) // [{flag, won, guessCount}]
@@ -356,12 +357,12 @@ export default function FlagReveal() {
   const canvasBlock = (
     <div style={{ position: 'relative', lineHeight: 0, ...(isMobile ? { flex: 1, minHeight: 0 } : { width: '100%', aspectRatio: '3 / 2' }) }}>
       <canvas ref={canvasRef} width={CANVAS_W} height={CANVAS_H}
-        style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: '10px', border: '1px solid #E3E7ED', backgroundColor: '#e8e4dc' }} />
+        style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: '10px', backgroundColor: 'transparent' }} />
       {gameState !== 'playing' && (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.55)', borderRadius: '10px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', textAlign: 'center' }}>
-            <div style={{ fontSize: '44px', lineHeight: 1 }}>{gameState === 'won' ? '🎉' : gameState === 'lost' ? '😔' : '💀'}</div>
-            <div style={{ fontSize: '24px', fontWeight: '800', color: gameState === 'won' ? '#FCD116' : '#ef4444', lineHeight: 1.2 }}>
+            <span style={{ width: '52px', height: '52px', borderRadius: '9999px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: gameState === 'won' ? GC.green : GC.red }}><GameIcon name={gameState === 'won' ? 'check' : 'close'} size={28} color="white" strokeWidth={2.6} /></span>
+            <div style={{ fontSize: '24px', fontWeight: '800', color: 'white', lineHeight: 1.2 }}>
               {gameState === 'gameover' ? t('gameOver') : getName(target)}
             </div>
             {(gameState === 'lost' || gameState === 'gameover') && (
@@ -403,162 +404,64 @@ export default function FlagReveal() {
 
   // ── SETUP ────────────────────────────────────────────────────────────────────
   if (!difficulty) return (
-    <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 16px', fontFamily: 'var(--font-body)', overflow: 'hidden' }}>
-      <div style={{ width: '100%', maxWidth: '420px' }}>
-        <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-          <h1 style={{ margin: '0 0 8px', fontSize: '30px', fontWeight: '800', color: '#0E1726', letterSpacing: '-1px' }}>Flag Reveal</h1>
-          <p style={{ margin: 0, color: '#566173', fontSize: '15px' }}>{locale === 'fr' ? 'Choisis ta difficulté' : 'Choose your difficulty'}</p>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {[
-            { key: 'easy', icon: '🎓', label: locale === 'fr' ? 'Entraînement' : 'Training', desc: locale === 'fr' ? 'Le drapeau du pays est affiché dans la liste de suggestions' : 'The country flag is shown in the suggestion list', color: '#426A5A', bg: '#f0fdf4', border: '#86efac' },
-            { key: 'normal', icon: '💪', label: 'Normal', desc: locale === 'fr' ? 'Seul le nom du pays apparaît, pas de drapeau dans les suggestions' : 'Only the country name appears, no flag in suggestions', color: '#0E1726', bg: '#f8f5ed', border: '#E3E7ED' },
-          ].map(d => (
-            <button key={d.key} onClick={() => setDifficulty(d.key)}
-              style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '18px 20px', borderRadius: '14px', border: `2px solid ${d.border}`, backgroundColor: d.bg, cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s' }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.08)' }}
-              onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}>
-              <span style={{ fontSize: '32px', flexShrink: 0 }}>{d.icon}</span>
-              <div>
-                <div style={{ fontSize: '18px', fontWeight: '800', color: d.color, marginBottom: '4px' }}>{d.label}</div>
-                <div style={{ fontSize: '13px', color: '#566173', lineHeight: 1.5 }}>{d.desc}</div>
-              </div>
-              <span style={{ marginLeft: 'auto', fontSize: '20px', color: d.border, flexShrink: 0 }}>›</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+    <GameSetup locale={locale} title="Flag Reveal"
+      description={locale === 'fr' ? 'Le drapeau est caché sous des tuiles. Chaque proposition révèle les couleurs en commun.' : 'The flag hides behind tiles. Each guess reveals the colours you got right.'}
+      onPlay={() => setDifficulty(pendingDiff)}
+      footnote={locale === 'fr' ? '100 pts au 1er essai, 75 au 2e, 50 au 3e | bonus de série' : '100 pts on the 1st guess, 75 on the 2nd, 50 on the 3rd | streak bonus'}>
+      <RulesList items={[t('rules.1'), t('rules.3'), t('rules.4')]} />
+      <SetupSection label={locale === 'fr' ? 'Mode' : 'Mode'}>
+        <ModeCards value={pendingDiff} onChange={setPendingDiff} options={[
+          { key: 'normal', icon: 'flag', label: 'Normal', desc: locale === 'fr' ? 'Noms seuls dans les suggestions, score compté' : 'Names only in suggestions, scored' },
+          { key: 'easy', icon: 'target', label: locale === 'fr' ? 'Entraînement' : 'Training', desc: locale === 'fr' ? 'Drapeaux visibles dans les suggestions' : 'Flags shown in the suggestions' },
+        ]} />
+      </SetupSection>
+    </GameSetup>
   )
 
   // ── GAME OVER SCREEN ─────────────────────────────────────────────────────────
   if (gameState === 'gameover') {
     const wonCount = gameHistory.filter(h => h.won).length
     const total    = gameHistory.length
-
+    const bestRun  = gameHistory.reduce((a, h) => { const cur = h.won ? a.cur + 1 : 0; return { cur, best: Math.max(a.best, cur) } }, { cur: 0, best: 0 }).best
+    const resetRun = () => { setLives(MAX_LIVES); setStreak(0); scoreRef.current = 0; setScore(0); setElapsed(0); setGameHistory([]) }
     return (
-      <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-
-        {/* Fixed: header + stats */}
-        <div style={{ flexShrink: 0, padding: '20px 16px 0' }}>
-          <div style={{ maxWidth: '520px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '800', color: '#0E1726', letterSpacing: '-0.5px' }}>{t('gameOver')}</h2>
-              <p style={{ margin: 0, color: '#8A94A6', fontSize: '13px' }}>{total} {locale === 'fr' ? 'drapeaux' : 'flags'} | {formatTime(elapsed)}</p>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '12px' }}>
-              {[
-                { label: locale === 'fr' ? 'Trouvés' : 'Found',            value: `${wonCount}/${total}`,           color: '#426A5A', bg: '#f0fdf4', border: '#bbf7d0' },
-                { label: locale === 'fr' ? 'Meilleure série' : 'Best streak', value: `${streak}`,                color: '#806D40', bg: '#fefce8', border: '#fde68a' },
-                { label: locale === 'fr' ? 'Temps' : 'Time',               value: formatTime(elapsed),             color: '#0E1726', bg: 'white',   border: '#E3E7ED' },
-                { label: 'Score',                                            value: `${score.toLocaleString()}`,  color: '#166534', bg: '#f0fdf4', border: '#bbf7d0' },
-              ].map((s, i) => (
-                <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '20px', fontWeight: '800', color: s.color }}>{s.value}</div>
-                  <div style={{ fontSize: '10px', fontWeight: '700', color: '#8A94A6', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Scrollable: flag history */}
-        {gameHistory.length > 0 && (
-          <div style={{ flex: 1, minHeight: 0, padding: '0 16px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ maxWidth: '520px', margin: '0 auto', width: '100%', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', backgroundColor: 'white', borderRadius: '14px', border: '1px solid #E3E7ED', overflow: 'hidden' }}>
-              <div style={{ padding: '12px 16px 8px', borderBottom: '1px solid #EEF1F5', flexShrink: 0 }}>
-                <p style={{ margin: 0, fontSize: '11px', fontWeight: '800', color: '#8A94A6', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  {locale === 'fr' ? 'Historique' : 'History'}
-                </p>
-              </div>
-              <div style={{ flex: 1, overflowY: 'auto', padding: '8px 12px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  {gameHistory.map((h, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFBFC' : 'white' }}>
-                      <img src={`https://flagcdn.com/w80/${h.flag.code}.png`} alt="" style={{ width: '40px', height: '27px', objectFit: 'contain', borderRadius: '4px', backgroundColor: '#e8e4d9', flexShrink: 0, padding: '2px', border: '1px solid #E3E7ED' }} />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '13px', fontWeight: '700', color: '#0E1726', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{getName(h.flag)}</div>
-                        <div style={{ fontSize: '11px', color: h.won ? '#12804A' : '#dc2626', marginTop: '1px' }}>
-                          {h.won ? `${locale === 'fr' ? 'Trouvé en' : 'Found in'} ${h.guessCount} ${locale === 'fr' ? 'essai(s)' : 'guess(es)'}` : locale === 'fr' ? 'Non trouvé' : 'Not found'}
-                        </div>
-                      </div>
-                      <span style={{ display: 'inline-flex' }}>{h.won ? <GameIcon name="check" size={16} color="#12804A" strokeWidth={2.6} /> : <GameIcon name="wrong" size={16} color="#D62828" />}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Sticky buttons */}
-        <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#F6F7F9', borderTop: '1px solid #E3E7ED', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <GuestSaveCTA user={user} locale={locale} game="flag-reveal" mode="flag_reveal"
-            score={score} bestStreak={streak} correct={wonCount} played={total} label="Flag Reveal" />
-          <button onClick={() => { setLives(MAX_LIVES); setStreak(0); scoreRef.current = 0; setScore(0); setElapsed(0); setGameHistory([]); startNewFlag(); setGameState('playing'); startSessionTimer() }}
-            style={{ width: '100%', padding: '16px', backgroundColor: '#0E1726', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer', letterSpacing: '-0.3px' }}>
-            {locale === 'fr' ? 'Rejouer' : 'Play Again'}
-          </button>
-          <button onClick={() => { setLives(MAX_LIVES); setStreak(0); scoreRef.current = 0; setScore(0); setElapsed(0); setGameHistory([]); setDifficulty(null) }}
-            style={{ width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#0E1726', border: '1.5px solid #C9D0DA', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
-            {locale === 'fr' ? 'Changer de mode' : 'Change mode'}
-          </button>
-        </div>
-      </div>
+      <GameOver locale={locale} title="Flag Reveal"
+        headline={difficulty === 'easy' ? `${wonCount} / ${total}` : `${score.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US')} pts`}
+        subline={`${total} ${locale === 'fr' ? 'drapeaux' : 'flags'} | ${formatTime(elapsed)}`}
+        stats={[
+          [`${wonCount}/${total}`, locale === 'fr' ? 'trouvés' : 'found'],
+          [bestRun, locale === 'fr' ? 'meilleure série' : 'best streak'],
+          [formatTime(elapsed), locale === 'fr' ? 'temps' : 'time'],
+        ]}
+        cta={<GuestSaveCTA user={user} locale={locale} game="flag-reveal" mode="flag_reveal" score={score} bestStreak={bestRun} correct={wonCount} played={total} label="Flag Reveal" compact />}
+        onPlayAgain={() => { resetRun(); startNewFlag(); setGameState('playing'); startSessionTimer() }}
+        onSettings={() => { resetRun(); setDifficulty(null) }}
+        settingsLabel={locale === 'fr' ? 'Changer de mode' : 'Change mode'}
+        history={gameHistory.length > 0 && gameHistory.map((h, i) => (
+          <HistoryRow key={i} first={i === 0} img={`https://flagcdn.com/w80/${h.flag.code}.png`} name={getName(h.flag)} ok={h.won}
+            detail={h.won ? `${locale === 'fr' ? 'Trouvé en' : 'Found in'} ${h.guessCount} ${locale === 'fr' ? 'essai(s)' : 'guess(es)'}` : (locale === 'fr' ? 'Non trouvé' : 'Not found')}
+            detailTone={h.won ? GC.muted : GC.red} />
+        ))} />
     )
   }
 
   // ── MOBILE PLAYING ────────────────────────────────────────────────────────────
   if (isMobile) {
     return (
-      <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-body)', overflow: 'hidden', position: 'relative' }}>
+      <div className="kf-gs" style={{ backgroundColor: GC.navy, position: 'relative' }}>
 
-        {/* Title row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px 0', flexShrink: 0 }}>
-          <span style={{ fontSize: '18px', fontWeight: '800', color: '#0E1726' }}>{t('title')}</span>
-          <span style={{ fontSize: '10px', fontWeight: '700', padding: '2px 8px', borderRadius: '99px', backgroundColor: difficulty === 'easy' ? 'rgba(74,222,128,0.15)' : 'rgba(254,177,47,0.15)', color: difficulty === 'easy' ? '#4ade80' : '#F4B400', border: `1px solid ${difficulty === 'easy' ? 'rgba(74,222,128,0.3)' : 'rgba(254,177,47,0.3)'}` }}>
-            {difficulty === 'easy' ? (locale === 'fr' ? 'Entraînement' : 'Training') : 'Normal'}
-          </span>
-        </div>
+        <style>{GAME_CSS}</style>
+        <PlayBar locale={locale} onQuit={() => setShowQuitConfirm(true)}
+          center={<Hearts lives={lives} max={MAX_LIVES} label={locale === 'fr' ? `${lives} vies` : `${lives} lives`} />}
+          right={<>
+            <span style={pillStyle(false, streak > 0 ? GC.gold : GC.steel)}><GameIcon name="flame" filled size={13} />{streak}</span>
+            <span style={{ ...pillStyle(false), position: 'relative' }}>
+              {difficulty === 'easy' ? formatTime(elapsed) : `${score} pts`}
+              {lastPts && <span style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', fontWeight: 800, color: '#4ADE80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>+{lastPts}</span>}
+            </span>
+          </>} />
 
-        <div style={{ flex: '0 0 4px' }} />
-
-        {/* HUD pills */}
-        <div style={{ display: 'flex', alignItems: 'stretch', gap: '5px', padding: '0 12px 6px', flexShrink: 0, overflowX: 'auto' }}>
-          <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '7px 12px', textAlign: 'center', border: '1px solid #E3E7ED', display: 'flex', flexDirection: 'column', justifyContent: 'center', flexShrink: 0 }}>
-            <div style={{ fontSize: '11px', fontWeight: '700', color: '#566173', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '2px' }}>{locale === 'fr' ? 'Vies' : 'Lives'}</div>
-            <div style={{ display: 'flex', gap: '2px', justifyContent: 'center' }}>
-              {Array.from({ length: MAX_LIVES }).map((_, i) => (
-                <svg key={i} width="15" height="15" viewBox="0 0 24 24" fill={i < lives ? '#ef4444' : '#E3E7ED'}>
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              ))}
-            </div>
-          </div>
-          <div style={{ backgroundColor: 'white', borderRadius: '10px', padding: '7px 12px', textAlign: 'center', border: '1px solid #E3E7ED', display: 'flex', flexDirection: 'column', justifyContent: 'center', flexShrink: 0 }}>
-            <div style={{ fontSize: '11px', fontWeight: '700', color: '#566173', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '2px' }}>Time</div>
-            <div style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726', fontVariantNumeric: 'tabular-nums' }}>{formatTime(elapsed)}</div>
-          </div>
-          <div style={{ backgroundColor: streak > 0 ? 'rgba(254,177,47,0.12)' : 'white', borderRadius: '10px', padding: '7px 12px', textAlign: 'center', border: `1px solid ${streak > 0 ? 'rgba(254,177,47,0.3)' : '#E3E7ED'}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', flexShrink: 0 }}>
-            <div style={{ fontSize: '11px', fontWeight: '700', color: streak > 0 ? 'rgba(254,177,47,0.8)' : '#566173', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '2px' }}>Streak</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: '15px', fontWeight: '800', color: streak > 0 ? '#F4B400' : '#C9D0DA' }}><GameIcon name="flame" filled size={15} />{streak}</div>
-          </div>
-          {difficulty !== 'easy' && (
-            <div style={{ position: 'relative', backgroundColor: 'rgba(74,222,128,0.1)', borderRadius: '10px', padding: '7px 12px', textAlign: 'center', border: '1px solid rgba(74,222,128,0.3)', display: 'flex', flexDirection: 'column', justifyContent: 'center', flexShrink: 0 }}>
-              <div style={{ fontSize: '11px', fontWeight: '700', color: 'rgba(74,222,128,0.8)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '2px' }}>Score</div>
-              <div style={{ fontSize: '15px', fontWeight: '800', color: '#12804A', whiteSpace: 'nowrap' }}>{score} pts</div>
-              {lastPts && (
-                <span style={{ position: 'absolute', top: '-16px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', fontWeight: '800', color: '#4ade80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>+{lastPts}</span>
-              )}
-            </div>
-          )}
-          {/* Quit button — opens confirm modal */}
-          <button onClick={() => setShowQuitConfirm(true)}
-            style={{ backgroundColor: 'rgba(239,68,68,0.08)', borderRadius: '10px', padding: '7px 12px', textAlign: 'center', border: '1px solid rgba(239,68,68,0.3)', cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
-            <div style={{ fontSize: '11px', fontWeight: '700', color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '2px' }}>{locale === 'fr' ? 'Quitter' : 'Quit'}</div>
-            <GameIcon name="close" size={18} color="currentColor" />
-          </button>
-        </div>
+        <div style={{ flex: '0 0 8px' }} />
 
         {/* Flag */}
         <div style={{ flex: 1, minHeight: 0, margin: '0 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -573,7 +476,7 @@ export default function FlagReveal() {
               </div>
             ))}
             {Array.from({ length: emptyRows }).map((_, i) => (
-              <div key={'e'+i} style={{ width: '44px', height: '28px', borderRadius: '99px', backgroundColor: '#E3E7ED' }} />
+              <div key={'e'+i} style={{ width: '44px', height: '28px', borderRadius: '99px', backgroundColor: 'rgba(255,255,255,0.1)' }} />
             ))}
           </div>
         </div>
@@ -698,7 +601,7 @@ export default function FlagReveal() {
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <button onClick={() => { setShowQuitConfirm(false); endGame() }}
-                  style={{ width: '100%', padding: '16px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
+                  style={{ width: '100%', padding: '16px', backgroundColor: GC.navy, color: 'white', border: 'none', borderRadius: '14px', fontSize: '16px', fontWeight: '800', cursor: 'pointer' }}>
                   {locale === 'fr' ? 'Quitter et sauvegarder' : 'Quit & save'}
                 </button>
                 <button onClick={() => setShowQuitConfirm(false)}
@@ -718,9 +621,9 @@ export default function FlagReveal() {
                 <button onClick={() => setHowToPlayOpen(false)} aria-label="Fermer" style={{ background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '99px', width: '32px', height: '32px', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><GameIcon name="close" size={17} color="white" /></button>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {[['🏳️', t('rules.1')], ['🔍', t('rules.2')], ['🔥', t('rules.3')], ['❤️', t('rules.4')]].map(([icon, text], i) => (
+                {[['flag', t('rules.1')], ['search', t('rules.2')], ['flame', t('rules.3')], ['heart', t('rules.4')]].map(([icon, text], i) => (
                   <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: '16px' }}>{icon}</span>
+                    <GameIcon name={icon} size={17} color={GC.gold} style={{ marginTop: '1px' }} />
                     <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,0.7)', lineHeight: '1.5' }}>{text}</p>
                   </div>
                 ))}
@@ -734,56 +637,31 @@ export default function FlagReveal() {
 
   // ── DESKTOP ───────────────────────────────────────────────────────────────────
   return (
-    <div style={{ backgroundColor: '#F6F7F9', height: 'calc(100dvh - 60px)', overflow: 'hidden', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ maxWidth: '1100px', width: '100%', margin: '0 auto', padding: '12px 24px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-
-        {/* Top bar */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <h1 style={{ fontSize: '22px', fontWeight: '800', color: '#0E1726', margin: 0, letterSpacing: '-0.5px' }}>{t('title')}</h1>
-            <span style={{ fontSize: '12px', fontWeight: '700', padding: '4px 10px', borderRadius: '99px', backgroundColor: difficulty === 'easy' ? 'rgba(74,222,128,0.15)' : 'rgba(254,177,47,0.15)', color: difficulty === 'easy' ? '#4ade80' : '#F4B400', border: `1px solid ${difficulty === 'easy' ? 'rgba(74,222,128,0.3)' : 'rgba(254,177,47,0.3)'}` }}>
-              {difficulty === 'easy' ? (locale === 'fr' ? 'Entraînement' : 'Training') : 'Normal'}
+    <div className="kf-gs" style={{ backgroundColor: GC.navy }}>
+      <style>{GAME_CSS}</style>
+      <PlayBar locale={locale} maxWidth="1100px" onQuit={() => setShowQuitConfirm(true)}
+        center={<>
+          <span style={{ fontSize: '15px', fontWeight: 800, color: 'white' }}>Flag Reveal</span>
+          <span style={{ ...pillStyle(false, GC.steel), fontSize: '12px', fontWeight: 700 }}>{difficulty === 'easy' ? (locale === 'fr' ? 'Entraînement' : 'Training') : 'Normal'}</span>
+        </>}
+        right={<>
+          <Hearts lives={lives} max={MAX_LIVES} label={locale === 'fr' ? `${lives} vies` : `${lives} lives`} />
+          <span style={pillStyle(false)}><GameIcon name="clock" size={13} color={GC.steel} />{formatTime(elapsed)}</span>
+          <span style={pillStyle(false, streak > 0 ? GC.gold : GC.steel)}><GameIcon name="flame" filled size={13} />{streak}</span>
+          {difficulty !== 'easy' && (
+            <span style={{ ...pillStyle(false), position: 'relative' }}>
+              {score.toLocaleString()} pts
+              {lastPts && <span style={{ position: 'absolute', top: '-18px', left: '50%', transform: 'translateX(-50%)', fontSize: '12px', fontWeight: 800, color: '#4ADE80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none' }}>+{lastPts} pts</span>}
             </span>
-          </div>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'stretch' }}>
-            {[
-              { label: locale === 'fr' ? 'Vies' : 'Lives', content: <div style={{ display: 'flex', gap: '3px', justifyContent: 'center' }}>{Array.from({ length: MAX_LIVES }).map((_, i) => <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill={i < lives ? '#ef4444' : '#E3E7ED'}><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>)}</div> },
-              { label: 'Time', content: <div style={{ fontSize: '16px', fontWeight: '800', color: '#0E1726', fontVariantNumeric: 'tabular-nums' }}>{formatTime(elapsed)}</div> },
-              { label: 'Streak', content: <div style={{ fontSize: '16px', fontWeight: '800', color: streak > 0 ? '#F4B400' : '#C9D0DA' }}>{streak}</div>, highlight: streak > 0 },
-            ].map((pill, i) => (
-              <div key={i} style={{ backgroundColor: pill.highlight ? 'rgba(254,177,47,0.15)' : 'white', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: pill.highlight ? '1px solid rgba(254,177,47,0.3)' : '1px solid #E3E7ED', boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
-                <div style={{ fontSize: '10px', fontWeight: '700', color: pill.highlight ? 'rgba(254,177,47,0.7)' : '#566173', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '4px' }}>{pill.label}</div>
-                {pill.content}
-              </div>
-            ))}
-            {difficulty !== 'easy' && (
-              <div style={{ position: 'relative', backgroundColor: 'rgba(74,222,128,0.1)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: '1px solid rgba(74,222,128,0.4)', boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
-                <div style={{ fontSize: '10px', fontWeight: '700', color: 'rgba(74,222,128,0.7)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>Score</div>
-                <div style={{ fontSize: '16px', fontWeight: '800', color: '#4ade80', whiteSpace: 'nowrap' }}>{score.toLocaleString()} pts</div>
-                {lastPts && <span style={{ position: 'absolute', top: '-24px', left: '50%', transform: 'translateX(-50%)', fontSize: '14px', fontWeight: '800', color: '#4ade80', animation: 'floatUp 1.5s ease-out forwards', whiteSpace: 'nowrap', pointerEvents: 'none', backgroundColor: 'rgba(74,222,128,0.15)', borderRadius: '99px', padding: '2px 8px' }}>+{lastPts} pts</span>}
-              </div>
-            )}
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'stretch' }}>
-              <button onClick={() => setShowQuitConfirm(true)} onMouseEnter={() => setShowQuitTip(true)} onMouseLeave={() => setShowQuitTip(false)}
-                style={{ backgroundColor: 'rgba(239,68,68,0.08)', borderRadius: '12px', padding: '8px 14px', textAlign: 'center', border: '1px solid rgba(239,68,68,0.3)', cursor: 'pointer', boxShadow: '0 1px 4px rgba(0,0,0,0.06)', minWidth: '60px', height: '100%', boxSizing: 'border-box' }}>
-                <div style={{ fontSize: '10px', fontWeight: '700', color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '4px' }}>{locale === 'fr' ? 'Quitter' : 'Quit'}</div>
-                <GameIcon name="close" size={18} color="currentColor" />
-              </button>
-              {showQuitTip && (
-                <div style={{ position: 'absolute', top: '110%', right: 0, backgroundColor: '#1e293b', color: 'white', fontSize: '12px', padding: '8px 12px', borderRadius: '8px', whiteSpace: 'nowrap', zIndex: 50, pointerEvents: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}>
-                  {locale === 'fr' ? 'Quitter et sauvegarder' : 'Quit and save score'}
-                  <div style={{ position: 'absolute', top: '-5px', right: '12px', width: '10px', height: '10px', backgroundColor: '#1e293b', transform: 'rotate(45deg)' }} />
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+          )}
+        </>} />
+      <div style={{ maxWidth: '1100px', width: '100%', margin: '0 auto', padding: '16px 24px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
 
         <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start', flex: 1, minHeight: 0 }}>
           <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
             <div style={{ width: '100%', maxWidth: 600, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '14px' }}>{canvasBlock}{factBlock}</div>
           </div>
-          <div style={{ width: '300px', flexShrink: 0, backgroundColor: 'white', borderRadius: '18px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px', border: '1px solid #E3E7ED', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+          <div style={{ width: '300px', flexShrink: 0, backgroundColor: 'white', borderRadius: '16px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ position: 'relative' }}>
               <input ref={inputRef} type="text" value={input}
                 onChange={e => handleInputChange(e.target.value)}
@@ -809,7 +687,7 @@ export default function FlagReveal() {
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 12px', borderRadius: '10px', backgroundColor: g.correct ? '#f0fdf4' : '#fff1f2', border: '1px solid '+(g.correct ? '#86efac' : '#fca5a5') }}>
                   <img src={'https://flagcdn.com/w40/'+g.code+'.png'} width="30" height="20" style={{ borderRadius: '3px', objectFit: 'cover', flexShrink: 0 }} />
                   <span style={{ flex: 1, fontSize: '13px', fontWeight: '600', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getName(g)}</span>
-                  <span style={{ fontSize: '12px', fontWeight: '800', color: g.correct ? '#4ade80' : '#f87171' }}>{g.similarity}%</span>
+                  <span style={{ fontSize: '12px', fontWeight: '800', color: g.correct ? GC.green : GC.red }}>{g.similarity}%</span>
                 </div>
               ))}
               {Array.from({ length: emptyRows }).map((_, i) => (
@@ -817,7 +695,7 @@ export default function FlagReveal() {
               ))}
             </div>
             <button onClick={() => setHowToPlayOpen(true)} style={{ width: '100%', padding: '10px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0E1726', border: 'none', borderRadius: '10px', color: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: '700' }}>
-              <span>{t('howToPlay')}</span><span style={{ fontSize: '12px', opacity: 0.7 }}>→</span>
+              <span>{t('howToPlay')}</span><GameIcon name="chevronRight" size={15} color="white" />
             </button>
             <div style={{ marginTop: '4px' }}>{actionButton}</div>
           </div>
@@ -836,7 +714,7 @@ export default function FlagReveal() {
               <button onClick={() => setShowQuitConfirm(false)} style={{ flex: 1, padding: '12px', backgroundColor: '#F6F7F9', color: '#0E1726', border: '1px solid #E3E7ED', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                 {locale === 'fr' ? 'Continuer' : 'Keep playing'}
               </button>
-              <button onClick={() => { setShowQuitConfirm(false); endGame() }} style={{ flex: 1, padding: '12px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+              <button onClick={() => { setShowQuitConfirm(false); endGame() }} style={{ flex: 1, padding: '12px', backgroundColor: GC.navy, color: 'white', border: 'none', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                 {locale === 'fr' ? 'Quitter' : 'Quit'}
               </button>
             </div>
@@ -852,9 +730,9 @@ export default function FlagReveal() {
               <button onClick={() => setHowToPlayOpen(false)} aria-label="Fermer" style={{ background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '99px', width: '32px', height: '32px', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><GameIcon name="close" size={17} color="white" /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {[['🏳️', t('rules.1')], ['🔍', t('rules.2')], ['🔥', t('rules.3')], ['❤️', t('rules.4')]].map(([icon, text], i) => (
+              {[['flag', t('rules.1')], ['search', t('rules.2')], ['flame', t('rules.3')], ['heart', t('rules.4')]].map(([icon, text], i) => (
                 <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '16px' }}>{icon}</span>
+                  <GameIcon name={icon} size={17} color={GC.gold} style={{ marginTop: '1px' }} />
                   <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,0.7)', lineHeight: '1.5' }}>{text}</p>
                 </div>
               ))}

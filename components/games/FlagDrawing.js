@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import GameIcon from '@/components/games/GameIcon'
+import { GameSetup, SetupSection, ModeCards, GameOver, HistoryRow, GC } from '@/components/games/GameSetup'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import FlagTemplateBuilder, { renderDesignToCanvas } from '@/components/games/flagdraw/FlagTemplateBuilder'
@@ -643,7 +644,7 @@ export default function FlagDrawingV2() {
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
-  const [difficulty, setDifficulty] = useState('easy')
+  const [difficulty, setDifficulty] = useState('medium')
   const [isMobile, setIsMobile] = useState(false)
 
   const [lives, setLives] = useState(MAX_LIVES)
@@ -1249,69 +1250,20 @@ export default function FlagDrawingV2() {
   ) : null
 
   if (screen === SCREEN.SETUP) {
+    const bestMeta = (k) => (diffStats[k]?.best > 0 ? t(`Best ${diffStats[k].best}`, `Record ${diffStats[k].best}`) : null)
     return (
-      <div style={{ height: 'calc(100dvh - 60px)', background: '#FFFFFF', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
-
-        {/* Scrollable content */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '24px 20px 8px' }}>
-          {/* Header */}
-          <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-              <h1 style={{ fontSize: '22px', fontWeight: '800', color: colors.navy, margin: 0, fontFamily: 'var(--font-display), system-ui, sans-serif' }}>
-                {t('Flag Drawing', 'Dessin de drapeaux')}
-              </h1>
-              <span style={{ fontSize: '11px', background: colors.navy, color: '#FFF', borderRadius: '5px', padding: '2px 7px', fontFamily: 'var(--font-body), system-ui, sans-serif', fontWeight: 600 }}>v2</span>
-            </div>
-            <p style={{ color: colors.muted, fontSize: '13px', marginTop: '5px', marginBottom: 0 }}>
-              {t('Colors auto-extracted from real flags', 'Couleurs extraites automatiquement des vrais drapeaux')}
-            </p>
-          </div>
-
-          <p style={{ fontSize: '12px', fontWeight: '700', color: colors.navy, marginBottom: '10px', marginTop: 0, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            {t('Difficulty', 'Difficulté')}
-          </p>
-
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr 1fr', gap: '10px' }}>
-            {[
-              { key: 'training', icon: '🎯', en: 'Training', fr: 'Entraînement', descEn: 'Retry freely, no timer', descFr: 'Réessayer, sans chrono' },
-              { key: 'medium',  icon: '🟡', en: 'Normal',  fr: 'Normal',    descEn: 'Template to color',   descFr: 'Gabarit à colorier' },
-              { key: 'hard',    icon: '🟠', en: 'Hard',    fr: 'Difficile', descEn: 'Template, no help',   descFr: 'Gabarit, sans aide' },
-            ].map(d => {
-              const best = diffStats[d.key]?.best
-              const selected = difficulty === d.key
-              return (
-                <button key={d.key} onClick={() => setDifficulty(d.key)} style={{
-                  padding: '11px 12px', borderRadius: '12px',
-                  border: selected ? `2px solid ${colors.navy}` : `2px solid ${colors.border}`,
-                  background: selected ? colors.navy : colors.bg,
-                  color: selected ? '#FFF' : colors.navy,
-                  cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s',
-                }}>
-                  <div style={{ fontSize: '17px', marginBottom: '4px' }}>{d.icon}</div>
-                  <div style={{ fontWeight: '700', fontSize: '14px' }}>{locale === 'fr' ? d.fr : d.en}</div>
-                  <div style={{ fontSize: '11px', opacity: 0.7, marginTop: '2px', lineHeight: 1.25 }}>{locale === 'fr' ? d.descFr : d.descEn}</div>
-                  {best > 0 && (
-                    <div style={{ fontSize: '11px', fontWeight: '700', marginTop: '4px', color: selected ? 'rgba(255,255,255,0.7)' : colors.muted }}>
-                      {best}
-                    </div>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Sticky start button */}
-        <div style={{ padding: '12px 20px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: '#FFFFFF', borderTop: `1px solid ${colors.border}` }}>
-          <button onClick={startGame} style={{
-            width: '100%', padding: '16px', borderRadius: '14px', border: 'none',
-            background: colors.navy, color: '#FFF', fontSize: '16px', fontWeight: '700',
-            cursor: 'pointer', fontFamily: 'var(--font-body), system-ui, sans-serif',
-          }}>
-            {t('Start', 'Commencer')}
-          </button>
-        </div>
-      </div>
+      <GameSetup locale={locale} title={t('Flag Draw', 'Dessin de drapeaux')}
+        description={t('Rebuild the flag from memory: layout, colours and symbols.', 'Reconstruis le drapeau de mémoire : disposition, couleurs et symboles.')}
+        onPlay={startGame}
+        footnote={t('Colours extracted from the real flags | speed bonus under 20 s', 'Couleurs extraites des vrais drapeaux | bonus de vitesse sous 20 s')}>
+        <SetupSection label={t('Mode', 'Mode')}>
+          <ModeCards value={difficulty} onChange={setDifficulty} options={[
+            { key: 'training', icon: 'target', label: t('Training', 'Entraînement'), desc: t('Retry freely, no timer', 'Réessaie librement, sans chrono'), meta: bestMeta('training') },
+            { key: 'medium', icon: 'palette', label: 'Normal', desc: t('Real symbols to place', 'Les vrais symboles à placer'), meta: bestMeta('medium') },
+            { key: 'hard', icon: 'brush', label: t('Hard', 'Difficile'), desc: t('Symbols mixed with decoys', 'Symboles mêlés à des leurres'), meta: bestMeta('hard') },
+          ]} />
+        </SetupSection>
+      </GameSetup>
     )
   }
 
@@ -1373,33 +1325,33 @@ export default function FlagDrawingV2() {
 
     const SHAPES = [
       // ── Rectangles / bandes ──
-      { key: 'h-stripe-top',      label: '▬ Haut',       labelEn: '▬ Top'          },
-      { key: 'h-stripe-mid',      label: '▬ Milieu',     labelEn: '▬ Middle'       },
-      { key: 'h-stripe-bot',      label: '▬ Bas',        labelEn: '▬ Bottom'       },
-      { key: 'v-stripe-left',     label: '◼ Gauche',     labelEn: '◼ Left'         },
-      { key: 'v-stripe-mid',      label: '◼ Centre',     labelEn: '◼ Center'       },
-      { key: 'v-stripe-right',    label: '◼ Droite',     labelEn: '◼ Right'        },
-      { key: 'left-half',         label: '◧ ½ Gauche',   labelEn: '◧ Left half'    },
-      { key: 'right-half',        label: '◨ ½ Droite',   labelEn: '◨ Right half'   },
-      { key: 'top-half',          label: '⬒ ½ Haut',     labelEn: '⬒ Top half'     },
-      { key: 'bottom-half',       label: '⬓ ½ Bas',      labelEn: '⬓ Bottom half'  },
+      { key: 'h-stripe-top',      label: 'Haut',       labelEn: 'Top'          },
+      { key: 'h-stripe-mid',      label: 'Milieu',     labelEn: 'Middle'       },
+      { key: 'h-stripe-bot',      label: 'Bas',        labelEn: 'Bottom'       },
+      { key: 'v-stripe-left',     label: 'Gauche',     labelEn: 'Left'         },
+      { key: 'v-stripe-mid',      label: 'Centre',     labelEn: 'Center'       },
+      { key: 'v-stripe-right',    label: 'Droite',     labelEn: 'Right'        },
+      { key: 'left-half',         label: '½ Gauche',   labelEn: 'Left half'    },
+      { key: 'right-half',        label: '½ Droite',   labelEn: 'Right half'   },
+      { key: 'top-half',          label: '½ Haut',     labelEn: 'Top half'     },
+      { key: 'bottom-half',       label: '½ Bas',      labelEn: 'Bottom half'  },
       // ── Croix ──
       { key: 'cross-h',           label: 'Bande H',    labelEn: 'H-Band'       },
-      { key: 'cross-v',           label: '| Bande V',    labelEn: '| V-Band'       },
+      { key: 'cross-v',           label: 'Bande V',    labelEn: 'V-Band'       },
       { key: 'cross-nordic',      label: 'Croix Nord', labelEn: 'Nordic cross' },
       { key: 'cross-greek',       label: 'Croix Gr',   labelEn: 'Greek cross'  },
       // ── Diagonales ──
-      { key: 'diag-left',         label: '╲ Diag ╲',     labelEn: '╲ Diag ╲'      },
-      { key: 'diag-right',        label: '╱ Diag ╱',     labelEn: '╱ Diag ╱'      },
+      { key: 'diag-left',         label: 'Diag. descendante', labelEn: 'Diagonal down' },
+      { key: 'diag-right',        label: 'Diag. montante',   labelEn: 'Diagonal up'   },
       { key: 'saltire',           label: 'Saltire',    labelEn: 'Saltire'      },
       // ── Triangles ──
-      { key: 'tri-left',          label: '◀ Tri G',      labelEn: '◀ Left tri'     },
-      { key: 'tri-right',         label: '▶ Tri D',      labelEn: '▶ Right tri'    },
-      { key: 'tri-top',           label: '▲ Tri H',      labelEn: '▲ Top tri'      },
-      { key: 'tri-bot',           label: '▼ Tri B',      labelEn: '▼ Bottom tri'   },
+      { key: 'tri-left',          label: 'Tri G',      labelEn: 'Left tri'     },
+      { key: 'tri-right',         label: 'Tri D',      labelEn: 'Right tri'    },
+      { key: 'tri-top',           label: 'Tri H',      labelEn: 'Top tri'      },
+      { key: 'tri-bot',           label: 'Tri B',      labelEn: 'Bottom tri'   },
       { key: 'chevron-left',      label: 'Chevron',    labelEn: 'Chevron'      },
       // ── Cercle ──
-      { key: 'circle',            label: '⭕ Cercle',     labelEn: '⭕ Circle'       },
+      { key: 'circle',            label: 'Cercle',     labelEn: 'Circle'       },
       { key: 'circle-sm',         label: 'Cercle S',  labelEn: 'Small circle' },
     ]
 
@@ -1531,7 +1483,7 @@ export default function FlagDrawingV2() {
                 cursor: undoCount > 0 ? 'pointer' : 'not-allowed',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px',
               }}>
-                <span style={{ fontSize: '18px', lineHeight: 1, color: undoCount > 0 ? colors.navy : '#B0A89E' }}>↩</span>
+                <GameIcon name="undo" size={19} color={undoCount > 0 ? colors.navy : '#B0A89E'} />
                 <span style={{ fontSize: '10px', fontWeight: '700', color: undoCount > 0 ? colors.navy : '#B0A89E' }}>Undo</span>
               </button>
               <button onClick={retryFlag} style={{
@@ -1539,7 +1491,7 @@ export default function FlagDrawingV2() {
                 border: `1.5px solid ${colors.border}`, background: '#FAFBFC',
                 cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px',
               }}>
-                <span style={{ fontSize: '18px', lineHeight: 1, color: colors.navy }}>↺</span>
+                <GameIcon name="refresh" size={19} color={colors.navy} />
                 <span style={{ fontSize: '10px', fontWeight: '700', color: colors.muted }}>Reset</span>
               </button>
               <button onClick={validate} disabled={flagLoading} style={{
@@ -1679,8 +1631,8 @@ export default function FlagDrawingV2() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
-            <button onClick={retryFlag} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${colors.border}`, background:'#FAFBFC', color:colors.navy, fontWeight:'700', fontSize:'14px', cursor:'pointer' }}>{t('Reset','Reset')} ↺</button>
-            <button onClick={undo} disabled={undoCount===0} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${undoCount>0?'#A9B4C6':colors.border}`, background:undoCount>0?'#EEF4FF':'#FAFBFC', color:undoCount>0?'#0E1726':'#B0A89E', fontWeight:'700', fontSize:'14px', cursor:undoCount>0?'pointer':'not-allowed' }}>↩ {t('Undo','Annuler')}</button>
+            <button onClick={retryFlag} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${colors.border}`, background:'#FAFBFC', color:colors.navy, fontWeight:'700', fontSize:'14px', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}><GameIcon name="refresh" size={16} color={colors.navy} />{t('Reset','Réinitialiser')}</button>
+            <button onClick={undo} disabled={undoCount===0} style={{ flex:1, padding:'12px', borderRadius:'10px', border:`2px solid ${undoCount>0?'#A9B4C6':colors.border}`, background:undoCount>0?'#EEF4FF':'#FAFBFC', color:undoCount>0?'#0E1726':'#B0A89E', fontWeight:'700', fontSize:'14px', cursor:undoCount>0?'pointer':'not-allowed', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}><GameIcon name="undo" size={16} color={undoCount>0?'#0E1726':'#B0A89E'} />{t('Undo','Annuler')}</button>
             <button onClick={validate} disabled={flagLoading} style={{ flex:2, padding:'12px', borderRadius:'10px', border:'none', background:flagLoading?colors.border:colors.navy, color:'#FFF', fontWeight:'700', fontSize:'14px', cursor:flagLoading?'default':'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}>{t('Validate','Valider')} <GameIcon name="check" size={17} color="#FFF" strokeWidth={2.6} /></button>
           </div>
         </div>
@@ -1706,7 +1658,7 @@ export default function FlagDrawingV2() {
               {passed && lastPts && (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', marginTop: '8px' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: colors.navy, color: '#FFF', borderRadius: '20px', padding: '6px 14px', fontWeight: '700', fontSize: '14px' }}>
-                    ⭐ +{lastPts} pts
+                    <GameIcon name="sparkle" filled size={14} color={GC.gold} />+{lastPts} pts
                   </div>
                   {roundSeconds != null && (
                     <div style={{ fontSize: '12px', fontWeight: '700', color: roundSeconds < 20 && score >= 60 ? '#1B8A3A' : colors.muted }}>
@@ -1742,8 +1694,8 @@ export default function FlagDrawingV2() {
         <div style={{ flexShrink: 0, marginTop: 'auto', padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: colors.bg, borderTop: `1px solid ${colors.border}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <div style={{ maxWidth: '560px', margin: '0 auto', width: '100%', display: 'flex', gap: '10px' }}>
             {difficulty === 'training' && (
-              <button onClick={() => { setScore(null); setScreen(SCREEN.PLAYING); retryFlag() }} style={{ flex: 1, padding: '14px', borderRadius: '14px', border: `2px solid ${colors.border}`, background: '#FAFBFC', color: colors.navy, fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>
-                {t('Retry', 'Réessayer')} ↺
+              <button onClick={() => { setScore(null); setScreen(SCREEN.PLAYING); retryFlag() }} style={{ flex: 1, padding: '14px', borderRadius: '14px', border: `2px solid ${colors.border}`, background: '#FAFBFC', color: colors.navy, fontWeight: '700', fontSize: '15px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <GameIcon name="refresh" size={16} color={colors.navy} />{t('Retry', 'Réessayer')}
               </button>
             )}
             <button onClick={nextFlag} style={{ flex: 2, padding: '14px', borderRadius: '14px', border: 'none', background: colors.navy, color: '#FFF', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>
@@ -1757,73 +1709,26 @@ export default function FlagDrawingV2() {
 
   // ── GAMEOVER screen ───────────────────────────────────────────────────────
   const passedCount = history.filter(h => h.passed).length
+  const bestRun = history.reduce((a, h) => { const cur = h.passed ? a.cur + 1 : 0; return { cur, best: Math.max(a.best, cur) } }, { cur: 0, best: 0 }).best
+  const diffLabel = { training: t('Training', 'Entraînement'), medium: 'Normal', hard: t('Hard', 'Difficile') }[difficulty] || difficulty
   return (
-    <div style={{ backgroundColor: colors.bg, height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body), system-ui, sans-serif', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-
-      {/* Fixed: header + stats */}
-      <div style={{ flexShrink: 0, padding: '20px 16px 0' }}>
-        <div style={{ maxWidth: '480px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-            <h2 style={{ margin: '0 0 2px', fontSize: '22px', fontWeight: '800', color: colors.navy, letterSpacing: '-0.5px', fontFamily: 'var(--font-display), system-ui, sans-serif' }}>
-              {t('Game Over', 'Partie terminée')}
-            </h2>
-            <p style={{ margin: 0, color: colors.muted, fontSize: '13px' }}>
-              {passedCount}/{history.length} {t('flags validated', 'drapeaux validés')}
-            </p>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '12px' }}>
-            {[
-              { label: t('Score', 'Score'),                 value: `${totalScore}`,    color: colors.navy, bg: colors.card, border: colors.border },
-              { label: t('Validated', 'Validés'),           value: `${passedCount}/${history.length}`, color: passedCount > 0 ? '#12804A' : colors.muted, bg: passedCount > 0 ? '#f0fdf4' : colors.card, border: passedCount > 0 ? '#bbf7d0' : colors.border },
-              { label: t('Best streak', 'Meilleure série'), value: `${streak}`,        color: '#806D40', bg: '#fefce8', border: '#fde68a' },
-              { label: t('Difficulty', 'Difficulté'),       value: difficulty,             color: colors.navy, bg: colors.card, border: colors.border },
-            ].map((s, i) => (
-              <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
-                <div style={{ fontSize: '18px', fontWeight: '800', color: s.color, letterSpacing: '-0.3px', textTransform: i === 3 ? 'capitalize' : 'none' }}>{s.value}</div>
-                <div style={{ fontSize: '10px', fontWeight: '700', color: colors.muted, marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Scrollable: history */}
-      {history.length > 0 && (
-        <div style={{ flex: 1, minHeight: 0, padding: '0 16px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ maxWidth: '480px', margin: '0 auto', width: '100%', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', backgroundColor: colors.card, borderRadius: '14px', border: `1px solid ${colors.border}`, overflow: 'hidden' }}>
-            <div style={{ padding: '12px 16px 8px', borderBottom: `1px solid ${colors.border}`, flexShrink: 0 }}>
-              <p style={{ margin: 0, fontSize: '11px', fontWeight: '800', color: colors.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                {t('History', 'Historique')}
-              </p>
-            </div>
-            <div style={{ flex: 1, overflowY: 'auto', padding: '8px 12px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                {history.map((h, i) => {
-                  const hDef = FLAG_DEFS[h.key]
-                  const hName = hDef ? (locale === 'fr' ? hDef.fr : hDef.en) : h.key
-                  return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 8px', borderRadius: '10px', backgroundColor: i % 2 === 0 ? '#FAFBFC' : 'white' }}>
-                      <img src={realFlagUrl(h.key, 'w80')} alt="" style={{ width: '40px', height: '27px', objectFit: 'contain', borderRadius: '4px', backgroundColor: '#e8e4d9', flexShrink: 0, padding: '2px', border: `1px solid ${colors.border}` }} />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '13px', fontWeight: '700', color: colors.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hName}</div>
-                        <div style={{ fontSize: '11px', color: h.passed ? '#12804A' : '#dc2626', marginTop: '1px' }}>{h.score}%{h.passed && h.pts ? ` | +${h.pts} pts` : ''}</div>
-                      </div>
-                      <span style={{ display: 'inline-flex' }}>{h.passed ? <GameIcon name="check" size={14} color="#12804A" strokeWidth={2.6} /> : <GameIcon name="wrong" size={14} color="#D62828" />}</span>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Sticky buttons */}
-      <div style={{ flexShrink: 0, padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: colors.bg, borderTop: `1px solid ${colors.border}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <button onClick={() => setScreen(SCREEN.SETUP)} style={{ width: '100%', padding: '16px', borderRadius: '14px', border: 'none', background: colors.navy, color: '#FFF', fontSize: '16px', fontWeight: '700', cursor: 'pointer', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
-          {t('Play again', 'Rejouer')}
-        </button>
-      </div>
-    </div>
+    <GameOver locale={locale} title={t('Flag Draw', 'Dessin de drapeaux')}
+      headline={`${totalScore.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US')} pts`}
+      subline={`${passedCount}/${history.length} ${t('flags validated', 'drapeaux validés')} | ${diffLabel}`}
+      stats={[
+        [`${passedCount}/${history.length}`, t('validated', 'validés')],
+        [bestRun, t('best streak', 'meilleure série')],
+        [history.length ? `${Math.round(history.reduce((a, h) => a + (h.score || 0), 0) / history.length)}%` : '-', t('avg. match', 'ressemblance moy.')],
+      ]}
+      onPlayAgain={startGame}
+      onSettings={() => setScreen(SCREEN.SETUP)}
+      history={history.length > 0 && history.map((h, i) => {
+        const hDef = FLAG_DEFS[h.key]
+        const hName = hDef ? (locale === 'fr' ? hDef.fr : hDef.en) : h.key
+        return (
+          <HistoryRow key={i} first={i === 0} img={realFlagUrl(h.key, 'w80')} name={hName} ok={h.passed}
+            detail={`${h.score}%${h.passed && h.pts ? ` | +${h.pts} pts` : ''}`} detailTone={h.passed ? GC.muted : GC.red} />
+        )
+      })} />
   )
 }

@@ -19,6 +19,8 @@ import * as topojson from 'topojson-client'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
 import { COUNTRY_DATA, CONTINENTS, NUM_TO_CODE, codesForZone } from '@/lib/flagLocatorData'
+import GameIcon from '@/components/games/GameIcon'
+import { GameSetup, SetupSection, ModeCards, ChipGroup, GameOver, PlayBar, Hearts, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
 
 const DS = {
   navy: '#0E1726', navyDark: '#0E1726', gold: '#F4B400', red: '#D62828',
@@ -41,9 +43,9 @@ const MAP = {
 
 const COUNT_OPTIONS = [12, 24, 48, 'all']
 const MODES = [
-  { key: 'normal',  en: 'Normal',  fr: 'Normal',  descEn: 'Only the picked countries are clickable', descFr: 'Seuls les pays tirés sont cliquables' },
-  { key: 'hard',    en: 'Hard',    fr: 'Difficile', descEn: 'Whole map clickable; found ones grey out', descFr: 'Toute la carte cliquable ; les trouvés se grisent' },
-  { key: 'extreme', en: 'Extreme', fr: 'Extrême',  descEn: 'Whole map clickable; no visual feedback', descFr: 'Toute la carte cliquable ; aucun retour visuel' },
+  { key: 'normal',  icon: 'target',  en: 'Normal',  fr: 'Normal',  descEn: 'Only the picked countries are clickable', descFr: 'Seuls les pays tirés sont cliquables' },
+  { key: 'hard',    icon: 'map', en: 'Hard',    fr: 'Difficile', descEn: 'Whole map clickable; found ones grey out', descFr: 'Toute la carte cliquable ; les trouvés se grisent' },
+  { key: 'extreme', icon: 'bolt', en: 'Extreme', fr: 'Extrême',  descEn: 'Whole map clickable; no visual feedback', descFr: 'Toute la carte cliquable ; aucun retour visuel' },
 ]
 const MAX_ERRORS = 3
 
@@ -314,137 +316,79 @@ export default function FlagLocator() {
   // SETUP
   if (screen === 'setup') {
     return (
-      <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: DS.bg, padding: '24px 16px 48px', fontFamily: 'var(--font-body)' }}>
-        <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-          <h1 style={{ fontSize: '32px', fontWeight: 800, color: DS.navy, letterSpacing: '-0.02em', margin: '0 0 8px' }}>FlagLocator</h1>
-          <p style={{ fontSize: '15px', color: DS.muted, lineHeight: 1.6, margin: '0 0 24px' }}>
-            {t('See a flag, tap the right country on the map, then confirm. Fastest with fewest errors wins.',
-               'Tu vois un drapeau, touche le bon pays sur la carte, puis valide. Le plus rapide avec le moins d\u2019erreurs gagne.')}
-          </p>
-
-          {/* Zone */}
-          <Label>{t('Zone', 'Zone')}</Label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-            <Chip active={zone === 'world'} onClick={() => setZone('world')}>{t('World', 'Monde')} | 197</Chip>
-            {CONTINENTS.map(c => (
-              <Chip key={c.slug} active={zone === c.slug} onClick={() => setZone(c.slug)}>
-                {t(c.en, c.fr)} | {c.count}
-              </Chip>
-            ))}
-          </div>
-
-          {/* Count */}
-          <Label>{t('How many flags', 'Combien de drapeaux')}</Label>
-          <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-            {COUNT_OPTIONS.map(n => (
-              <Chip key={n} active={count === n} onClick={() => setCount(n)}>
-                {n === 'all' ? t('All', 'Tous') : n}
-              </Chip>
-            ))}
-          </div>
-
-          {/* Mode */}
-          <Label>{t('Mode', 'Mode')}</Label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '28px' }}>
-            {MODES.map(m => (
-              <button key={m.key} onClick={() => setMode(m.key)}
-                style={{
-                  textAlign: 'left', padding: '12px 14px', borderRadius: '12px', cursor: 'pointer',
-                  border: mode === m.key ? `2px solid ${DS.navy}` : `1.5px solid ${DS.border}`,
-                  backgroundColor: mode === m.key ? DS.navy : DS.surface,
-                  color: mode === m.key ? '#fff' : DS.navy, transition: 'all 0.15s',
-                }}>
-                <div style={{ fontWeight: 800, fontSize: '14px' }}>{t(m.en, m.fr)}</div>
-                <div style={{ fontSize: '12px', opacity: 0.8, marginTop: '2px' }}>{t(m.descEn, m.descFr)}</div>
-              </button>
-            ))}
-          </div>
-
-          <button onClick={startGame}
-            style={{ width: '100%', padding: '14px', borderRadius: '12px', backgroundColor: DS.navy, color: '#fff',
-                     fontSize: '16px', fontWeight: 800, border: 'none', cursor: 'pointer' }}>
-            {t('Start', 'Commencer')}
-          </button>
-        </div>
-      </div>
+      <GameSetup locale={locale} title="FlagLocator"
+        description={t('See a flag, tap the right country on the map, then confirm. Fastest with fewest errors wins.',
+          'Tu vois un drapeau, touche le bon pays sur la carte, puis valide. Le plus rapide avec le moins d\u2019erreurs gagne.')}
+        onPlay={startGame}
+        footnote={t('3 errors and the round ends', '3 erreurs et la partie s\u2019arrête')}>
+        <SetupSection label={t('Mode', 'Mode')}>
+          <ModeCards value={mode} onChange={setMode}
+            options={MODES.map(m => ({ key: m.key, icon: m.icon, label: t(m.en, m.fr), desc: t(m.descEn, m.descFr) }))} />
+        </SetupSection>
+        <SetupSection label={t('Zone', 'Zone')}>
+          <ChipGroup value={zone} onChange={setZone} options={[
+            { key: 'world', label: `${t('World', 'Monde')} | 197` },
+            ...CONTINENTS.map(c => ({ key: c.slug, label: `${t(c.en, c.fr)} | ${c.count}` })),
+          ]} />
+        </SetupSection>
+        <SetupSection label={t('How many flags', 'Combien de drapeaux')}>
+          <ChipGroup value={count} onChange={setCount} options={COUNT_OPTIONS.map(n => ({ key: n, label: n === 'all' ? t('All', 'Tous') : String(n) }))} />
+        </SetupSection>
+      </GameSetup>
     )
   }
 
   // RESULT
   if (screen === 'result') {
     const pct = targets.length ? Math.round((found.length / targets.length) * 100) : 0
+    const zoneLabel = t(CONTINENTS.find(c => c.slug === zone)?.en || 'World', CONTINENTS.find(c => c.slug === zone)?.fr || 'Monde')
     return (
-      <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: DS.bg, padding: '40px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-body)' }}>
-        <div style={{ maxWidth: '420px', width: '100%', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '26px', fontWeight: 800, color: DS.navy, margin: '0 0 4px' }}>
-            {found.length === targets.length ? t('Completed!', 'Terminé !') : t('Game over', 'Partie terminée')}
-          </h2>
-          <p style={{ color: DS.muted, margin: '0 0 24px' }}>
-            {t(CONTINENTS.find(c => c.slug === zone)?.en || 'World', CONTINENTS.find(c => c.slug === zone)?.fr || 'Monde')} | {MODES.find(m => m.key === mode)[locale === 'fr' ? 'fr' : 'en']}
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px', marginBottom: '24px' }}>
-            <Stat label={t('Found', 'Trouvés')} value={`${found.length}/${targets.length}`} />
-            <Stat label={t('Accuracy', 'Réussite')} value={`${pct}%`} color={DS.green} />
-            <Stat label={t('Time', 'Temps')} value={fmtTime(elapsed)} />
-          </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <button onClick={() => setScreen('setup')}
-              style={{ flex: 1, padding: '13px', borderRadius: '12px', backgroundColor: DS.navy, color: '#fff', fontWeight: 800, border: 'none', cursor: 'pointer' }}>
-              {t('Play again', 'Rejouer')}
-            </button>
-          </div>
-        </div>
-      </div>
+      <GameOver locale={locale} title="FlagLocator"
+        headline={found.length === targets.length ? t('Completed', 'Terminé') : t('Game over', 'Partie terminée')}
+        subline={`${zoneLabel} | ${MODES.find(m => m.key === mode)[locale === 'fr' ? 'fr' : 'en']}`}
+        stats={[
+          [`${found.length}/${targets.length}`, t('found', 'trouvés')],
+          [`${pct}%`, t('accuracy', 'réussite')],
+          [fmtTime(elapsed), t('time', 'temps')],
+        ]}
+        onPlayAgain={startGame}
+        onSettings={() => setScreen('setup')} />
     )
   }
 
   // PLAYING
   const flagCode = current
   return (
-    <div style={{ height: 'calc(100dvh - 60px)', display: 'flex', flexDirection: 'column', backgroundColor: MAP.ocean, overflow: 'hidden', fontFamily: 'var(--font-body)', touchAction: 'none' }}>
-      {/* Fixed top HUD: flag + counters */}
-      <div style={{ flexShrink: 0, backgroundColor: DS.navyDark, color: '#fff', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '14px', boxShadow: '0 2px 12px rgba(0,0,0,0.3)', zIndex: 5 }}>
-        <div style={{ width: '64px', height: '43px', flexShrink: 0, borderRadius: '6px', overflow: 'hidden', backgroundColor: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {flagCode && <img src={`https://flagcdn.com/w160/${flagCode}.png`} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.12em', color: DS.gold, textTransform: 'uppercase' }}>{t('Find on the map', 'Trouve sur la carte')}</div>
-          <div style={{ fontSize: '18px', fontWeight: 800, lineHeight: 1.1 }}>
-            {t('Which country?', 'Quel pays ?')}
-          </div>
-        </div>
-        <div style={{ textAlign: 'right', flexShrink: 0 }}>
-          <div style={{ fontSize: '13px', fontWeight: 700 }}>{Math.min(idx + 1, targets.length)}/{targets.length}</div>
-          <div style={{ fontVariantNumeric: 'tabular-nums', fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{fmtTime(elapsed)}</div>
-          <div style={{ fontSize: '13px', letterSpacing: '2px', color: DS.red }}>
-            {'✕'.repeat(errors)}{'·'.repeat(MAX_ERRORS - errors)}
-          </div>
-        </div>
-      </div>
+    <div className="kf-gs" style={{ backgroundColor: MAP.ocean, touchAction: 'none' }}>
+      <style>{GAME_CSS}</style>
+      <PlayBar locale={locale} maxWidth="1100px" onQuit={quitGame}
+        center={<span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+          <span style={{ width: '60px', height: '40px', flexShrink: 0, borderRadius: '6px', overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            {flagCode && <img src={`https://flagcdn.com/w160/${flagCode}.png`} alt={t('Flag to find', 'Drapeau à trouver')} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
+          </span>
+          <span className="kf-hide-narrow" style={{ fontSize: '15px', fontWeight: 800, color: 'white', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t('Where is it?', 'Où est-il ?')}</span>
+        </span>}
+        right={<>
+          <Hearts lives={MAX_ERRORS - errors} max={MAX_ERRORS} size={16} label={t(`${MAX_ERRORS - errors} tries left`, `${MAX_ERRORS - errors} essais restants`)} />
+          <span style={pillStyle(false)}>{Math.min(idx + 1, targets.length)}/{targets.length}</span>
+          <span style={pillStyle(false)}><GameIcon name="clock" size={13} color={GC.steel} />{fmtTime(elapsed)}</span>
+        </>} />
 
       {/* Map fills the rest */}
       <div style={{ flex: 1, position: 'relative', minHeight: 0, backgroundColor: MAP.ocean }}>
         <svg ref={svgRef} style={{ display: 'block', width: '100%', height: '100%', touchAction: 'none' }} />
 
-        {/* Quit */}
-        <button onClick={quitGame}
-          style={{ position: 'absolute', top: '10px', right: '10px', padding: '7px 14px', borderRadius: '9999px',
-                   backgroundColor: 'rgba(255,255,255,0.92)', color: DS.navy, fontWeight: 700, fontSize: '13px',
-                   border: 'none', cursor: 'pointer', zIndex: 6 }}>
-          {t('Quit', 'Quitter')}
-        </button>
-
         {/* Commandes de zoom : le pincement seul n'etait annonce par rien. */}
-        <div style={{ position: 'absolute', top: '56px', right: '10px', display: 'flex', flexDirection: 'column', gap: '6px', zIndex: 6 }}>
+        <div style={{ position: 'absolute', top: '10px', right: '10px', display: 'flex', flexDirection: 'column', gap: '6px', zIndex: 6 }}>
           {[
-            { label: '+', act: () => zoomBy(1.6), aria: t('Zoom in', 'Zoomer') },
-            { label: '−', act: () => zoomBy(1 / 1.6), aria: t('Zoom out', 'Dézoomer') },
+            { label: 'plus', act: () => zoomBy(1.6), aria: t('Zoom in', 'Zoomer') },
+            { label: 'minus', act: () => zoomBy(1 / 1.6), aria: t('Zoom out', 'Dézoomer') },
           ].map(b => (
             <button key={b.label} onClick={b.act} aria-label={b.aria}
               style={{ width: '44px', height: '44px', borderRadius: '12px', border: 'none', cursor: 'pointer',
                        backgroundColor: 'rgba(255,255,255,0.92)', color: DS.navy, fontSize: '22px', fontWeight: 800,
                        lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              {b.label}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" />{b.label === 'plus' && <line x1="12" y1="5" x2="12" y2="19" />}</svg>
             </button>
           ))}
           <button onClick={zoomReset} aria-label={t('Reset view', 'Recentrer')}
@@ -508,29 +452,6 @@ export default function FlagLocator() {
           </div>
         )}
       </div>
-    </div>
-  )
-}
-
-// ── small UI helpers ──
-function Label({ children }) {
-  return <p style={{ fontSize: '12px', fontWeight: 800, color: DS.navy, textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>{children}</p>
-}
-function Chip({ active, onClick, children }) {
-  return (
-    <button onClick={onClick}
-      style={{ padding: '8px 14px', borderRadius: '9999px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap',
-               border: active ? `2px solid ${DS.navy}` : `1.5px solid ${DS.border}`,
-               backgroundColor: active ? DS.navy : DS.surface, color: active ? '#fff' : DS.muted, cursor: 'pointer', transition: 'all 0.15s' }}>
-      {children}
-    </button>
-  )
-}
-function Stat({ label, value, color }) {
-  return (
-    <div style={{ backgroundColor: DS.surface, border: `1px solid ${DS.border}`, borderRadius: '12px', padding: '12px 8px' }}>
-      <div style={{ fontSize: '18px', fontWeight: 800, color: color || DS.navy }}>{value}</div>
-      <div style={{ fontSize: '10px', fontWeight: 700, color: DS.muted, textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '2px' }}>{label}</div>
     </div>
   )
 }

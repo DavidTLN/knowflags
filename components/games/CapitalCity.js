@@ -5,6 +5,7 @@ import GameIcon from '@/components/games/GameIcon'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
+import { GameSetup, SetupSection, ModeCards, ChipGroup } from '@/components/games/GameSetup'
 
 const MAX_LIVES     = 3
 const POINTS_CORRECT  = 50
@@ -286,69 +287,29 @@ export default function CapitalCity() {
 
   // ── SETUP ──────────────────────────────────────────────────────────────────
   if (screen === SCREEN.SETUP) return (
-    <div style={{ backgroundColor: C.cream, height: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ flex: 1, overflowY: 'auto', padding: '16px 16px 8px' }}>
-        <div style={{ width: '100%', maxWidth: '440px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-            <div style={{ fontSize: '32px', marginBottom: '4px' }}>🏙️</div>
-            <h1 style={{ margin: '0 0 3px', fontSize: '24px', fontWeight: '800', color: C.navy, letterSpacing: '-1px' }}>{t('Capital City', 'Capitale')}</h1>
-            <p style={{ margin: 0, color: C.muted, fontSize: '13px' }}>{t('3 lives | infinite questions | beat your streak', '3 vies | questions infinies | bats ton record')}</p>
-          </div>
-          <div style={{ backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, padding: '12px', marginBottom: '10px' }}>
-            <p style={{ margin: '0 0 10px', fontSize: '10px', fontWeight: '800', color: C.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>{t('Question mode', 'Mode de question')}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px' }}>
-              {[
-                { key: 'flag', icon: '🏳️', label: t('Flag → Capital', 'Drapeau → Capitale') },
-                { key: 'capital-flag', icon: '🏙️', label: t('Capital → Flag', 'Capitale → Drapeau') },
-                { key: 'name', icon: '🗺️', label: t('Country → Capital', 'Pays → Capitale') },
-                { key: 'both', icon: '🔀', label: t('Mixed', 'Mixte') },
-              ].map(m => (
-                <button key={m.key} onClick={() => setQuestionMode(m.key)}
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px', borderRadius: '10px', border: questionMode === m.key ? `2px solid ${C.navy}` : `1.5px solid ${C.border}`, backgroundColor: questionMode === m.key ? C.navy : 'white', cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s' }}>
-                  <span style={{ fontSize: '18px', flexShrink: 0 }}>{m.icon}</span>
-                  <span style={{ fontWeight: '700', fontSize: '12px', color: questionMode === m.key ? 'white' : C.navy, lineHeight: 1.3 }}>{m.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div style={{ backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, padding: '12px', marginBottom: '10px' }}>
-            <p style={{ margin: '0 0 10px', fontSize: '10px', fontWeight: '800', color: C.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>{t('Answer mode', 'Mode de réponse')}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '7px' }}>
-              {[
-                { key: 'mcq', icon: '☑️', label: t('Multiple choice', 'Choix multiple') },
-                { key: 'type', icon: '⌨️', label: t('Type', 'Taper') },
-                { key: 'both', icon: '🔀', label: t('Mixed', 'Mixte') },
-              ].map(m => (
-                <button key={m.key} onClick={() => setAnswerMode(m.key)}
-                  style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', padding: '10px 8px', borderRadius: '10px', border: answerMode === m.key ? `2px solid ${C.navy}` : `1.5px solid ${C.border}`, backgroundColor: answerMode === m.key ? C.navy : 'white', cursor: 'pointer', textAlign: 'center', transition: 'all 0.15s' }}>
-                  <span style={{ fontSize: '20px' }}>{m.icon}</span>
-                  <span style={{ fontWeight: '700', fontSize: '11px', color: answerMode === m.key ? 'white' : C.navy, lineHeight: 1.3 }}>{m.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div style={{ backgroundColor: 'white', borderRadius: '14px', border: `1px solid ${C.border}`, padding: '12px' }}>
-            <p style={{ margin: '0 0 10px', fontSize: '10px', fontWeight: '800', color: C.muted, textTransform: 'uppercase', letterSpacing: '0.8px' }}>{t('Region (optional)', 'Région (optionnel)')}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              {REGIONS.map(r => {
-                const active = regionFilter.includes(r.key)
-                return (
-                  <button key={r.key} onClick={() => setRegionFilter(prev => active ? prev.filter(x => x !== r.key) : [...prev, r.key])}
-                    style={{ padding: '5px 12px', borderRadius: '99px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.border}`, backgroundColor: active ? C.navy : 'white', color: active ? 'white' : C.navy, transition: 'all 0.15s' }}>
-                    {locale === 'fr' ? r.fr : r.en}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style={{ padding: '12px 16px', paddingBottom: 'max(12px, env(safe-area-inset-bottom))', background: C.cream, borderTop: `1px solid ${C.border}` }}>
-        <button onClick={startGame} style={{ width: '100%', padding: '16px', borderRadius: '14px', backgroundColor: C.navy, color: 'white', fontSize: '16px', fontWeight: '800', border: 'none', cursor: 'pointer', letterSpacing: '-0.3px' }}>
-          {t('Start Game', 'Lancer le jeu')}
-        </button>
-      </div>
-    </div>
+    <GameSetup locale={locale} title={t('Capital City', 'Capitale')}
+      description={t('Match countries, flags and capitals. Three lives, endless questions.', 'Associe pays, drapeaux et capitales. Trois vies, questions sans fin.')}
+      onPlay={startGame}>
+      <SetupSection label={t('Question', 'Question')}>
+        <ModeCards value={questionMode} onChange={setQuestionMode} stack={false} options={[
+          { key: 'flag', icon: 'flag', label: t('Flag to capital', 'Drapeau vers capitale') },
+          { key: 'capital-flag', icon: 'building', label: t('Capital to flag', 'Capitale vers drapeau') },
+          { key: 'name', icon: 'globe', label: t('Country to capital', 'Pays vers capitale') },
+          { key: 'both', icon: 'shuffle', label: t('Mixed', 'Mixte') },
+        ]} />
+      </SetupSection>
+      <SetupSection label={t('Answer', 'Réponse')}>
+        <ChipGroup value={answerMode} onChange={setAnswerMode} options={[
+          { key: 'mcq', label: t('Multiple choice', 'Choix multiple') },
+          { key: 'type', label: t('Type it', 'À taper') },
+          { key: 'both', label: t('Mixed', 'Mixte') },
+        ]} />
+      </SetupSection>
+      <SetupSection label={t('Continent', 'Continent')}>
+        <ChipGroup multi value={regionFilter} onChange={setRegionFilter} allLabel={t('All', 'Tous')}
+          options={REGIONS.map(r => ({ key: r.key, label: locale === 'fr' ? r.fr : r.en }))} />
+      </SetupSection>
+    </GameSetup>
   )
 
   // ── PLAYING ────────────────────────────────────────────────────────────────
@@ -473,7 +434,7 @@ export default function CapitalCity() {
                   <div style={{ position: 'absolute', inset: 0, backgroundColor: isCorrect ? 'rgba(74,222,128,0.15)' : 'rgba(248,113,113,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', animation: 'popInCC 0.15s ease' }}>
                     <div style={{ backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: '12px', padding: '8px 18px' }}>
                       <span style={{ fontSize: '14px', fontWeight: '800', color: isCorrect ? '#4ade80' : '#f87171' }}>
-                        {answered.selected === null ? t("Time's up!", 'Temps écoulé !') : isCorrect ? (streak > 1 ? `${t('Correct!', 'Correct !')} 🔥×${streak}` : t('Correct!', 'Correct !')) : `${t("It's", 'Réponse :')} ${question.correct.capital}`}
+                        {answered.selected === null ? t("Time's up!", 'Temps écoulé !') : isCorrect ? (streak > 1 ? `${t('Correct!', 'Correct !')} ×${streak}` : t('Correct!', 'Correct !')) : `${t("It's", 'Réponse :')} ${question.correct.capital}`}
                       </span>
                     </div>
                   </div>
@@ -589,7 +550,7 @@ export default function CapitalCity() {
       <div style={{ backgroundColor: '#0E1726', minHeight: 'calc(100dvh - 60px)', fontFamily: 'var(--font-body)', padding: '12px 24px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-            <h1 style={{ fontSize: '22px', fontWeight: '800', color: 'white', margin: 0, letterSpacing: '-0.5px' }}>🏙️ {t('Capital City', 'Capitale')}</h1>
+            <h1 style={{ fontSize: '22px', fontWeight: '800', color: 'white', margin: 0, letterSpacing: '-0.5px' }}>{t('Capital City', 'Capitale')}</h1>
             {hud}
           </div>
           {timerBar}
@@ -608,7 +569,7 @@ export default function CapitalCity() {
         {showQuitConfirm && (
           <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(14,23,38,0.7)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
             <div style={{ backgroundColor: 'white', borderRadius: '20px', padding: '28px', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 60px rgba(0,0,0,0.2)' }}>
-              <div style={{ fontSize: '36px', marginBottom: '12px' }}>🚪</div>
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}><GameIcon name="door" size={34} color="#0E1726" /></div>
               <h3 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '800', color: '#0E1726' }}>
                 {t('Quit the game?', 'Quitter la partie ?')}
               </h3>
@@ -650,9 +611,9 @@ export default function CapitalCity() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '12px' }}>
               {[
                 { label: t('Correct', 'Corrects'),            value: `${correct}/${total}`,          color: C.green,   bg: '#f0fdf4', border: '#bbf7d0' },
-                { label: t('Best streak', 'Meilleure série'), value: `🔥 ${bestStreak}`,             color: '#806D40', bg: '#fefce8', border: '#fde68a' },
+                { label: t('Best streak', 'Meilleure série'), value: `${bestStreak}`,             color: '#806D40', bg: '#fefce8', border: '#fde68a' },
                 { label: t('Accuracy', 'Précision'),          value: `${pct}%`,                      color: C.navy,    bg: 'white',   border: '#E3E7ED' },
-                { label: t('Score', 'Score'),                 value: `⭐ ${score.toLocaleString()}`, color: C.green,   bg: '#f0fdf4', border: '#bbf7d0' },
+                { label: t('Score', 'Score'),                 value: `${score.toLocaleString()}`, color: C.green,   bg: '#f0fdf4', border: '#bbf7d0' },
               ].map((s, i) => (
                 <div key={i} style={{ backgroundColor: s.bg, borderRadius: '14px', border: `1px solid ${s.border}`, padding: '14px 12px', textAlign: 'center' }}>
                   <div style={{ fontSize: '20px', fontWeight: '800', color: s.color }}>{s.value}</div>

@@ -7,16 +7,16 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 
 const GAMES = [
-  { key: 'all',          en: 'All games',    fr: 'Tous les jeux' },
   { key: 'flag-reveal',  en: 'Flag Reveal',  fr: 'Flag Reveal' },
   { key: 'flag-quiz',    en: 'Flag Quiz',    fr: 'Flag Quiz' },
-  { key: 'past-flag',    en: 'Past Flag',    fr: 'Past Flag' },
-  { key: 'camembert',    en: 'The Camembert Game', fr: 'Le jeu du camembert' },
   { key: 'capital-city', en: 'Capital2Flag', fr: 'Capital2Flag' },
   { key: 'flag-drawing', en: 'Flag Draw',    fr: 'Flag Draw' },
+  { key: 'camembert',    en: 'The Camembert Game', fr: 'Le jeu du camembert' },
   { key: 'flag-ranker',  en: 'Flag Rank',    fr: 'Flag Rank' },
   { key: 'flag-clue',    en: 'Flag Clue',    fr: 'Flag Clue' },
   { key: 'flag-locator', en: 'Flag Locator', fr: 'Flag Locator' },
+  { key: 'past-flag',    en: 'Past Flag',    fr: 'Past Flag' },
+  { key: 'all',          en: 'All games',    fr: 'Tous les jeux' },
 ]
 
 // Jeux retires des menus : on les masque aussi du classement, filtres et lignes.

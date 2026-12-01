@@ -132,12 +132,218 @@ const PATHS = {
       <path d="M4 12h11a5 5 0 0 1 0 10h-1" />
     </>
   ),
+  flag: (
+    <>
+      <path d="M5 21V4" />
+      <path d="M5 4h11l-2 4 2 4H5" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+    </>
+  ),
+  map: (
+    <>
+      <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" />
+      <line x1="9" y1="4" x2="9" y2="17.5" />
+      <line x1="15" y1="6.5" x2="15" y2="20" />
+    </>
+  ),
+  shuffle: (
+    <>
+      <polyline points="16 3 21 3 21 8" />
+      <line x1="4" y1="20" x2="21" y2="3" />
+      <polyline points="21 16 21 21 16 21" />
+      <line x1="15" y1="15" x2="21" y2="21" />
+      <line x1="4" y1="4" x2="9" y2="9" />
+    </>
+  ),
+  list: (
+    <>
+      <line x1="9" y1="6" x2="20" y2="6" />
+      <line x1="9" y1="12" x2="20" y2="12" />
+      <line x1="9" y1="18" x2="20" y2="18" />
+      <polyline points="3.5 6 4.5 7 6.5 5" />
+      <polyline points="3.5 12 4.5 13 6.5 11" />
+      <polyline points="3.5 18 4.5 19 6.5 17" />
+    </>
+  ),
+  keyboard: (
+    <>
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8" />
+    </>
+  ),
+  trendUp: (
+    <>
+      <polyline points="3 17 9 11 13 15 21 7" />
+      <polyline points="15 7 21 7 21 13" />
+    </>
+  ),
+  trendDown: (
+    <>
+      <polyline points="3 7 9 13 13 9 21 17" />
+      <polyline points="15 17 21 17 21 11" />
+    </>
+  ),
+  sort: (
+    <>
+      <line x1="7" y1="4" x2="7" y2="20" />
+      <polyline points="3.5 7.5 7 4 10.5 7.5" />
+      <line x1="17" y1="4" x2="17" y2="20" />
+      <polyline points="13.5 16.5 17 20 20.5 16.5" />
+    </>
+  ),
+  layers: (
+    <>
+      <polygon points="12 3 21 8 12 13 3 8 12 3" />
+      <polyline points="3 12.5 12 17.5 21 12.5" />
+      <polyline points="3 17 12 22 21 17" />
+    </>
+  ),
+  building: (
+    <>
+      <rect x="4" y="3" width="10" height="18" rx="1" />
+      <path d="M14 9h5a1 1 0 0 1 1 1v11H14" />
+      <path d="M7.5 7h3M7.5 11h3M7.5 15h3M17 13h.01M17 17h.01" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+    </>
+  ),
+  expand: (
+    <>
+      <polyline points="15 3 21 3 21 9" />
+      <polyline points="9 21 3 21 3 15" />
+      <line x1="21" y1="3" x2="14" y2="10" />
+      <line x1="3" y1="21" x2="10" y2="14" />
+    </>
+  ),
+  shrink: (
+    <>
+      <polyline points="4 14 10 14 10 20" />
+      <polyline points="20 10 14 10 14 4" />
+      <line x1="14" y1="10" x2="21" y2="3" />
+      <line x1="3" y1="21" x2="10" y2="14" />
+    </>
+  ),
+  coins: (
+    <>
+      <ellipse cx="9" cy="7" rx="6" ry="3" />
+      <path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7" />
+      <path d="M9 18c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.6-2.4-2.9-5.5-3" />
+    </>
+  ),
+  pulse: <polyline points="2 12 6 12 9 4 15 20 18 12 22 12" />,
+  glass: (
+    <>
+      <path d="M6 3h12l-1.5 16a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z" />
+      <line x1="6.5" y1="8" x2="17.5" y2="8" />
+    </>
+  ),
+  shield: <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" />,
+  tree: (
+    <>
+      <path d="M12 3l6 9h-3l4 6H5l4-6H6z" />
+      <line x1="12" y1="18" x2="12" y2="21" />
+    </>
+  ),
+  mountain: <path d="M2.5 20l7-12 4 6.5 2.5-3.5 5.5 9z" />,
+  waves: (
+    <>
+      <path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" />
+      <path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" />
+    </>
+  ),
+  anchor: (
+    <>
+      <circle cx="12" cy="5" r="2.5" />
+      <line x1="12" y1="7.5" x2="12" y2="21" />
+      <path d="M4 13a8 8 0 0 0 16 0" />
+      <line x1="8" y1="11" x2="16" y2="11" />
+    </>
+  ),
+  history: (
+    <>
+      <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" />
+      <polyline points="3 3 3 7.5 7.5 7.5" />
+      <polyline points="12 8 12 12 15 14" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.8.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z" />
+      <circle cx="7.5" cy="11" r="1" />
+      <circle cx="10.5" cy="7" r="1" />
+      <circle cx="15" cy="7.5" r="1" />
+    </>
+  ),
+  grid: (
+    <>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+    </>
+  ),
+  bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  medal: (
+    <>
+      <circle cx="12" cy="15" r="5.5" />
+      <path d="M8.5 10.5L6 3h4l2 5 2-5h4l-2.5 7.5" />
+    </>
+  ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </>
+  ),
+  door: (
+    <>
+      <path d="M14 3H6v18h8" />
+      <path d="M14 3l5 2v14l-5 2z" />
+      <line x1="11" y1="12" x2="11.01" y2="12" />
+    </>
+  ),
+  device: (
+    <>
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+      <line x1="11" y1="18" x2="13" y2="18" />
+    </>
+  ),
+  monitor: (
+    <>
+      <rect x="2.5" y="4" width="19" height="13" rx="2" />
+      <path d="M9 21h6M12 17v4" />
+    </>
+  ),
+  question: (
+    <>
+      <path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5" />
+      <line x1="12" y1="19" x2="12.01" y2="19" />
+    </>
+  ),
 }
 
 export default function GameIcon({ name, size = 18, color = 'currentColor', strokeWidth = 2, filled = false, style }) {
   const path = PATHS[name]
   if (!path) return null
-  const solid = filled && (name === 'heart' || name === 'flame' || name === 'sparkle' || name === 'pin' || name === 'thumbUp' || name === 'thumbDown')
+  const solid = filled && ['heart', 'flame', 'sparkle', 'pin', 'thumbUp', 'thumbDown', 'shield', 'bolt', 'mountain'].includes(name)
   return (
     <svg
       width={size} height={size} viewBox="0 0 24 24"

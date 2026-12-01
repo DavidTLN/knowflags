@@ -35,6 +35,10 @@ and `lib/ds.js`). In short:
 - Games listed in several places must stay in sync (`HIDDEN_GAMES` in Header.js,
   GamesPage.js, GamesModule.js, LeaderboardPage.js, ProfilePage.js). Game card
   illustrations live in `components/games/GameArt.js`; no difficulty labels.
+- Game screens reuse `components/games/GameSetup.js` (built on the Camembert game):
+  `GameSetup` config screen (ink hero band, mode cards with SVG icons, chips,
+  pinned Play button), `PlayBar` during play, `GameOver` end screen. Icons come from
+  `GameIcon.js`; never emoji. Frame is `calc(100dvh - 60px)`, no page scroll.
 - Flag detail pages (country, region, city) use `components/detail/` (DetailHero,
   ChapterBar, GamesCTA): full-width blocks only. The flag history always uses the
   existing `FlagTimeline` component (Flag evolution).

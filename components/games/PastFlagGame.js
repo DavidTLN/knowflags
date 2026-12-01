@@ -21,6 +21,7 @@ import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
+import { GameSetup, SetupSection, ModeCards, ChipGroup, GameOver, HistoryRow, GC } from '@/components/games/GameSetup'
 
 const TOTAL_ROUNDS = 10
 const TIME_PER_ROUND = 20
@@ -35,9 +36,9 @@ const C = {
 }
 
 const DIFFICULTIES = [
-  { key: 'easy',   en: 'Easy',   fr: 'Facile',    descEn: '4 choices | flags from 1900 on',          descFr: '4 choix | drapeaux après 1900' },
-  { key: 'normal', en: 'Normal', fr: 'Normal',    descEn: '4 choices | all eras | period bonus +5',   descFr: '4 choix | toutes époques | bonus période +5' },
-  { key: 'hard',   en: 'Hard',   fr: 'Difficile', descEn: 'Type the country | period bonus +5',       descFr: 'Saisie libre du pays | bonus période +5' },
+  { key: 'easy',   icon: 'flag', en: 'Easy',   fr: 'Facile',    descEn: '4 choices | flags from 1900 on',          descFr: '4 choix | drapeaux après 1900' },
+  { key: 'normal', icon: 'history', en: 'Normal', fr: 'Normal',    descEn: '4 choices | all eras | period bonus +5',   descFr: '4 choix | toutes époques | bonus période +5' },
+  { key: 'hard',   icon: 'keyboard', en: 'Hard',   fr: 'Difficile', descEn: 'Type the country | period bonus +5',       descFr: 'Saisie libre du pays | bonus période +5' },
 ]
 
 // Bornes incluses, sans chevauchement : chaque année n'appartient qu'à une période.
@@ -83,7 +84,6 @@ export default function PastFlagGame() {
   const [user, setUser] = useState(null)
 
   // Réglages
-  const [step, setStep] = useState(0)              // 0 difficulté, 1 période, 2 continent
   const [difficulty, setDifficulty] = useState('normal')
   const [period, setPeriod] = useState('all')
   const [continent, setContinent] = useState('all')
@@ -246,113 +246,45 @@ export default function PastFlagGame() {
 
   if (loading) return <PageLoader label={t('Loading...', 'Chargement...')} />
 
-  const chip = (active) => ({
-    padding: '7px 14px', borderRadius: '9999px', fontSize: '13px', fontWeight: 600, minHeight: '36px',
-    border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`,
-    backgroundColor: active ? C.navy : C.secondary, color: active ? 'white' : C.muted,
-    cursor: 'pointer', transition: 'all 0.15s', whiteSpace: 'nowrap', fontFamily: 'inherit',
-  })
-  const primaryBtn = (enabled = true) => ({
-    minHeight: '48px', padding: '0 20px', borderRadius: '10px', border: 'none', width: '100%',
-    backgroundColor: enabled ? C.navy : C.light, color: 'white', fontSize: '15px', fontWeight: 700,
-    cursor: enabled ? 'pointer' : 'default', fontFamily: 'inherit', transition: 'background-color 0.12s ease',
-  })
   const overline = (color) => ({ margin: 0, fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: color === C.green ? C.muted : color })
 
   // ════════════════════════════ RÉGLAGES ════════════════════════════
   if (phase === 'setup') {
     const periodsForDiff = difficulty === 'easy' ? PERIODS.filter(p => p.to >= 1900) : PERIODS
     return (
-      <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: C.bg, fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
-        <div style={{ backgroundColor: C.navy, color: 'white', padding: '28px 16px 24px' }}>
-          <div style={{ maxWidth: '560px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <nav style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)' }}>
-              <Link prefetch={false} href={`/${locale}/games`} style={{ color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{t('Games', 'Jeux')}</Link>
-              <span style={{ color: C.steel }}> / PastFlag</span>
-            </nav>
-            <h1 style={{ margin: 0, fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'white' }}>PastFlag</h1>
-            <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'rgba(255,255,255,0.7)' }}>
-              {t('Find the country behind a flag from the past.', 'Retrouve le pays derrière un drapeau d’autrefois.')}
-            </p>
-            <span style={{ alignSelf: 'flex-start', padding: '3px 8px', borderRadius: '9999px', backgroundColor: '#FEF3C7', color: C.goldDark, fontSize: '11px', fontWeight: 600, textTransform: 'uppercase' }}>
-              {t(`${pool.length} flags available`, `${pool.length} drapeaux disponibles`)}
-            </span>
-          </div>
-        </div>
-
-        <div style={{ maxWidth: '560px', margin: '0 auto', padding: '20px 16px 40px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-            <p style={overline(C.green)}>
-              {t(`Step ${step + 1} of 3`, `Étape ${step + 1} sur 3`)} | {[t('Difficulty', 'Difficulté'), t('Period', 'Période'), t('Continent', 'Continent')][step]}
-            </p>
-            <span style={{ fontSize: '13px', color: C.muted }}>{t(`${TOTAL_ROUNDS} rounds | ${TIME_PER_ROUND} s`, `${TOTAL_ROUNDS} manches | ${TIME_PER_ROUND} s`)}</span>
-          </div>
-
-          {step === 0 && DIFFICULTIES.map(d => {
-            const active = difficulty === d.key
-            return (
-              <button key={d.key} type="button" onClick={() => { setDifficulty(d.key); if (d.key === 'easy' && period === 'p1') setPeriod('all') }}
-                style={{ textAlign: 'left', padding: '16px', borderRadius: '12px', border: active ? `2px solid ${C.navy}` : `1.5px solid ${C.borderSolid}`, backgroundColor: C.surface, boxShadow: active ? '0 0 0 3px rgba(14,23,38,0.12)' : 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '4px', fontFamily: 'inherit', transition: 'all 0.12s ease' }}>
-                <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '16px', fontWeight: 800, color: C.navy }}>
-                  {t(d.en, d.fr)}
-                  {active && <GameIcon name="check" size={18} color={C.navy} />}
-                </span>
-                <span style={{ fontSize: '13px', color: C.muted, lineHeight: 1.5 }}>{t(d.descEn, d.descFr)}</span>
-              </button>
-            )
-          })}
-
-          {step === 1 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              <button type="button" style={chip(period === 'all')} onClick={() => setPeriod('all')}>{t('All', 'Toutes')}</button>
-              {periodsForDiff.map(p => (
-                <button key={p.key} type="button" style={chip(period === p.key)} onClick={() => setPeriod(p.key)}>
-                  {difficulty === 'easy' && p.key === 'p2' ? t('1900 to 1913', '1900 à 1913') : t(p.en, p.fr)}
-                </button>
-              ))}
-            </div>
-          )}
-          {step === 1 && difficulty !== 'easy' && (
-            <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: C.muted }}>
+      <GameSetup locale={locale} title="PastFlag"
+        description={t('Find the country behind a flag from the past.', 'Retrouve le pays derrière un drapeau d’autrefois.')}
+        badge={t(`${pool.length} flags available`, `${pool.length} drapeaux disponibles`)}
+        onPlay={start} playDisabled={rounds < 4}
+        footnote={rounds < 4
+          ? <span style={{ color: GC.red }}>{t('Not enough flags with these settings. Widen the period or the continent.', 'Pas assez de drapeaux avec ces réglages. Élargis la période ou le continent.')}</span>
+          : rounds < TOTAL_ROUNDS
+            ? t(`Only ${rounds} flags match: the game will have ${rounds} rounds.`, `Seuls ${rounds} drapeaux correspondent : la partie comptera ${rounds} manches.`)
+            : t(`${TOTAL_ROUNDS} rounds | ${TIME_PER_ROUND} s each`, `${TOTAL_ROUNDS} manches | ${TIME_PER_ROUND} s chacune`)}>
+        <SetupSection label={t('Mode', 'Mode')}>
+          <ModeCards value={difficulty} onChange={(k) => { setDifficulty(k); if (k === 'easy' && period === 'p1') setPeriod('all') }}
+            options={DIFFICULTIES.map(d => ({ key: d.key, icon: d.icon, label: t(d.en, d.fr), desc: t(d.descEn, d.descFr) }))} />
+        </SetupSection>
+        <SetupSection label={t('Period', 'Période')}>
+          <ChipGroup value={period} onChange={setPeriod} options={[
+            { key: 'all', label: t('All', 'Toutes') },
+            ...periodsForDiff.map(p => ({ key: p.key, label: difficulty === 'easy' && p.key === 'p2' ? t('1900 to 1913', '1900 à 1913') : t(p.en, p.fr) })),
+          ]} />
+          {difficulty !== 'easy' && (
+            <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.45, color: GC.muted }}>
               {period === 'all'
                 ? t(`Period bonus (+${PERIOD_BONUS}) after each answer: guess when the flag was adopted.`, `Bonus période (+${PERIOD_BONUS}) après chaque réponse : devine quand le drapeau a été adopté.`)
                 : t('No period bonus when you pick a single period: you already know the answer.', 'Pas de bonus période quand tu choisis une seule période : tu connais déjà la réponse.')}
             </p>
           )}
-
-          {step === 2 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              <button type="button" style={chip(continent === 'all')} onClick={() => setContinent('all')}>{t('All', 'Tous')}</button>
-              {CONTINENTS.map(c => (
-                <button key={c.key} type="button" style={chip(continent === c.key)} onClick={() => setContinent(c.key)}>{t(c.en, c.fr)}</button>
-              ))}
-            </div>
-          )}
-
-          {step > 0 && rounds < 4 && (
-            <p style={{ margin: 0, fontSize: '13px', color: C.red }}>
-              {t('Not enough flags with these settings. Widen the period or the continent.', 'Pas assez de drapeaux avec ces réglages. Élargis la période ou le continent.')}
-            </p>
-          )}
-          {step > 0 && rounds >= 4 && rounds < TOTAL_ROUNDS && (
-            <p style={{ margin: 0, fontSize: '13px', color: C.muted }}>
-              {t(`Only ${rounds} flags match: the game will have ${rounds} rounds.`, `Seuls ${rounds} drapeaux correspondent : la partie comptera ${rounds} manches.`)}
-            </p>
-          )}
-
-          <div style={{ display: 'flex', gap: '10px', marginTop: '8px' }}>
-            {step > 0 && (
-              <button type="button" onClick={() => setStep(s => s - 1)}
-                style={{ minHeight: '48px', padding: '0 20px', borderRadius: '10px', border: `1.5px solid ${C.borderSolid}`, backgroundColor: 'transparent', color: C.navy, fontSize: '15px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
-                {t('Back', 'Retour')}
-              </button>
-            )}
-            {step < 2
-              ? <button type="button" style={primaryBtn()} onClick={() => setStep(s => s + 1)}>{t('Continue', 'Continuer')}</button>
-              : <button type="button" style={primaryBtn(rounds >= 4)} disabled={rounds < 4} onClick={start}>{t('Play', 'Jouer')}</button>}
-          </div>
-        </div>
-      </div>
+        </SetupSection>
+        <SetupSection label={t('Continent', 'Continent')}>
+          <ChipGroup value={continent} onChange={setContinent} options={[
+            { key: 'all', label: t('All', 'Tous') },
+            ...CONTINENTS.map(c => ({ key: c.key, label: t(c.en, c.fr) })),
+          ]} />
+        </SetupSection>
+      </GameSetup>
     )
   }
 
@@ -360,48 +292,22 @@ export default function PastFlagGame() {
   if (phase === 'gameover') {
     const correct = results.filter(r => r.correct).length
     return (
-      <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: C.bg, fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
-        <div style={{ maxWidth: '560px', margin: '0 auto', padding: '24px 16px 40px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' }}>
-            <GameIcon name="trophy" size={40} color={C.gold} />
-            <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em' }}>{t('Game over', 'Partie terminée')}</h1>
-            <p style={{ margin: 0, fontSize: '36px', fontWeight: 800, color: C.navy }}>{score} pts</p>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
-            {[[`${correct}/${questions.length}`, t('correct', 'bonnes réponses')], [bestStreak, t('best streak', 'meilleure série')]].map(([v, l]) => (
-              <div key={l} style={{ backgroundColor: C.surface, borderRadius: '12px', border: `1px solid ${C.border}`, padding: '12px', textAlign: 'center' }}>
-                <div style={{ fontSize: '22px', fontWeight: 800, color: C.navy }}>{v}</div>
-                <div style={{ fontSize: '11px', color: C.muted }}>{l}</div>
-              </div>
-            ))}
-          </div>
-
-          <ol style={{ margin: 0, padding: '6px 14px', listStyle: 'none', backgroundColor: C.surface, borderRadius: '12px', border: `1px solid ${C.border}` }}>
-            {results.map((r, i) => (
-              <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', borderTop: i ? `1px solid ${C.borderSolid}` : 'none' }}>
-                <GameIcon name={r.correct ? 'check' : 'wrong'} size={16} color={r.correct ? C.green : C.red} />
-                <img loading="lazy" src={r.q.flag.image_url} alt="" style={{ width: '36px', height: '24px', objectFit: 'contain', borderRadius: '3px', border: `1px solid ${C.borderSolid}`, backgroundColor: C.bgAlt }} onError={e => { e.currentTarget.style.visibility = 'hidden' }} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: C.navy }}>{nameOf(r.q.flag.iso_code)} | {yearOf(r.q.flag.date_start)}</div>
-                  {!r.correct && r.choice && <div style={{ fontSize: '11px', color: C.red }}>{t('Your answer: ', 'Ta réponse : ')}{nameOf(r.choice)}</div>}
-                  {!r.correct && !r.choice && <div style={{ fontSize: '11px', color: C.red }}>{t('Time ran out', 'Temps écoulé')}</div>}
-                </div>
-                {(r.points + r.bonus) > 0 && <span style={{ fontSize: '12px', fontWeight: 700, color: C.green }}>+{r.points + r.bonus}</span>}
-              </li>
-            ))}
-          </ol>
-
-          <GuestSaveCTA user={user} locale={locale} game="past-flag" mode="past_flag" score={score} bestStreak={bestStreak} correct={correct} played={questions.length} label="PastFlag" />
-
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <button type="button" style={primaryBtn()} onClick={start}>{t('Play again', 'Rejouer')}</button>
-            <button type="button" onClick={() => { setPhase('setup'); setStep(0) }}
-              style={{ width: '100%', minHeight: '48px', borderRadius: '10px', border: `1.5px solid ${C.borderSolid}`, backgroundColor: 'transparent', color: C.navy, fontSize: '15px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
-              {t('Change settings', 'Changer les réglages')}
-            </button>
-          </div>
-        </div>
-      </div>
+      <GameOver locale={locale} title="PastFlag"
+        headline={`${score} pts`}
+        stats={[
+          [`${correct}/${questions.length}`, t('correct', 'bonnes réponses')],
+          [bestStreak, t('best streak', 'meilleure série')],
+        ]}
+        cta={<GuestSaveCTA user={user} locale={locale} game="past-flag" mode="past_flag" score={score} bestStreak={bestStreak} correct={correct} played={questions.length} label="PastFlag" compact />}
+        onPlayAgain={start}
+        onSettings={() => setPhase('setup')}
+        history={results.map((r, i) => (
+          <HistoryRow key={i} first={i === 0} img={r.q.flag.image_url} name={`${nameOf(r.q.flag.iso_code)} | ${yearOf(r.q.flag.date_start)}`}
+            detail={r.correct ? null : r.choice ? `${t('Your answer: ', 'Ta réponse : ')}${nameOf(r.choice)}` : t('Time ran out', 'Temps écoulé')}
+            detailTone={GC.red}
+            value={(r.points + r.bonus) > 0 ? `+${r.points + r.bonus}` : null} valueTone={GC.green}
+            ok={r.correct} />
+        ))} />
     )
   }
 
@@ -423,7 +329,7 @@ export default function PastFlagGame() {
   return (
     <div style={{ minHeight: 'calc(100dvh - 60px)', backgroundColor: C.navy, color: 'white', fontFamily: 'var(--font-body), system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 8px 8px 4px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-        <button type="button" aria-label={t('Quit the game', 'Quitter la partie')} onClick={() => { setPhase('setup'); setStep(0) }}
+        <button type="button" aria-label={t('Quit the game', 'Quitter la partie')} onClick={() => setPhase('setup')}
           style={{ width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', color: 'white', cursor: 'pointer' }}>
           <GameIcon name="close" size={22} color="white" />
         </button>

@@ -114,6 +114,7 @@ const STATIC_PATHS = [
   { path: '/flags/beliefs',      priority: 0.6, changeFrequency: 'monthly', dated: null },
   { path: '/flags/institutions', priority: 0.6, changeFrequency: 'monthly', dated: null },
   { path: '/flags/special',      priority: 0.6, changeFrequency: 'monthly', dated: null },
+  { path: '/flags/fictional',    priority: 0.6, changeFrequency: 'monthly', dated: null },
   { path: '/true-size',     priority: 0.5, changeFrequency: 'monthly', dated: null },
   { path: '/leaderboard',   priority: 0.4, changeFrequency: 'daily',   dated: null },
 ]

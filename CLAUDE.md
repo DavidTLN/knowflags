@@ -53,6 +53,9 @@ and `lib/ds.js`). In short:
   used in metadata.
 - Prefer avoiding dashes altogether in new copy when a comma or a shorter
   sentence works.
+- Never end a page title with "| Knowflags": the root layout template adds it.
+  Every indexable page sets `alternates: pageAlternates(locale, path)` (lib/seo.js);
+  hidden or unfinished pages set `robots: { index: false, follow: true }`.
 
 ## Thematic flags
 

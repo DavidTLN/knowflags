@@ -42,6 +42,17 @@ const MAP = {
   selected:    '#F4B400',           // pays choisi, en attente de validation
 }
 
+// Small countries: a tiny or invisible shape gets a round tap target on top.
+// Coordinates for the ones whose centroid falls in open sea (spread archipelagos)
+// or that are missing from world-atlas 50m (Tuvalu). [lon, lat]
+const MARKER_AT = {
+  tv: [179.2, -8.52], ki: [173.0, 1.33], fm: [158.16, 6.92], mh: [171.38, 7.09],
+  to: [-175.2, -21.14], ws: [-171.75, -13.83], pw: [134.48, 7.5], mv: [73.51, 4.18],
+  sc: [55.45, -4.62], km: [43.26, -11.7], st: [6.73, 0.33], mu: [57.55, -20.2],
+}
+const TINY_PX = 60          // projected area (px²) under which a country gets a marker
+const MARKER_R = 6          // marker radius on screen, px (hit area is larger)
+
 const COUNT_OPTIONS = [12, 24, 48, 'all']
 const MODES = [
   { key: 'normal',  icon: 'target',  en: 'Normal',  fr: 'Normal',  descEn: 'Only the picked countries are clickable', descFr: 'Seuls les pays tirés sont cliquables' },
@@ -87,6 +98,7 @@ export default function FlagLocator() {
   const svgRef     = useRef(null)
   const gRef       = useRef(null)
   const pathByCode = useRef({})       // code -> SVGPathElement
+  const markerByCode = useRef({})     // code -> marker <g> for tiny countries
   const nameByCode = useRef({})       // code -> nom issu du world-atlas (repli)
   const zoomRef    = useRef(null)
   const stateRef   = useRef({})       // latest game state for click handler
@@ -135,6 +147,7 @@ export default function FlagLocator() {
     const svg = d3.select(svgRef.current)
     svg.selectAll('*').remove()
     pathByCode.current = {}
+    markerByCode.current = {}
     nameByCode.current = {}
 
     const wrap = svgRef.current.parentElement
@@ -172,12 +185,38 @@ export default function FlagLocator() {
       pathByCode.current[code] = p.node()
     })
 
+    // Tap targets for tiny or missing countries (Vatican, Tonga, Tuvalu…)
+    const mg = svg.append('g')
+    const markers = []
+    const byCode = Object.fromEntries(zoneFeatures.map(f => [NUM_TO_CODE[parseInt(f.id)], f]))
+    zoneCodes.forEach(code => {
+      if (!COUNTRY_DATA[code]) return
+      const f = byCode[code]
+      if (f && pathGen.area(f) >= TINY_PX) return
+      const lonlat = MARKER_AT[code] || (f ? d3.geoCentroid(f) : null)
+      const xy = lonlat && proj(lonlat)
+      if (!xy || !isFinite(xy[0]) || !isFinite(xy[1])) return
+      const m = mg.append('g').attr('class', 'kf-marker')
+        .on('click', (ev) => { ev.stopPropagation(); setSelected(code) })
+      m.append('circle').attr('class', 'hit').attr('r', MARKER_R * 2.2).attr('fill', 'transparent')
+      m.append('circle').attr('class', 'dot').attr('r', MARKER_R)
+        .attr('stroke', '#FFFFFF').attr('stroke-width', 1.5)
+      markers.push({ m, xy })
+      markerByCode.current[code] = m.node()
+    })
+    const placeMarkers = (tr) => markers.forEach(({ m, xy }) => {
+      const [x, y] = tr.apply(xy)
+      m.attr('transform', `translate(${x},${y})`)
+    })
+    placeMarkers(d3.zoomIdentity)
+
     // Cliquer l'ocean annule la selection en cours.
     svg.on('click', () => setSelected(null))
 
-    // zoom / pan
+    // zoom / pan (markers stay the same size on screen)
     const zoom = d3.zoom().scaleExtent([1, 12]).on('zoom', (ev) => {
       g.attr('transform', ev.transform)
+      placeMarkers(ev.transform)
     })
     zoomRef.current = zoom
     svg.call(zoom).on('dblclick.zoom', null)
@@ -208,8 +247,9 @@ export default function FlagLocator() {
   // ── Recolor all paths based on state ─────────────────────────────────────
   function recolor() {
     const tg = new Set(targets)
-    Object.entries(pathByCode.current).forEach(([code, node]) => {
-      if (!node) return
+    const codes = new Set([...Object.keys(pathByCode.current), ...Object.keys(markerByCode.current)])
+    codes.forEach(code => {
+      const node = pathByCode.current[code]
       const isFound = foundSet.current.has(code)
       const inPlay  = mode === 'normal' ? tg.has(code) : true
       let fill, clickable
@@ -223,11 +263,23 @@ export default function FlagLocator() {
       // La selection prime visuellement : lisere dore epais, bien lisible
       // meme sur un pays de quelques pixels.
       const isSel = selected === code && !revealCode
-      node.setAttribute('fill', isSel ? MAP.selected : fill)
-      node.setAttribute('stroke', isSel ? DS.navyDark : MAP.stroke)
-      node.setAttribute('stroke-width', isSel ? 2.5 : 0.8)
-      node.style.pointerEvents = clickable ? 'auto' : 'none'
-      node.style.cursor = clickable ? 'pointer' : 'default'
+      if (node) {
+        node.setAttribute('fill', isSel ? MAP.selected : fill)
+        node.setAttribute('stroke', isSel ? DS.navyDark : MAP.stroke)
+        node.setAttribute('stroke-width', isSel ? 2.5 : 0.8)
+        node.style.pointerEvents = clickable ? 'auto' : 'none'
+        node.style.cursor = clickable ? 'pointer' : 'default'
+      }
+
+      const mk = markerByCode.current[code]
+      if (mk) {
+        const dot = mk.querySelector('.dot')
+        dot.setAttribute('fill', isSel ? MAP.selected : fill)
+        dot.setAttribute('stroke', isSel ? DS.navyDark : '#FFFFFF')
+        dot.setAttribute('stroke-width', isSel ? 2.5 : 1.5)
+        mk.style.pointerEvents = clickable ? 'auto' : 'none'
+        mk.style.cursor = clickable ? 'pointer' : 'default'
+      }
     })
   }
 
@@ -257,10 +309,12 @@ export default function FlagLocator() {
 
   function flash(code, color) {
     const node = pathByCode.current[code]
-    if (!node) return
-    const prev = node.getAttribute('fill')
-    node.setAttribute('fill', color)
-    setTimeout(() => { if (!revealCode) recolor(); else node.setAttribute('fill', prev) }, 350)
+    const dot = markerByCode.current[code]?.querySelector('.dot')
+    if (!node && !dot) return
+    const prev = node?.getAttribute('fill')
+    node?.setAttribute('fill', color)
+    dot?.setAttribute('fill', color)
+    setTimeout(() => { if (!revealCode) recolor(); else node?.setAttribute('fill', prev) }, 350)
   }
 
   // ── Zoom pilote par boutons ──────────────────────────────────────────────

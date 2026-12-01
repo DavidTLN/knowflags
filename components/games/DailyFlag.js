@@ -17,6 +17,7 @@ import { createClient } from '@/lib/supabase-client'
 import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
+import { analyseFlag, compareFlags } from '@/lib/flagColors'
 import {
   DAILY_EPOCH, DAILY_MAX_GUESSES, zurichDayKey, dayIndex, dayNumber, dailyIso, secondsToNextDay,
   readLocal, writeLocalDay, computeStats, shareText, shiftDayKey, dayKeyToDate, isPlayableDay,
@@ -70,6 +71,7 @@ export default function DailyFlag() {
 
   const canvasRef = useRef(null)
   const targetImg = useRef(null)
+  const targetColors = useRef(null)
   const inputRef = useRef(null)
 
   const [todayKey, setTodayKey] = useState(() => zurichDayKey())
@@ -243,31 +245,21 @@ export default function DailyFlag() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dbResults, day])
 
-  // ── Ressemblance (même moteur que FlagReveal) ──────────────────────────────
-  async function similarity(guessIso) {
-    const tc = document.createElement('canvas'); tc.width = W; tc.height = H
-    tc.getContext('2d').drawImage(targetImg.current, 0, 0, W, H)
-    const tData = tc.getContext('2d').getImageData(0, 0, W, H).data
-    const gImg = await loadImage(flagSrc(guessIso))
-    const gc = document.createElement('canvas'); gc.width = W; gc.height = H
-    gc.getContext('2d').drawImage(gImg, 0, 0, W, H)
-    const gData = gc.getContext('2d').getImageData(0, 0, W, H).data
+  // ── Ressemblance (même moteur que FlagReveal : familles de couleur, lib/flagColors.js) ──
+  function pixels(img) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H
+    const ctx = c.getContext('2d', { willReadFrequently: true })
+    ctx.drawImage(img, 0, 0, W, H)
+    return ctx.getImageData(0, 0, W, H).data
+  }
 
-    const palette = []
-    for (let i = 0; i < gData.length; i += 16) if (gData[i + 3] > 128) palette.push([gData[i], gData[i + 1], gData[i + 2]])
-    const hits = []
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const i = ((r * TILE + TILE / 2) * W + (c * TILE + TILE / 2)) * 4
-        if (tData[i + 3] < 128 || gData[i + 3] < 128) continue
-        const [tR, tG, tB] = [tData[i], tData[i + 1], tData[i + 2]]
-        if (!palette.some(([pR, pG, pB]) => Math.abs(tR - pR) + Math.abs(tG - pG) + Math.abs(tB - pB) < 150)) continue
-        const dist = Math.hypot(tR - gData[i], tG - gData[i + 1], tB - gData[i + 2])
-        if (dist < 65) hits.push(`${r}-${c}`)
-      }
+  async function similarity(guessIso) {
+    if (!targetColors.current || targetColors.current.iso !== day.iso) {
+      targetColors.current = { iso: day.iso, ...analyseFlag(pixels(targetImg.current), W, H) }
     }
-    const pct = Math.round((hits.length / (ROWS * COLS)) * 100)
-    return { pct, hits: pct >= 5 ? hits : [] }
+    const gImg = await loadImage(flagSrc(guessIso))
+    const { tiles, pct, shared } = compareFlags(targetColors.current, analyseFlag(pixels(gImg), W, H), W, H, TILE)
+    return { pct, hits: tiles, shared }
   }
 
   // ── Essai ──────────────────────────────────────────────────────────────────
@@ -277,11 +269,11 @@ export default function DailyFlag() {
     setBusy(true); setInput(''); setSuggestions([])
     if (day.guesses.length === 0) trackGameStart('daily-flag', () => ({ isDaily: true, questionCount: 1 }))
     const correct = iso === day.iso
-    let pct = 100, hits = []
+    let pct = 100, hits = [], shared = []
     if (!correct) {
-      try { ({ pct, hits } = await similarity(iso)) } catch { pct = 0 }
+      try { ({ pct, hits, shared } = await similarity(iso)) } catch { pct = 0 }
     }
-    const guesses = [...day.guesses, { code: iso, pct, correct }]
+    const guesses = [...day.guesses, { code: iso, pct, correct, shared }]
     const done = correct || guesses.length >= DAILY_MAX_GUESSES
     const revealed = done ? allTiles() : [...new Set([...day.revealed, ...hits])]
     // Un jour terminé après sa date compte comme rattrapé (archives)
@@ -428,7 +420,16 @@ export default function DailyFlag() {
                 <li key={g.code} style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px 14px', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.08)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: 600 }}>
                     <span>{i + 1}. {nameOf(g.code)}</span>
-                    <span style={{ color: g.pct >= 60 ? C.gold : 'rgba(255,255,255,0.7)' }}>{g.pct} %</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                      {g.shared?.length > 0 && (
+                        <span style={{ display: 'inline-flex', gap: '3px' }} title={g.shared.map(x => x.family).join(', ')}>
+                          {g.shared.slice(0, 5).map(x => (
+                            <span key={x.family} style={{ width: '10px', height: '10px', borderRadius: '9999px', backgroundColor: x.hex, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.35)' }} />
+                          ))}
+                        </span>
+                      )}
+                      <span style={{ color: g.pct >= 60 ? C.gold : 'rgba(255,255,255,0.7)' }}>{g.pct} %</span>
+                    </span>
                   </div>
                   <div style={{ height: '6px', borderRadius: '9999px', backgroundColor: 'rgba(255,255,255,0.12)' }}>
                     <div style={{ width: `${g.pct}%`, height: '6px', borderRadius: '9999px', backgroundColor: g.pct >= 60 ? C.gold : C.steel, transition: 'width 0.4s ease' }} />

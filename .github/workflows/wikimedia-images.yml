@@ -1,0 +1,32 @@
+name: Wikimedia images
+
+# Télécharge les images Wikimedia des drapeaux thématiques (scripts/wikimedia-images.json)
+# dans public/flags/thematic/ pour ne plus dépendre du lien direct.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/wikimedia-images.json', 'scripts/fetch_wikimedia_images.py']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python3 scripts/fetch_wikimedia_images.py
+      - name: Commit results
+        run: |
+          git config user.name "knowflags-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/flags/thematic
+          git commit -m "Wikimedia images for thematic flags" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push origin HEAD:main

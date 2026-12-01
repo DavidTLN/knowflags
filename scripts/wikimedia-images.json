@@ -1,0 +1,658 @@
+{
+ "abaza-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Abazinia.svg",
+  "local": "/flags/thematic/abaza-flag.svg"
+ },
+ "acehnese-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Flag_of_Aceh_Sultanate.svg",
+  "local": "/flags/thematic/acehnese-flag.svg"
+ },
+ "afrikaner-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Afrikaner_Vryheidsvlag.svg",
+  "local": "/flags/thematic/afrikaner-flag.svg"
+ },
+ "aghul-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/%D0%A4%D0%BB%D0%B0%D0%B3_%D0%90%D0%B3%D1%83%D0%BB%D1%8C%D1%86%D0%B5%D0%B2.svg",
+  "local": "/flags/thematic/aghul-flag.svg"
+ },
+ "ahwazi-arab-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Flag_of_Arabistan.svg",
+  "local": "/flags/thematic/ahwazi-arab-flag.svg"
+ },
+ "ainu-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Ainu.svg",
+  "local": "/flags/thematic/ainu-flag.svg"
+ },
+ "akha-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Flag_of_the_Akha_People_%28Thailand%29.svg",
+  "local": "/flags/thematic/akha-flag.svg"
+ },
+ "amazigh-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Berber_flag.svg",
+  "local": "/flags/thematic/amazigh-flag.svg"
+ },
+ "arapaho-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Flag_of_Arapaho_Nation.svg",
+  "local": "/flags/thematic/arapaho-flag.svg"
+ },
+ "armenians-of-russia-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Flag_of_Armenians_in_Russia.svg",
+  "local": "/flags/thematic/armenians-of-russia-flag.svg"
+ },
+ "aromanian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Aromanian_flag.svg",
+  "local": "/flags/thematic/aromanian-flag.svg"
+ },
+ "arpitan-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Drapeau_arpitan.svg",
+  "local": "/flags/thematic/arpitan-flag.svg"
+ },
+ "arrano-beltza-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Arrano_Beltza_flag.svg",
+  "local": "/flags/thematic/arrano-beltza-flag.svg"
+ },
+ "ashanti-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Flag_of_Ashanti.svg",
+  "local": "/flags/thematic/ashanti-flag.svg"
+ },
+ "ashkali-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Flag_of_Ashkali.svg",
+  "local": "/flags/thematic/ashkali-flag.svg"
+ },
+ "assyrian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Flag_of_the_Assyrians.svg",
+  "local": "/flags/thematic/assyrian-flag.svg"
+ },
+ "aymara-qulla-suyu-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Banner_of_the_Qulla_Suyu_%281979%29.svg",
+  "local": "/flags/thematic/aymara-qulla-suyu-flag.svg"
+ },
+ "bamileke-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Flag_of_Bamileke_National_Movement.svg",
+  "local": "/flags/thematic/bamileke-flag.svg"
+ },
+ "bari-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Flag_of_the_Bari_people.svg",
+  "local": "/flags/thematic/bari-flag.svg"
+ },
+ "batak-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Flag_of_Batak_WRB.svg",
+  "local": "/flags/thematic/batak-flag.svg"
+ },
+ "bete-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/B%C3%A9t%C3%A9_People_Flag.svg",
+  "local": "/flags/thematic/bete-flag.svg"
+ },
+ "black-american-heritage-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Black-American_Heritage_Flag.png",
+  "local": "/flags/thematic/black-american-heritage-flag.png"
+ },
+ "bodo-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bandera_Bodoland.svg",
+  "local": "/flags/thematic/bodo-flag.svg"
+ },
+ "bosniak-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Bosniak_national_flag.svg",
+  "local": "/flags/thematic/bosniak-flag.svg"
+ },
+ "bubi-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bubi_tribal_flag.svg",
+  "local": "/flags/thematic/bubi-flag.svg"
+ },
+ "bunjevci-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Flag_of_Bunjevci.gif",
+  "local": "/flags/thematic/bunjevci-flag.gif"
+ },
+ "burusho-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Flag_of_Hunza.svg",
+  "local": "/flags/thematic/burusho-flag.svg"
+ },
+ "cajun-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_Acadiana.svg",
+  "local": "/flags/thematic/cajun-flag.svg"
+ },
+ "chagossian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Flag_of_CSSC.svg",
+  "local": "/flags/thematic/chagossian-flag.svg"
+ },
+ "cherokee-nation-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Flag_of_the_Cherokee_Nation.svg",
+  "local": "/flags/thematic/cherokee-nation-flag.svg"
+ },
+ "choctaw-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Choctaw_flag.svg",
+  "local": "/flags/thematic/choctaw-flag.svg"
+ },
+ "chulym-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Flag_of_the_Chulym_People.svg",
+  "local": "/flags/thematic/chulym-flag.svg"
+ },
+ "cornish-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Flag_of_Cornwall.svg",
+  "local": "/flags/thematic/cornish-flag.svg"
+ },
+ "crimean-karaite-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_Crimean_Karaites.png",
+  "local": "/flags/thematic/crimean-karaite-flag.png"
+ },
+ "crimean-tatar-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Flag_of_the_Crimean_Tatar_people.svg",
+  "local": "/flags/thematic/crimean-tatar-flag.svg"
+ },
+ "csango-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Flag_of_Csangos.svg",
+  "local": "/flags/thematic/csango-flag.svg"
+ },
+ "danube-swabian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Flag_of_Danube_Swabians.svg",
+  "local": "/flags/thematic/danube-swabian-flag.svg"
+ },
+ "dinka-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Flag_of_Dinka_people.svg",
+  "local": "/flags/thematic/dinka-flag.svg"
+ },
+ "don-cossack-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Don_Cossacks.svg",
+  "local": "/flags/thematic/don-cossack-flag.svg"
+ },
+ "druze-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Flag_of_Druze.svg",
+  "local": "/flags/thematic/druze-flag.svg"
+ },
+ "eel-ground-first-nation-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Flag_of_Eel_Ground_First_Nation.svg",
+  "local": "/flags/thematic/eel-ground-first-nation-flag.svg"
+ },
+ "erzya-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Erzya_Flag.svg",
+  "local": "/flags/thematic/erzya-flag.svg"
+ },
+ "ethnic-macedonian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Flag_of_ethnic_Macedonians.svg",
+  "local": "/flags/thematic/ethnic-macedonian-flag.svg"
+ },
+ "evenk-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Flag_of_Evenks.svg",
+  "local": "/flags/thematic/evenk-flag.svg"
+ },
+ "ewe-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Flag_of_the_Ewe_people.svg",
+  "local": "/flags/thematic/ewe-flag.svg"
+ },
+ "finland-swedish-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Flag_of_the_Finland_Swedes.svg",
+  "local": "/flags/thematic/finland-swedish-flag.svg"
+ },
+ "flag-of-the-race": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Flag_of_the_Hispanic_peoples.svg",
+  "local": "/flags/thematic/flag-of-the-race.svg"
+ },
+ "franco-albertan-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Flag_of_the_Franco_Albertains.svg",
+  "local": "/flags/thematic/franco-albertan-flag.svg"
+ },
+ "franco-american-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Drapeau_Franco-Am%C3%A9ricain.svg",
+  "local": "/flags/thematic/franco-american-flag.svg"
+ },
+ "franco-newfoundlander-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Flag_of_Franco-Terreneuviens.svg",
+  "local": "/flags/thematic/franco-newfoundlander-flag.svg"
+ },
+ "franco-ontarian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Franco-Ontarian_flag.svg",
+  "local": "/flags/thematic/franco-ontarian-flag.svg"
+ },
+ "franco-tenois-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Flag_of_the_FrancoTenois.svg",
+  "local": "/flags/thematic/franco-tenois-flag.svg"
+ },
+ "fur-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Flag_of_Darfur_Liberation_Front.svg",
+  "local": "/flags/thematic/fur-flag.svg"
+ },
+ "gagauz-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Flag_of_the_Gagauz_people.svg",
+  "local": "/flags/thematic/gagauz-flag.svg"
+ },
+ "garifuna-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Flag_of_Garifuna.svg",
+  "local": "/flags/thematic/garifuna-flag.svg"
+ },
+ "greek-cypriot-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Semaia_tes_Kyprou.svg",
+  "local": "/flags/thematic/greek-cypriot-flag.svg"
+ },
+ "haudenosaunee-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Flag_of_the_Iroquois_Confederacy.svg",
+  "local": "/flags/thematic/haudenosaunee-flag.svg"
+ },
+ "hausa-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Flag_of_the_Hausa_people.svg",
+  "local": "/flags/thematic/hausa-flag.svg"
+ },
+ "hindu-sindhi-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Flag_of_Hindu_Sindhis.png",
+  "local": "/flags/thematic/hindu-sindhi-flag.png"
+ },
+ "hmong-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Hmong_Flag_%28UNPO%29.svg",
+  "local": "/flags/thematic/hmong-flag.svg"
+ },
+ "huilliche-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Bandera_williche_de_Chilo%C3%A9.svg",
+  "local": "/flags/thematic/huilliche-flag.svg"
+ },
+ "igbo-biafra-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Flag_of_Biafra.svg",
+  "local": "/flags/thematic/igbo-biafra-flag.svg"
+ },
+ "indigenous-colombia-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Flag_of_Native_Peoples_of_Colombia.svg",
+  "local": "/flags/thematic/indigenous-colombia-flag.svg"
+ },
+ "ingrian-finnish-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Flag_of_Ingrian_people.svg",
+  "local": "/flags/thematic/ingrian-finnish-flag.svg"
+ },
+ "interfrisian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Flag_of_Frisia.svg",
+  "local": "/flags/thematic/interfrisian-flag.svg"
+ },
+ "iranian-azerbaijani-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Flag_of_South_Azerbaijan.svg",
+  "local": "/flags/thematic/iranian-azerbaijani-flag.svg"
+ },
+ "iraqi-turkmen-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Flag_of_the_Iraqi_Turkmen_Front.svg",
+  "local": "/flags/thematic/iraqi-turkmen-flag.svg"
+ },
+ "izhorian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_igora.svg",
+  "local": "/flags/thematic/izhorian-flag.svg"
+ },
+ "kanak-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Flag_of_FLNKS.svg",
+  "local": "/flags/thematic/kanak-flag.svg"
+ },
+ "kanaka-maoli-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Kanaka_Maoli_flag.svg",
+  "local": "/flags/thematic/kanaka-maoli-flag.svg"
+ },
+ "kannada-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Flag_of_the_Kannada_people.svg",
+  "local": "/flags/thematic/kannada-flag.svg"
+ },
+ "kanuri-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Flag_of_the_Kanuri_people.svg",
+  "local": "/flags/thematic/kanuri-flag.svg"
+ },
+ "karachay-balkar-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Ethnic_flag_of_the_Balkar_and_Karachay_peoples_%28Karachay-Balkaria%29.svg",
+  "local": "/flags/thematic/karachay-balkar-flag.svg"
+ },
+ "karelian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Flag_of_Karel.svg",
+  "local": "/flags/thematic/karelian-flag.svg"
+ },
+ "kashubian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/POL_Kaszuby_flag.svg",
+  "local": "/flags/thematic/kashubian-flag.svg"
+ },
+ "kawesqar-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kawesqar-flag.svg",
+  "local": "/flags/thematic/kawesqar-flag.svg"
+ },
+ "khakas-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Khakas_ethnic_flag.svg",
+  "local": "/flags/thematic/khakas-flag.svg"
+ },
+ "khmer-krom-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Flag_of_KKF.svg",
+  "local": "/flags/thematic/khmer-krom-flag.svg"
+ },
+ "kikuyu-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kikuyu_flag_%28Mt_Kenya%29.svg",
+  "local": "/flags/thematic/kikuyu-flag.svg"
+ },
+ "kunama-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Flag_of_the_Kunama_people.png",
+  "local": "/flags/thematic/kunama-flag.png"
+ },
+ "kven-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Flag_of_the_Kven_people.svg",
+  "local": "/flags/thematic/kven-flag.svg"
+ },
+ "ladakhi-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Flag_of_the_Ladakh_Nationalist_Movement.svg",
+  "local": "/flags/thematic/ladakhi-flag.svg"
+ },
+ "ladin-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Flag_of_Ladinia.svg",
+  "local": "/flags/thematic/ladin-flag.svg"
+ },
+ "lafkenche-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Lafquenche_flag.svg",
+  "local": "/flags/thematic/lafkenche-flag.svg"
+ },
+ "latgalian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Unofficial_Flag_of_Latgale.svg",
+  "local": "/flags/thematic/latgalian-flag.svg"
+ },
+ "latvian-russians-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Flag_of_Latvian_Russians.svg",
+  "local": "/flags/thematic/latvian-russians-flag.svg"
+ },
+ "lipka-tatar-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Belarusian_Lipka_Tatar_Flag.svg",
+  "local": "/flags/thematic/lipka-tatar-flag.svg"
+ },
+ "livonian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Flag_of_the_Livonians.svg",
+  "local": "/flags/thematic/livonian-flag.svg"
+ },
+ "louisiana-creole-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Louisiana_Creole_Flag.svg",
+  "local": "/flags/thematic/louisiana-creole-flag.svg"
+ },
+ "ludic-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Ludic_flag.svg",
+  "local": "/flags/thematic/ludic-flag.svg"
+ },
+ "maasai-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Flag_of_the_Maasai_National_Movement_%28Nations_Without_States%2C_1996%29.svg",
+  "local": "/flags/thematic/maasai-flag.svg"
+ },
+ "malay-tricolour": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Malay_tricolour.svg",
+  "local": "/flags/thematic/malay-tricolour.svg"
+ },
+ "malayali-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Malayali_flag.svg",
+  "local": "/flags/thematic/malayali-flag.svg"
+ },
+ "mapuche-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Flag_of_the_Mapuches_%281992%29.svg",
+  "local": "/flags/thematic/mapuche-flag.svg"
+ },
+ "maya-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Flag_of_the_Mayan_People.svg",
+  "local": "/flags/thematic/maya-flag.svg"
+ },
+ "mbya-guarani-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Mbya_Guarani_Flag.svg",
+  "local": "/flags/thematic/mbya-guarani-flag.svg"
+ },
+ "merina-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Flag_of_the_Merina_people.svg",
+  "local": "/flags/thematic/merina-flag.svg"
+ },
+ "metis-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Metis_Blue.svg",
+  "local": "/flags/thematic/metis-flag.svg"
+ },
+ "miccosukee-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_the_Miccosukee_Tribe_of_Indians_of_Florida.svg",
+  "local": "/flags/thematic/miccosukee-flag.svg"
+ },
+ "mikmaq-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Mikmaq_State_Flag.svg",
+  "local": "/flags/thematic/mikmaq-flag.svg"
+ },
+ "moksha-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/%D0%A4%D0%BB%D0%B0%D0%B3_%D0%9C%D0%BE%D0%BA%D1%88%D0%B0.svg",
+  "local": "/flags/thematic/moksha-flag.svg"
+ },
+ "moravian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Flag_of_Moravia_%28tricolour_with_white%29.svg",
+  "local": "/flags/thematic/moravian-flag.svg"
+ },
+ "moriori-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Flag_of_the_Moriori.svg",
+  "local": "/flags/thematic/moriori-flag.svg"
+ },
+ "morning-star-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Morning_Star_flag.svg",
+  "local": "/flags/thematic/morning-star-flag.svg"
+ },
+ "naga-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Unofficial_flag_of_Nagaland.svg",
+  "local": "/flags/thematic/naga-flag.svg"
+ },
+ "navajo-nation-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Official_design_of_the_Navajo_Nation_flag_as_it_was_adopted_on_May_21%2C_1968.svg",
+  "local": "/flags/thematic/navajo-nation-flag.svg"
+ },
+ "nogai-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Nogai_flag.svg",
+  "local": "/flags/thematic/nogai-flag.svg"
+ },
+ "north-frisian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Nordfriesischeflagge.svg",
+  "local": "/flags/thematic/north-frisian-flag.svg"
+ },
+ "northern-cheyenne-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Flag_of_Northern_Cheyenne.svg",
+  "local": "/flags/thematic/northern-cheyenne-flag.svg"
+ },
+ "nunavik-inuit-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Nunavik_%28Thomassie_Mangiok%29.svg",
+  "local": "/flags/thematic/nunavik-inuit-flag.svg"
+ },
+ "occitan-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Flag_of_Occitania_%28with_star%29.svg",
+  "local": "/flags/thematic/occitan-flag.svg"
+ },
+ "oglala-lakota-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Pine_Ridge_Flag.svg",
+  "local": "/flags/thematic/oglala-lakota-flag.svg"
+ },
+ "ogoni-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Flag_of_the_Ogoni_people.svg",
+  "local": "/flags/thematic/ogoni-flag.svg"
+ },
+ "orok-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Orok_people.svg",
+  "local": "/flags/thematic/orok-flag.svg"
+ },
+ "oromo-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Flag_of_the_Oromo_Liberation_Front.svg",
+  "local": "/flags/thematic/oromo-flag.svg"
+ },
+ "pakhtunistan-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Flag_of_Pakhtunistan.svg",
+  "local": "/flags/thematic/pakhtunistan-flag.svg"
+ },
+ "pan-african-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Flag_of_the_UNIA.svg",
+  "local": "/flags/thematic/pan-african-flag.svg"
+ },
+ "pan-arab-revolt-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Flag_of_Hejaz_%281917%29.svg",
+  "local": "/flags/thematic/pan-arab-revolt-flag.svg"
+ },
+ "pascua-yaqui-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_the_Pascua_Yaqui_Tribe_of_Arizona.svg",
+  "local": "/flags/thematic/pascua-yaqui-flag.svg"
+ },
+ "pehuenche-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Pehuenche_flag.svg",
+  "local": "/flags/thematic/pehuenche-flag.svg"
+ },
+ "pontic-greek-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Flag_of_Pontus.svg",
+  "local": "/flags/thematic/pontic-greek-flag.svg"
+ },
+ "rapa-nui-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Flag_of_Rapa_Nui%2C_Chile.svg",
+  "local": "/flags/thematic/rapa-nui-flag.svg"
+ },
+ "rusyn-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flag_of_Rusyns_2007.svg",
+  "local": "/flags/thematic/rusyn-flag.svg"
+ },
+ "rutul-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/%D0%A4%D0%BB%D0%B0%D0%B3_%D1%80%D1%83%D1%82%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B0_%D0%B2_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%B5.svg",
+  "local": "/flags/thematic/rutul-flag.svg"
+ },
+ "rwenzururu-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_Rwenzururu.svg",
+  "local": "/flags/thematic/rwenzururu-flag.svg"
+ },
+ "sac-and-fox-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_the_Sac_and_Fox_Nation.svg",
+  "local": "/flags/thematic/sac-and-fox-flag.svg"
+ },
+ "sami-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Sami_flag.svg",
+  "local": "/flags/thematic/sami-flag.svg"
+ },
+ "serbs-of-croatia-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Flag_of_Serbian_national_minority_in_Croatia.svg",
+  "local": "/flags/thematic/serbs-of-croatia-flag.svg"
+ },
+ "serer-yoonir": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Yooniir_%28Serer_cosmological_star%29.jpg",
+  "local": "/flags/thematic/serer-yoonir.jpg"
+ },
+ "seto-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Setomaa.svg",
+  "local": "/flags/thematic/seto-flag.svg"
+ },
+ "shor-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/%D0%A4%D0%BB%D0%B0%D0%B3_%D0%A8%D0%BE%D1%80%D1%86%D0%B5%D0%B2.svg",
+  "local": "/flags/thematic/shor-flag.svg"
+ },
+ "sicilian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Vespro_flag.svg",
+  "local": "/flags/thematic/sicilian-flag.svg"
+ },
+ "silesian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Silesians.svg",
+  "local": "/flags/thematic/silesian-flag.svg"
+ },
+ "sindhudesh-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Sindhudesh.svg",
+  "local": "/flags/thematic/sindhudesh-flag.svg"
+ },
+ "slovene-national-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Flag_of_the_Slovene_Nation.svg",
+  "local": "/flags/thematic/slovene-national-flag.svg"
+ },
+ "sokci-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/%D0%A4%D0%BB%D0%B0%D0%B3_%D0%A8%D0%BE%D0%BA%D1%86%D0%B5%D0%B2.svg",
+  "local": "/flags/thematic/sokci-flag.svg"
+ },
+ "sorbian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Sorbs.svg",
+  "local": "/flags/thematic/sorbian-flag.svg"
+ },
+ "south-moluccan-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Flag_of_South_Moluccas.svg",
+  "local": "/flags/thematic/south-moluccan-flag.svg"
+ },
+ "subanon-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Flag_of_the_Subanon_People.svg",
+  "local": "/flags/thematic/subanon-flag.svg"
+ },
+ "syriac-aramean-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Flag_of_the_Syriac-Aramaic_People.svg",
+  "local": "/flags/thematic/syriac-aramean-flag.svg"
+ },
+ "szekely-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_Szekely_Land.svg",
+  "local": "/flags/thematic/szekely-flag.svg"
+ },
+ "tabasaran-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Ethnic_flag_of_Tabasarans.svg",
+  "local": "/flags/thematic/tabasaran-flag.svg"
+ },
+ "talysh-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Flag_of_the_Talysh_National_Movement.svg",
+  "local": "/flags/thematic/talysh-flag.svg"
+ },
+ "tat-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Ethnic_flag_of_Tat_people_%28Caucasus%29.svg",
+  "local": "/flags/thematic/tat-flag.svg"
+ },
+ "tehuelche-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Tehuelche_flag.svg",
+  "local": "/flags/thematic/tehuelche-flag.svg"
+ },
+ "tibetan-snow-lion-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Flag_of_Tibet.svg",
+  "local": "/flags/thematic/tibetan-snow-lion-flag.svg"
+ },
+ "tino-rangatiratanga-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Tino_Rangatiratanga_Maori_sovereignty_movement_flag.svg",
+  "local": "/flags/thematic/tino-rangatiratanga-flag.svg"
+ },
+ "tlicho-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/%D0%A4%D0%BB%D0%B0%D0%B3_%D0%A2%D0%BB%D0%B8%D1%87%D0%BE.svg",
+  "local": "/flags/thematic/tlicho-flag.svg"
+ },
+ "tornedalian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Flag_of_Tornedalians_%282007%29.svg",
+  "local": "/flags/thematic/tornedalian-flag.svg"
+ },
+ "toubou-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Flag_of_the_Daza_People.svg",
+  "local": "/flags/thematic/toubou-flag.svg"
+ },
+ "transylvanian-saxon-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Flag_of_Transylvania_Saxons.svg",
+  "local": "/flags/thematic/transylvanian-saxon-flag.svg"
+ },
+ "tsakhur-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/%D0%A6%D0%B0%D1%85%D1%83%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D0%BB%D0%B0%D0%B3_Tsakhur_flag_%D8%B9%D9%84%D9%85_%D8%AA%D8%B3%D8%A7%D8%AE%D9%88%D8%B1.svg",
+  "local": "/flags/thematic/tsakhur-flag.svg"
+ },
+ "uyghur-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Kokbayraq_flag.svg",
+  "local": "/flags/thematic/uyghur-flag.svg"
+ },
+ "veps-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Flag_of_Vepsia.svg",
+  "local": "/flags/thematic/veps-flag.svg"
+ },
+ "vlachs-of-serbia-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Flag_of_Vlachs_in_Serbia.svg",
+  "local": "/flags/thematic/vlachs-of-serbia-flag.svg"
+ },
+ "vojvodina-hungarian-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Flag_of_the_Hungarians_in_Vojvodina.svg",
+  "local": "/flags/thematic/vojvodina-hungarian-flag.svg"
+ },
+ "volga-german-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Wolgadeutscheflag.svg",
+  "local": "/flags/thematic/volga-german-flag.svg"
+ },
+ "voro-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Flag_of_V%C3%B5ro.svg",
+  "local": "/flags/thematic/voro-flag.svg"
+ },
+ "votic-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Votic_Flag.svg",
+  "local": "/flags/thematic/votic-flag.svg"
+ },
+ "yazidi-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Yezidi_Flag.svg",
+  "local": "/flags/thematic/yazidi-flag.svg"
+ },
+ "yenish-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Flag_of_Yenish_people.svg",
+  "local": "/flags/thematic/yenish-flag.svg"
+ },
+ "yoruba-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Flag_of_the_Yoruba_people.svg",
+  "local": "/flags/thematic/yoruba-flag.svg"
+ },
+ "zapotec-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Flag_of_the_Zapotec_Peoples.svg",
+  "local": "/flags/thematic/zapotec-flag.svg"
+ },
+ "zaza-flag": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Flag_of_Zazaistan.svg",
+  "local": "/flags/thematic/zaza-flag.svg"
+ }
+}

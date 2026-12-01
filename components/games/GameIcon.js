@@ -332,6 +332,32 @@ const PATHS = {
       <path d="M9 21h6M12 17v4" />
     </>
   ),
+  pencil: (
+    <>
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z" />
+      <line x1="14.5" y1="5.5" x2="18.5" y2="9.5" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+      <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+    </>
+  ),
+  upload: (
+    <>
+      <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+      <polyline points="7 8 12 3 17 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </>
+  ),
+  star: <polygon points="12 2.5 14.9 8.6 21.5 9.4 16.6 13.9 17.9 20.5 12 17.2 6.1 20.5 7.4 13.9 2.5 9.4 9.1 8.6 12 2.5" />,
+  crown: (
+    <>
+      <path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z" />
+    </>
+  ),
+  message: <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" />,
   question: (
     <>
       <path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5" />
@@ -343,7 +369,7 @@ const PATHS = {
 export default function GameIcon({ name, size = 18, color = 'currentColor', strokeWidth = 2, filled = false, style }) {
   const path = PATHS[name]
   if (!path) return null
-  const solid = filled && ['heart', 'flame', 'sparkle', 'pin', 'thumbUp', 'thumbDown', 'shield', 'bolt', 'mountain'].includes(name)
+  const solid = filled && ['heart', 'flame', 'sparkle', 'pin', 'thumbUp', 'thumbDown', 'shield', 'bolt', 'mountain', 'star', 'crown'].includes(name)
   return (
     <svg
       width={size} height={size} viewBox="0 0 24 24"

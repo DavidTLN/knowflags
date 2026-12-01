@@ -108,10 +108,13 @@ export default function SubFlagQuiz() {
       await supabase.from('game_scores_log').insert({
         user_id: user.id, game: 'subflag-quiz', score, played_at: new Date().toISOString(),
       })
-      await supabase.from('game_scores').insert({
-        user_id: user.id, game: 'subflag-quiz', score,
-        details: { streak: bestStreak, rounds: TOTAL_ROUNDS }
-      })
+      // game_scores keeps one row per (user_id, mode): upsert, never insert
+      const { data: prev } = await supabase.from('game_scores').select('best_streak, score').eq('user_id', user.id).eq('mode', 'subflag_quiz').maybeSingle()
+      await supabase.from('game_scores').upsert({
+        user_id: user.id, mode: 'subflag_quiz', game: 'subflag-quiz',
+        score: Math.max(prev?.score || 0, score), best_streak: Math.max(prev?.best_streak || 0, bestStreak),
+        details: { rounds: TOTAL_ROUNDS }, updated_at: new Date().toISOString(),
+      }, { onConflict: 'user_id,mode' })
     } catch {}
   }
 

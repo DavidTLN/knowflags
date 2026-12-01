@@ -25,7 +25,16 @@ const HIDDEN_GAMES = ['subflag-quiz', 'capital-city', 'flag-clue']
 
 const VISIBLE_GAMES = GAMES.filter(g => !HIDDEN_GAMES.includes(g.key))
 
-const MEDALS = ['🥇', '🥈', '🥉']
+// Podium badge: numbered disc in gold / silver / bronze (no emoji)
+const MEDAL_COLORS = [['#F4B400', '#7A4B00'], ['#C9D0DA', '#2A3446'], ['#D9A066', '#5A3410']]
+function Medal({ rank, size = 28 }) {
+  const [bg, fg] = MEDAL_COLORS[rank - 1]
+  return (
+    <span aria-label={`#${rank}`} style={{ width: size, height: size, borderRadius: '9999px', backgroundColor: bg, color: fg, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: Math.round(size * 0.46), fontWeight: 800, boxShadow: 'inset 0 -2px 0 rgba(14,23,38,0.15)', fontVariantNumeric: 'tabular-nums' }}>
+      {rank}
+    </span>
+  )
+}
 
 function getWeekNumber(date) {
   const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()))
@@ -138,10 +147,10 @@ function LeaderboardRow({ entry, rank, isMe, locale }) {
   const displayName = entry.username || `User #${(entry.email_hash || '??????').slice(0, 6)}`
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 20px', backgroundColor: isMe ? '#EEF4FF' : 'transparent', borderBottom: '1px solid #f8f5ed', transition: 'background 0.15s' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 20px', backgroundColor: isMe ? '#EEF4FF' : 'transparent', borderBottom: '1px solid #EEF1F5', transition: 'background 0.15s' }}>
       <div style={{ width: '32px', textAlign: 'center', flexShrink: 0 }}>
         {rank <= 3
-          ? <span style={{ fontSize: '20px' }}>{MEDALS[rank - 1]}</span>
+          ? <Medal rank={rank} />
           : <span style={{ fontSize: '14px', fontWeight: '700', color: '#8A94A6' }}>#{rank}</span>
         }
       </div>
@@ -392,7 +401,7 @@ export default function LeaderboardPage() {
         {/* My rank banner */}
         {myRank && myUserId && (
           <div style={{ backgroundColor: '#0E1726', borderRadius: '12px', padding: '14px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '20px' }}>{myRank <= 3 ? MEDALS[myRank - 1] : `#${myRank}`}</span>
+            {myRank <= 3 ? <Medal rank={myRank} size={30} /> : <span style={{ fontSize: '18px', fontWeight: 800, color: 'white' }}>#{myRank}</span>}
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '13px', fontWeight: '700', color: 'white' }}>{t('Your rank', 'Votre classement')}</div>
               <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)' }}>

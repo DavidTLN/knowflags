@@ -147,7 +147,10 @@
 /* ── Reset ────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { overflow-x: clip; }
+html { overflow-x: clip; scroll-padding-top: 60px; }
+/* The header is fixed (60px). Without this, a route change or a focus scroll
+   puts the first block (home hero, Flag of the day card) under the header. */
+main > :first-child { scroll-margin-top: 60px; }
 
 body {
   overflow-x: hidden;

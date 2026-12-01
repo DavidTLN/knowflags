@@ -14,7 +14,7 @@ const SITE = 'https://knowflags.com'
 const UMBRELLA_OF = {
   movements: 'identity', identity: 'identity', religious: 'identity',
   international: 'institutions', governmental: 'institutions', sports: 'institutions',
-  functional: 'special', ceremonial: 'special', fictional: 'special',
+  functional: 'special', ceremonial: 'special', fictional: 'fictional',
 }
 
 // Leve une erreur lisible si une ecriture Supabase echoue (avant, les erreurs etaient ignorees).
@@ -270,7 +270,7 @@ export async function POST(request) {
           }), 'Thematic insert')
         }
         // Make the new flag visible right away in its listing (pages are cached for an hour)
-        const groupKey = { identity: 'beliefs', institutions: 'institutions', special: 'special' }[umbrella]
+        const groupKey = { identity: 'beliefs', institutions: 'institutions', special: 'special', fictional: 'fictional' }[umbrella]
         try { for (const l of ['en', 'fr']) { revalidatePath(`/${l}/flags/${groupKey}`); revalidatePath(`/${l}/flags/${groupKey}/${slug}`) } } catch { /* not fatal */ }
       }
 

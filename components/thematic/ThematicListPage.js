@@ -263,8 +263,8 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
             <p style={{ margin: 0, fontSize: isMobile ? '15px' : '17px', color: MUTED }}>{cat ? t(CATEGORIES[cat].descEn, CATEGORIES[cat].descFr) : t(g.descEn, g.descFr)}</p>
           </div>
 
-          {/* Category switch (same pattern as Countries / Nations & territories) */}
-          <div role="tablist" className="kf-th-tabs" style={{ display: 'inline-flex', gap: '4px', padding: '4px', marginBottom: '20px', borderRadius: '9999px', backgroundColor: SUNKEN, maxWidth: '100%', overflowX: 'auto' }}>
+          {/* Category switch (same pattern as Countries / Nations & territories); hidden when the page has one category */}
+          {g.categories.length > 1 && <div role="tablist" className="kf-th-tabs" style={{ display: 'inline-flex', gap: '4px', padding: '4px', marginBottom: '20px', borderRadius: '9999px', backgroundColor: SUNKEN, maxWidth: '100%', overflowX: 'auto' }}>
             {[['', t('All', 'Tout'), rows.length], ...g.categories.map(c => [c, t(CATEGORIES[c].en, CATEGORIES[c].fr), byCat[c].length])].map(([val, label, n]) => (
               <button key={val || 'all'} type="button" role="tab" aria-selected={cat === val} onClick={() => pickCat(val)}
                 style={{ minHeight: '38px', padding: '0 16px', borderRadius: '9999px', fontSize: '14px', fontWeight: cat === val ? 700 : 600, cursor: 'pointer', whiteSpace: 'nowrap', border: 'none', display: 'inline-flex', alignItems: 'center', gap: '7px',
@@ -272,7 +272,7 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
                 {label}<span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '11px', opacity: 0.7 }}>{n}</span>
               </button>
             ))}
-          </div>
+          </div>}
 
           {isMobile ? (
             <div>

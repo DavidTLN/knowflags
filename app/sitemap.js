@@ -277,7 +277,7 @@ export default async function sitemap() {
     }
 
     // Drapeaux thematiques
-    const UMBRELLA_PATH = { identity: 'beliefs', institutions: 'institutions', special: 'special' }
+    const UMBRELLA_PATH = { identity: 'beliefs', institutions: 'institutions', special: 'special', fictional: 'fictional' }
     for (const f of thematicFlags) {
       if (!f.slug || !UMBRELLA_PATH[f.umbrella]) continue
       entries.push(entry(locale, `/flags/${UMBRELLA_PATH[f.umbrella]}/${f.slug}`, {

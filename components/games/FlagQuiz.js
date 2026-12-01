@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import GameIcon from '@/components/games/GameIcon'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
 import { GameSetup, SetupSection, ModeCards, ChipGroup, GameOver, HistoryRow, PlayBar, Hearts, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
@@ -132,6 +133,7 @@ export default function FlagQuiz() {
   }
 
   async function logScore(score) {
+    trackGameComplete('flag-quiz', () => ({ score, correct: history.filter(h => h.isCorrect).length, questionCount: history.length, bestStreak: Math.max(bestStreak, streakRef.current) }))
     if (!score || score <= 0) return
     try {
       const supabase = createClient()
@@ -191,6 +193,7 @@ export default function FlagQuiz() {
   }, [getPool, pickMode])
 
   function startGame() {
+    trackGameStart('flag-quiz', () => ({ scope: regionFilter.length === 1 ? regionFilter[0] : regionFilter.length > 1 ? 'multi' : 'world', modeKey: 'flag_quiz' }))
     livesRef.current = MAX_LIVES
     streakRef.current = 0
     scoreRef.current = 0

@@ -5,6 +5,7 @@ import GameIcon from '@/components/games/GameIcon'
 import { GameSetup, SetupSection, ModeCards, GameOver, PlayBar, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 
 const ATTRIBUTES = [
@@ -102,6 +103,7 @@ export default function FlagRanker() {
   }, [])
 
   function startGame(m) {
+    trackGameStart('flag-ranker', () => ({ questionCount: MAX_ROUNDS }))
     setMode(m); setRound(1); setTotalScore(0); beginRound(m)
   }
 
@@ -189,6 +191,7 @@ export default function FlagRanker() {
   }
 
   async function logScore(score) {
+    trackGameComplete('flag-ranker', () => ({ score, questionCount: MAX_ROUNDS }))
     if (!score || score <= 0) return
     try {
       const supabase = createClient()

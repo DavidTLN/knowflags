@@ -18,6 +18,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
@@ -170,6 +171,7 @@ export default function PastFlagGame() {
 
   function start() {
     if (rounds < 4) return
+    trackGameStart('past-flag', () => ({ difficulty, scope: continent, questionCount: rounds }))
     savedRef.current = false
     setQuestions(buildQuestions())
     setCurrent(0); setScore(0); setStreak(0); setBestStreak(0); setResults([])
@@ -210,6 +212,12 @@ export default function PastFlagGame() {
     setTimeLeft(TIME_PER_ROUND)
     setPhase('playing')
   }
+
+  // Fin de partie (invites compris), une fois par partie.
+  useEffect(() => {
+    if (phase !== 'gameover') return
+    trackGameComplete('past-flag', () => ({ score, correct: results.filter(r => r.correct).length, questionCount: questions.length, bestStreak }))
+  }, [phase])
 
   // ── Enregistrement du score (membre) ───────────────────────────────────────
   useEffect(() => {

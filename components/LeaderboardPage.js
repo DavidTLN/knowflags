@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { track } from '@/lib/track'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 
@@ -238,6 +239,11 @@ export default function LeaderboardPage() {
   }, [activeTab, periodKey, game, myUserId])
 
   useEffect(() => { fetchLeaderboard() }, [fetchLeaderboard])
+
+  // leaderboard_view : a l'affichage et a chaque changement de jeu ou de periode.
+  useEffect(() => {
+    track('leaderboard_view', { game_id: game, period: activeTab === 'alltime' ? 'all_time' : activeTab })
+  }, [game, activeTab])
 
   const prevKey = getPrevPeriodKey(activeTab, periodKey)
   const nextKey = getNextPeriodKey(activeTab, periodKey)

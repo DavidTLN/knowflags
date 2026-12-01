@@ -767,7 +767,7 @@ export default function ProfilePage() {
                         key={code}
                         role="radio"
                         aria-checked={active}
-                        onClick={() => switchLocale({ pathname, router, from: locale, to: code })}
+                        onClick={() => switchLocale({ pathname, router, from: locale, to: code, surface: 'profile' })}
                         style={{
                           display: 'flex', alignItems: 'center', gap: '8px',
                           minHeight: '44px', padding: '10px 16px',

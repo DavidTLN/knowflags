@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase-server'
 import { getPostsForCountry } from '@/lib/contentful'
 import CountryDetailPage from '@/components/CountryDetailPage'
+import TrackEntity from '@/components/TrackEntity'
 
 const BASE_URL = 'https://knowflags.com'
 
@@ -218,7 +219,10 @@ export default async function Page({ params }) {
   const childEntities = (childrenRes.data || [])
     .map(k => ({ code: k.iso_code, en: k.name_en, fr: k.name_fr }))
 
+  const continentSlug = country.region ? String(country.region).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : null
   return (
+    <>
+    <TrackEntity countryIso={iso} continent={continentSlug} />
     <CountryDetailPage
       country={country}
       facts={facts}
@@ -229,5 +233,6 @@ export default async function Page({ params }) {
       heroSrc={heroSrc}
       subFlags={subFlags}
     />
+    </>
   )
 }

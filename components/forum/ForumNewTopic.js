@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
+import { track } from '@/lib/track'
 import RichTextEditor from '@/components/forum/RichTextEditor'
 
 const C = {
@@ -80,6 +81,7 @@ export default function ForumNewTopic({ category, parent, locale }) {
       setSubmitting(false); return
     }
 
+    track('forum_topic_create', { forum_category: category.slug, content_id: String(topic.id), has_image: /<img\b/i.test(body || ''), moderation_status: 'published' })
     router.push(`/${locale}/forum/${category.slug}/${topic.slug}`)
   }
 

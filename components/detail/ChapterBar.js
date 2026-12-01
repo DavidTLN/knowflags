@@ -8,14 +8,37 @@
 //
 // Blocks must be wrapped in an element with id `ch-<key>` (see ChapterAnchor).
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { track } from '@/lib/track'
+import { getPageType } from '@/lib/page-context'
 
 const INK = '#0E1726', MUTED = '#566173', LINE = '#E3E7ED'
 const HEADER_H = 60
 const BAR_H = 56
 
+// section_view : le bloc reste visible a 50 % pendant 1 s, une fois par bloc et par page.
 export function ChapterAnchor({ id, children }) {
-  return <div id={`ch-${id}`} style={{ scrollMarginTop: `${HEADER_H + BAR_H + 12}px` }}>{children}</div>
+  const ref = useRef(null)
+  const pathname = usePathname()
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    let timer = null, done = false
+    const io = new IntersectionObserver(([e]) => {
+      if (done) return
+      if (e.isIntersecting) {
+        timer = setTimeout(() => {
+          done = true
+          track('section_view', { section_id: id, content_id: getPageType(pathname).id })
+          io.disconnect()
+        }, 1000)
+      } else { clearTimeout(timer) }
+    }, { threshold: 0.5 })
+    io.observe(el)
+    return () => { clearTimeout(timer); io.disconnect() }
+  }, [id, pathname])
+  return <div ref={ref} id={`ch-${id}`} style={{ scrollMarginTop: `${HEADER_H + BAR_H + 12}px` }}>{children}</div>
 }
 
 export default function ChapterBar({ chapters = [], title, flagSrc, page = 'country' }) {

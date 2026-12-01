@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import GameIcon from '@/components/games/GameIcon'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import { GameSetup, SetupSection, ModeCards, RulesList } from '@/components/games/GameSetup'
 
@@ -83,6 +84,7 @@ export default function FlagClue() {
   }, [])
 
   function startGame(m) {
+    trackGameStart('flag-clue')
     setMode(m); setScore(0); scoreRef.current = 0
     setLives(MAX_LIVES); livesRef.current = MAX_LIVES
     setStreak(0); streakRef.current = 0
@@ -152,6 +154,7 @@ export default function FlagClue() {
   }
 
   async function logScore(s) {
+    trackGameComplete('flag-clue', () => ({ score: s, bestStreak: Math.max(bestStreak, streakRef.current) }))
     if (!s || s <= 0) return
     try {
       const supabase = createClient()

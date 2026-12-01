@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase-client'
 import FlagSubmitModal from '@/components/FlagSubmitModal'
 import GlobalSearch from '@/components/GlobalSearch'
 import { switchLocale } from '@/lib/locale'
+import { track } from '@/lib/track'
 import GameIcon from '@/components/games/GameIcon'
 
 const GAMES = [
@@ -169,7 +170,7 @@ function LangToggle({ locale, pathname, router }) {
   }, [])
   const LANGS = [{ code: 'fr', label: 'Français', short: 'FR' }, { code: 'en', label: 'English', short: 'EN' }]
   const current = locale === 'fr' ? LANGS[0] : LANGS[1]
-  function choose(code) { setOpen(false); switchLocale({ pathname, router, from: locale, to: code }) }
+  function choose(code) { setOpen(false); switchLocale({ pathname, router, from: locale, to: code, surface: 'header' }) }
   return (
     <div ref={ref} style={{ position: 'relative' }}>
       <button onClick={() => setOpen(o => !o)} aria-haspopup="listbox" aria-expanded={open}
@@ -208,7 +209,7 @@ function LangButtonsMobile({ locale, pathname, router, closeDrawer }) {
       {[{ code: 'fr', label: 'FR' }, { code: 'en', label: 'EN' }].map(({ code, label }) => {
         const active = locale === code
         return (
-          <button key={code} onClick={() => { switchLocale({ pathname, router, from: locale, to: code }); closeDrawer() }}
+          <button key={code} onClick={() => { switchLocale({ pathname, router, from: locale, to: code, surface: 'mobile_drawer' }); closeDrawer() }}
             style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 14px', borderRadius: '10px', cursor: 'pointer', flex: 1, justifyContent: 'center', background: active ? '#A9B4C6' : '#FFFFFF', border: active ? '1px solid #A9B4C6' : '1px solid #E3E7ED', transition: 'background 0.15s' }}>
             {code === 'fr' ? <FlagFR /> : <FlagGB />}
             <span style={{ fontSize: '12px', fontWeight: '700', color: active ? '#0E1726' : '#5A5446', letterSpacing: '0.4px' }}>{label}</span>
@@ -345,7 +346,7 @@ export default function Header() {
                       <p style={{ margin: '8px 12px 4px', fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#566173' }}>{t('Places', 'Lieux')}</p>
                       {FLAGS_MENU.map((item, idx) => (
                         <div key={item.href}
-                          onClick={() => { router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
+                          onClick={() => { track('nav_click', { surface: 'mega_flags', link_id: String(item.href).replace(/[^a-z0-9]+/gi, '_').toLowerCase() }); router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
                           style={{ padding: '11px 12px', borderRadius: '10px', cursor: 'pointer', transition: 'background 0.12s', borderTop: idx === 0 ? 'none' : '1px solid #F1F3F6' }}
                           onMouseEnter={e => e.currentTarget.style.backgroundColor = '#EEF1F5'}
                           onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
@@ -358,7 +359,7 @@ export default function Header() {
                       <p style={{ margin: '8px 12px 4px', fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#566173' }}>{t('Themes', 'Thèmes')}</p>
                       {THEMES_MENU.map((item, idx) => (
                         <div key={item.href}
-                          onClick={() => { router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
+                          onClick={() => { track('nav_click', { surface: 'mega_flags', link_id: String(item.href).replace(/[^a-z0-9]+/gi, '_').toLowerCase() }); router.push(`/${locale}/${item.href}`); setFlagsOpen(false) }}
                           style={{ padding: '11px 12px', borderRadius: '10px', cursor: 'pointer', transition: 'background 0.12s', borderTop: idx === 0 ? 'none' : '1px solid #F1F3F6' }}
                           onMouseEnter={e => e.currentTarget.style.backgroundColor = '#EEF1F5'}
                           onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
@@ -382,12 +383,12 @@ export default function Header() {
                   <div style={{ padding: '8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0' }}>
                     <div style={{ borderRight: '1px solid #f0f0f0' }}>
                       {GAMES_COL1.map((game, idx) => (
-                        <GameItem key={game.key} game={game} locale={locale} first={idx === 0} onClick={() => { if (!game.soon) { router.push(`/${locale}/games/${game.key}`); setGamesOpen(false) } }} />
+                        <GameItem key={game.key} game={game} locale={locale} first={idx === 0} onClick={() => { if (!game.soon) { track('nav_click', { surface: 'mega_games', link_id: 'games_' + String(game.key).replace(/-/g, '_') }); router.push(`/${locale}/games/${game.key}`); setGamesOpen(false) } }} />
                       ))}
                     </div>
                     <div>
                       {GAMES_COL2.map((game, idx) => (
-                        <GameItem key={game.key} game={game} locale={locale} first={idx === 0} onClick={() => { if (!game.soon) { router.push(`/${locale}/games/${game.key}`); setGamesOpen(false) } }} />
+                        <GameItem key={game.key} game={game} locale={locale} first={idx === 0} onClick={() => { if (!game.soon) { track('nav_click', { surface: 'mega_games', link_id: 'games_' + String(game.key).replace(/-/g, '_') }); router.push(`/${locale}/games/${game.key}`); setGamesOpen(false) } }} />
                       ))}
                     </div>
                   </div>
@@ -648,7 +649,7 @@ export default function Header() {
                     <div style={{ borderTop: '1px solid #E3E7ED' }}>
                       {VISIBLE_GAMES.map(game => (
                         <span key={game.key}
-                          onClick={() => { if (!game.soon) { router.push(`/${locale}/games/${game.key}`); closeDrawer() } }}
+                          onClick={() => { if (!game.soon) { track('nav_click', { surface: 'mobile_drawer', link_id: 'games_' + String(game.key).replace(/-/g, '_') }); router.push(`/${locale}/games/${game.key}`); closeDrawer() } }}
                           style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '15px 2px', fontSize: '16px', fontWeight: '500', borderBottom: '1px solid #E3E7ED', cursor: game.soon ? 'default' : 'pointer', color: game.soon ? '#8A94A6' : '#0E1726' }}>
                           {t(game.en, game.fr)}
                           {game.soon && <span style={{ fontSize: '10px', color: '#7A4B00', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px', fontWeight: '700' }}>{t('Soon', 'Bientôt')}</span>}

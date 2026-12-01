@@ -14,6 +14,7 @@ import { useState, useEffect, useRef, useMemo } from 'react'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
 import {
@@ -274,6 +275,7 @@ export default function DailyFlag() {
     if (!day || day.done || busy || !imgReady) return
     if (day.guesses.some(g => g.code === iso)) return
     setBusy(true); setInput(''); setSuggestions([])
+    if (day.guesses.length === 0) trackGameStart('daily-flag', () => ({ isDaily: true, questionCount: 1 }))
     const correct = iso === day.iso
     let pct = 100, hits = []
     if (!correct) {
@@ -287,6 +289,7 @@ export default function DailyFlag() {
     const next = { ...day, guesses, revealed, won: correct, done, late }
     setDay(next)
     writeLocalDay(activeKey, next)
+    if (done) trackGameComplete('daily-flag', () => ({ score: correct ? 1 : 0, correct: correct ? 1 : 0, questionCount: 1, attemptsUsed: guesses.length }))
     if (done && user) {
       const sb = createClient()
       const row = { user_id: user.id, day: activeKey, iso_code: day.iso, guesses: guesses.length, won: correct, late }

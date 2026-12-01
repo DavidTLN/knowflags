@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import GameIcon from '@/components/games/GameIcon'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import { GameSetup, SetupSection, ModeCards, ChipGroup } from '@/components/games/GameSetup'
 
@@ -141,6 +142,7 @@ export default function CapitalCity() {
   }
 
   async function logScore(s) {
+    trackGameComplete('capital-city', () => ({ score: s, bestStreak: Math.max(bestStreak, streakRef.current) }))
     if (!s || s <= 0) return
     try {
       const supabase = createClient()
@@ -208,6 +210,7 @@ export default function CapitalCity() {
   }, [getPool, questionMode, answerMode])
 
   function startGame() {
+    trackGameStart('capital-city')
     livesRef.current = MAX_LIVES; streakRef.current = 0
     setLives(MAX_LIVES); setStreak(0); setBestStreak(0); setScore(0); setLastPoints(null); setHistory([])
     setScreen(SCREEN.PLAYING)

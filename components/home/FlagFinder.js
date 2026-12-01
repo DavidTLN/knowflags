@@ -10,7 +10,8 @@
 // entity type). Regional and city flags have no colours/symbols stored yet, so
 // they cannot be matched until those fields exist.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { track } from '@/lib/track'
 import Link from 'next/link'
 
 const INK = '#0E1726', MUTED = '#566173', LINE = '#E3E7ED', STRONG = '#C9D0DA', SUNKEN = '#EEF1F5', BRAND = '#2448D8'
@@ -83,7 +84,19 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
   const [shapes, setShapes] = useState([])
   const [showAll, setShowAll] = useState(false)
 
-  const toggle = (setter) => (key) => { setShowAll(false); setter(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]) }
+  // filter_apply : un evenement par changement, regroupes sur 500 ms. Le nombre
+  // de resultats est lu apres la mise a jour (voir l'effet plus bas).
+  const pendingFilter = useRef(null)
+  const noteFilter = (group, value) => { pendingFilter.current = { group, value, at: Date.now() } }
+
+  const toggle = (setter, group) => (key) => {
+    setShowAll(false)
+    setter(prev => {
+      const has = prev.includes(key)
+      noteFilter(group, has ? `removed:${key}` : key)
+      return has ? prev.filter(k => k !== key) : [...prev, key]
+    })
+  }
   const clear = () => { setColors([]); setSymbols([]); setShapes([]); setType('all'); setShowAll(false) }
 
   const results = useMemo(() => {
@@ -108,10 +121,18 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
     return list
   }, [rows, type, colors, symbols, shapes, locale])
 
+  useEffect(() => {
+    const f = pendingFilter.current
+    if (!f) return
+    pendingFilter.current = null
+    const id = setTimeout(() => track('filter_apply', { filter_group: f.group, filter_value: String(f.value), surface: 'home_finder', results_count: results.length }), 500)
+    return () => clearTimeout(id)
+  }, [results])
+
   const active = [
-    ...colors.map(k => ({ k, label: L(COLORS.find(c => c.key === k)), off: () => toggle(setColors)(k) })),
-    ...symbols.map(k => ({ k, label: L(SYMBOLS.find(s => s.key === k)), off: () => toggle(setSymbols)(k) })),
-    ...shapes.map(k => ({ k, label: L(SHAPES.find(s => s.key === k)), off: () => toggle(setShapes)(k) })),
+    ...colors.map(k => ({ k, label: L(COLORS.find(c => c.key === k)), off: () => toggle(setColors, 'colors')(k) })),
+    ...symbols.map(k => ({ k, label: L(SYMBOLS.find(s => s.key === k)), off: () => toggle(setSymbols, 'symbols')(k) })),
+    ...shapes.map(k => ({ k, label: L(SHAPES.find(s => s.key === k)), off: () => toggle(setShapes, 'shape')(k) })),
   ]
   const shown = showAll ? results : results.slice(0, 6)
 
@@ -139,7 +160,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
             <div className="kf-fgroup">
               {label(t('Type of flag', 'Type de drapeau'))}
               <div className="kf-frow">
-                {TYPES.map(o => <Chip key={o.key} on={type === o.key} onClick={() => { setType(o.key); setShowAll(false) }}>{L(o)}</Chip>)}
+                {TYPES.map(o => <Chip key={o.key} on={type === o.key} onClick={() => { noteFilter('flag_type', o.key); setType(o.key); setShowAll(false) }}>{L(o)}</Chip>)}
               </div>
             </div>
             <div className="kf-fgroup">
@@ -148,7 +169,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
                 {COLORS.map(c => {
                   const on = colors.includes(c.key)
                   return (
-                    <button key={c.key} type="button" onClick={() => toggle(setColors)(c.key)} aria-pressed={on} aria-label={L(c)} title={L(c)}
+                    <button key={c.key} type="button" onClick={() => toggle(setColors, 'colors')(c.key)} aria-pressed={on} aria-label={L(c)} title={L(c)}
                       style={{
                         width: '34px', height: '34px', flexShrink: 0, borderRadius: '9999px', border: 'none', cursor: 'pointer', backgroundColor: c.hex,
                         boxShadow: `inset 0 0 0 1px rgba(14,23,38,0.14)${on ? ', 0 0 0 2px #FFFFFF, 0 0 0 4px ' + INK : ''}`,
@@ -160,14 +181,14 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
             <div className="kf-fgroup">
               {label(t('Symbols', 'Symboles'))}
               <div className="kf-frow">
-                {SYMBOLS.map(s => <Chip key={s.key} on={symbols.includes(s.key)} onClick={() => toggle(setSymbols)(s.key)}>{L(s)}</Chip>)}
+                {SYMBOLS.map(s => <Chip key={s.key} on={symbols.includes(s.key)} onClick={() => toggle(setSymbols, 'symbols')(s.key)}>{L(s)}</Chip>)}
               </div>
             </div>
             <div className="kf-fgroup">
               {label(t('Shape', 'Forme'))}
               <div className="kf-frow">
                 {SHAPES.map(s => (
-                  <Chip key={s.key} on={shapes.includes(s.key)} onClick={() => toggle(setShapes)(s.key)}>
+                  <Chip key={s.key} on={shapes.includes(s.key)} onClick={() => toggle(setShapes, 'shape')(s.key)}>
                     <svg width="20" height="18" viewBox="0 0 22 19" aria-hidden="true"><path d={s.path} fill="currentColor" opacity="0.75" /></svg>
                     {L(s)}
                   </Chip>
@@ -205,7 +226,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
                   const name = locale === 'fr' ? (r.name_fr || r.name_en) : r.name_en
                   const kind = KIND[r.entity_type || 'sovereign'] || KIND.sovereign
                   return (
-                    <Link prefetch={false} key={r.iso_code} href={`/${locale}/countries/${r.iso_code}`} className="kf-finder-item">
+                    <Link prefetch={false} key={r.iso_code} href={`/${locale}/countries/${r.iso_code}`} className="kf-finder-item" onClick={() => track('select_content', { content_type: 'country', content_id: String(r.iso_code).toLowerCase(), surface: 'home_finder', position: shown.indexOf(r) + 1 })}>
                       <span className="kf-finder-frame">
                         <img src={r.flag_url || `https://flagcdn.com/w320/${r.iso_code}.png`} alt="" loading="lazy" />
                       </span>

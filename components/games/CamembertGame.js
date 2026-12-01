@@ -20,6 +20,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
@@ -228,6 +229,7 @@ export default function CamembertGame() {
 
   function start(m = mode) {
     if (pool.length < 3) return
+    if (m === 'classic') trackGameStart('camembert', () => ({ scope: continent, modeKey: GAME_KEY }))
     setMode(m)
     savedRef.current = false
     setLives(MAX_LIVES); setScore(0); setStreak(0); setBestStreak(0); setHistory([])
@@ -278,6 +280,12 @@ export default function CamembertGame() {
   function giveUp() {       // entraînement : passer le drapeau
     if (phase === 'playing') finishRound(false, wrongCount)
   }
+
+  // Fin de partie classique (invites compris), une fois par partie.
+  useEffect(() => {
+    if (phase !== 'gameover' || mode !== 'classic') return
+    trackGameComplete('camembert', () => ({ score, correct: history.filter(h => h.found).length, questionCount: history.length, bestStreak }))
+  }, [phase])
 
   // ── Enregistrement (membre, mode classique) ─────────────────────────────────
   useEffect(() => {

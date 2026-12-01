@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
+import { track } from '@/lib/track'
 
 const C = {
   navy: '#0E1726', muted: '#566173', text: '#0E1726',
@@ -42,6 +43,7 @@ export default function GlobalSearch() {
   const boxRef   = useRef(null)
   const inputRef = useRef(null)
   const abortRef = useRef(null)
+  const lastTrackedRef = useRef('')
 
   // Responsive flag
   useEffect(() => {
@@ -70,6 +72,12 @@ export default function GlobalSearch() {
         const data = await r.json()
         setRes({ countries: data.countries || [], posts: data.posts || [] })
         setActive(-1)
+        // Un search par terme distinct, apres la pause de saisie (plan de mesure).
+        const term = query.toLowerCase().slice(0, 100)
+        if (lastTrackedRef.current !== term) {
+          lastTrackedRef.current = term
+          track('search', { search_term: term, surface: 'header', results_count: (data.countries || []).length + (data.posts || []).length })
+        }
       } catch (e) { if (e.name !== 'AbortError') setRes({ countries: [], posts: [] }) }
       finally { setLoad(false) }
     }, 250)

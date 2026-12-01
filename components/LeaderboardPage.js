@@ -16,7 +16,6 @@ const GAMES = [
   { key: 'flag-clue',    en: 'Flag Clue',    fr: 'Flag Clue' },
   { key: 'flag-locator', en: 'Flag Locator', fr: 'Flag Locator' },
   { key: 'past-flag',    en: 'Past Flag',    fr: 'Past Flag' },
-  { key: 'all',          en: 'All games',    fr: 'Tous les jeux' },
 ]
 
 // Jeux retires des menus : on les masque aussi du classement, filtres et lignes.
@@ -133,10 +132,9 @@ function Avatar({ name, size = 40 }) {
   )
 }
 
-function LeaderboardRow({ entry, rank, isMe, game, locale }) {
+function LeaderboardRow({ entry, rank, isMe, locale }) {
   const t = (en, fr) => locale === 'fr' ? fr : en
   const displayName = entry.username || `User #${(entry.email_hash || '??????').slice(0, 6)}`
-  const gameLabel = GAMES.find(g => g.key === entry.game)?.[locale] || entry.game
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 20px', backgroundColor: isMe ? '#EEF4FF' : 'transparent', borderBottom: '1px solid #f8f5ed', transition: 'background 0.15s' }}>
@@ -161,7 +159,6 @@ function LeaderboardRow({ entry, rank, isMe, game, locale }) {
           <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
           {isMe && <span style={{ fontSize: '10px', backgroundColor: '#4a7fd4', color: 'white', padding: '1px 6px', borderRadius: '99px', fontWeight: '700', flexShrink: 0 }}>{t('You', 'Vous')}</span>}
         </div>
-        {game === 'all' && entry.game && <div style={{ fontSize: '11px', color: '#8A94A6', marginTop: '1px' }}>{gameLabel}</div>}
         {entry.played_at && <div style={{ fontSize: '11px', color: '#C9D0DA', marginTop: '1px' }}>{new Date(entry.played_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</div>}
       </div>
       <div style={{ textAlign: 'right', flexShrink: 0 }}>
@@ -178,7 +175,7 @@ export default function LeaderboardPage() {
 
   const [activeTab, setActiveTab] = useState('alltime')
   const [periodKey, setPeriodKey] = useState(() => getCurrentPeriodKey('alltime'))
-  const [game, setGame]           = useState('all')
+  const [game, setGame]           = useState(VISIBLE_GAMES[0].key)
   const [entries, setEntries]     = useState([])
   const [loading, setLoading]     = useState(true)
   const [myUserId, setMyUserId]   = useState(null)
@@ -227,9 +224,7 @@ export default function LeaderboardPage() {
       }
 
       if (!error && data) {
-        // En mode "tous les jeux" les lignes portent leur propre cle de jeu :
-        // on retire celles des jeux masques pour rester coherent avec les menus.
-        const visible = data.filter(e => !e.game || !HIDDEN_GAMES.includes(e.game))
+        const visible = data
         setEntries(visible)
         if (myUserId) {
           const myIdx = visible.findIndex(e => e.user_id === myUserId)
@@ -426,7 +421,7 @@ export default function LeaderboardPage() {
             </div>
           ) : (
             entries.map((entry, i) => (
-              <LeaderboardRow key={(entry.user_id || i) + String(i)} entry={entry} rank={entry.rank || i + 1} isMe={entry.user_id === myUserId} game={game} locale={locale} />
+              <LeaderboardRow key={(entry.user_id || i) + String(i)} entry={entry} rank={entry.rank || i + 1} isMe={entry.user_id === myUserId} locale={locale} />
             ))
           )}
         </div>

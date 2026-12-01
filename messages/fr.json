@@ -28,7 +28,7 @@
     "howToPlay": "Comment jouer",
     "rules": {
       "1": "Un drapeau est caché derrière des tuiles. Tapez un pays pour deviner.",
-      "2": "Chaque proposition révèle les tuiles aux couleurs similaires. % = similarité.",
+      "2": "Chaque proposition révèle les tuiles où ton drapeau a la même couleur au même endroit (les nuances comptent : bleu marine et bleu clair sont du bleu). Les pastilles montrent les couleurs communes aux deux drapeaux.",
       "3": "Trouvez-le en 5 essais pour garder votre série !",
       "4": "3 vies : ratez 3 drapeaux et c'est la fin de la partie."
     }

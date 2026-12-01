@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase-client'
 import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
+import { analyseFlag, compareFlags } from '@/lib/flagColors'
 import { GameSetup, SetupSection, ModeCards, RulesList, GameOver, HistoryRow, PlayBar, Hearts, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
 
 function normalize(str) {
@@ -33,12 +34,25 @@ const TILE_SIZE = 20
 const CANVAS_W = 480
 const CANVAS_H = 320
 
+// Colours the guess shares with the hidden flag, drawn in the hidden flag's shade
+function Swatches({ colors }) {
+  if (!colors || colors.length === 0) return null
+  return (
+    <span style={{ display: 'inline-flex', gap: '3px', flexShrink: 0 }} title={colors.map(c => c.family).join(', ')}>
+      {colors.slice(0, 5).map(c => (
+        <span key={c.family} style={{ width: '10px', height: '10px', borderRadius: '9999px', backgroundColor: c.hex, boxShadow: 'inset 0 0 0 1px rgba(14,23,38,0.25)' }} />
+      ))}
+    </span>
+  )
+}
+
 export default function FlagReveal() {
   const t = useTranslations('game')
   const locale = useLocale()
 
   const canvasRef = useRef(null)
   const imgRef = useRef(null)
+  const targetColorsRef = useRef(null)
   const inputRef = useRef(null)
 
   const [target, setTarget] = useState(null)
@@ -257,43 +271,35 @@ export default function FlagReveal() {
     }
   }
 
+  // Colour families compared position by position (lib/flagColors.js): shades of
+  // the same colour count, e.g. the navy of France against the light blue of Somalia.
+  function flagPixels(img) {
+    const c = document.createElement('canvas'); c.width = CANVAS_W; c.height = CANVAS_H
+    const ctx = c.getContext('2d', { willReadFrequently: true })
+    ctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H)
+    return ctx.getImageData(0, 0, CANVAS_W, CANVAS_H).data
+  }
+
   function computeSimilarity(guessCode) {
     return new Promise((resolve) => {
-      const W = CANVAS_W; const H = CANVAS_H
-      const tC = document.createElement('canvas'); tC.width = W; tC.height = H
-      tC.getContext('2d').drawImage(imgRef.current, 0, 0, W, H)
-      const tData = tC.getContext('2d').getImageData(0, 0, W, H).data
+      const fail = () => resolve({ newRevealed: new Set(revealedTiles), pct: 0, shared: [] })
+      try {
+        if (!targetColorsRef.current || targetColorsRef.current.code !== target.code) {
+          targetColorsRef.current = { code: target.code, ...analyseFlag(flagPixels(imgRef.current), CANVAS_W, CANVAS_H) }
+        }
+      } catch { fail(); return }
       const gImg = new Image(); gImg.crossOrigin = 'anonymous'
-      gImg.src = 'https://flagcdn.com/w640/' + guessCode + '.png'
+      gImg.onerror = fail
       gImg.onload = () => {
-        const gC = document.createElement('canvas'); gC.width = W; gC.height = H
-        gC.getContext('2d').drawImage(gImg, 0, 0, W, H)
-        const gData = gC.getContext('2d').getImageData(0, 0, W, H).data
-        const cols = Math.floor(W / TILE_SIZE); const rows = Math.floor(H / TILE_SIZE)
-        const newRevealed = new Set(revealedTiles)
-        let matched = 0; const total = cols * rows
-        const potentialReveal = new Set()
-        const guessPalette = []
-        for (let i = 0; i < gData.length; i += 16) {
-          if (gData[i+3] > 128) guessPalette.push([gData[i], gData[i+1], gData[i+2]])
-        }
-        const PALETTE_MANHATTAN = 150; const POSITIONAL_THRESHOLD = 65
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const px = (r*TILE_SIZE + Math.floor(TILE_SIZE/2))*W + (c*TILE_SIZE + Math.floor(TILE_SIZE/2))
-            const i = px * 4
-            if (tData[i+3] < 128 || gData[i+3] < 128) continue
-            const tR = tData[i], tG = tData[i+1], tB = tData[i+2]
-            const inPalette = guessPalette.some(([pR,pG,pB]) => Math.abs(tR-pR)+Math.abs(tG-pG)+Math.abs(tB-pB) < PALETTE_MANHATTAN)
-            if (!inPalette) continue
-            const dist = Math.sqrt(Math.pow(tR-gData[i],2)+Math.pow(tG-gData[i+1],2)+Math.pow(tB-gData[i+2],2))
-            if (dist < POSITIONAL_THRESHOLD) { matched++; potentialReveal.add(r+'-'+c) }
-          }
-        }
-        const pct = Math.round((matched/total)*100)
-        if (pct >= 5) potentialReveal.forEach(key => newRevealed.add(key))
-        resolve({ newRevealed, pct })
+        try {
+          const guess = analyseFlag(flagPixels(gImg), CANVAS_W, CANVAS_H)
+          const { tiles, pct, shared } = compareFlags(targetColorsRef.current, guess, CANVAS_W, CANVAS_H, TILE_SIZE)
+          const newRevealed = new Set(revealedTiles)
+          tiles.forEach(k => newRevealed.add(k))
+          resolve({ newRevealed, pct, shared })
+        } catch { fail() }
       }
+      gImg.src = 'https://flagcdn.com/w640/' + guessCode + '.png'
     })
   }
 
@@ -323,8 +329,8 @@ export default function FlagReveal() {
     if (gameState !== 'playing') return
     setSuggestions([]); setInput(''); setActiveIdx(0)
     const isCorrect = flag.code === target.code
-    const { newRevealed, pct } = await computeSimilarity(flag.code)
-    const newGuesses = [...guesses, { ...flag, correct: isCorrect, similarity: pct }]
+    const { newRevealed, pct, shared } = await computeSimilarity(flag.code)
+    const newGuesses = [...guesses, { ...flag, correct: isCorrect, similarity: isCorrect ? 100 : pct, shared: isCorrect ? [] : shared }]
     setGuesses(newGuesses)
     if (isCorrect) {
       revealAll()
@@ -476,6 +482,7 @@ export default function FlagReveal() {
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 11px', borderRadius: '99px', backgroundColor: g.correct ? '#f0fdf4' : '#fff1f2', border: '1px solid '+(g.correct ? '#86efac' : '#fca5a5') }}>
                 <img src={'https://flagcdn.com/w40/'+g.code+'.png'} width="26" height="17" style={{ borderRadius: '3px', objectFit: 'cover' }} />
                 <span style={{ fontSize: '13px', fontWeight: '800', color: g.correct ? '#166534' : '#991b1b' }}>{g.similarity}%</span>
+                <Swatches colors={g.shared} />
               </div>
             ))}
             {Array.from({ length: emptyRows }).map((_, i) => (
@@ -690,7 +697,8 @@ export default function FlagReveal() {
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 12px', borderRadius: '10px', backgroundColor: g.correct ? '#f0fdf4' : '#fff1f2', border: '1px solid '+(g.correct ? '#86efac' : '#fca5a5') }}>
                   <img src={'https://flagcdn.com/w40/'+g.code+'.png'} width="30" height="20" style={{ borderRadius: '3px', objectFit: 'cover', flexShrink: 0 }} />
                   <span style={{ flex: 1, fontSize: '13px', fontWeight: '600', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{getName(g)}</span>
-                  <span style={{ fontSize: '12px', fontWeight: '800', color: g.correct ? GC.green : GC.red }}>{g.similarity}%</span>
+                  <Swatches colors={g.shared} />
+                  <span style={{ fontSize: '12px', fontWeight: '800', color: g.correct ? GC.green : GC.red, minWidth: '34px', textAlign: 'right' }}>{g.similarity}%</span>
                 </div>
               ))}
               {Array.from({ length: emptyRows }).map((_, i) => (

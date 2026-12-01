@@ -28,7 +28,7 @@
     "howToPlay": "How to Play",
     "rules": {
       "1": "A flag is hidden behind tiles. Type a country to guess.",
-      "2": "Each guess reveals tiles with matching colors. % = similarity.",
+      "2": "Each guess reveals the tiles where your flag has the same colour in the same place (shades count: navy and light blue are both blue). The dots show the colours both flags share.",
       "3": "Find it in 5 tries to keep your streak!",
       "4": "3 lives: miss 3 flags and it's game over."
     }

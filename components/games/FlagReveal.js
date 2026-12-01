@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import GameIcon from '@/components/games/GameIcon'
 import { useTranslations, useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
 import { GameSetup, SetupSection, ModeCards, RulesList, GameOver, HistoryRow, PlayBar, Hearts, pillStyle, GC, GAME_CSS } from '@/components/games/GameSetup'
@@ -174,6 +175,7 @@ export default function FlagReveal() {
   }
 
   async function logScore(s) {
+    trackGameComplete('flag-reveal', () => ({ score: s }))
     if (!s || s <= 0) return
     try {
       const supabase = createClient()
@@ -203,6 +205,7 @@ export default function FlagReveal() {
 
   useEffect(() => {
     if (!difficulty) return
+    trackGameStart('flag-reveal', () => ({ difficulty, modeKey: 'flag_reveal' }))
     setGameHistory([])
     startNewFlag()
     startSessionTimer()

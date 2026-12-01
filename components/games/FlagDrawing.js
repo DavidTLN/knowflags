@@ -4,6 +4,7 @@ import GameIcon from '@/components/games/GameIcon'
 import { GameSetup, SetupSection, ModeCards, GameOver, HistoryRow, GC } from '@/components/games/GameSetup'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import FlagTemplateBuilder, { renderDesignToCanvas } from '@/components/games/flagdraw/FlagTemplateBuilder'
 
 // ─── Flag definitions — MINIMAL: only name + ratio + hasEmblem ───────────────
@@ -768,6 +769,7 @@ export default function FlagDrawingV2() {
   }
 
   async function saveDiffScore(diff, score) {
+    trackGameComplete('flag-drawing', () => ({ score }))
     if (!user || score === 0) return
     const supabase = createClient()
     const key = `flag_drawing_${diff}`
@@ -857,6 +859,7 @@ export default function FlagDrawingV2() {
   }, [difficulty, cfg])
 
   function startGame() {
+    trackGameStart('flag-drawing', () => ({ difficulty, modeKey: `flag_drawing_${difficulty}` }))
     livesRef.current = MAX_LIVES
     streakRef.current = 0
     setLives(MAX_LIVES)

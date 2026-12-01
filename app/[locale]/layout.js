@@ -5,6 +5,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Inter, Schibsted_Grotesk, JetBrains_Mono } from 'next/font/google'
 import Header from '@/components/Header'
+import AnalyticsPageView from '@/components/AnalyticsPageView'
 import LocaleSync from '@/components/LocaleSync'
 import PWAProvider from '@/components/PWAProvider'
 import Script from 'next/script'
@@ -205,6 +206,7 @@ export default async function RootLayout({ children, params }) {
           <LocaleSync />
           <Header />
           {children}
+          <AnalyticsPageView />
           {/* Service worker, install prompt, offline notice. Renders nothing by default. */}
           <PWAProvider />
         </NextIntlClientProvider>

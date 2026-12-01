@@ -2,12 +2,14 @@
 
 import { createClient } from '@/lib/supabase-client'
 import { useLocale } from 'next-intl'
+import { markAuthIntent } from '@/lib/authTrack'
 
 export default function AuthButtons() {
   const supabase = createClient()
   const locale = useLocale()
 
   async function signInWithGoogle() {
+    markAuthIntent('google')
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -17,6 +19,7 @@ export default function AuthButtons() {
   }
 
   async function signInWithGitHub() {
+    markAuthIntent('github')
     await supabase.auth.signInWithOAuth({
       provider: 'github',
       options: {

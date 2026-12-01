@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
+import { track } from '@/lib/track'
 import ForumIcon from '@/components/forum/ForumIcon'
 import RichText from '@/components/forum/RichText'
 import RichTextEditor from '@/components/forum/RichTextEditor'
@@ -191,6 +192,7 @@ export default function ForumThread({ category, parent, topic, initialPosts, loc
     // récupérer le profil courant pour l'affichage immédiat
     const { data: prof } = await sb.from('public_profiles').select('user_id, username, avatar_url, created_at').eq('user_id', user.id).maybeSingle()
     setPosts(prev => [...prev, { ...data, author: prof || null, authorRole: null, likeCount: 0 }])
+    track('forum_reply_create', { forum_category: category?.slug || null, content_id: String(topic.id), has_image: /<img\b/i.test(body || ''), moderation_status: 'published' })
     setBody(''); setSubmitting(false)
   }
 

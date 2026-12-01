@@ -4,6 +4,7 @@ import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import BlogImage from '@/components/blog/BlogImage'
 import RelatedPostsCarousel from '@/components/blog/RelatedPostsCarousel'
+import ArticleReadTracker from '@/components/blog/ArticleReadTracker'
 import Footer from '@/components/Footer'
 
 // ── Design tokens ──────────────────────────────────────────────────────────
@@ -232,6 +233,8 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
           )}
         </div>
       </div>
+
+      <ArticleReadTracker slug={post.slug} />
 
       {/* Related posts carousel */}
       <div style={{ marginTop: '48px' }}>

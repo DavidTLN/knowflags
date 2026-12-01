@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase-client'
 import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
+import { track } from '@/lib/track'
 
 export default function LoginForm() {
   const supabase = createClient()
@@ -28,6 +29,7 @@ export default function LoginForm() {
       if (error) {
         setError('Invalid email or password. Please try again.')
       } else {
+        track('login', { method: 'email' })
         router.push('/' + locale)
         router.refresh()
       }
@@ -40,6 +42,7 @@ export default function LoginForm() {
       if (error) {
         setError(error.message)
       } else {
+        track('sign_up', { method: 'email' })
         setSuccess('Account created! Please check your email to confirm your account.')
       }
     }

@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import { createClient as createSupabaseJsClient } from '@supabase/supabase-js'
+import { track } from '@/lib/track'
+import { markAuthIntent } from '@/lib/authTrack'
 
 function GoogleIcon() {
   return (
@@ -57,6 +59,7 @@ export default function LoginPage() {
 
   async function handleGoogle() {
     setError('')
+    markAuthIntent('google')
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       // `next` est transmis au callback pour revenir sur la page demandee (admin, fin de partie...)
@@ -88,6 +91,7 @@ export default function LoginPage() {
           options: { emailRedirectTo: `${location.origin}/${locale}` },
         })
         if (err) throw err
+        track('sign_up', { method: 'email' })
         setInfo(locale === 'fr'
           ? 'Compte créé ! Vérifiez votre e-mail pour confirmer.'
           : 'Account created! Check your email to confirm.')
@@ -98,6 +102,7 @@ export default function LoginPage() {
             ? tr('errInvalid', locale)
             : tr('errGeneric', locale))
         } else {
+          track('login', { method: 'email' })
           router.push(next || `/${locale}`)
         }
       }

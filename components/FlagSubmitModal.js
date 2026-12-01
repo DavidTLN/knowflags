@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
+import { track } from '@/lib/track'
 import { GROUPS, CATEGORIES, SUBTYPES as TH_SUBTYPES, MEDIA, ENTITIES, CANONICITY, STATUS } from '@/lib/thematicFlags'
 
 const C = {
@@ -191,6 +192,7 @@ function SubtypeSelector({ value, onChange, changeDate, onChangeDate, t }) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
+  useEffect(() => { track('flag_submission_start', { flag_type: null, country_iso: defaultCountry ? String(defaultCountry).toLowerCase() : null, has_source_url: null }) }, [])
   const locale = useLocale()
   const t = (en, fr) => locale === 'fr' ? fr : en
 
@@ -439,6 +441,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
         },
       })
       if (insertError) throw insertError
+      track('flag_submission_complete', { flag_type: flagType, country_iso: isNewCountry ? (newCountryIso ? String(newCountryIso).toLowerCase() : null) : (countryCode && countryCode !== '__new__' ? String(countryCode).toLowerCase() : (flagType === 'country' ? String(entityKey).toLowerCase() : null)), has_source_url: !!(sourceUrl && String(sourceUrl).trim()) })
       setSubmitted(true)
     } catch (e) {
       console.error(e)

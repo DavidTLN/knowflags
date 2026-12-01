@@ -17,6 +17,7 @@ import { useLocale } from 'next-intl'
 import * as d3 from 'd3'
 import * as topojson from 'topojson-client'
 import { createClient } from '@/lib/supabase-client'
+import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
 import { COUNTRY_DATA, CONTINENTS, NUM_TO_CODE, codesForZone } from '@/lib/flagLocatorData'
 import GameIcon from '@/components/games/GameIcon'
@@ -130,6 +131,7 @@ export default function FlagLocator() {
     const n = count === 'all' ? zoneCodes.length : Math.min(count, zoneCodes.length)
     const picked = shuffle(zoneCodes).slice(0, n)
     foundSet.current = new Set()
+    trackGameStart('flag-locator', () => ({ scope: zone, difficulty: mode, modeKey: `flag_locator_${zone}_${mode}`, questionCount: n }))
     setTargets(picked); setIdx(0); setFound([]); setErrors(0); setElapsed(0)
     setRevealCode(null); setSelected(null)
     setScreen('playing')
@@ -292,6 +294,7 @@ export default function FlagLocator() {
 
   // ── Persistence (aligned with game_scores_log pattern) ───────────────────
   async function saveRun(pct, time, foundN, total, errs) {
+    trackGameComplete('flag-locator', () => ({ score: pct, correct: foundN, questionCount: total }))
     try {
       const supabase = createClient()
       const { data: { user } } = await supabase.auth.getUser()

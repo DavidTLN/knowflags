@@ -7,12 +7,14 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'FlagClue - Trouve le pays par anecdote | Knowflags'
-    : 'FlagClue - Find the Country by Clue | Knowflags'
+    ? 'FlagClue - Trouve le pays par anecdote'
+    : 'FlagClue - Find the Country by Clue'
   const description = isFr
     ? 'Une anecdote, un pays à deviner. Testez vos connaissances géographiques grâce aux faits.'
     : 'One clue, one country to guess. Test your geography knowledge through fun facts.'
   return {
+    // Hidden from the game menus: kept out of search results
+    robots: { index: false, follow: true },
     title,
     description,
     alternates: {

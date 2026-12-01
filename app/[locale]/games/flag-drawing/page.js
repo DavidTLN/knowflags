@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Flag Draw | Knowflags'
-    : 'Flag Draw | Knowflags'
+    ? 'Dessin de drapeaux - Redessine un drapeau de mémoire'
+    : 'Flag Draw - Draw a Flag from Memory'
   const description = isFr
     ? 'Reproduis des drapeaux du monde à la main. Couleurs extraites automatiquement, score de similarité.'
     : 'Reproduce world flags by hand. Auto-extracted colors, similarity score.'

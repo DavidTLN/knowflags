@@ -124,7 +124,7 @@ function RichText({ node }) {
 }
 
 // ── Main component ─────────────────────────────────────────────────────────
-export default function BlogPostPage({ post, relatedPosts = [] }) {
+export default function BlogPostPage({ post, relatedPosts = [], articleCountries = [] }) {
   const locale = useLocale()
   const t = (en, fr) => locale === 'fr' ? fr : en
 
@@ -235,6 +235,26 @@ export default function BlogPostPage({ post, relatedPosts = [] }) {
       </div>
 
       <ArticleReadTracker slug={post.slug} />
+
+      {/* Flags in this article: internal links to the country pages */}
+      {articleCountries.length > 0 && (
+        <section aria-labelledby="article-flags" style={{ maxWidth: '760px', margin: '40px auto 0', padding: '0 24px' }}>
+          <h2 id="article-flags" style={{ margin: '0 0 12px', fontSize: '22px', fontWeight: 700, color: C.navy, fontFamily: 'var(--font-display), system-ui, sans-serif' }}>
+            {t('Flags in this article', 'Les drapeaux de cet article')}
+          </h2>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}>
+            {articleCountries.map(c => (
+              <li key={c.iso}>
+                <Link prefetch={false} href={`/${locale}/countries/${c.iso}`}
+                  style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: '48px', padding: '8px 12px', borderRadius: '12px', border: `1px solid ${C.borderSolid}`, backgroundColor: C.surface, color: C.navy, textDecoration: 'none', fontSize: '14px', fontWeight: 600 }}>
+                  <img src={`https://flagcdn.com/w80/${c.iso}.png`} alt="" loading="lazy" width="30" height="20" style={{ width: '30px', height: '20px', objectFit: 'cover', borderRadius: '3px', border: `1px solid ${C.borderSolid}`, flexShrink: 0 }} />
+                  <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Related posts carousel */}
       <div style={{ marginTop: '48px' }}>

@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
     const where = country ? `, ${country}` : ''
 
     const title = isFr
-      ? `Drapeau de ${name}${where} - couleurs et signification | Knowflags`
-      : `${name} Flag${where} - Colors & Meaning | Knowflags`
+      ? `Drapeau de ${name}${where} - couleurs et signification`
+      : `${name} Flag${where} - Colors & Meaning`
     const description = isFr
       ? `Découvrez le drapeau de ${name}${where} : couleurs, symboles et signification.`
       : `Explore the flag of ${name}${where}: colors, symbols and meaning.`
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
     }
   } catch {
     return {
-      title: isFr ? 'Drapeau régional | Knowflags' : 'Regional Flag | Knowflags',
+      title: isFr ? 'Drapeau régional' : 'Regional Flag',
       description: isFr
         ? 'Découvrez les drapeaux des régions du monde sur Knowflags.'
         : 'Discover regional flags from around the world on Knowflags.',

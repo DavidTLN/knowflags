@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'FlagLocator - Trouve le pays sur la carte | Knowflags'
-    : 'FlagLocator - Find the country on the map | Knowflags'
+    ? 'FlagLocator - Trouve le pays sur la carte'
+    : 'FlagLocator - Find the country on the map'
   const description = isFr
     ? 'Vois un drapeau, clique le bon pays sur la carte. Le plus rapide avec le moins d\u2019erreurs gagne.'
     : 'See a flag, click the right country on the map. Fastest with fewest errors wins.'

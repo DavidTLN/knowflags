@@ -7,12 +7,14 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Capitales du Monde - Quiz | Knowflags'
-    : 'World Capitals Quiz | Knowflags'
+    ? 'Capitales du Monde - Quiz'
+    : 'World Capitals Quiz'
   const description = isFr
     ? 'Teste tes connaissances sur les capitales du monde. Mode QCM ou frappe libre.'
     : 'Test your world capitals knowledge. Multiple choice or free-type mode.'
   return {
+    // Hidden from the game menus: kept out of search results
+    robots: { index: false, follow: true },
     title,
     description,
     alternates: {

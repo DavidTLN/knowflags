@@ -7,7 +7,7 @@ const BASE_URL = 'https://knowflags.com'
 export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
-  const title = isFr ? 'Drapeau du jour, un nouveau drapeau chaque jour | Knowflags' : 'Flag of the Day, a new flag every day | Knowflags'
+  const title = isFr ? 'Drapeau du jour, un nouveau drapeau chaque jour' : 'Flag of the Day, a new flag every day'
   const description = isFr
     ? 'Un drapeau mystère par jour, le même pour tout le monde. 5 essais pour le trouver, une série à entretenir et un résultat à partager.'
     : 'One mystery flag a day, the same for everyone. 5 guesses to find it, a streak to keep and a result to share.'

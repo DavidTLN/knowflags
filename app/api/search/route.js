@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
 import { getAllPosts } from '@/lib/contentful'
+import { CATEGORIES } from '@/lib/thematicFlags'
 
 export const runtime = 'nodejs'
 
@@ -12,7 +13,7 @@ export async function GET(request) {
 
   // Sanitize: strip characters that would break the PostgREST `.or(...)` filter
   const q = raw.replace(/[,%()]/g, ' ').trim()
-  if (q.length < 2) return NextResponse.json({ countries: [], posts: [] })
+  if (q.length < 2) return NextResponse.json({ countries: [], thematic: [], posts: [] })
 
   const like = `%${q}%`
 
@@ -36,6 +37,30 @@ export async function GET(request) {
     console.error('search: countries failed', e)
   }
 
+  // ── Thematic flags (Supabase): movements, communities, religions, organisations,
+  // ensigns, signals, heraldry, fictional flags ────────────────────────────────
+  let thematic = []
+  try {
+    const supabase = await createClient()
+    const { data } = await supabase
+      .from('thematic_flags')
+      .select('slug, umbrella, category, name_en, name_fr, image_url')
+      .eq('is_published', true)
+      .or(`name_en.ilike.${like},name_fr.ilike.${like}`)
+      .order(locale === 'fr' ? 'name_fr' : 'name_en')
+      .limit(8)
+
+    thematic = (data || []).map(f => ({
+      slug:     f.slug,
+      umbrella: f.umbrella,
+      name:     (locale === 'fr' ? f.name_fr : f.name_en) || f.name_en || f.name_fr,
+      category: CATEGORIES[f.category] ? (locale === 'fr' ? CATEGORIES[f.category].fr : CATEGORIES[f.category].en) : null,
+      image:    f.image_url && f.image_url.startsWith('http') ? f.image_url : null,
+    }))
+  } catch (e) {
+    console.error('search: thematic flags failed', e)
+  }
+
   // ── Blog posts (Contentful) ─────────────────────────────────────────────
   let posts = []
   try {
@@ -52,5 +77,5 @@ export async function GET(request) {
     console.error('search: posts failed', e)
   }
 
-  return NextResponse.json({ countries, posts })
+  return NextResponse.json({ countries, thematic, posts })
 }

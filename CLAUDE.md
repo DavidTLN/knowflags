@@ -57,9 +57,12 @@ and `lib/ds.js`). In short:
 ## Thematic flags
 
 Movements, communities, religions, organisations, ensigns, signals, heraldry and
-fictional flags live in `public.thematic_flags` (3 umbrellas x 3 categories,
-taxonomy in `lib/thematicFlags.js`). Pages: `/flags/beliefs`, `/flags/institutions`,
-`/flags/special` and `/flags/<group>/<slug>`. Suggestions use flag_type `thematic`
+fictional flags live in `public.thematic_flags` (4 umbrellas: identity,
+institutions, special, fictional; taxonomy in `lib/thematicFlags.js`). Pages:
+`/flags/beliefs`, `/flags/institutions`, `/flags/special`, `/flags/fictional` and
+`/flags/<group>/<slug>`. The header menu lists Political, Community and Religious
+flags as separate entries that open `/flags/beliefs?category=…`; other
+sub-categories are page filters only. Suggestions use flag_type `thematic`
 (classification in `submissions.metadata.thematic`) and are inserted on approval.
 Never draw or upload copyrighted fictional artwork. Fictional flag images come only
 from Wikimedia Commons (free licences), hotlinked with `image_credit` (author |

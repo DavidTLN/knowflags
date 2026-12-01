@@ -92,15 +92,6 @@ export default function FlagLocator() {
   const stateRef   = useRef({})       // latest game state for click handler
 
   const current = targets[idx] || null
-  // Le nom ne doit filtrer qu'en Normal (seuls les pays tires y sont cliquables).
-  const showName = mode === 'normal'
-
-  function nameOf(code) {
-    if (!code) return ''
-    const d = COUNTRY_DATA[code]
-    const fromData = d ? (locale === 'fr' ? (d.fr || d.en) : (d.en || d.fr)) : null
-    return fromData || nameByCode.current[code] || String(code).toUpperCase()
-  }
 
   // ── Load world-atlas once ───────────────────────────────────────────────
   useEffect(() => {
@@ -422,9 +413,8 @@ export default function FlagLocator() {
                 {t('Your pick', 'Ton choix')}
               </div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: DS.navy, lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {showName
-                  ? nameOf(selected)
-                  : t('Country selected', 'Pays sélectionné')}
+                {/* Never show the picked country's name: it would give the answer away in every mode */}
+                {t('Country selected', 'Pays sélectionné')}
               </div>
             </div>
             <button onClick={() => setSelected(null)}

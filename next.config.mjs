@@ -26,6 +26,13 @@ const nextConfig = {
   async headers() {
     const cache = [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }]
     return [
+      // Le service worker et le manifeste ne doivent jamais rester en cache longtemps :
+      // une nouvelle version du worker doit etre detectee a la visite suivante.
+      { source: '/sw.js', headers: [
+        { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+        { key: 'Service-Worker-Allowed', value: '/' },
+      ] },
+      { source: '/offline.html', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
       { source: '/flags/:path*', headers: cache },
       { source: '/:all*(svg|png|jpg|jpeg|webp|ico)', headers: cache },
     ]

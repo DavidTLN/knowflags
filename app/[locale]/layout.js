@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { Inter, Schibsted_Grotesk, JetBrains_Mono } from 'next/font/google'
 import Header from '@/components/Header'
 import LocaleSync from '@/components/LocaleSync'
+import PWAProvider from '@/components/PWAProvider'
 import Script from 'next/script'
 import '../globals.css'
 
@@ -88,6 +89,13 @@ export const metadata = {
     card: 'summary_large_image',
     images: ['/og-image.png'],
   },
+  applicationName: 'Knowflags',
+  appleWebApp: {
+    capable: true,
+    title: 'Knowflags',
+    statusBarStyle: 'black',
+  },
+  formatDetection: { telephone: false },
   icons: {
     icon: [
       { url: '/favicon.svg?v=' + ICON_VERSION, type: 'image/svg+xml' },
@@ -107,6 +115,7 @@ export const viewport = {
   width:        'device-width',
   initialScale: 1,
   maximumScale: 1,
+  themeColor:   '#0E1726',
 }
 
 const LOCALES = ['en', 'fr']
@@ -196,6 +205,8 @@ export default async function RootLayout({ children, params }) {
           <LocaleSync />
           <Header />
           {children}
+          {/* Service worker, install prompt, offline notice. Renders nothing by default. */}
+          <PWAProvider />
         </NextIntlClientProvider>
       </body>
     </html>

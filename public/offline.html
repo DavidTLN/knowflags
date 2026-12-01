@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1726">
+<meta name="robots" content="noindex">
+<title>Knowflags | Offline</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100dvh; display: flex; flex-direction: column;
+    background: #F6F7F9; color: #0E1726;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { background: #0E1726; height: 60px; display: flex; align-items: center; padding: 0 16px; }
+  header img { width: 32px; height: 32px; border-radius: 8px; }
+  header span { color: #fff; font-weight: 700; font-size: 18px; margin-left: 10px; letter-spacing: -0.01em; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  .card {
+    width: 100%; max-width: 440px; background: #fff; border: 1px solid #E3E7ED;
+    border-radius: 16px; padding: 32px 24px; text-align: center;
+  }
+  .icon { width: 56px; height: 56px; margin: 0 auto 16px; display: block; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; }
+  p { font-size: 15px; line-height: 1.6; color: #566173; margin: 0 0 24px; }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  button, a.btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 10px 20px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: background-color .12s ease, border-color .12s ease;
+  }
+  button { background: #0E1726; color: #fff; border: 0; }
+  button:hover { background: #1F2B40; }
+  a.btn { background: transparent; color: #0E1726; border: 1.5px solid #C9D0DA; }
+  a.btn:hover { border-color: #0E1726; }
+  :focus-visible { outline: 2px solid #2448D8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><img src="/icons/icon-192.png" alt=""><span>Knowflags</span></header>
+<main>
+  <div class="card">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#566173" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.4a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="0.6" fill="#566173"/><path d="M3 3l18 18"/>
+    </svg>
+    <h1 id="title">You are offline</h1>
+    <p id="text">This page is not saved on your device yet. Pages and games you have already opened still work.</p>
+    <div class="actions">
+      <button id="retry" type="button">Try again</button>
+      <a class="btn" id="home" href="/en">Go to the home page</a>
+      <a class="btn" id="games" href="/en/games">Play games</a>
+    </div>
+  </div>
+</main>
+<script>
+  (function () {
+    var fr = (navigator.language || '').toLowerCase().indexOf('fr') === 0
+    var l = fr ? 'fr' : 'en'
+    var s = {
+      en: ['You are offline', 'This page is not saved on your device yet. Pages and games you have already opened still work.', 'Try again', 'Go to the home page', 'Play games'],
+      fr: ['Vous êtes hors ligne', 'Cette page n’est pas encore enregistrée sur votre appareil. Les pages et jeux déjà ouverts restent disponibles.', 'Réessayer', 'Aller à l’accueil', 'Jouer']
+    }[l]
+    document.documentElement.lang = l
+    document.title = 'Knowflags | ' + (fr ? 'Hors ligne' : 'Offline')
+    document.getElementById('title').textContent = s[0]
+    document.getElementById('text').textContent = s[1]
+    document.getElementById('retry').textContent = s[2]
+    var home = document.getElementById('home'); home.textContent = s[3]; home.href = '/' + l
+    var games = document.getElementById('games'); games.textContent = s[4]; games.href = '/' + l + '/games'
+    document.getElementById('retry').addEventListener('click', function () { location.reload() })
+    window.addEventListener('online', function () { location.reload() })
+  })()
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg id="svg2" width="2166.66" height="1300" version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+ <metadata id="metadata7">
+  <rdf:RDF>
+   <cc:Work rdf:about="">
+    <dc:format>image/svg+xml</dc:format>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <g id="layer1">
+  <rect id="rect1872" y="1100" width="2166.66" height="200" style="fill:red"/>
+  <rect id="rect2760" y="900" width="2166.66" height="200" style="fill:white"/>
+  <rect id="rect2762" y="700" width="2166.66" height="200" style="fill:black"/>
+  <rect id="rect2764" y="600" width="2166.66" height="100" style="fill:white"/>
+  <rect id="rect2766" y="400" width="2166.66" height="200" style="fill:black"/>
+  <rect id="rect2768" y="200" width="2166.66" height="200" style="fill:white"/>
+  <rect id="rect2770" width="2166.66" height="200" style="fill:red"/>
+  <rect id="rect2772" transform="matrix(.709538 .704668 -.704668 .709538 0 0)" x="-366.795" y="21.8959" width="1262.82" height="1262.82" style="fill:white;stroke-width:39.6165;stroke:black"/>
+  <path id="path2820" transform="translate(162,-6)" d="m196.552 663.793a115.517 115.517 0 0 1-231.033 0.62197" style="fill:black"/>
+  <path id="path2822" transform="matrix(1 0 0 -1 160.705 1300.65)" d="m196.552 663.793a115.517 115.517 0 0 1-231.033 0.62197" style="fill:red"/>
+ </g>
+</svg>

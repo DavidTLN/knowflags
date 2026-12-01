@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.1"
+   id="svg2001"
+   width="624"
+   height="416"
+   viewBox="0 0 624 416"
+   sodipodi:docname="Vlachs (Serbia).svg"
+   inkscape:version="0.92.4 (5da689c313, 2019-01-14)">
+  <metadata
+     id="metadata2007">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs2005" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1366"
+     inkscape:window-height="705"
+     id="namedview2003"
+     showgrid="false"
+     inkscape:zoom="0.085272092"
+     inkscape:cx="-893.38511"
+     inkscape:cy="-2894.2149"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2001" />
+  <g
+     id="g2734">
+    <path
+       inkscape:connector-curvature="0"
+       id="path2567"
+       d="M 0,388.5 V 361 H 312 624 V 388.5 416 H 312 0 Z"
+       style="fill:#f1df1d;fill-opacity:1;stroke-width:1.30591977" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path2556"
+       d="M 0,27.500001 V 0 H 312 624 V 27.500001 55 H 312 0 Z"
+       style="fill:#ce1126;fill-opacity:1;stroke-width:1.35400641" />
+    <rect
+       y="55"
+       x="0"
+       height="306"
+       width="624"
+       id="rect2728"
+       style="fill:#012ade;fill-opacity:1;stroke-width:1.00109112" />
+    <path
+       transform="matrix(1.0586036,0.09387362,-0.09385417,1.0489838,251.90547,4.2246008)"
+       d="m 135.08251,275.79684 -48.841929,-52.83405 -3.474035,71.86725 -15.881329,-70.17659 -38.942224,60.50184 21.334658,-68.71537 -63.975876,32.92502 52.834041,-48.84193 -71.867244,-3.47403 70.176587,-15.88133 -60.501842,-38.94222 68.715371,21.33465 -32.925019,-63.975873 48.841927,52.834043 3.474035,-71.867245 15.88133,70.176585 38.942219,-60.50184 -21.334654,68.71537 63.975874,-32.92502 -52.83404,48.84193 71.86724,3.47403 -70.17658,15.88133 60.50184,38.94223 -68.71537,-21.33466 z"
+       inkscape:randomized="0"
+       inkscape:rounded="0"
+       inkscape:flatsided="false"
+       sodipodi:arg2="1.2218698"
+       sodipodi:arg1="0.96007036"
+       sodipodi:r2="37.534065"
+       sodipodi:r1="107.54746"
+       sodipodi:cy="187.69052"
+       sodipodi:cx="73.408089"
+       sodipodi:sides="12"
+       id="path2726"
+       style="fill:#f1df1d;fill-opacity:1;stroke:#000000;stroke-width:0.94521993;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       sodipodi:type="star" />
+  </g>
+</svg>

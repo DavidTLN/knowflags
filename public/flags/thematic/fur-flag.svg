@@ -1,0 +1,20 @@
+<svg width="900" height="600" data-name="Слой_1" version="1.1" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <style>.st0 {
+        fill: #fff;
+      }
+
+      .st1 {
+        fill: #007a3d;
+      }
+
+      .st2 {
+        fill: #ce1126;
+      }</style>
+ </defs>
+ <rect width="900" height="600"/>
+ <rect class="st2" y="150" width="900" height="300"/>
+ <rect class="st1" width="900" height="150"/>
+ <circle class="st0" cx="450" cy="300" r="150"/>
+ <circle class="st2" cx="489.9" cy="300" r="120"/>
+</svg>

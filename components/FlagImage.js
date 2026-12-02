@@ -144,13 +144,19 @@ async function fetchWikimediaUrl(slug) {
  *
  * Uses an explicit state machine to avoid render loops.
  */
+// imagePath: image_path from the database. Only an absolute URL is used (a flag
+// uploaded through "Suggest flag" and stored in Supabase Storage); local paths
+// keep going through the svg -> png cascade below.
+const remoteSrc = (p) => (typeof p === 'string' && /^https?:\/\//.test(p) ? p : null)
+
 export default function FlagImage({
-  slug, prefix = '/flags/regions', name, acronym,
+  slug, prefix = '/flags/regions', name, acronym, imagePath,
   color = '#0E1726', width = 120, height = 80, style = {},
 }) {
+  const uploaded = remoteSrc(imagePath)
   // Une machine à états simple : on avance étape par étape, jamais en arrière.
-  // 'svg' → 'png' → 'wiki-loading' → 'wiki' (ou 'badge') → 'badge'
-  const [step, setStep]       = useState('svg')
+  // ('upload' →) 'svg' → 'png' → 'wiki-loading' → 'wiki' (ou 'badge') → 'badge'
+  const [step, setStep]       = useState(uploaded ? 'upload' : 'svg')
   const [wikiUrl, setWikiUrl] = useState(null)
 
   // Ref pour ignorer les réponses obsolètes si le slug change en cours de fetch.
@@ -159,9 +165,9 @@ export default function FlagImage({
   // Reset propre à chaque changement de slug.
   useEffect(() => {
     currentSlugRef.current = slug
-    setStep('svg')
+    setStep(uploaded ? 'upload' : 'svg')
     setWikiUrl(null)
-  }, [slug, prefix])
+  }, [slug, prefix, uploaded])
 
   // Chargement Wikimedia UNIQUEMENT quand on atteint l'étape 'wiki-loading'.
   // Plus de fetch parallèle inutile au montage.
@@ -183,6 +189,7 @@ export default function FlagImage({
   // Handler d'erreur : avance d'une étape, jamais de boucle.
   const handleError = () => {
     setStep(prev => {
+      if (prev === 'upload') return 'svg'
       if (prev === 'svg')  return 'png'
       if (prev === 'png')  return 'wiki-loading'
       if (prev === 'wiki') return 'badge'
@@ -191,7 +198,7 @@ export default function FlagImage({
   }
 
   // Badge fallback final (ou pas de slug).
-  if (step === 'badge' || !slug) {
+  if (step === 'badge' || (!slug && !uploaded)) {
     return (
       <div style={{
         width, height, display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -217,7 +224,9 @@ export default function FlagImage({
   }
 
   const src =
-    step === 'svg'  ? `${prefix}/${slug}.svg`
+    step === 'upload' ? uploaded
+  : !slug ? null
+  : step === 'svg'  ? `${prefix}/${slug}.svg`
   : step === 'png'  ? `${prefix}/${slug}.png`
   : step === 'wiki' ? wikiUrl
   : null

@@ -84,7 +84,7 @@ function CityCard({ flag, name, regionName, countryName, locale }) {
       onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}
     >
       <div style={{ aspectRatio: '3/2', overflow: 'hidden', backgroundColor: '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <FlagImage slug={flag.slug} prefix="/flags/cities" name={name} color="#0E1726" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
+        <FlagImage slug={flag.slug} imagePath={flag.image_path} prefix="/flags/cities" name={name} color="#0E1726" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
       </div>
 
       {/* ── bloc texte centré ── */}

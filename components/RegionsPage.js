@@ -86,7 +86,7 @@ function FlagCard({ flag, name, parentName, href }) {
       onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}
     >
       <div style={{ aspectRatio: '3/2', overflow: 'hidden', backgroundColor: '#EEF1F5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <FlagImage slug={flag.image_path || !(flag.metadata && flag.metadata.source === 'wikidata') ? flag.slug : null} prefix="/flags/regions" name={name} acronym={flag.metadata && flag.metadata.abbr} color="#0E1726" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
+        <FlagImage slug={flag.image_path || !(flag.metadata && flag.metadata.source === 'wikidata') ? flag.slug : null} imagePath={flag.image_path} prefix="/flags/regions" name={name} acronym={flag.metadata && flag.metadata.abbr} color="#0E1726" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
       </div>
       <div style={{ padding: '12px 14px', textAlign: 'center' }}>
         <p style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</p>

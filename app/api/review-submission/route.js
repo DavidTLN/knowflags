@@ -36,6 +36,71 @@ async function ensureCountry(supabase, iso, meta) {
   }), 'Country insert')
 }
 
+// ── flag_taxonomy (the table the region and city pages read) ─────────────────
+// subnational_flags is kept for the submit form and SubFlag Quiz, but the public
+// pages (/flags/cities, /flags/regions, detail pages, country page) read
+// flag_taxonomy: country rows (flag_type 'country'), regions under a country,
+// cities under a region. Without this, an approved city never showed up.
+const slugify = (v) => (v || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+
+const looksFrench = (txt) => /\b(le|la|les|des|du|est|une|dans|sur|avec|depuis)\b/i.test(txt || '')
+
+async function upsertTaxonomy(supabase, { sub, meta, type, entity, countryIso, regionSlug, imageUrl }) {
+  const { data: country } = await supabase.from('flag_taxonomy')
+    .select('id').eq('flag_type', 'country').eq('iso_code', countryIso).maybeSingle()
+  if (!country) throw new Error(`flag_taxonomy: no country row for "${countryIso}"`)
+
+  let parentId = country.id
+  if (type === 'city') {
+    let region = null
+    if (regionSlug) {
+      ({ data: region } = await supabase.from('flag_taxonomy').select('id')
+        .eq('flag_type', 'region').eq('slug', regionSlug).maybeSingle())
+    }
+    if (!region) {
+      // entity codes look like "ch-vaud-lucens": use the longest region slug it starts with
+      const { data: regions } = await supabase.from('flag_taxonomy').select('id, slug')
+        .eq('flag_type', 'region').eq('country_id', country.id)
+      region = (regions || []).filter(r => entity.startsWith(`${r.slug}-`)).sort((a, b) => b.slug.length - a.slug.length)[0] || null
+    }
+    if (region) parentId = region.id
+  }
+
+  const nameEn = (meta.new_name_en || sub.label_en || sub.name || entity).trim()
+  const nameFr = (meta.new_name_fr || sub.label_fr || nameEn).trim()
+
+  // Cities use plain slugs ("lausanne"), regions keep the prefixed code ("ch-vaud")
+  let slug = type === 'city' ? slugify(nameEn) || entity : entity
+  const { data: same } = await supabase.from('flag_taxonomy').select('id, flag_type, country_id')
+    .eq('slug', slug).maybeSingle()
+  if (same && (same.flag_type !== type || same.country_id !== country.id)) slug = entity
+
+  const facts = (sub.facts || []).map(f => (f || '').trim()).filter(Boolean)
+  const metadata = {
+    source: 'submission',
+    submission_id: sub.id,
+    ...(sub.source_url ? { source_url: sub.source_url } : {}),
+    ...(sub.description ? { [looksFrench(sub.description) ? 'description_fr' : 'description_en']: sub.description } : {}),
+    ...(facts.length ? { [looksFrench(facts.join(' ')) ? 'facts_fr' : 'facts_en']: facts } : {}),
+  }
+
+  const { data: existing } = await supabase.from('flag_taxonomy').select('id, metadata')
+    .eq('slug', slug).eq('flag_type', type).maybeSingle()
+  if (existing) {
+    check(await supabase.from('flag_taxonomy').update({
+      image_path: imageUrl, updated_at: new Date().toISOString(),
+      metadata: { ...(existing.metadata || {}), ...metadata },
+    }).eq('id', existing.id), 'Taxonomy update')
+  } else {
+    check(await supabase.from('flag_taxonomy').insert({
+      slug, flag_type: type, name_en: nameEn, name_fr: nameFr,
+      image_path: imageUrl, parent_id: parentId, country_id: country.id, metadata,
+    }), 'Taxonomy insert')
+  }
+  return slug
+}
+
 async function findSubnational(supabase, slug, type) {
   const { data } = await supabase.from('subnational_flags').select('id').eq('slug', slug).eq('type', type).maybeSingle()
   return data
@@ -213,6 +278,20 @@ export async function POST(request) {
             submission_id: sub.id,
           }), 'Subnational insert')
         }
+
+        // Public pages read flag_taxonomy: write there too, then refresh the cached pages
+        const regionSlugForTaxonomy = (meta.new_region_slug || meta.region_slug || '').toLowerCase()
+        const pageSlug = await upsertTaxonomy(supabase, {
+          sub, meta, type: sub.flag_type, entity, countryIso, regionSlug: regionSlugForTaxonomy, imageUrl: publicFileUrl,
+        })
+        const listing = sub.flag_type === 'city' ? 'cities' : 'regions'
+        try {
+          for (const l of ['en', 'fr']) {
+            revalidatePath(`/${l}/flags/${listing}`)
+            revalidatePath(`/${l}/flags/${listing}/${pageSlug}`)
+            if (countryIso) revalidatePath(`/${l}/countries/${countryIso}`)
+          }
+        } catch { /* not fatal */ }
 
       } else if (sub.flag_type === 'thematic' || sub.flag_type === 'organisation') {
         // Mouvements, communautes, religions, organisations, pavillons, fiction...

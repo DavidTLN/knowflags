@@ -219,7 +219,7 @@ function FlagGrid({ items, prefix, hrefBase, locale, isMobile }) {
           <Link prefetch={false} key={f.slug} href={`${hrefBase}/${f.slug}`} title={fname}
             style={{ display: 'block', textDecoration: 'none', backgroundColor: DS.surface, borderRadius: '10px', overflow: 'hidden', border: `1px solid ${DS.borderSolid}` }}>
             <div style={{ aspectRatio: '3/2', backgroundColor: DS.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <FlagImage slug={noFlag ? null : f.slug} prefix={prefix} name={fname} acronym={f.metadata?.abbr} color={DS.navy}
+              <FlagImage slug={noFlag ? null : f.slug} imagePath={f.image_path} prefix={prefix} name={fname} acronym={f.metadata?.abbr} color={DS.navy}
                 style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '4px' }} />
             </div>
             <p style={{ margin: 0, padding: '6px 8px', fontSize: '11px', fontWeight: '700', color: DS.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fname}</p>
@@ -376,7 +376,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
     <div>
       <div style={{ aspectRatio: '3/2', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
         <FlagImage
-          slug={hasFlag ? city.slug : null} prefix={prefix} name={name} acronym={meta.abbr} color={DS.navy}
+          slug={hasFlag ? city.slug : null} imagePath={city.image_path} prefix={prefix} name={name} acronym={meta.abbr} color={DS.navy}
           width={320} height={213}
           style={{ width: '100%', height: 'auto', maxHeight: '100%', objectFit: 'contain', borderRadius: '4px', filter: 'drop-shadow(0 8px 20px rgba(14,23,38,0.16))' }}
         />
@@ -429,7 +429,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
         {parentName && belongingCard(
           t('Its region', 'Sa région'), parentName,
           <FlagSlot>
-            <FlagImage slug={city.parent?.slug} prefix="/flags/regions" name={parentName}
+            <FlagImage slug={city.parent?.slug} imagePath={city.parent?.image_path} prefix="/flags/regions" name={parentName}
               color={DS.navy} width={SLOT.w} height={SLOT.h} style={SLOT_IMG} />
           </FlagSlot>,
           city.parent?.slug ? `/${locale}/flags/regions/${city.parent.slug}` : `/${locale}/flags/regions`,

@@ -2,12 +2,17 @@
 
 /*
  * UserAvatar — a member's round avatar with their flag in the bottom-right corner.
- * The flag is profiles.country (ISO code, lowercase), chosen on the profile page.
+ * The flag is profiles.country (ISO code or image path of any flag), chosen on the profile page.
  * No flag chosen: the Knowflags logo sits in the corner instead.
  * Used in the header, profile, leaderboard and forum, so a member looks the same everywhere.
  */
 
 export const flagUrl = (code, w = 80) => `https://flagcdn.com/w${w}/${code}.png`
+
+// profiles.country holds either an ISO code (country flag on flagcdn) or the image
+// path/URL of any other Knowflags flag (region, city, thematic, historical).
+const ISO = /^[a-z]{2}(-[a-z]{3})?$/i
+export const flagSrc = (ref, w = 80) => !ref ? null : ISO.test(ref) ? flagUrl(ref.toLowerCase(), w) : ref
 
 export default function UserAvatar({ src, name, country, size = 36, ring = false, badge = true, style }) {
   const initial = (name || '?').trim().charAt(0).toUpperCase() || '?'
@@ -33,7 +38,7 @@ export default function UserAvatar({ src, name, country, size = 36, ring = false
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           {country
-            ? <img src={flagUrl(country, b > 24 ? 80 : 40)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ? <img src={flagSrc(country, b > 24 ? 80 : 40)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             : <img src="/logo-square.svg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
         </span>
       )}

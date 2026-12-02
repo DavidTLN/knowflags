@@ -14,7 +14,7 @@ import Footer from '@/components/Footer'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
 import AvatarFlagPicker from '@/components/AvatarFlagPicker'
-import { flagUrl } from '@/components/UserAvatar'
+import { flagSrc } from '@/components/UserAvatar'
 
 const C = {
   ink: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
@@ -116,7 +116,7 @@ function Avatar({ username, avatarUrl, country, size = 80 }) {
           : <span style={{ fontSize: size * 0.34, fontWeight: 800, color: 'white', fontFamily: DISPLAY }}>{initials}</span>}
       </div>
       <span aria-hidden="true" style={{ position: 'absolute', right: -Math.round(b * 0.15), bottom: -Math.round(b * 0.1), width: b, height: b, borderRadius: '9999px', overflow: 'hidden', backgroundColor: 'white', border: '2px solid white', boxShadow: '0 1px 3px rgba(14,23,38,0.3)' }}>
-        <img src={country ? flagUrl(country, 80) : '/logo-square.svg'} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img src={country ? flagSrc(country, 80) : '/logo-square.svg'} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </span>
     </div>
   )
@@ -653,7 +653,7 @@ export default function ProfilePage() {
                 {/* Avatar flag: profiles.country, saved at once */}
                 <div style={{ padding: '16px', borderBottom: `1px solid ${C.line}` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: flagPickerOpen ? '14px' : 0 }}>
-                    <img src={profile?.country ? flagUrl(profile.country, 80) : '/logo-square.svg'} alt=""
+                    <img src={profile?.country ? flagSrc(profile.country, 80) : '/logo-square.svg'} alt=""
                       style={{ width: '44px', height: '30px', objectFit: profile?.country ? 'cover' : 'contain', borderRadius: '3px', boxShadow: profile?.country ? '0 0 0 1px rgba(14,23,38,0.12)' : 'none', flexShrink: 0 }} />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: '14px', fontWeight: 700, color: C.ink }}>{t('Avatar flag', 'Drapeau de l’avatar')}</div>

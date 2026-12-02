@@ -146,7 +146,7 @@ function LeaderboardRow({ entry, rank, isMe, locale }) {
         }
       </div>
       {/* Same avatar as the header and forum: flag (profiles.country) or Knowflags logo in the corner */}
-      <UserAvatar name={displayName} country={entry.country?.toLowerCase()} size={38} />
+      <UserAvatar name={displayName} country={entry.country} size={38} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
@@ -386,7 +386,7 @@ export default function LeaderboardPage() {
         {myRank && myUserId && (
           <div style={{ backgroundColor: '#0E1726', borderRadius: '12px', padding: '14px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
             {myRank <= 3 && <Medal rank={myRank} size={30} />}
-            {(() => { const me = entries.find(e => e.user_id === myUserId); return <UserAvatar name={me?.username || '?'} country={me?.country?.toLowerCase()} size={36} /> })()}
+            {(() => { const me = entries.find(e => e.user_id === myUserId); return <UserAvatar name={me?.username || '?'} country={me?.country} size={36} /> })()}
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '13px', fontWeight: '700', color: 'white' }}>{t('Your rank', 'Votre classement')}</div>
               <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)' }}>

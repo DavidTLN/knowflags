@@ -14,7 +14,7 @@ const getMember = cache(async (username) => {
   const supabase = await createClient()
   const { data: stats } = await supabase
     .from('forum_user_stats')
-    .select('user_id, username, avatar_url, joined_at, topic_count, reply_count, forum_role')
+    .select('user_id, username, avatar_url, joined_at, topic_count, reply_count, forum_role, country')
     .eq('username', username)
     .maybeSingle()
   if (!stats) return null

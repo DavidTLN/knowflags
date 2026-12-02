@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import ForumIcon from '@/components/forum/ForumIcon'
+import UserAvatar from '@/components/UserAvatar'
 
 const C = {
   navy: '#0E1726', navyLt: '#1F2B40', gold: '#F4B400', green: '#12804A',
@@ -28,18 +29,9 @@ function initials(name) {
   return name.trim().slice(0, 2).toUpperCase()
 }
 
+// Member avatar with their flag (profiles.country) or the Knowflags logo in the corner
 function Avatar({ profile, size = 34 }) {
-  if (profile?.avatar_url) {
-    return <img loading="lazy" decoding="async" src={profile.avatar_url} alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
-  }
-  return (
-    <span style={{
-      width: size, height: size, borderRadius: '50%', flexShrink: 0,
-      backgroundColor: '#EEF1F5', color: C.navy,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontSize: '12px', fontWeight: 700,
-    }}>{initials(profile?.username)}</span>
-  )
+  return <UserAvatar src={profile?.avatar_url} name={profile?.username} country={profile?.country} size={size} />
 }
 
 function TopicRow({ topic, locale, isLast }) {

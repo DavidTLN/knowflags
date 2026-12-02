@@ -13,6 +13,8 @@ import { createClient } from '@/lib/supabase-client'
 import Footer from '@/components/Footer'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
+import AvatarFlagPicker from '@/components/AvatarFlagPicker'
+import { flagUrl } from '@/components/UserAvatar'
 
 const C = {
   ink: '#0E1726', muted: '#566173', light: '#8A94A6', steel: '#A9B4C6',
@@ -101,13 +103,21 @@ function formatDuration(secs) {
 function FlagFR() { return (<svg width="20" height="14" viewBox="0 0 3 2" style={{ borderRadius: '2px', flexShrink: 0 }}><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg>) }
 function FlagGB() { return (<svg width="20" height="14" viewBox="0 0 60 40" style={{ borderRadius: '2px', flexShrink: 0 }}><rect width="60" height="40" fill="#012169"/><line x1="0" y1="0" x2="60" y2="40" stroke="#fff" strokeWidth="8"/><line x1="60" y1="0" x2="0" y2="40" stroke="#fff" strokeWidth="8"/><line x1="0" y1="0" x2="60" y2="40" stroke="#C8102E" strokeWidth="4"/><line x1="60" y1="0" x2="0" y2="40" stroke="#C8102E" strokeWidth="4"/><rect x="0" y="15" width="60" height="10" fill="#fff"/><rect x="25" y="0" width="10" height="40" fill="#fff"/><rect x="0" y="17" width="60" height="6" fill="#C8102E"/><rect x="27" y="0" width="6" height="40" fill="#C8102E"/></svg>) }
 
-function Avatar({ username, avatarUrl, size = 80 }) {
+// Avatar with the member's flag (profiles.country) in the bottom-right corner,
+// or the Knowflags logo when none is chosen. Same badge as components/UserAvatar.js.
+function Avatar({ username, avatarUrl, country, size = 80 }) {
   const initials = (username || '?').slice(0, 2).toUpperCase()
+  const b = Math.round(size * 0.4)
   return (
-    <div style={{ width: size, height: size, borderRadius: '9999px', backgroundColor: '#1F2B40', border: '3px solid rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
-      {avatarUrl
-        ? <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        : <span style={{ fontSize: size * 0.34, fontWeight: 800, color: 'white', fontFamily: DISPLAY }}>{initials}</span>}
+    <div style={{ position: 'relative', width: size, height: size, flexShrink: 0 }}>
+      <div style={{ width: size, height: size, borderRadius: '9999px', backgroundColor: '#1F2B40', border: '3px solid rgba(255,255,255,0.14)', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+        {avatarUrl
+          ? <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          : <span style={{ fontSize: size * 0.34, fontWeight: 800, color: 'white', fontFamily: DISPLAY }}>{initials}</span>}
+      </div>
+      <span aria-hidden="true" style={{ position: 'absolute', right: -Math.round(b * 0.15), bottom: -Math.round(b * 0.1), width: b, height: b, borderRadius: '9999px', overflow: 'hidden', backgroundColor: 'white', border: '2px solid white', boxShadow: '0 1px 3px rgba(14,23,38,0.3)' }}>
+        <img src={country ? flagUrl(country, 80) : '/logo-square.svg'} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </span>
     </div>
   )
 }
@@ -175,6 +185,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false)
   const [saveMsg, setSaveMsg] = useState('')
   const [avatarBusy, setAvatarBusy] = useState(false)
+  const [flagPickerOpen, setFlagPickerOpen] = useState(false)
   const [gameScores, setGameScores] = useState([])
   const [submissions, setSubmissions] = useState([])
   const [forumStats, setForumStats] = useState(null)
@@ -353,8 +364,8 @@ export default function ProfilePage() {
               <input type="file" ref={fileRef} accept="image/*" style={{ display: 'none' }} onChange={uploadAvatar} />
               <button type="button" className="kf-pf-btn" onClick={() => fileRef.current?.click()} aria-label={t('Change profile picture', 'Changer la photo de profil')}
                 style={{ position: 'relative', padding: 0, border: 'none', background: 'none', cursor: 'pointer', borderRadius: '9999px' }}>
-                <Avatar username={displayName} avatarUrl={profile?.avatar_url} size={76} />
-                <span style={{ position: 'absolute', bottom: 0, right: 0, width: '26px', height: '26px', borderRadius: '9999px', backgroundColor: 'white', border: `2px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Avatar username={displayName} avatarUrl={profile?.avatar_url} country={profile?.country} size={76} />
+                <span style={{ position: 'absolute', top: 0, right: -4, width: '26px', height: '26px', borderRadius: '9999px', backgroundColor: 'white', border: `2px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <GameIcon name={avatarBusy ? 'refresh' : 'pencil'} size={13} color={C.ink} />
                 </span>
               </button>
@@ -629,7 +640,7 @@ export default function ProfilePage() {
               <SectionTitle>{t('Account settings', 'Paramètres du compte')}</SectionTitle>
               <div style={{ ...card, overflow: 'hidden', marginBottom: '16px' }}>
                 <div style={{ padding: '16px', borderBottom: `1px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: '14px' }}>
-                  <div style={{ borderRadius: '9999px', backgroundColor: C.ink }}><Avatar username={displayName} avatarUrl={profile?.avatar_url} size={52} /></div>
+                  <div style={{ borderRadius: '9999px', backgroundColor: C.ink }}><Avatar username={displayName} avatarUrl={profile?.avatar_url} country={profile?.country} size={52} /></div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '14px', fontWeight: 700, color: C.ink }}>{t('Profile picture', 'Photo de profil')}</div>
                     <div style={{ fontSize: '12px', color: C.muted }}>{t('JPG or PNG, 2 MB max', 'JPG ou PNG, 2 Mo max')}</div>
@@ -637,6 +648,25 @@ export default function ProfilePage() {
                   <button type="button" className="kf-pf-btn" onClick={() => fileRef.current?.click()} style={{ ...btnSecondary, minHeight: '40px', fontSize: '13px' }}>
                     {avatarBusy ? t('Uploading…', 'Envoi…') : t('Change', 'Changer')}
                   </button>
+                </div>
+
+                {/* Avatar flag: profiles.country, saved at once */}
+                <div style={{ padding: '16px', borderBottom: `1px solid ${C.line}` }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: flagPickerOpen ? '14px' : 0 }}>
+                    <img src={profile?.country ? flagUrl(profile.country, 80) : '/logo-square.svg'} alt=""
+                      style={{ width: '44px', height: '30px', objectFit: profile?.country ? 'cover' : 'contain', borderRadius: '3px', boxShadow: profile?.country ? '0 0 0 1px rgba(14,23,38,0.12)' : 'none', flexShrink: 0 }} />
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: C.ink }}>{t('Avatar flag', 'Drapeau de l’avatar')}</div>
+                      <div style={{ fontSize: '12px', color: C.muted, lineHeight: 1.5 }}>{t('Shown in the corner of your picture: header, leaderboard and forum.', 'Affiché dans le coin de ta photo : en-tête, classement et forum.')}</div>
+                    </div>
+                    <button type="button" className="kf-pf-btn" aria-expanded={flagPickerOpen} onClick={() => setFlagPickerOpen(o => !o)} style={{ ...btnSecondary, minHeight: '40px', fontSize: '13px' }}>
+                      {flagPickerOpen ? t('Close', 'Fermer') : t('Choose', 'Choisir')}
+                    </button>
+                  </div>
+                  {flagPickerOpen && (
+                    <AvatarFlagPicker userId={user.id} value={profile?.country || null} locale={locale}
+                      onChange={(code) => setProfile(p => ({ ...p, country: code }))} />
+                  )}
                 </div>
 
                 {/* Interface language: saved at once through switchLocale (cookie + profiles.locale) */}

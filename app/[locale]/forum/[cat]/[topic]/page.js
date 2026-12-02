@@ -79,7 +79,7 @@ const loadTopic = cache(async function loadTopic(catSlug, topicSlug) {
   if (authorIds.length) {
     const { data: profs } = await supabase
       .from('public_profiles')
-      .select('user_id, username, avatar_url, created_at')
+      .select('user_id, username, avatar_url, created_at, country')
       .in('user_id', authorIds)
     for (const p of (profs || [])) profilesById[p.user_id] = p
 

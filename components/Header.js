@@ -10,6 +10,7 @@ import GlobalSearch from '@/components/GlobalSearch'
 import { switchLocale } from '@/lib/locale'
 import { track } from '@/lib/track'
 import GameIcon from '@/components/games/GameIcon'
+import UserAvatar from '@/components/UserAvatar'
 
 const GAMES = [
   { key: 'daily',        en: 'Flag of the day', fr: 'Drapeau du jour', descEn: 'One mystery flag a day, 5 guesses', descFr: 'Un drapeau mystère par jour, 5 essais' },
@@ -231,6 +232,8 @@ export default function Header() {
   const [flagsOpen,  setFlagsOpen]  = useState(false)
   const [user,       setUser]       = useState(null)
   const [avatarOpen, setAvatarOpen] = useState(false)
+  const [myFlag,     setMyFlag]     = useState(null)   // profiles.country: flag in the avatar corner
+  const [myAvatar,   setMyAvatar]   = useState(null)   // profiles.avatar_url (uploaded on the profile page)
   const [submitOpen, setSubmitOpen] = useState(false)
   const [flagsPanel, setFlagsPanel] = useState(false)
   const [gamesPanel, setGamesPanel] = useState(false)
@@ -253,6 +256,17 @@ export default function Header() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => setUser(s?.user ?? null))
     return () => subscription.unsubscribe()
   }, [])
+
+  // Avatar flag: read from the profile, refreshed when the profile page saves a new one.
+  useEffect(() => {
+    if (!user) return   // signed out: the avatar is not rendered, stale values are harmless
+    let alive = true
+    createClient().from('profiles').select('country, avatar_url').eq('user_id', user.id).maybeSingle()
+      .then(({ data }) => { if (alive) { setMyFlag(data?.country ?? null); setMyAvatar(data?.avatar_url ?? null) } })
+    const onFlag = (e) => setMyFlag(e.detail ?? null)
+    window.addEventListener('kf:avatar-flag', onFlag)
+    return () => { alive = false; window.removeEventListener('kf:avatar-flag', onFlag) }
+  }, [user])
 
   useEffect(() => {
     function handleClick(e) {
@@ -441,12 +455,9 @@ export default function Header() {
             <div className="desktop-right" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               {user ? (
                 <div ref={avatarRef} style={{ position: 'relative' }}>
-                  <button onClick={() => setAvatarOpen(o => !o)}
-                    style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#A9B4C6', border: '2px solid rgba(158,183,229,0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                    {user.user_metadata?.avatar_url
-                      ? <img src={user.user_metadata.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      : <span style={{ fontSize: '14px', fontWeight: '800', color: '#0E1726' }}>{(user.email?.[0] || '?').toUpperCase()}</span>
-                    }
+                  <button onClick={() => setAvatarOpen(o => !o)} aria-label={t('Account menu', 'Menu du compte')}
+                    style={{ padding: 0, background: 'none', border: 'none', cursor: 'pointer', display: 'flex' }}>
+                    <UserAvatar src={myAvatar || user.user_metadata?.avatar_url} name={user.email} country={myFlag} size={36} ring />
                   </button>
                   {avatarOpen && (
                     <div style={{ position: 'absolute', top: 'calc(100% + 10px)', right: 0, backgroundColor: '#FFFFFF', borderRadius: '12px', boxShadow: '0 12px 36px rgba(0,0,0,0.16)', overflow: 'hidden', width: '180px', zIndex: 200 }}>
@@ -574,12 +585,7 @@ export default function Header() {
                       {user ? (
                         <div style={{ border: '1.5px solid #E3E7ED', borderRadius: '14px', padding: '14px 16px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                            <div style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: '#A9B4C6', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
-                              {user.user_metadata?.avatar_url
-                                ? <img src={user.user_metadata.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                : <span style={{ fontSize: '15px', fontWeight: '800', color: '#0E1726' }}>{(user.email?.[0] || '?').toUpperCase()}</span>
-                              }
-                            </div>
+                            <UserAvatar src={myAvatar || user.user_metadata?.avatar_url} name={user.email} country={myFlag} size={38} />
                             <div style={{ minWidth: 0 }}>
                               <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {user.user_metadata?.username || user.email?.split('@')[0] || 'Player'}

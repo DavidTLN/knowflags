@@ -154,7 +154,7 @@ export default async function Page({ params }) {
   if (authorIds.length) {
     const { data: profs } = await supabase
       .from('public_profiles')
-      .select('user_id, username, avatar_url')
+      .select('user_id, username, avatar_url, country')
       .in('user_id', authorIds)
     for (const p of (profs || [])) profilesById[p.user_id] = p
   }

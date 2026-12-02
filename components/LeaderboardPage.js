@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase-client'
 import { track } from '@/lib/track'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
+import UserAvatar from '@/components/UserAvatar'
 
 const GAMES = [
   { key: 'flag-reveal',  en: 'Flag Reveal',  fr: 'Flag Reveal' },
@@ -132,16 +133,6 @@ function isCurrentPeriod(type, key) {
   return key === getCurrentPeriodKey(type)
 }
 
-function Avatar({ name, size = 40 }) {
-  const initial = (name || '?').charAt(0).toUpperCase()
-  const hue = (name || '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0) % 360
-  return (
-    <div style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, backgroundColor: `hsl(${hue}, 55%, 65%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: size * 0.4, color: 'white' }}>
-      {initial}
-    </div>
-  )
-}
-
 function LeaderboardRow({ entry, rank, isMe, locale }) {
   const t = (en, fr) => locale === 'fr' ? fr : en
   const displayName = entry.username || `User #${(entry.email_hash || '??????').slice(0, 6)}`
@@ -154,16 +145,8 @@ function LeaderboardRow({ entry, rank, isMe, locale }) {
           : <span style={{ fontSize: '14px', fontWeight: '700', color: '#8A94A6' }}>#{rank}</span>
         }
       </div>
-      <div style={{ position: 'relative', flexShrink: 0 }}>
-        <Avatar name={displayName} size={38} />
-        {entry.country && (
-          <img loading="lazy" decoding="async"
-            src={`https://flagcdn.com/w20/${entry.country.toLowerCase()}.png`}
-            alt={entry.country}
-            style={{ position: 'absolute', bottom: '-2px', right: '-4px', width: '16px', height: '11px', objectFit: 'contain', borderRadius: '2px', border: '1px solid white', boxShadow: '0 1px 3px rgba(0,0,0,0.2)' }}
-          />
-        )}
-      </div>
+      {/* Same avatar as the header and forum: flag (profiles.country) or Knowflags logo in the corner */}
+      <UserAvatar name={displayName} country={entry.country?.toLowerCase()} size={38} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
@@ -402,7 +385,8 @@ export default function LeaderboardPage() {
         {/* My rank banner */}
         {myRank && myUserId && (
           <div style={{ backgroundColor: '#0E1726', borderRadius: '12px', padding: '14px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            {myRank <= 3 ? <Medal rank={myRank} size={30} /> : <span style={{ fontSize: '18px', fontWeight: 800, color: 'white' }}>#{myRank}</span>}
+            {myRank <= 3 && <Medal rank={myRank} size={30} />}
+            {(() => { const me = entries.find(e => e.user_id === myUserId); return <UserAvatar name={me?.username || '?'} country={me?.country?.toLowerCase()} size={36} /> })()}
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '13px', fontWeight: '700', color: 'white' }}>{t('Your rank', 'Votre classement')}</div>
               <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)' }}>

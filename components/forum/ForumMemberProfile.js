@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import UserAvatar from '@/components/UserAvatar'
 
 const C = {
   navy: '#0E1726', gold: '#F4B400', green: '#12804A', red: '#D62828', blue: '#2448D8',
@@ -39,10 +40,7 @@ export default function ForumMemberProfile({ stats, badges, topics, locale }) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
             {/* Avatar */}
-            {stats.avatar_url
-              ? <img src={stats.avatar_url} alt="" style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', border: '3px solid rgba(255,255,255,0.2)' }} />
-              : <span style={{ width: '72px', height: '72px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.15)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', fontWeight: 800 }}>{initials(stats.username)}</span>
-            }
+            <UserAvatar src={stats.avatar_url} name={stats.username} country={stats.country} size={72} />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                 <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3.5vw, 32px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff' }}>{stats.username}</h1>

@@ -8,6 +8,7 @@ import { track } from '@/lib/track'
 import ForumIcon from '@/components/forum/ForumIcon'
 import RichText from '@/components/forum/RichText'
 import RichTextEditor from '@/components/forum/RichTextEditor'
+import UserAvatar from '@/components/UserAvatar'
 
 // Vrai vide d'un contenu HTML : on regarde le texte réel (ignore <br>, <div>).
 function isEmptyHtml(html) {
@@ -60,13 +61,9 @@ function MetaItem({ icon, children }) {
 function yearOf(iso) { return iso ? new Date(iso).getFullYear() : null }
 function initials(n) { return n ? n.trim().slice(0, 2).toUpperCase() : '?' }
 
+// Member avatar with their flag (profiles.country) or the Knowflags logo in the corner
 function Avatar({ profile, size }) {
-  if (profile?.avatar_url) return <img loading="lazy" decoding="async" src={profile.avatar_url} alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover' }} />
-  return (
-    <span style={{ width: size, height: size, borderRadius: '50%', backgroundColor: '#EEF1F5', color: C.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.34, fontWeight: 700, margin: '0 auto' }}>
-      {initials(profile?.username)}
-    </span>
-  )
+  return <UserAvatar src={profile?.avatar_url} name={profile?.username} country={profile?.country} size={size} style={{ display: 'block', margin: '0 auto' }} />
 }
 
 function roleLabel(role, locale) {
@@ -190,7 +187,7 @@ export default function ForumThread({ category, parent, topic, initialPosts, loc
       return
     }
     // récupérer le profil courant pour l'affichage immédiat
-    const { data: prof } = await sb.from('public_profiles').select('user_id, username, avatar_url, created_at').eq('user_id', user.id).maybeSingle()
+    const { data: prof } = await sb.from('public_profiles').select('user_id, username, avatar_url, created_at, country').eq('user_id', user.id).maybeSingle()
     setPosts(prev => [...prev, { ...data, author: prof || null, authorRole: null, likeCount: 0 }])
     track('forum_reply_create', { forum_category: category?.slug || null, content_id: String(topic.id), has_image: /<img\b/i.test(body || ''), moderation_status: 'published' })
     setBody(''); setSubmitting(false)

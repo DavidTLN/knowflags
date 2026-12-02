@@ -76,7 +76,7 @@ export default async function Page({ params }) {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: isFr ? `Drapeau de ${name}` : `Flag of ${name}`,
-        image: city.image_path ? `${BASE_URL}${city.image_path}` : undefined,
+        image: city.image_path ? (/^https?:\/\//.test(city.image_path) ? city.image_path : `${BASE_URL}${city.image_path}`) : undefined,
         url: `${BASE_URL}/${locale}/flags/regions/${slug}`,
         publisher: {
           '@type': 'Organization', name: 'Knowflags', url: BASE_URL,

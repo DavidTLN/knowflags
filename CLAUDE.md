@@ -74,6 +74,9 @@ object itself (Chequered flag, White flag). The detail page title adds "flag".
 Never draw or upload copyrighted fictional artwork. Fictional flag images come only
 from Wikimedia Commons (free licences), hotlinked with `image_credit` (author |
 licence | Wikimedia Commons) and `image_source_url`; without one, a placeholder shows.
+The credit shows on the detail page only when the licence requires attribution
+(CC BY, CC BY-SA, GPL); public domain and CC0 images show none. Never remove it for
+those licences, even for self-hosted copies.
 
 ## Country facts (quiz data)
 

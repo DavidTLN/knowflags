@@ -113,7 +113,8 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
       ) : (
         <FlagPlaceholder size={64} label={isFiction ? t('Image not available yet', 'Image pas encore disponible') : t('Image coming soon', 'Image à venir')} />
       )}
-      {row.image_url && row.image_credit && row.image_source_url && (
+      {/* Credit only where the licence requires it (CC BY, CC BY-SA, GPL…): public domain and CC0 images need none */}
+      {row.image_url && row.image_credit && row.image_source_url && !/public domain|domaine public|\bcc0\b/i.test(row.image_credit) && (
         <a href={row.image_source_url} target="_blank" rel="noopener noreferrer"
           style={{ position: 'absolute', right: '10px', bottom: '8px', maxWidth: 'calc(100% - 20px)', padding: '3px 8px', borderRadius: '9999px', backgroundColor: 'rgba(255,255,255,0.85)', color: MUTED, fontSize: '11px', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {t('Image', 'Image')}: {row.image_credit}

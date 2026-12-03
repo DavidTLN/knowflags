@@ -67,6 +67,10 @@ institutions, special, fictional; taxonomy in `lib/thematicFlags.js`). Pages:
 flags as separate entries that open `/flags/beliefs?category=…`; other
 sub-categories are page filters only. Suggestions use flag_type `thematic`
 (classification in `submissions.metadata.thematic`) and are inserted on approval.
+Names never contain "flag" / "drapeau" (we are on a flag site; country names don't
+either): use the people, movement or body itself ("Kurds (Ala Rengîn)" / "Kurdes
+(Ala Rengîn)", "Buddhism" / "Bouddhisme"). Only exceptions: flags whose name is the
+object itself (Chequered flag, White flag). The detail page title adds "flag".
 Never draw or upload copyrighted fictional artwork. Fictional flag images come only
 from Wikimedia Commons (free licences), hotlinked with `image_credit` (author |
 licence | Wikimedia Commons) and `image_source_url`; without one, a placeholder shows.

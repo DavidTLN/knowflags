@@ -110,11 +110,11 @@ export default function DailyChallenges() {
 
   const cards = [
     { key: 'flagcross', href: `games/flagcross/daily${q}`, art: 'flagcross', title: t('Daily Flag Crossword', 'Drapeaux croisés du jour'),
-      desc: t('A crossword made of flags. Unlimited tries: green first time, orange on the 2nd, red beyond.', 'Des mots croisés de drapeaux. Essais illimités : vert du premier coup, orange au 2e, rouge au-delà.'), time: t('about 6 min', 'environ 6 min'), isNew: true },
+      desc: t('A crossword made of flags. Unlimited tries: green first time, orange on the 2nd, red beyond.', 'Des mots croisés de drapeaux. Essais illimités : vert du premier coup, orange au 2e, rouge au-delà.'), time: t('about 6 min', 'environ 6 min') },
     { key: 'flag', href: `games/daily${q}`, art: 'flag-reveal', title: t('Flag of the day', 'Drapeau du jour'),
       desc: t('One mystery flag, revealed bit by bit. 5 guesses.', 'Un drapeau mystère qui se dévoile petit à petit. 5 essais.'), time: t('about 2 min', 'environ 2 min') },
     { key: 'camembert', href: `games/camembert/daily${q}`, art: 'camembert', title: t('Camembert of the day', 'Camembert du jour'),
-      desc: t('One colour chart: find the flag in 5 guesses.', 'Un camembert de couleurs : trouve le drapeau en 5 essais.'), time: t('about 2 min', 'environ 2 min'), isNew: true },
+      desc: t('One colour chart: find the flag in 5 guesses.', 'Un camembert de couleurs : trouve le drapeau en 5 essais.'), time: t('about 2 min', 'environ 2 min') },
   ]
 
   return (
@@ -149,14 +149,13 @@ export default function DailyChallenges() {
             const label = s?.done ? (c.key === 'flagcross' || s.won ? t('Done', 'Terminé') : t('Not found', 'Pas trouvé')) : s?.started ? t('In progress', 'En cours') : t('To do', 'À faire')
             return (
               <Link key={c.key} prefetch={false} href={`/${locale}/${c.href}`}
-                style={{ textDecoration: 'none', color: C.ink, backgroundColor: '#FFFFFF', border: `1.5px solid ${!s?.done && c.isNew && isToday ? C.gold : C.line}`, borderRadius: '14px', padding: '12px 14px', display: 'flex', gap: '14px', alignItems: 'center' }}>
+                style={{ textDecoration: 'none', color: C.ink, backgroundColor: '#FFFFFF', border: `1.5px solid ${C.line}`, borderRadius: '14px', padding: '12px 14px', display: 'flex', gap: '14px', alignItems: 'center' }}>
                 <span style={{ position: 'relative', flexShrink: 0 }}>
                   <Art game={c.art} />
                   {s?.done && <span style={{ position: 'absolute', right: '-4px', bottom: '-4px', width: '22px', height: '22px', borderRadius: '9999px', backgroundColor: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #FFFFFF' }}><GameIcon name="check" size={12} color="#FFFFFF" strokeWidth={3} /></span>}
                 </span>
                 <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3px' }}>
                   <span style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
-                    {c.isNew && isToday && !s?.started && <span style={{ backgroundColor: '#FFF6D6', color: '#7A5A00', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', padding: '3px 8px', borderRadius: '9999px' }}>{t('New', 'Nouveau')}</span>}
                     <span style={{ fontSize: '12px', fontWeight: 600, color: s?.done ? C.green : C.muted }}>{label} | {c.time}</span>
                   </span>
                   <span style={{ fontFamily: 'var(--font-display), system-ui, sans-serif', fontSize: '19px', fontWeight: 800, letterSpacing: '-0.01em' }}>{c.title}</span>

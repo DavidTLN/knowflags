@@ -34,7 +34,7 @@ export function PhotoIdBlock({ locale }) {
         </svg>
         <div style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'inline-block', padding: '3px 8px', borderRadius: '9999px', backgroundColor: '#FFF6D6', color: '#7A5A00', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', marginBottom: '6px' }}>{t('New', 'Nouveau')}</span>
-          <h2 style={{ margin: '0 0 4px', fontFamily: 'var(--font-display), Inter, sans-serif', fontSize: '24px', fontWeight: 700, letterSpacing: '-0.01em', color: '#0E1726' }}>{t('Seen a flag?', 'Tu as vu un drapeau ?')}</h2>
+          <h2 style={{ margin: '0 0 4px', fontFamily: 'var(--font-display), Inter, sans-serif', fontSize: '24px', fontWeight: 700, letterSpacing: '-0.01em', color: '#0E1726' }}>{t('Seen a flag you don’t recognise?', 'Tu as vu un drapeau que tu ne reconnais pas ?')}</h2>
           <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.55, color: '#566173', maxWidth: '560px' }}>
             {t('Take a photo: we compare it with our thousands of flags, right on your device.', 'Prends-le en photo : on le compare à nos milliers de drapeaux, directement sur ton appareil.')}
           </p>

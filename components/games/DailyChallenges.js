@@ -111,7 +111,7 @@ export default function DailyChallenges() {
   const cards = [
     { key: 'flagcross', href: `games/flagcross/daily${q}`, art: 'flagcross', title: t('Daily Flag Crossword', 'Drapeaux croisés du jour'),
       desc: t('A crossword made of flags. Unlimited tries: green first time, orange on the 2nd, red beyond.', 'Des mots croisés de drapeaux. Essais illimités : vert du premier coup, orange au 2e, rouge au-delà.'), time: t('about 6 min', 'environ 6 min'), isNew: true },
-    { key: 'flag', href: `games/daily${q}`, art: 'daily', title: t('Flag of the day', 'Drapeau du jour'),
+    { key: 'flag', href: `games/daily${q}`, art: 'flag-reveal', title: t('Flag of the day', 'Drapeau du jour'),
       desc: t('One mystery flag, revealed bit by bit. 5 guesses.', 'Un drapeau mystère qui se dévoile petit à petit. 5 essais.'), time: t('about 2 min', 'environ 2 min') },
     { key: 'camembert', href: `games/camembert/daily${q}`, art: 'camembert', title: t('Camembert of the day', 'Camembert du jour'),
       desc: t('One colour chart: find the flag in 5 guesses.', 'Un camembert de couleurs : trouve le drapeau en 5 essais.'), time: t('about 2 min', 'environ 2 min'), isNew: true },

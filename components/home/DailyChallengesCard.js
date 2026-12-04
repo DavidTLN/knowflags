@@ -29,7 +29,7 @@ export default function DailyChallengesCard({ locale = 'en' }) {
 
   const rows = [
     { key: 'flagcross', href: 'games/flagcross/daily', icon: <Art game="flagcross" />, name: t('Daily Flag Crossword', 'Drapeaux croisés du jour'), desc: t('A crossword made of flags', 'Des mots croisés de drapeaux') },
-    { key: 'flag', href: 'games/daily', icon: <Art game="daily" />, name: t('Flag of the day', 'Drapeau du jour'), desc: t('One mystery flag, 5 guesses', 'Un drapeau mystère, 5 essais') },
+    { key: 'flag', href: 'games/daily', icon: <Art game="flag-reveal" />, name: t('Flag of the day', 'Drapeau du jour'), desc: t('One mystery flag, 5 guesses', 'Un drapeau mystère, 5 essais') },
     { key: 'camembert', href: 'games/camembert/daily', icon: <Art game="camembert" />, name: t('Camembert of the day', 'Camembert du jour'), desc: t('Find the flag from its colours', 'Trouve le drapeau d’après ses couleurs') },
   ]
   const done = status ? doneCount(status) : 0

@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
   const title = isFr
-    ? 'Flag Reveal - Devine le drapeau'
-    : 'Flag Reveal - Guess the Flag'
+    ? 'Révèle le drapeau - Devine le drapeau tuile par tuile'
+    : 'Reveal the flag - Guess the flag tile by tile'
   const description = isFr
     ? 'Devine le drapeau en 5 essais. Les tuiles se révèlent progressivement - construis ta série !'
     : 'Guess the flag in 5 tries. Tiles reveal progressively - build your streak!'
@@ -39,7 +39,7 @@ export default async function FlagRevealPage({ params }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Game',
-    name: 'Flag Reveal',
+    name: locale === 'fr' ? 'Révèle le drapeau' : 'Reveal the flag',
     description: locale === 'fr'
       ? 'Devine le drapeau en 5 essais.'
       : 'Guess the flag in 5 tries.',

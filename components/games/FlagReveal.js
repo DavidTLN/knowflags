@@ -420,7 +420,7 @@ export default function FlagReveal() {
 
   // ── SETUP ────────────────────────────────────────────────────────────────────
   if (!difficulty) return (
-    <GameSetup locale={locale} title="Flag Reveal"
+    <GameSetup locale={locale} title={(locale === 'fr' ? 'Révèle le drapeau' : 'Reveal the flag')}
       description={locale === 'fr' ? 'Le drapeau est caché sous des tuiles. Chaque proposition révèle les couleurs en commun.' : 'The flag hides behind tiles. Each guess reveals the colours you got right.'}
       onPlay={() => setDifficulty(pendingDiff)}
       footnote={locale === 'fr' ? '100 pts au 1er essai, 75 au 2e, 50 au 3e | bonus de série' : '100 pts on the 1st guess, 75 on the 2nd, 50 on the 3rd | streak bonus'}>
@@ -441,7 +441,7 @@ export default function FlagReveal() {
     const bestRun  = gameHistory.reduce((a, h) => { const cur = h.won ? a.cur + 1 : 0; return { cur, best: Math.max(a.best, cur) } }, { cur: 0, best: 0 }).best
     const resetRun = () => { setLives(MAX_LIVES); setStreak(0); scoreRef.current = 0; setScore(0); setElapsed(0); setGameHistory([]) }
     return (
-      <GameOver locale={locale} title="Flag Reveal"
+      <GameOver locale={locale} title={(locale === 'fr' ? 'Révèle le drapeau' : 'Reveal the flag')}
         headline={difficulty === 'easy' ? `${wonCount} / ${total}` : `${score.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US')} pts`}
         subline={`${total} ${locale === 'fr' ? 'drapeaux' : 'flags'} | ${formatTime(elapsed)}`}
         stats={[
@@ -449,7 +449,7 @@ export default function FlagReveal() {
           [bestRun, locale === 'fr' ? 'meilleure série' : 'best streak'],
           [formatTime(elapsed), locale === 'fr' ? 'temps' : 'time'],
         ]}
-        cta={<GuestSaveCTA user={user} locale={locale} game="flag-reveal" mode="flag_reveal" score={score} bestStreak={bestRun} correct={wonCount} played={total} label="Flag Reveal" compact />}
+        cta={<GuestSaveCTA user={user} locale={locale} game="flag-reveal" mode="flag_reveal" score={score} bestStreak={bestRun} correct={wonCount} played={total} label={(locale === 'fr' ? 'Révèle le drapeau' : 'Reveal the flag')} compact />}
         onPlayAgain={() => { resetRun(); startNewFlag(); setGameState('playing'); startSessionTimer() }}
         onSettings={() => { resetRun(); setDifficulty(null) }}
         settingsLabel={locale === 'fr' ? 'Changer de mode' : 'Change mode'}
@@ -658,7 +658,7 @@ export default function FlagReveal() {
       <style>{GAME_CSS}</style>
       <PlayBar locale={locale} maxWidth="1100px" onQuit={() => setShowQuitConfirm(true)}
         center={<>
-          <span style={{ fontSize: '15px', fontWeight: 800, color: 'white' }}>Flag Reveal</span>
+          <span style={{ fontSize: '15px', fontWeight: 800, color: 'white' }}>{(locale === 'fr' ? 'Révèle le drapeau' : 'Reveal the flag')}</span>
           <span style={{ ...pillStyle(false, GC.steel), fontSize: '12px', fontWeight: 700 }}>{difficulty === 'easy' ? (locale === 'fr' ? 'Entraînement' : 'Training') : 'Normal'}</span>
         </>}
         right={<>

@@ -83,9 +83,9 @@ export default async function Home({ params }) {
       />
       <main>
         <HomeHero locale={locale} />
-        <PhotoIdBlock locale={locale} />
         <Hero />
         <CategoryGrid />
+        <PhotoIdBlock locale={locale} />
         <FlagFinder rows={finderRows} locale={locale} />
         <GamesModule locale={locale} />
         <LatestArticles posts={latestPosts} locale={locale} />

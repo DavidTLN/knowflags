@@ -33,7 +33,7 @@ export function CrossGrid({ puzzle, placed, selected, activeWord, onCell, locale
   const inActive = new Set(activeWord != null ? puzzle.words[activeWord].cells : [])
   const keys = Object.keys(puzzle.cells)
   return (
-    <div role="grid" aria-label={t('FlagCross grid', 'Grille FlagCross')}
+    <div role="grid" aria-label={t('Flag Cross grid', 'Grille Flag Cross')}
       style={{ width: '100%', maxWidth: `min(${maxSize}px, 100%)`, aspectRatio: '1 / 1', display: 'grid', gridTemplateColumns: `repeat(${GRID}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${GRID}, minmax(0, 1fr))`, gap: '4px', margin: '0 auto' }}>
       {keys.map(k => {
         const [r, c] = k.split(',').map(Number)

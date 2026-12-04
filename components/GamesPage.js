@@ -11,11 +11,11 @@ import GameArt, { CamembertPie } from '@/components/games/GameArt'
 
 const GAMES = [
   { key: 'daily',        icon: '',   en: 'Flag of the Day', fr: 'Drapeau du jour', descEn: 'One mystery flag a day, the same for everyone', descFr: 'Un drapeau mystère par jour, le même pour tous', color: '#F4B400', difficulty: 'easy'   },
-  { key: 'flag-reveal',  icon: '🏳️', en: 'Flag Reveal',  fr: 'Flag Reveal',  descEn: 'Uncover the flag tile by tile',        descFr: 'Révèle le drapeau tuile par tuile',          color: '#2448D8', difficulty: 'easy'   },
+  { key: 'flag-reveal',  icon: '🏳️', en: 'Reveal the flag',  fr: 'Révèle le drapeau',  descEn: 'Uncover the flag tile by tile',        descFr: 'Révèle le drapeau tuile par tuile',          color: '#2448D8', difficulty: 'easy'   },
   { key: 'flag-quiz',    icon: '❓',  en: 'Flag Quiz',    fr: 'Flag Quiz',    descEn: 'Multiple choice flag challenge',       descFr: 'Quel est ce drapeau ?',                     color: '#12804A', difficulty: 'easy'   },
   { key: 'capital-city', icon: '🏙️', en: 'Capital2Flag', fr: 'Capital2Flag', descEn: 'Match the capital to its country',     descFr: 'Trouve la capitale du pays',                 color: '#EA580C', difficulty: 'medium' },
   { key: 'flag-drawing', icon: '✏️',  en: 'Flag Draw',    fr: 'Flag Draw',    descEn: 'Can you draw it from memory?',         descFr: 'Sauras-tu le dessiner de mémoire ?',         color: '#7C3AED', difficulty: 'hard'   },
-  { key: 'flagcross', icon: '',   en: 'FlagCross', fr: 'FlagCross', descEn: 'A crossword made of flags', descFr: 'Des mots croisés de drapeaux', color: '#2448D8', difficulty: 'medium' },
+  { key: 'flagcross', icon: '',   en: 'Flag Cross', fr: 'Flag Cross', descEn: 'A crossword made of flags', descFr: 'Des mots croisés de drapeaux', color: '#2448D8', difficulty: 'medium' },
   { key: 'camembert', icon: '',   en: 'The Camembert Game', fr: 'Le jeu du camembert', descEn: 'Guess the flag from its colour chart', descFr: 'Devine le drapeau d’après ses couleurs', color: '#D62828', difficulty: 'medium' },
   { key: 'flag-ranker',  icon: '🏆',  en: 'Flag Rank',    fr: 'Flag Rank',    descEn: 'Rank countries by area, GDP and more', descFr: 'Classe les pays par superficie, PIB…',       color: '#F4B400', difficulty: 'medium' },
   { key: 'flag-clue',    icon: '🔍',  en: 'Flag Clue',    fr: 'Flag Clue',    descEn: 'Guess the country from fun facts',     descFr: 'Devine le pays grâce à des anecdotes',       color: '#DB2777', difficulty: 'medium' },
@@ -121,7 +121,7 @@ export default function GamesPage({ locale = 'en' }) {
               <Link prefetch={false} href={`/${locale}/games/today`} className="kf-side-card" style={{ backgroundColor: '#0E1726', color: '#FFFFFF' }}>
                 <span style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#F4B400' }}>{t('Daily challenges', 'Défis du jour')}</span>
                 <span style={{ fontFamily: 'var(--font-display), Inter, sans-serif', fontSize: '20px', fontWeight: 800, lineHeight: 1.2 }}>{t('Three challenges, every day', 'Trois défis, chaque jour')}</span>
-                <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{t('FlagCross, Flag and Camembert of the day', 'FlagCross, Drapeau et Camembert du jour')}</span>
+                <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{t('Flag Crossword, Flag and Camembert of the day', 'Drapeaux croisés, Drapeau et Camembert du jour')}</span>
                 <span style={{ marginTop: '6px', alignSelf: 'flex-start', height: '40px', padding: '0 16px', display: 'inline-flex', alignItems: 'center', borderRadius: '10px', backgroundColor: '#F4B400', color: '#0E1726', fontSize: '14px', fontWeight: 800 }}>{t('Play', 'Jouer')}</span>
               </Link>
               <Link prefetch={false} href={`/${locale}/leaderboard`} className="kf-side-card" style={{ flex: 1, backgroundColor: '#FFF4D6', color: '#0E1726' }}>

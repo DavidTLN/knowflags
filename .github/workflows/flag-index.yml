@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "knowflags-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/data/flag-index.bin public/data/flag-index.json
+          git add public/data/flag-index.bin public/data/flag-index.json public/data/flag-colors.json
           git commit -m "Rebuild flag photo index" || echo "nothing to commit"
           git pull --rebase origin main
           git push origin HEAD:main

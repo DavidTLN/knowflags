@@ -6,10 +6,10 @@ const BASE_URL = 'https://knowflags.com'
 export async function generateMetadata({ params }) {
   const { locale } = await params
   const isFr = locale === 'fr'
-  const title = isFr ? 'Défis du jour : FlagCross, Drapeau et Camembert du jour' : 'Daily challenges: FlagCross, Flag and Camembert of the day'
+  const title = isFr ? 'Défis du jour : drapeaux croisés, drapeau et camembert du jour' : 'Daily challenges: flag crossword, flag and camembert of the day'
   const description = isFr
-    ? 'Trois défis de drapeaux chaque jour, les mêmes pour tout le monde : FlagCross du jour, Drapeau du jour et Camembert du jour.'
-    : 'Three flag challenges every day, the same for everyone: FlagCross, Flag and Camembert of the day.'
+    ? 'Trois défis de drapeaux chaque jour, les mêmes pour tout le monde : Drapeaux croisés du jour, Drapeau du jour et Camembert du jour.'
+    : 'Three flag challenges every day, the same for everyone: Daily Flag Crossword, Flag of the day and Camembert of the day.'
   return {
     title, description,
     alternates: pageAlternates(locale, '/games/today'),

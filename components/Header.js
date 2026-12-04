@@ -11,16 +11,16 @@ import { switchLocale } from '@/lib/locale'
 import { track } from '@/lib/track'
 import GameIcon from '@/components/games/GameIcon'
 import UserAvatar from '@/components/UserAvatar'
+import { GameArtMini } from '@/components/games/GameArt'
 import FlagPhotoIdentify from '@/components/photo/FlagPhotoIdentify'
 
 const GAMES = [
-  { key: 'today',        en: 'Daily challenges', fr: 'Défis du jour', descEn: 'FlagCross, Flag and Camembert of the day', descFr: 'FlagCross, Drapeau et Camembert du jour' },
-  { key: 'flagcross',    en: 'FlagCross',    fr: 'FlagCross',    descEn: 'A crossword made of flags', descFr: 'Des mots croisés de drapeaux' },
   { key: 'flag-reveal',  en: 'Reveal the flag',  fr: 'Révèle le drapeau',  descEn: 'Uncover the flag tile by tile',           descFr: 'Révèle le drapeau tuile par tuile' },
   { key: 'flag-quiz',    en: 'Flag Quiz',    fr: 'Quiz Drapeau',    descEn: 'Multiple choice flag challenge',          descFr: 'Quel est ce drapeau ?' },
   { key: 'capital-city', en: 'Capital2Flag', fr: 'Capital2Flag', descEn: 'Match the capital to its country',        descFr: 'Trouve la capitale du pays' },
   { key: 'flag-drawing', en: 'Draw the flag',    fr: 'Dessine le drapeau',    descEn: 'Can you draw it from memory?',            descFr: 'Sauras-tu le dessiner de mémoire ?' },
   { key: 'camembert', en: 'The Camembert Game', fr: 'Le jeu du camembert', descEn: 'Guess the flag from its colour chart', descFr: 'Devine le drapeau d’après ses couleurs' },
+  { key: 'flagcross',    en: 'Flag Cross',    fr: 'Flag Cross',    descEn: 'A crossword made of flags', descFr: 'Des mots croisés de drapeaux' },
   { key: 'flag-ranker',  en: 'Flag Rank',    fr: 'Flag Rank',    descEn: 'Rank countries by area, GDP and more',    descFr: 'Classe les pays par superficie, PIB...' },
   { key: 'flag-clue',    en: 'Clue2flag',    fr: 'Clue2flag',    descEn: 'Guess the country from fun facts',        descFr: 'Devine le pays grâce à des anecdotes' },
   { key: 'flag-locator', en: 'Flag on Map', fr: 'Drapeaux sur carte', descEn: 'Find the country on the map',             descFr: 'Trouve le pays sur la carte' },
@@ -149,6 +149,7 @@ const GameItem = ({ game, onClick, locale, first }) => (
     }}
     onMouseEnter={e => { if (!game.soon) e.currentTarget.style.backgroundColor = '#EEF1F5' }}
     onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent' }}>
+    <GameArtMini game={game.key} width={58} height={40} locale={locale} />
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
         <span style={{ fontSize: '13px', fontWeight: '700', color: game.soon ? '#566173' : '#0E1726' }}>{locale === 'fr' ? game.fr : game.en}</span>
@@ -158,6 +159,24 @@ const GameItem = ({ game, onClick, locale, first }) => (
     </div>
   </div>
 )
+
+// Entrée mise en avant « Défis du jour » en tête du menu Jeux (bureau et mobile)
+function DailyChallengesEntry({ locale, onClick, mobile = false }) {
+  const t = (en, fr) => (locale === 'fr' ? fr : en)
+  return (
+    <Link href={`/${locale}/games/today`} onClick={onClick}
+      style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: mobile ? '0 0 14px' : '8px 8px 0', padding: mobile ? '12px' : '12px 14px', minHeight: '60px', borderRadius: '12px', backgroundColor: '#0E1726', color: '#FFFFFF', textDecoration: 'none', boxShadow: 'inset 0 0 0 1.5px #F4B400' }}>
+      <span aria-hidden="true" style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#F4B400', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <GameIcon name="calendar" size={22} color="#0E1726" />
+      </span>
+      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1px' }}>
+        <span style={{ fontSize: mobile ? '16px' : '14px', fontWeight: 800 }}>{t('Daily challenges', 'Défis du jour')}</span>
+        <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)' }}>{t('Flag crossword, flag and camembert of the day', 'Drapeaux croisés, drapeau et camembert du jour')}</span>
+      </span>
+      <span style={{ fontSize: '11px', fontWeight: 800, color: '#0E1726', backgroundColor: '#F4B400', padding: '3px 8px', borderRadius: '9999px', textTransform: 'uppercase', flexShrink: 0 }}>{t('Every day', 'Chaque jour')}</span>
+    </Link>
+  )
+}
 
 function FlagFR() { return (<svg width="18" height="12" viewBox="0 0 3 2" style={{ borderRadius: '2px', flexShrink: 0 }}><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg>) }
 function FlagGB() { return (<svg width="18" height="12" viewBox="0 0 60 40" style={{ borderRadius: '2px', flexShrink: 0 }}><rect width="60" height="40" fill="#012169"/><line x1="0" y1="0" x2="60" y2="40" stroke="#fff" strokeWidth="8"/><line x1="60" y1="0" x2="0" y2="40" stroke="#fff" strokeWidth="8"/><line x1="0" y1="0" x2="60" y2="40" stroke="#C8102E" strokeWidth="4"/><line x1="60" y1="0" x2="0" y2="40" stroke="#C8102E" strokeWidth="4"/><rect x="0" y="15" width="60" height="10" fill="#fff"/><rect x="25" y="0" width="10" height="40" fill="#fff"/><rect x="0" y="17" width="60" height="6" fill="#C8102E"/><rect x="27" y="0" width="6" height="40" fill="#C8102E"/></svg>) }
@@ -395,7 +414,8 @@ export default function Header() {
                 {t('Games', 'Jeux')}<Chevron open={gamesOpen} />
               </button>
               {gamesOpen && (
-                <DropdownPanel width={560}>
+                <DropdownPanel width={600}>
+                  <DailyChallengesEntry locale={locale} onClick={() => { track('nav_click', { surface: 'mega_games', link_id: 'games_today' }); setGamesOpen(false) }} />
                   <div style={{ padding: '8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0' }}>
                     <div style={{ borderRight: '1px solid #f0f0f0' }}>
                       {GAMES_COL1.map((game, idx) => (
@@ -654,11 +674,13 @@ export default function Header() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B7BB5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
                       <span style={{ fontSize: '13px', fontWeight: '700', color: '#5B7BB5', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{t('Games', 'Jeux')}</span>
                     </button>
+                    <DailyChallengesEntry locale={locale} mobile onClick={() => { track('nav_click', { surface: 'mobile_drawer', link_id: 'games_today' }); closeDrawer() }} />
                     <div style={{ borderTop: '1px solid #E3E7ED' }}>
                       {VISIBLE_GAMES.map(game => (
                         <span key={game.key}
                           onClick={() => { if (!game.soon) { track('nav_click', { surface: 'mobile_drawer', link_id: 'games_' + String(game.key).replace(/-/g, '_') }); router.push(`/${locale}/games/${game.key}`); closeDrawer() } }}
-                          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '15px 2px', fontSize: '16px', fontWeight: '500', borderBottom: '1px solid #E3E7ED', cursor: game.soon ? 'default' : 'pointer', color: game.soon ? '#8A94A6' : '#0E1726' }}>
+                          style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 2px', minHeight: '56px', fontSize: '16px', fontWeight: '500', borderBottom: '1px solid #E3E7ED', cursor: game.soon ? 'default' : 'pointer', color: game.soon ? '#8A94A6' : '#0E1726' }}>
+                          <GameArtMini game={game.key} width={52} height={36} locale={locale} />
                           {t(game.en, game.fr)}
                           {game.soon && <span style={{ fontSize: '10px', color: '#7A4B00', backgroundColor: '#fef3c7', padding: '1px 6px', borderRadius: '99px', fontWeight: '700' }}>{t('Soon', 'Bientôt')}</span>}
                         </span>

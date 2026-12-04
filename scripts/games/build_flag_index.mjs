@@ -16,16 +16,21 @@
 import fs from 'fs'
 import path from 'path'
 import sharp from 'sharp'
+import os from 'os'
 
 export const GW = 12, GH = 8, RW = 240, RH = 160
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
 const countryDir = process.argv[2] || path.join(ROOT, 'node_modules/flag-icons/flags/4x3')
 const LOCAL = ['history', 'regions', 'cities', 'thematic', 'organisations']
 
-async function features(file) {
+const pixels = {}   // clé → rendu 240 × 160 brut (pour les couleurs)
+async function features(file, key) {
   const input = fs.readFileSync(file)
   const { data } = await sharp(input, { density: 144 }).resize(RW, RH, { fit: 'fill' })
     .flatten({ background: '#ffffff' }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const half = Buffer.alloc((RW / 2) * (RH / 2) * 3)       // un pixel sur deux suffit pour les couleurs
+  for (let y = 0; y < RH; y += 2) for (let x = 0; x < RW; x += 2) data.copy(half, ((y / 2) * (RW / 2) + x / 2) * 3, (y * RW + x) * 3, (y * RW + x) * 3 + 3)
+  pixels[key] = half
   const out = Buffer.alloc(GW * GH * 3)
   const bw = RW / GW, bh = RH / GH
   for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
@@ -53,10 +58,29 @@ const keys = [], chunks = []
 let failed = 0
 for (let i = 0; i < jobs.length; i++) {
   const [key, file] = jobs[i]
-  try { chunks.push(await features(file)); keys.push(key) } catch { failed++ }
+  try { chunks.push(await features(file, key)); keys.push(key) } catch { failed++ }
   if (i % 250 === 0) console.log(`${i}/${jobs.length}`)
 }
 fs.mkdirSync(path.join(ROOT, 'public/data'), { recursive: true })
 fs.writeFileSync(path.join(ROOT, 'public/data/flag-index.bin'), Buffer.concat(chunks))
 fs.writeFileSync(path.join(ROOT, 'public/data/flag-index.json'), JSON.stringify({ v: 1, gw: GW, gh: GH, keys }))
+
+// Couleurs principales de chaque drapeau (filtre « Trouver un drapeau par son apparence ») :
+// chaque pixel (un sur deux) reçoit une couleur de base ; une couleur compte au-delà de 3 % de la surface.
+const tmp = path.join(os.tmpdir(), `flagMatch-${Date.now()}.mjs`)
+fs.copyFileSync(path.join(ROOT, 'lib/flagMatch.js'), tmp)
+const { colourName } = await import(tmp)
+const MAP = { maroon: 'red', lightblue: 'blue' }
+const colors = {}
+keys.forEach((key, i) => {
+  const counts = {}, px = pixels[key]
+  let n = 0
+  for (let j = 0; j < px.length; j += 3) {
+    const l = colourName(px[j], px[j + 1], px[j + 2]), c = MAP[l] || l
+    counts[c] = (counts[c] || 0) + 1; n++
+  }
+  colors[key] = Object.entries(counts).filter(([, k]) => k / n >= 0.03).sort((a, b) => b[1] - a[1]).map(([c]) => c).join(',')
+})
+fs.writeFileSync(path.join(ROOT, 'public/data/flag-colors.json'), JSON.stringify(colors))
+fs.rmSync(tmp)
 console.log(`${keys.length} drapeaux indexés, ${failed} ignorés`)

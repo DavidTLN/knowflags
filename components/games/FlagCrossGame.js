@@ -15,9 +15,9 @@ import GameIcon from '@/components/games/GameIcon'
 import GuestSaveCTA from '@/components/games/GuestSaveCTA'
 import HowToPlay, { useHowToPlay, HowToPlayButton } from '@/components/games/HowToPlay'
 import { GameSetup, SetupSection, RulesList, GameOver, PlayBar, Hearts, pillStyle, bigBtnStyle, GC } from '@/components/games/GameSetup'
-import FlagCrossLayout from '@/components/games/flagcross/FlagCrossLayout'
-import { FlagPicker, wordOf, hintText, C } from '@/components/games/flagcross/FlagCrossUI'
-import useFlagCrossData from '@/components/games/flagcross/useFlagCrossData'
+import FlagCrossLayout from '@/components/games/flagcross/Flag CrossLayout'
+import { FlagPicker, wordOf, hintText, C } from '@/components/games/flagcross/Flag CrossUI'
+import useFlagCrossData from '@/components/games/flagcross/useFlag CrossData'
 import { flagCrossSteps } from '@/components/games/flagcross/howto'
 import { generatePuzzle, failedRules, cellCandidates, isCrossing, criterionLabel } from '@/lib/flagCross'
 
@@ -146,12 +146,12 @@ export default function FlagCrossGame() {
         }
         if (ps) await sb.from('player_stats').update(row).eq('id', ps.id)
         else await sb.from('player_stats').insert({ user_id: user.id, game: GAME_KEY, ...row })
-      } catch (e) { console.error('FlagCross save:', e?.message) }
+      } catch (e) { console.error('Flag Cross save:', e?.message) }
     })()
   }, [phase]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const title = 'FlagCross'
-  const how = <HowToPlay open={howOpen} onClose={() => setHowOpen(false)} title={t('How to play FlagCross', 'Comment jouer à FlagCross')} steps={flagCrossSteps(locale, 'classic')} closeLabel={t('Got it', 'C’est parti')} />
+  const title = 'Flag Cross'
+  const how = <HowToPlay open={howOpen} onClose={() => setHowOpen(false)} title={t('How to play Flag Cross', 'Comment jouer à Flag Cross')} steps={flagCrossSteps(locale, 'classic')} closeLabel={t('Got it', 'C’est parti')} />
 
   if (!countries) return <PageLoader label={t('Loading...', 'Chargement...')} />
 
@@ -163,7 +163,7 @@ export default function FlagCrossGame() {
           description={t('A crossword made of flags. Every flag must match its clues, crossings match two.', 'Des mots croisés de drapeaux. Chaque drapeau respecte sa définition, les cases croisées en respectent deux.')}
           secondary={
             <Link prefetch={false} href={`/${locale}/games/flagcross/daily`} className="kf-gs-btn" style={{ ...bigBtnStyle('secondary'), textDecoration: 'none' }}>
-              <GameIcon name="calendar" size={18} color={GC.navy} />{t('FlagCross of the day', 'FlagCross du jour')}
+              <GameIcon name="calendar" size={18} color={GC.navy} />{t('Daily Flag Crossword', 'Drapeaux croisés du jour')}
             </Link>
           }>
           <SetupSection label={t('Rules', 'Règles')} right={<HowToPlayButton onClick={() => setHowOpen(true)} label={t('How to play', 'Comment jouer')} />}>

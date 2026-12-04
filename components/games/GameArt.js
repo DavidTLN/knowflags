@@ -178,3 +178,16 @@ export default function GameArt({ game, height = 112, locale = 'en' }) {
       )
   }
 }
+
+// Vignette réduite d'une illustration (menu, défis du jour) : dessinée en grand puis
+// réduite, pour garder exactement les mêmes proportions que sur la page Jeux.
+export function GameArtMini({ game, width = 56, height = 40, locale = 'en' }) {
+  const scale = height / 112
+  return (
+    <span aria-hidden="true" style={{ width, height, display: 'block', overflow: 'hidden', borderRadius: Math.round(12 * scale + 2), flexShrink: 0, pointerEvents: 'none' }}>
+      <span style={{ display: 'block', width: width / scale, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+        <GameArt game={game} height={112} locale={locale} />
+      </span>
+    </span>
+  )
+}

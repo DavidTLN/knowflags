@@ -9,12 +9,12 @@ import Footer from '@/components/Footer'
 import UserAvatar from '@/components/UserAvatar'
 
 const GAMES = [
-  { key: 'flag-reveal',  en: 'Flag Reveal',  fr: 'Flag Reveal' },
+  { key: 'flag-reveal',  en: 'Reveal the flag',  fr: 'Révèle le drapeau' },
   { key: 'flag-quiz',    en: 'Flag Quiz',    fr: 'Flag Quiz' },
   { key: 'capital-city', en: 'Capital2Flag', fr: 'Capital2Flag' },
   { key: 'flag-drawing', en: 'Flag Draw',    fr: 'Flag Draw' },
   { key: 'camembert',    en: 'The Camembert Game', fr: 'Le jeu du camembert' },
-  { key: 'flagcross',    en: 'FlagCross',    fr: 'FlagCross' },
+  { key: 'flagcross',    en: 'Flag Cross',    fr: 'Flag Cross' },
   { key: 'flag-ranker',  en: 'Flag Rank',    fr: 'Flag Rank' },
   { key: 'flag-clue',    en: 'Flag Clue',    fr: 'Flag Clue' },
   { key: 'flag-locator', en: 'Flag Locator', fr: 'Flag Locator' },

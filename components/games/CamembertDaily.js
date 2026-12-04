@@ -15,7 +15,7 @@ import { PlayBar, bigBtnStyle, pillStyle, GC } from '@/components/games/GameSetu
 import { Pie, sameSlices } from '@/components/games/CamembertGame'
 import PALETTES from '@/data/games/camembert.json'
 import { zurichDayKey } from '@/lib/dailyFlag'
-import { readDaily, writeDaily, dailyNumber, CAM_STORE } from '@/lib/dailyChallenges'
+import { readDaily, writeDaily, dailyNumber, dayFromUrl, CAM_STORE } from '@/lib/dailyChallenges'
 import { mulberry32, seedFrom } from '@/lib/flagCross'
 
 const MAX_GUESSES = 5
@@ -29,8 +29,7 @@ function dailyCamembert(isos, key) {
   const sorted = [...isos].sort()
   const n = sorted.length
   if (!n) return null
-  const [y, m, d] = key.split('-').map(Number)
-  const idx = Math.max(0, Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 11, 5)) / 86400000))
+  const idx = Math.max(0, dailyNumber(key) - 1)
   const rand = mulberry32(seedFrom(`camembert-cycle-${Math.floor(idx / n)}`))
   for (let i = sorted.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [sorted[i], sorted[j]] = [sorted[j], sorted[i]] }
   return sorted[idx % n]
@@ -40,7 +39,7 @@ export default function CamembertDaily() {
   const locale = useLocale()
   const t = (en, fr) => (locale === 'fr' ? fr : en)
   const [countries, setCountries] = useState(null)
-  const [dayKey] = useState(() => zurichDayKey())
+  const [dayKey, setDayKey] = useState(null)
   const [state, setState] = useState(null)        // { iso, guesses: [{ iso, twin }], done, won }
   const [typed, setTyped] = useState('')
   const [active, setActive] = useState(0)
@@ -48,18 +47,19 @@ export default function CamembertDaily() {
   const [howOpen, setHowOpen] = useHowToPlay('kf-howto-camembert-daily')
   const inputRef = useRef(null)
 
+  useEffect(() => { const id = setTimeout(() => setDayKey(dayFromUrl()), 0); return () => clearTimeout(id) }, [])
   useEffect(() => {
     createClient().from('countries').select('iso_code, name_en, name_fr, region, entity_type').then(({ data }) => {
       setCountries(Object.fromEntries((data || []).filter(c => PALETTES[c.iso_code]).map(c => [c.iso_code, c])))
     })
   }, [])
 
-  const target = useMemo(() => countries ? dailyCamembert(Object.values(countries).filter(c => c.entity_type === 'sovereign').map(c => c.iso_code), dayKey) : null, [countries, dayKey])
+  const target = useMemo(() => countries && dayKey ? dailyCamembert(Object.values(countries).filter(c => c.entity_type === 'sovereign').map(c => c.iso_code), dayKey) : null, [countries, dayKey])
 
   useEffect(() => {
     if (!target) return
     const saved = readDaily(CAM_STORE)[dayKey]
-    const id = setTimeout(() => setState(saved?.iso === target ? saved : { iso: target, guesses: [], done: false, won: false }), 0)
+    const id = setTimeout(() => setState(saved?.iso === target ? saved : { iso: target, guesses: [], done: false, won: false, late: dayKey !== zurichDayKey() }), 0)
     return () => clearTimeout(id)
   }, [target, dayKey])
 
@@ -108,7 +108,7 @@ export default function CamembertDaily() {
 
   return (
     <div className="kf-gs" style={{ height: 'calc(100dvh - 60px)', display: 'flex', flexDirection: 'column', backgroundColor: GC.navy, color: '#FFFFFF', fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
-      <PlayBar locale={locale} onQuit={() => { window.location.href = `/${locale}/games/today` }}
+      <PlayBar locale={locale} onQuit={() => { window.location.href = `/${locale}/games/today${dayKey !== zurichDayKey() ? `?day=${dayKey}` : ""}` }}
         center={<span style={{ fontSize: '14px', fontWeight: 800 }}>{t('Camembert of the day', 'Camembert du jour')} <span style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>#{num}</span></span>}
         right={<span style={pillStyle()} aria-label={t(`${left} guesses left`, `${left} essais restants`)}>{left}/{MAX_GUESSES}</span>} />
       <div style={{ flex: 1, minHeight: 0, width: '100%', maxWidth: '560px', margin: '0 auto', padding: '10px 16px calc(12px + env(safe-area-inset-bottom))', display: 'flex', flexDirection: 'column', gap: '10px', boxSizing: 'border-box' }}>

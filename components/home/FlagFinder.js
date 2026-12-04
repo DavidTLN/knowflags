@@ -6,13 +6,17 @@
 // filters on the left (type, colours, symbols, shape), live results on the
 // right. Every result says what kind of flag it is under its name.
 //
-// Data: rows from the `countries` table (sovereign states and every other
-// entity type). Regional and city flags have no colours/symbols stored yet, so
-// they cannot be matched until those fields exist.
+// Data: rows from the `countries` table (server props), then every other flag of
+// the base, loaded in the browser after the first paint: regions, cities,
+// thematic and historical flags. Their colours come from public/data/flag-colors.json
+// (worked out from the images by scripts/games/build_flag_index.mjs); only countries
+// have symbols and shapes, so a symbol or shape filter keeps countries only.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
 import Link from 'next/link'
+import { createClient } from '@/lib/supabase-client'
+import { flagHref } from '@/lib/thematicFlags'
 
 const INK = '#0E1726', MUTED = '#566173', LINE = '#E3E7ED', STRONG = '#C9D0DA', SUNKEN = '#EEF1F5', BRAND = '#2448D8'
 
@@ -20,6 +24,9 @@ const TYPES = [
   { key: 'all', en: 'All flags', fr: 'Tous les drapeaux' },
   { key: 'sovereign', en: 'Countries', fr: 'Pays' },
   { key: 'other', en: 'Territories', fr: 'Territoires' },
+  { key: 'sub', en: 'Regions and cities', fr: 'Régions et villes' },
+  { key: 'thematic', en: 'Thematic', fr: 'Thématiques' },
+  { key: 'history', en: 'Historical', fr: 'Historiques' },
 ]
 
 const COLORS = [
@@ -58,7 +65,14 @@ const KIND = {
   dependent_territory: { en: 'Territory', fr: 'Territoire' },
   autonomous_region: { en: 'Autonomous region', fr: 'Région autonome' },
   partially_recognized: { en: 'Partially recognised state', fr: 'État partiellement reconnu' },
+  region: { en: 'Region', fr: 'Région' },
+  city: { en: 'City', fr: 'Ville' },
+  thematic: { en: 'Thematic flag', fr: 'Drapeau thématique' },
+  history: { en: 'Former flag', fr: 'Ancien drapeau' },
 }
+const GROUP_OF = (kind) => kind === 'sovereign' ? 'sovereign' : kind === 'region' || kind === 'city' ? 'sub' : kind === 'thematic' ? 'thematic' : kind === 'history' ? 'history' : 'other'
+const ORDER = { sovereign: 0, other: 1, sub: 2, thematic: 3, history: 4 }
+const PAGE = 24
 
 const lower = (a) => (a || []).map(x => String(x).toLowerCase())
 
@@ -83,6 +97,46 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
   const [symbols, setSymbols] = useState(['Cross'])
   const [shapes, setShapes] = useState([])
   const [showAll, setShowAll] = useState(false)
+  const [limit, setLimit] = useState(PAGE)
+  const [extra, setExtra] = useState([])
+
+  // Pays : depuis les props du serveur
+  const base = useMemo(() => rows.map(r => ({
+    key: `c:${r.iso_code}`, kind: r.entity_type || 'sovereign', name_en: r.name_en, name_fr: r.name_fr, colors: r.colors, symbols: r.symbols || [], shape: r.shape,
+    href: `/${locale}/countries/${r.iso_code}`, img: r.flag_url || `https://flagcdn.com/w320/${r.iso_code}.png`, contentType: 'country', contentId: String(r.iso_code).toLowerCase(),
+  })), [rows, locale])
+
+  // Tous les autres drapeaux de la base, chargés après le premier affichage
+  useEffect(() => {
+    let alive = true
+    const id = setTimeout(async () => {
+      try {
+        const sb = createClient()
+        const [cols, sub, th, hi] = await Promise.all([
+          fetch('/data/flag-colors.json').then(r => r.json()),
+          sb.from('subnational_flags').select('slug, name_en, name_fr, flag_type, image_path').not('image_path', 'is', null),
+          sb.from('thematic_flags').select('slug, name_en, name_fr, umbrella, image_url, colors').eq('is_published', true).not('image_url', 'is', null),
+          sb.from('country_flag_history').select('iso_code, image_url, date_start, date_end').not('image_url', 'is', null).not('image_url', 'like', 'https://flagcdn.com%'),
+        ])
+        const names = Object.fromEntries(rows.map(r => [r.iso_code, r]))
+        const split = (s) => (s ? s.split(',') : [])
+        const list = []
+        for (const s of sub.data || []) list.push({ key: s.image_path, kind: s.flag_type === 'city' ? 'city' : 'region', name_en: s.name_en, name_fr: s.name_fr, colors: split(cols[s.image_path]), symbols: null, shape: 'rectangle',
+          href: `/${locale}/flags/${s.flag_type === 'city' ? 'cities' : 'regions'}/${s.slug}`, img: s.image_path, contentType: s.flag_type || 'region', contentId: s.slug })
+        for (const r of th.data || []) list.push({ key: r.image_url, kind: 'thematic', name_en: r.name_en, name_fr: r.name_fr, colors: r.colors?.length ? r.colors : split(cols[r.image_url]), symbols: null, shape: 'rectangle',
+          href: flagHref(locale, r), img: r.image_url, contentType: 'thematic', contentId: r.slug })
+        for (const h of hi.data || []) {
+          const c = names[h.iso_code]
+          if (!c) continue
+          const span = [h.date_start, h.date_end].map(d => d ? String(d).slice(0, 4) : '').filter(Boolean).join('-')
+          list.push({ key: h.image_url, kind: 'history', name_en: `${c.name_en}${span ? ` (${span})` : ''}`, name_fr: `${c.name_fr || c.name_en}${span ? ` (${span})` : ''}`, colors: split(cols[h.image_url]), symbols: null, shape: 'rectangle',
+            href: `/${locale}/countries/${h.iso_code}`, img: h.image_url, contentType: 'history', contentId: h.image_url })
+        }
+        if (alive) setExtra(list.filter(x => x.colors.length))
+      } catch { /* les pays restent disponibles */ }
+    }, 800)
+    return () => { alive = false; clearTimeout(id) }
+  }, [rows, locale])
 
   // filter_apply : un evenement par changement, regroupes sur 500 ms. Le nombre
   // de resultats est lu apres la mise a jour (voir l'effet plus bas).
@@ -97,29 +151,28 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
       return has ? prev.filter(k => k !== key) : [...prev, key]
     })
   }
-  const clear = () => { setColors([]); setSymbols([]); setShapes([]); setType('all'); setShowAll(false) }
+  const clear = () => { setColors([]); setSymbols([]); setShapes([]); setType('all'); setShowAll(false); setLimit(PAGE) }
 
   const results = useMemo(() => {
-    const list = rows.filter(r => {
-      const kind = r.entity_type || 'sovereign'
-      if (type === 'sovereign' && kind !== 'sovereign') return false
-      if (type === 'other' && kind === 'sovereign') return false
-      const cs = lower(r.colors), ss = lower(r.symbols)
+    const list = [...base, ...extra].filter(r => {
+      if (type !== 'all' && GROUP_OF(r.kind) !== type) return false
+      const cs = lower(r.colors)
       if (!colors.every(c => cs.includes(c))) return false
+      if (symbols.length && !r.symbols) return false
+      const ss = lower(r.symbols)
       if (!symbols.every(s => ss.some(x => x.includes(s.toLowerCase())))) return false
       if (shapes.length && !shapes.includes(r.shape)) return false
       return true
     })
     list.sort((a, b) => {
-      const ka = (a.entity_type || 'sovereign') === 'sovereign' ? 0 : 1
-      const kb = (b.entity_type || 'sovereign') === 'sovereign' ? 0 : 1
+      const ka = ORDER[GROUP_OF(a.kind)], kb = ORDER[GROUP_OF(b.kind)]
       if (ka !== kb) return ka - kb
       const na = locale === 'fr' ? (a.name_fr || a.name_en) : a.name_en
       const nb = locale === 'fr' ? (b.name_fr || b.name_en) : b.name_en
-      return na.localeCompare(nb)
+      return (na || '').localeCompare(nb || '')
     })
     return list
-  }, [rows, type, colors, symbols, shapes, locale])
+  }, [base, extra, type, colors, symbols, shapes, locale])
 
   useEffect(() => {
     const f = pendingFilter.current
@@ -134,7 +187,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
     ...symbols.map(k => ({ k, label: L(SYMBOLS.find(s => s.key === k)), off: () => toggle(setSymbols, 'symbols')(k) })),
     ...shapes.map(k => ({ k, label: L(SHAPES.find(s => s.key === k)), off: () => toggle(setShapes, 'shape')(k) })),
   ]
-  const shown = showAll ? results : results.slice(0, 6)
+  const shown = showAll ? results.slice(0, limit) : results.slice(0, 6)
 
   const label = (text) => (
     <span style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>{text}</span>
@@ -160,7 +213,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
             <div className="kf-fgroup">
               {label(t('Type of flag', 'Type de drapeau'))}
               <div className="kf-frow">
-                {TYPES.map(o => <Chip key={o.key} on={type === o.key} onClick={() => { noteFilter('flag_type', o.key); setType(o.key); setShowAll(false) }}>{L(o)}</Chip>)}
+                {TYPES.map(o => <Chip key={o.key} on={type === o.key} onClick={() => { noteFilter('flag_type', o.key); setType(o.key); setShowAll(false); setLimit(PAGE) }}>{L(o)}</Chip>)}
               </div>
             </div>
             <div className="kf-fgroup">
@@ -216,6 +269,9 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
               )}
             </div>
 
+            {(symbols.length > 0 || shapes.length > 0) && extra.length > 0 && (
+              <p style={{ margin: 0, fontSize: '13px', color: MUTED }}>{t('Symbols and shapes are only known for countries and territories.', 'Les symboles et les formes ne sont connus que pour les pays et territoires.')}</p>
+            )}
             {results.length === 0 ? (
               <div style={{ padding: '40px 16px', textAlign: 'center', borderRadius: '14px', backgroundColor: SUNKEN, color: MUTED, fontSize: '15px' }}>
                 {t('No flag matches all of these. Remove a filter to see more.', 'Aucun drapeau ne correspond à tout cela. Retirez un filtre pour en voir plus.')}
@@ -224,11 +280,11 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
               <div className="kf-finder-grid">
                 {shown.map(r => {
                   const name = locale === 'fr' ? (r.name_fr || r.name_en) : r.name_en
-                  const kind = KIND[r.entity_type || 'sovereign'] || KIND.sovereign
+                  const kind = KIND[r.kind] || KIND.sovereign
                   return (
-                    <Link prefetch={false} key={r.iso_code} href={`/${locale}/countries/${r.iso_code}`} className="kf-finder-item" onClick={() => track('select_content', { content_type: 'country', content_id: String(r.iso_code).toLowerCase(), surface: 'home_finder', position: shown.indexOf(r) + 1 })}>
+                    <Link prefetch={false} key={r.key} href={r.href} className="kf-finder-item" onClick={() => track('select_content', { content_type: r.contentType, content_id: r.contentId, surface: 'home_finder', position: shown.indexOf(r) + 1 })}>
                       <span className="kf-finder-frame">
-                        <img src={r.flag_url || `https://flagcdn.com/w320/${r.iso_code}.png`} alt="" loading="lazy" />
+                        <img src={r.img} alt="" loading="lazy" />
                       </span>
                       <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                         <span style={{ fontSize: '14px', fontWeight: 700, color: INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</span>
@@ -241,10 +297,20 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
             )}
 
             {results.length > 6 && (
-              <button type="button" onClick={() => setShowAll(v => !v)}
-                style={{ alignSelf: 'flex-start', height: '44px', padding: '0 18px', borderRadius: '10px', border: 'none', cursor: 'pointer', backgroundColor: INK, color: '#FFFFFF', fontSize: '14px', fontWeight: 600 }}>
-                {showAll ? t('Show fewer', 'Afficher moins') : t(`Show all ${results.length} matches`, `Voir les ${results.length} résultats`)}
-              </button>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {(!showAll || limit < results.length) && (
+                  <button type="button" onClick={() => { if (showAll) setLimit(l => l + PAGE); else setShowAll(true) }}
+                    style={{ height: '44px', padding: '0 18px', borderRadius: '10px', border: 'none', cursor: 'pointer', backgroundColor: INK, color: '#FFFFFF', fontSize: '14px', fontWeight: 600 }}>
+                    {showAll ? t(`Show more (${results.length - shown.length} left)`, `Voir plus (${results.length - shown.length} restants)`) : t(`Show all ${results.length} matches`, `Voir les ${results.length} résultats`)}
+                  </button>
+                )}
+                {showAll && (
+                  <button type="button" onClick={() => { setShowAll(false); setLimit(PAGE) }}
+                    style={{ height: '44px', padding: '0 18px', borderRadius: '10px', border: `1.5px solid ${LINE}`, cursor: 'pointer', backgroundColor: '#FFFFFF', color: INK, fontSize: '14px', fontWeight: 600 }}>
+                    {t('Show fewer', 'Afficher moins')}
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </div>

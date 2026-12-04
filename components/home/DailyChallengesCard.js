@@ -6,20 +6,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import GameIcon from '@/components/games/GameIcon'
-import { CamembertPie } from '@/components/games/GameArt'
+import { GameArtMini } from '@/components/games/GameArt'
 import { zurichDayKey, secondsToNextDay } from '@/lib/dailyFlag'
 import { challengesStatus, challengesStreak, doneCount } from '@/lib/dailyChallenges'
 
-function MiniCross() {
-  const on = ['0,0', '0,2', '2,2']
-  const cells = ['0,0', '0,1', '0,2', '1,0', '1,2', '2,0', '2,1', '2,2']
-  return (
-    <span aria-hidden="true" style={{ width: '44px', height: '44px', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.08)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gridTemplateRows: 'repeat(3, minmax(0, 1fr))', gap: '2px', padding: '7px', boxSizing: 'border-box' }}>
-      {cells.map(k => { const [r, c] = k.split(',').map(Number); return <span key={k} style={{ gridRow: r + 1, gridColumn: c + 1, borderRadius: '2px', backgroundColor: on.includes(k) ? '#F4B400' : 'rgba(255,255,255,0.35)' }} /> })}
-    </span>
-  )
-}
-const tile = (child) => <span aria-hidden="true" style={{ width: '44px', height: '44px', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{child}</span>
+// Mêmes illustrations que la page Jeux
+const Art = ({ game }) => <GameArtMini game={game} width={60} height={44} />
 
 export default function DailyChallengesCard({ locale = 'en' }) {
   const t = (en, fr) => (locale === 'fr' ? fr : en)
@@ -36,9 +28,9 @@ export default function DailyChallengesCard({ locale = 'en' }) {
   }, [])
 
   const rows = [
-    { key: 'flagcross', href: 'games/flagcross/daily', icon: <MiniCross />, name: t('FlagCross of the day', 'FlagCross du jour'), desc: t('A crossword made of flags', 'Des mots croisés de drapeaux') },
-    { key: 'flag', href: 'games/daily', icon: tile(<GameIcon name="question" size={22} color="#F4B400" />), name: t('Flag of the day', 'Drapeau du jour'), desc: t('One mystery flag, 5 guesses', 'Un drapeau mystère, 5 essais') },
-    { key: 'camembert', href: 'games/camembert/daily', icon: tile(<CamembertPie size={30} />), name: t('Camembert of the day', 'Camembert du jour'), desc: t('Find the flag from its colours', 'Trouve le drapeau d’après ses couleurs') },
+    { key: 'flagcross', href: 'games/flagcross/daily', icon: <Art game="flagcross" />, name: t('Daily Flag Crossword', 'Drapeaux croisés du jour'), desc: t('A crossword made of flags', 'Des mots croisés de drapeaux') },
+    { key: 'flag', href: 'games/daily', icon: <Art game="daily" />, name: t('Flag of the day', 'Drapeau du jour'), desc: t('One mystery flag, 5 guesses', 'Un drapeau mystère, 5 essais') },
+    { key: 'camembert', href: 'games/camembert/daily', icon: <Art game="camembert" />, name: t('Camembert of the day', 'Camembert du jour'), desc: t('Find the flag from its colours', 'Trouve le drapeau d’après ses couleurs') },
   ]
   const done = status ? doneCount(status) : 0
   const pill = (s, key) => {

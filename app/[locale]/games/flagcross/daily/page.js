@@ -1,4 +1,4 @@
-import FlagCrossDaily from '@/components/games/Flag CrossDaily'
+import FlagCrossDaily from '@/components/games/FlagCrossDaily'
 import { pageAlternates } from '@/lib/seo'
 
 const BASE_URL = 'https://knowflags.com'

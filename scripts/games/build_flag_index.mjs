@@ -6,7 +6,8 @@
 // recadrée et compare : aucune image n'est envoyée, aucune IA n'est utilisée.
 //
 // Sources :
-//   - pays : SVG du paquet flag-icons (dossier passé en argument, sinon node_modules/flag-icons)
+//   - pays : dossier passé en argument (le workflow y fusionne flag-icons et les SVG aux
+//     vraies proportions de hampusborgos/country-flags), sinon node_modules/flag-icons
 //   - le reste : public/flags/{history,regions,cities,thematic,organisations}
 // Sorties : public/data/flag-index.bin (octets RGB) et public/data/flag-index.json (clés)
 //   clé « c:fr » = pays (ISO), sinon le chemin public de l'image (« /flags/regions/… »).
@@ -26,7 +27,7 @@ const LOCAL = ['history', 'regions', 'cities', 'thematic', 'organisations']
 const pixels = {}   // clé → rendu 240 × 160 brut (pour les couleurs)
 async function features(file, key) {
   const input = fs.readFileSync(file)
-  const { data } = await sharp(input, { density: 144 }).resize(RW, RH, { fit: 'fill' })
+  const { data } = await sharp(input, { density: 144, limitInputPixels: false }).resize(RW, RH, { fit: 'fill' })
     .flatten({ background: '#ffffff' }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
   const half = Buffer.alloc((RW / 2) * (RH / 2) * 3)       // un pixel sur deux suffit pour les couleurs
   for (let y = 0; y < RH; y += 2) for (let x = 0; x < RW; x += 2) data.copy(half, ((y / 2) * (RW / 2) + x / 2) * 3, (y * RW + x) * 3, (y * RW + x) * 3 + 3)

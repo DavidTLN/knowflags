@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['public/flags/history/**', 'public/flags/regions/**', 'public/flags/cities/**', 'public/flags/thematic/**', 'public/flags/organisations/**', 'scripts/games/build_flag_index.mjs']
+    paths: ['lib/flagMatch.js', 'public/flags/history/**', 'public/flags/regions/**', 'public/flags/cities/**', 'public/flags/thematic/**', 'public/flags/organisations/**', 'scripts/games/build_flag_index.mjs']
 
 permissions:
   contents: write
@@ -21,7 +21,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save sharp@0.34.5 flag-icons@7.2.3
-      - run: node scripts/games/build_flag_index.mjs
+      # Pays : drapeaux aux vraies proportions (hampusborgos/country-flags, domaine public),
+      # complétés par flag-icons pour les codes absents (eu, un, arab…)
+      - run: |
+          git clone --depth 1 https://github.com/hampusborgos/country-flags.git /tmp/country-flags
+          mkdir -p /tmp/flags-merged
+          cp node_modules/flag-icons/flags/4x3/*.svg /tmp/flags-merged/
+          cp /tmp/country-flags/svg/*.svg /tmp/flags-merged/
+      - run: node scripts/games/build_flag_index.mjs /tmp/flags-merged
       - name: Commit results
         run: |
           git config user.name "knowflags-bot"

@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocale } from 'next-intl'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
-import { blockFeatures, matchFlags, RW, RH } from '@/lib/flagMatch'
+import { identify as findFlags, SRC } from '@/lib/flagMatch'
 import { flagHref } from '@/lib/thematicFlags'
 import { track } from '@/lib/track'
 import FlagSubmitModal from '@/components/FlagSubmitModal'
@@ -189,11 +189,13 @@ export default function FlagPhotoIdentify() {
     setStep('busy'); setError('')
     try {
       const sx = rect.x * el.naturalWidth, sy = rect.y * el.naturalHeight, sw = rect.w * el.naturalWidth, sh = rect.h * el.naturalHeight
-      const cv = document.createElement('canvas'); cv.width = RW; cv.height = RH
+      // Analyse sur une copie réduite à SRC px de côté (proportions gardées)
+      const k = SRC / Math.max(sw, sh), aw = Math.max(8, Math.round(sw * k)), ah = Math.max(8, Math.round(sh * k))
+      const cv = document.createElement('canvas'); cv.width = aw; cv.height = ah
       const ctx = cv.getContext('2d', { willReadFrequently: true })
       ctx.imageSmoothingQuality = 'high'
-      ctx.drawImage(el, sx, sy, sw, sh, 0, 0, RW, RH)
-      const feat = blockFeatures(ctx.getImageData(0, 0, RW, RH).data)
+      ctx.drawImage(el, sx, sy, sw, sh, 0, 0, aw, ah)
+      const pixels = ctx.getImageData(0, 0, aw, ah).data
       // Photo recadrée (pour la proposer ou la publier si la personne le choisit)
       const out = document.createElement('canvas')
       const scale = Math.min(1, 900 / Math.max(sw, sh))
@@ -201,7 +203,7 @@ export default function FlagPhotoIdentify() {
       out.getContext('2d').drawImage(el, sx, sy, sw, sh, 0, 0, out.width, out.height)
       setCropUrl(out.toDataURL('image/jpeg', 0.85))
       const index = await loadIndex()
-      const raw = matchFlags(index, feat, 40)
+      const raw = findFlags(index, pixels, aw, ah, 40)
       const list = await resolveMatches(raw, locale)
       setResults(list)
       const best = list[0]?.score || 0

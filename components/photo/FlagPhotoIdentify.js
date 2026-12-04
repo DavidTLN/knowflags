@@ -240,8 +240,9 @@ export default function FlagPhotoIdentify() {
 
   return (
     <>
-      <div role="presentation" onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 1200, backgroundColor: 'rgba(14,23,38,0.6)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-        <div role="dialog" aria-modal="true" aria-label={t('Identify a flag', 'Identifier un drapeau')} onClick={e => e.stopPropagation()}
+      <style>{`@media (min-width: 768px) { .kf-sheet-wrap { align-items: center !important; padding: 24px !important; } .kf-sheet { border-radius: 20px !important; max-height: calc(100dvh - 48px) !important; } }`}</style>
+      <div role="presentation" onClick={close} className="kf-sheet-wrap" style={{ position: 'fixed', inset: 0, zIndex: 1200, backgroundColor: 'rgba(14,23,38,0.6)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <div role="dialog" aria-modal="true" aria-label={t('Identify a flag', 'Identifier un drapeau')} onClick={e => e.stopPropagation()} className="kf-sheet"
           style={{ width: '100%', maxWidth: '560px', maxHeight: '94dvh', overflowY: 'auto', backgroundColor: step === 'crop' || step === 'busy' ? C.ink : '#FFFFFF', color: step === 'crop' || step === 'busy' ? '#FFFFFF' : C.ink,
             borderRadius: '20px 20px 0 0', padding: '10px 16px calc(18px + env(safe-area-inset-bottom))', fontFamily: 'var(--font-body), Inter, system-ui, sans-serif' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>

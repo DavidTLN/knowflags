@@ -47,9 +47,10 @@ export default function HowToPlay({ open, onClose, title, steps = [], footer, cl
   }, [open, onClose])
   if (!open) return null
   return (
-    <div role="presentation" onClick={onClose}
+    <div role="presentation" onClick={onClose} className="kf-sheet-wrap"
       style={{ position: 'fixed', inset: 0, zIndex: 1000, backgroundColor: 'rgba(14,23,38,0.55)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '0' }}>
-      <div role="dialog" aria-modal="true" aria-label={title} ref={ref} tabIndex={-1} onClick={e => e.stopPropagation()}
+      <style>{`@media (min-width: 768px) { .kf-sheet-wrap { align-items: center !important; padding: 24px !important; } .kf-sheet { border-radius: 20px !important; max-height: calc(100dvh - 48px) !important; } }`}</style>
+      <div role="dialog" aria-modal="true" aria-label={title} ref={ref} tabIndex={-1} onClick={e => e.stopPropagation()} className="kf-sheet"
         style={{ width: '100%', maxWidth: '520px', maxHeight: '88dvh', overflowY: 'auto', backgroundColor: '#FFFFFF', borderRadius: '20px 20px 0 0',
           padding: '18px 18px calc(18px + env(safe-area-inset-bottom))', color: C.ink, fontFamily: 'var(--font-body), Inter, system-ui, sans-serif', outline: 'none',
           boxShadow: '0 -8px 32px rgba(14,23,38,0.2)' }}>

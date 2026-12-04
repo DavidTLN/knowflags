@@ -110,7 +110,8 @@ export function ClueList({ puzzle, placed, activeWord, onWord, locale, dark = tr
   )
 }
 
-// Sélecteur : recherche d'un pays, puis on le place. Ne dit pas si le pays convient.
+// Sélecteur : recherche d'un pays, puis on le place. Ne dit pas si le pays convient,
+// et ne montre pas les drapeaux (ce serait trop facile) : seulement les noms.
 export function FlagPicker({ open, onClose, onPick, rules, countries, used, locale, nameOf, hint, onHint, hintLabel, message }) {
   const t = (en, fr) => (locale === 'fr' ? fr : en)
   const [q, setQ] = useState('')
@@ -130,8 +131,9 @@ export function FlagPicker({ open, onClose, onPick, rules, countries, used, loca
   const first = list.find(c => !used.has(c.iso_code))
   const pick = (iso) => { setQ(''); onPick(iso) }
   return (
-    <div role="presentation" onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 900, backgroundColor: 'rgba(14,23,38,0.55)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-      <div role="dialog" aria-modal="true" aria-label={t('Choose a flag', 'Choisir un drapeau')} onClick={e => e.stopPropagation()}
+    <div role="presentation" onClick={onClose} className="kf-sheet-wrap" style={{ position: 'fixed', inset: 0, zIndex: 900, backgroundColor: 'rgba(14,23,38,0.55)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+      <style>{`@media (min-width: 768px) { .kf-sheet-wrap { align-items: center !important; padding: 24px !important; } .kf-sheet { border-radius: 20px !important; max-height: calc(100dvh - 48px) !important; } }`}</style>
+      <div role="dialog" aria-modal="true" aria-label={t('Choose a flag', 'Choisir un drapeau')} onClick={e => e.stopPropagation()} className="kf-sheet"
         style={{ width: '100%', maxWidth: '520px', maxHeight: '86dvh', display: 'flex', flexDirection: 'column', backgroundColor: '#FFFFFF', borderRadius: '20px 20px 0 0', color: C.ink,
           padding: '10px 16px calc(16px + env(safe-area-inset-bottom))', fontFamily: 'var(--font-body), Inter, system-ui, sans-serif' }}>
         <div style={{ width: '40px', height: '4px', borderRadius: '2px', backgroundColor: C.line, margin: '0 auto 12px' }} />
@@ -163,9 +165,8 @@ export function FlagPicker({ open, onClose, onPick, rules, countries, used, loca
             const isUsed = used.has(c.iso_code)
             return (
               <button key={c.iso_code} type="button" disabled={isUsed} onClick={() => pick(c.iso_code)}
-                style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '52px', padding: '6px 10px', borderRadius: '12px', textAlign: 'left', fontFamily: 'inherit',
+                style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '6px 14px', borderRadius: '12px', textAlign: 'left', fontFamily: 'inherit',
                   border: isUsed ? `1px dashed ${C.line}` : `1px solid ${C.line}`, backgroundColor: isUsed ? C.bg : '#FFFFFF', cursor: isUsed ? 'default' : 'pointer' }}>
-                <img src={flagSrc(c.iso_code, 80)} alt="" loading="lazy" style={{ width: '42px', height: '28px', objectFit: 'cover', borderRadius: '3px', boxShadow: '0 0 0 1px rgba(14,23,38,0.12)' }} />
                 <span style={{ flex: 1, fontSize: '15px', fontWeight: 600, color: isUsed ? C.muted : C.ink }}>{nameOf(c.iso_code)}</span>
                 {isUsed && <span style={{ fontSize: '12px', color: C.muted }}>{t('already placed', 'déjà placé')}</span>}
               </button>

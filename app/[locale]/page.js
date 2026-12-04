@@ -5,6 +5,7 @@ import FlagFinder from '@/components/home/FlagFinder'
 import { createClient } from '@/lib/supabase-server'
 import CategoryGrid from '@/components/CategoryGrid'
 import GamesModule from '@/components/GamesModule'
+import { PhotoIdBlock } from '@/components/photo/PhotoIdEntry'
 import LatestArticles from '@/components/LatestArticles'
 import Footer from '@/components/Footer'
 import { getAllPosts } from '@/lib/contentful'
@@ -82,6 +83,7 @@ export default async function Home({ params }) {
       />
       <main>
         <HomeHero locale={locale} />
+        <PhotoIdBlock locale={locale} />
         <Hero />
         <CategoryGrid />
         <FlagFinder rows={finderRows} locale={locale} />

@@ -11,9 +11,11 @@ import { switchLocale } from '@/lib/locale'
 import { track } from '@/lib/track'
 import GameIcon from '@/components/games/GameIcon'
 import UserAvatar from '@/components/UserAvatar'
+import FlagPhotoIdentify from '@/components/photo/FlagPhotoIdentify'
 
 const GAMES = [
-  { key: 'daily',        en: 'Flag of the day', fr: 'Drapeau du jour', descEn: 'One mystery flag a day, 5 guesses', descFr: 'Un drapeau mystère par jour, 5 essais' },
+  { key: 'today',        en: 'Daily challenges', fr: 'Défis du jour', descEn: 'FlagCross, Flag and Camembert of the day', descFr: 'FlagCross, Drapeau et Camembert du jour' },
+  { key: 'flagcross',    en: 'FlagCross',    fr: 'FlagCross',    descEn: 'A crossword made of flags', descFr: 'Des mots croisés de drapeaux' },
   { key: 'flag-reveal',  en: 'Reveal the flag',  fr: 'Révèle le drapeau',  descEn: 'Uncover the flag tile by tile',           descFr: 'Révèle le drapeau tuile par tuile' },
   { key: 'flag-quiz',    en: 'Flag Quiz',    fr: 'Quiz Drapeau',    descEn: 'Multiple choice flag challenge',          descFr: 'Quel est ce drapeau ?' },
   { key: 'capital-city', en: 'Capital2Flag', fr: 'Capital2Flag', descEn: 'Match the capital to its country',        descFr: 'Trouve la capitale du pays' },
@@ -684,6 +686,9 @@ export default function Header() {
             </div>
           </>
         )}
+
+      {/* Identifier un drapeau par photo (ouvert par l'événement kf:photo-id) */}
+      <FlagPhotoIdentify />
 
       {/* Flag Submit Modal */}
       {submitOpen && (

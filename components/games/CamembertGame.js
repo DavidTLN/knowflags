@@ -81,7 +81,7 @@ function colorDist(h1, h2) {
 const isLight = (hex) => { const [r, g, b] = rgb(hex); return 0.299 * r + 0.587 * g + 0.114 * b > 160 }
 
 // Deux camemberts indiscernables : mêmes couleurs (à la nuance près) dans les mêmes proportions
-function sameSlices(a, b) {
+export function sameSlices(a, b) {
   const big = (s) => s.filter(x => x[1] >= 3)
   const A = big(a), B = big(b)
   if (A.length !== B.length) return false
@@ -94,7 +94,7 @@ function sameSlices(a, b) {
 }
 
 // ── Camembert SVG (s'adapte à la place disponible) ──────────────────────────
-function Pie({ slices, size, labels = true, label, fill = false }) {
+export function Pie({ slices, size, labels = true, label, fill = false }) {
   const r = 50, cx = 50, cy = 50
   const parts = slices.reduce((acc, [hex, pct]) => {
     const a0 = acc.length ? acc[acc.length - 1].a1 : -Math.PI / 2

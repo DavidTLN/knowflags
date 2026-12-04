@@ -1,0 +1,32 @@
+name: Flag photo index
+
+# Reconstruit l'index « Identifier un drapeau par photo » (public/data/flag-index.*)
+# quand des images de drapeaux sont ajoutées ou modifiées.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public/flags/history/**', 'public/flags/regions/**', 'public/flags/cities/**', 'public/flags/thematic/**', 'public/flags/organisations/**', 'scripts/games/build_flag_index.mjs']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save sharp@0.34.5 flag-icons@7.2.3
+      - run: node scripts/games/build_flag_index.mjs
+      - name: Commit results
+        run: |
+          git config user.name "knowflags-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/flag-index.bin public/data/flag-index.json
+          git commit -m "Rebuild flag photo index" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push origin HEAD:main

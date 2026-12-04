@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { track } from '@/lib/track'
 import { flagHref } from '@/lib/thematicFlags'
+import { openPhotoId, CameraIcon } from '@/components/photo/FlagPhotoIdentify'
 
 const C = {
   navy: '#0E1726', muted: '#566173', text: '#0E1726',
@@ -222,8 +223,13 @@ export default function GlobalSearch() {
           aria-label={t('Search', 'Rechercher')}
           onMouseDown={(e) => e.preventDefault()}  // évite que le bouton "vole" le focus au geste
           onClick={openMobile}
-          style={{ width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '10px' }}>
+          style={{ width: 40, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '10px' }}>
           <SearchIcon size={20} color="#FFFFFF" />
+        </button>
+        {/* Identifier un drapeau par photo */}
+        <button aria-label={t('Identify a flag from a photo', 'Identifier un drapeau par photo')} onClick={() => openPhotoId('header_mobile')}
+          style={{ width: 40, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '10px', color: '#FFFFFF' }}>
+          <CameraIcon size={21} />
         </button>
 
         {/* Overlay + input toujours montés dans le DOM, visibilité contrôlée par mobileOpen */}
@@ -284,7 +290,7 @@ export default function GlobalSearch() {
   return (
     <div ref={boxRef} className="global-search" style={{ position: 'relative' }}>
       <div style={{
-        display: 'flex', alignItems: 'center', gap: '8px', width: '180px',
+        display: 'flex', alignItems: 'center', gap: '8px', width: '210px',
         backgroundColor: 'rgba(255,255,255,0.10)',
         border: '1px solid rgba(255,255,255,0.18)', borderRadius: '10px', padding: '0 12px',
         transition: 'background-color 0.12s',
@@ -297,8 +303,13 @@ export default function GlobalSearch() {
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           placeholder={t('Search…', 'Rechercher…')}
-          style={{ flex: 1, border: 'none', outline: 'none', padding: '8px 0', fontSize: '13px', color: '#FFFFFF', backgroundColor: 'transparent' }}
+          style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', padding: '8px 0', fontSize: '13px', color: '#FFFFFF', backgroundColor: 'transparent' }}
         />
+        <button type="button" title={t('Identify a flag from a photo', 'Identifier un drapeau par photo')} aria-label={t('Identify a flag from a photo', 'Identifier un drapeau par photo')}
+          onClick={() => openPhotoId('header_search')} className="kf-photo-btn"
+          style={{ width: 30, height: 30, marginRight: '-8px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.10)', border: 'none', borderRadius: '7px', cursor: 'pointer', color: '#FFFFFF' }}>
+          <CameraIcon size={17} />
+        </button>
       </div>
       {showPanel && (
         <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: '360px', zIndex: 1100 }}>
@@ -307,6 +318,7 @@ export default function GlobalSearch() {
       )}
       <style jsx>{`
         .global-search input::placeholder { color: rgba(255,255,255,0.6); }
+        .global-search .kf-photo-btn:hover { background: #2448D8 !important; }
       `}</style>
     </div>
   )

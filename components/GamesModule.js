@@ -23,6 +23,7 @@ const GAMES = [
   { key: 'flag-quiz',    en: 'Flag Quiz',    fr: 'Flag Quiz',    descEn: 'Multiple choice flag challenge',       descFr: 'Quel est ce drapeau ?',                color: '#12804A', difficulty: 'easy'   },
   { key: 'capital-city', en: 'Capital2Flag', fr: 'Capital2Flag', descEn: 'Match the capital to its country',     descFr: 'Trouve la capitale du pays',           color: '#EA580C', difficulty: 'medium' },
   { key: 'flag-drawing', en: 'Flag Draw',    fr: 'Flag Draw',    descEn: 'Can you draw it from memory?',         descFr: 'Sauras-tu le dessiner de mémoire ?',   color: '#7C3AED', difficulty: 'hard'   },
+  { key: 'flagcross', en: 'FlagCross', fr: 'FlagCross', descEn: 'A crossword made of flags', descFr: 'Des mots croisés de drapeaux', color: '#2448D8', difficulty: 'medium' },
   { key: 'camembert', en: 'The Camembert Game', fr: 'Le jeu du camembert', descEn: 'Guess the flag from its colour chart', descFr: 'Devine le drapeau d’après ses couleurs', color: '#D62828', difficulty: 'medium' },
   { key: 'flag-ranker',  en: 'Flag Rank',    fr: 'Flag Rank',    descEn: 'Rank countries by area, GDP and more', descFr: 'Classe les pays par superficie, PIB…', color: '#F4B400', difficulty: 'medium' },
   { key: 'flag-clue',    en: 'Clue2flag',    fr: 'Clue2flag',    descEn: 'Guess the country from fun facts',     descFr: 'Devine le pays grâce à des anecdotes', color: '#DB2777', difficulty: 'medium' },

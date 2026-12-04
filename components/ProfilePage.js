@@ -72,6 +72,7 @@ const GAMES_META = {
   'capital-city': { icon: 'building', en: 'Capital City',      fr: 'Capitale' },
   'flag-drawing': { icon: 'brush',   en: 'Flag Draw',          fr: 'Dessin de drapeaux' },
   'camembert':    { icon: 'pie',     en: 'The Camembert Game', fr: 'Le jeu du camembert' },
+  'flagcross':    { icon: 'grid',    en: 'FlagCross',          fr: 'FlagCross' },
   'flag-ranker':  { icon: 'sort',    en: 'FlagRanker',         fr: 'FlagRanker' },
   'flag-clue':    { icon: 'bulb',    en: 'FlagClue',           fr: 'FlagClue' },
   'flag-locator': { icon: 'pin',     en: 'FlagLocator',        fr: 'FlagLocator' },

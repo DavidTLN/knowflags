@@ -65,6 +65,23 @@ export default function GameArt({ game, height = 112, locale = 'en' }) {
     case 'camembert':
       return <Frame height={height}><CamembertPie size={Math.round(height * 0.8)} /></Frame>
 
+    case 'flagcross': {
+      const s = Math.round(height * 0.17)
+      const cells = [[0, 0, 'fr'], [0, 1, null], [0, 2, 'jp'], [0, 3, null], [1, 0, null], [1, 3, 'br'], [2, 0, 'ca'], [2, 1, null], [2, 2, null], [2, 3, 'gh']]
+      return (
+        <Frame dark height={height}>
+          <span style={{ display: 'grid', gridTemplateColumns: `repeat(4, ${s}px)`, gridTemplateRows: `repeat(3, ${s}px)`, gap: 4 }}>
+            {cells.map(([r, c, iso]) => (
+              <span key={`${r}${c}`} style={{ gridRow: r + 1, gridColumn: c + 1, borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                backgroundColor: iso ? 'rgba(255,255,255,0.12)' : 'transparent', border: iso ? 'none' : '1.5px dashed rgba(255,255,255,0.35)' }}>
+                {iso && flagImg(iso, Math.round(s * 0.5))}
+              </span>
+            ))}
+          </span>
+        </Frame>
+      )
+    }
+
     case 'flag-quiz':
       return (
         <Frame height={height}>

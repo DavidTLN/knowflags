@@ -6,7 +6,8 @@
 // component that reads local progress.
 
 import Link from 'next/link'
-import DailyFlagCard from '@/components/DailyFlagCard'
+import DailyChallengesCard from '@/components/home/DailyChallengesCard'
+import { PhotoIdButton } from '@/components/photo/PhotoIdEntry'
 
 const POPULAR = [
   { code: 'br', en: 'Brazil', fr: 'Brésil' },
@@ -32,6 +33,7 @@ export default function HomeHero({ locale = 'en' }) {
             </svg>
             <input name="q" type="search" aria-label={t('Search a flag', 'Rechercher un drapeau')}
               placeholder={t('Search a country or a flag', 'Rechercher un pays ou un drapeau')} />
+            <PhotoIdButton locale={locale} />
             <button type="submit">{t('Search', 'Rechercher')}</button>
           </form>
           <p style={{ margin: 0, fontSize: '14px', color: '#566173', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -44,7 +46,7 @@ export default function HomeHero({ locale = 'en' }) {
             ))}
           </p>
         </div>
-        <DailyFlagCard locale={locale} variant="hero" />
+        <DailyChallengesCard locale={locale} />
       </div>
       <style>{`
         .kf-home-hero { background: #F6F7F9; padding: 48px 24px 56px; }
@@ -59,7 +61,7 @@ export default function HomeHero({ locale = 'en' }) {
           .kf-home-hero { padding: 28px 16px 36px; }
           .kf-home-hero-in { grid-template-columns: 1fr; gap: 24px; }
           .kf-home-search { height: 54px; }
-          .kf-home-search button { display: none; }
+          .kf-home-search button[type="submit"] { display: none; }
           .kf-home-lede { display: none; }
         }
       `}</style>

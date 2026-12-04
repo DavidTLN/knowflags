@@ -41,6 +41,7 @@ export default function ForumNewTopic({ category, parent, locale }) {
   const [body, setBody] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
+  const [photo, setPhoto] = useState(null)   // photo jointe depuis « Identifier un drapeau » (data URL)
 
   const parentName = parent ? t(parent.name_en, parent.name_fr) : null
   const catName = t(category.name_en, category.name_fr)
@@ -48,6 +49,18 @@ export default function ForumNewTopic({ category, parent, locale }) {
   useEffect(() => {
     const sb = createClient()
     sb.auth.getUser().then(({ data }) => { setUser(data?.user || null); setChecking(false) })
+    // Sujet pré-rempli par « Identifier un drapeau » (gardé dans l'onglet jusqu'à la publication)
+    try {
+      const pre = JSON.parse(window.sessionStorage.getItem('kf-forum-prefill') || 'null')
+      if (pre && new URLSearchParams(window.location.search).get('prefill') === 'photo') {
+        const esc = (s) => String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))
+        const id = setTimeout(() => {
+          setTitle(pre.title || ''); setBody(pre.text ? `<p>${esc(pre.text)}</p>` : '')
+          if (typeof pre.photo === 'string' && pre.photo.startsWith('data:image/jpeg;base64,')) setPhoto(pre.photo)
+        }, 0)
+        return () => clearTimeout(id)
+      }
+    } catch { /* rien à pré-remplir */ }
   }, [])
 
   async function submit() {
@@ -72,16 +85,31 @@ export default function ForumNewTopic({ category, parent, locale }) {
       setSubmitting(false); return
     }
 
-    // 2) créer le premier message (corps du sujet)
+    // 2) photo jointe : déposée dans le stockage du forum, puis ajoutée au message
+    let fullBody = body
+    if (photo) {
+      try {
+        const blob = await (await fetch(photo)).blob()
+        const path = `${user.id}/${Date.now()}.jpg`
+        const { error: upErr } = await sb.storage.from('forum-images').upload(path, blob, { contentType: 'image/jpeg' })
+        if (!upErr) {
+          const { data: pub } = sb.storage.from('forum-images').getPublicUrl(path)
+          fullBody = `${body}<p><img src="${pub.publicUrl}" alt="${t('Photo of the flag', 'Photo du drapeau')}"></p>`
+        }
+      } catch { /* le sujet part sans la photo */ }
+    }
+
+    // 3) créer le premier message (corps du sujet)
     const { error: e2 } = await sb
       .from('forum_posts')
-      .insert({ topic_id: topic.id, author_id: user.id, body, is_first_post: true })
+      .insert({ topic_id: topic.id, author_id: user.id, body: fullBody, is_first_post: true })
     if (e2) {
       setError(t('Topic created but the message failed.', 'Sujet créé mais le message a échoué.'))
       setSubmitting(false); return
     }
 
-    track('forum_topic_create', { forum_category: category.slug, content_id: String(topic.id), has_image: /<img\b/i.test(body || ''), moderation_status: 'published' })
+    try { if (photo) window.sessionStorage.removeItem('kf-forum-prefill') } catch { /* rien */ }
+    track('forum_topic_create', { forum_category: category.slug, content_id: String(topic.id), has_image: /<img\b/i.test(fullBody || ''), moderation_status: 'published' })
     router.push(`/${locale}/forum/${category.slug}/${topic.slug}`)
   }
 
@@ -123,6 +151,14 @@ export default function ForumNewTopic({ category, parent, locale }) {
               placeholder={t('Write your first message…', 'Rédigez votre premier message…')}
               minHeight={180}
             />
+
+            {photo && (
+              <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '12px', padding: '10px', borderRadius: '10px', backgroundColor: C.bg, border: `1px solid ${C.borderSolid}` }}>
+                <img src={photo} alt="" style={{ width: '96px', height: '64px', objectFit: 'cover', borderRadius: '6px' }} />
+                <span style={{ flex: 1, fontSize: '13px', color: C.muted }}>{t('Your photo will be added to the message.', 'Ta photo sera ajoutée au message.')}</span>
+                <button type="button" onClick={() => setPhoto(null)} style={{ minHeight: '44px', padding: '0 12px', border: 'none', background: 'none', color: C.red, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>{t('Remove', 'Retirer')}</button>
+              </div>
+            )}
 
             {error && <p style={{ margin: '12px 0 0', fontSize: '13px', color: C.red }}>{error}</p>}
 

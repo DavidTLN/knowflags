@@ -9,13 +9,19 @@
 const ALLOWED_TAGS = new Set([
   'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE',
   'A', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'CODE', 'PRE',
-  'H3', 'H4', 'BR', 'P', 'SPAN', 'DIV',
+  'H3', 'H4', 'BR', 'P', 'SPAN', 'DIV', 'IMG',
 ])
 
 // Attributs autorisés par balise (tout le reste est supprimé)
 const ALLOWED_ATTRS = {
   A: ['href'],
+  IMG: ['src', 'alt'],
 }
+
+// Images : seulement celles déposées par les membres dans le stockage du forum
+// (photo jointe depuis « Identifier un drapeau »). Toute autre source est retirée.
+const FORUM_IMG_PREFIX = `${process.env.NEXT_PUBLIC_SUPABASE_URL || ''}/storage/v1/object/public/forum-images/`
+const isForumImage = (src) => !!src && !!process.env.NEXT_PUBLIC_SUPABASE_URL && src.startsWith(FORUM_IMG_PREFIX) && !/["'<>\s]/.test(src)
 
 function isSafeUrl(url) {
   if (!url) return false
@@ -61,6 +67,12 @@ function cleanNode(node, doc) {
       }
       node.setAttribute('rel', 'nofollow noopener noreferrer')
       node.setAttribute('target', '_blank')
+    }
+
+    if (tag === 'IMG') {
+      if (!isForumImage(node.getAttribute('src'))) { node.remove(); return }
+      node.setAttribute('loading', 'lazy')
+      node.setAttribute('style', 'max-width:100%;height:auto;border-radius:8px;display:block;margin:8px 0')
     }
 
     // Nettoyer récursivement les enfants

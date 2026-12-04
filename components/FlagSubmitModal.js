@@ -191,7 +191,7 @@ function SubtypeSelector({ value, onChange, changeDate, onChangeDate, t }) {
 }
 
 // ── Main component ────────────────────────────────────────────────────────────
-export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
+export default function FlagSubmitModal({ onClose, defaultCountry = '', initialFile = null, initialPreview = null }) {
   useEffect(() => { track('flag_submission_start', { flag_type: null, country_iso: defaultCountry ? String(defaultCountry).toLowerCase() : null, has_source_url: null }) }, [])
   const locale = useLocale()
   const t = (en, fr) => locale === 'fr' ? fr : en
@@ -252,8 +252,8 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '' }) {
   const [isPermanent, setIsPermanent] = useState(true)
 
   // File
-  const [file,        setFile]        = useState(null)
-  const [filePreview, setFilePreview] = useState(null)
+  const [file,        setFile]        = useState(initialFile)          // photo jointe depuis « Identifier un drapeau »
+  const [filePreview, setFilePreview] = useState(initialPreview)
   const fileRef = useRef(null)
 
   const isNewEntity   = entitySlug === '__new__'

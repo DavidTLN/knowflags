@@ -39,6 +39,17 @@ and `lib/ds.js`). In short:
   `GameSetup` config screen (ink hero band, mode cards with SVG icons, chips,
   pinned Play button), `PlayBar` during play, `GameOver` end screen. Icons come from
   `GameIcon.js`; never emoji. Frame is `calc(100dvh - 60px)`, no page scroll.
+- Daily challenges (`/games/today`, lib/dailyChallenges.js): FlagCross of the day,
+  Flag of the day and Camembert of the day, same for everyone, reset at midnight
+  Zurich time, progress in localStorage. FlagCross (lib/flagCross.js) builds flag
+  crosswords from `countries` (region, colors, symbols, adopted_year); the classic
+  mode (`/games/flagcross`) saves scores as game `flagcross`. Every game has a
+  "How to play" sheet (components/games/HowToPlay.js).
+- Identify a flag by photo (components/photo/): matching runs in the browser against
+  public/data/flag-index.* (12 × 8 colour grids). Rebuild with
+  `node scripts/games/build_flag_index.mjs <flag-icons 4x3 dir>`; the Flag photo index
+  workflow does it when flag images change. Opened anywhere with
+  `window.dispatchEvent(new CustomEvent('kf:photo-id'))`.
 - Flag detail pages (country, region, city) use `components/detail/` (DetailHero,
   ChapterBar, GamesCTA): full-width blocks only. The flag history always uses the
   existing `FlagTimeline` component (Flag evolution).

@@ -23,6 +23,8 @@ const COLOR_OPTIONS = [
   { key: 'green', en: 'Green', fr: 'Vert', hex: '#22c55e' }, { key: 'yellow', en: 'Yellow', fr: 'Jaune', hex: '#eab308' },
   { key: 'white', en: 'White', fr: 'Blanc', hex: '#E3E7ED' }, { key: 'black', en: 'Black', fr: 'Noir', hex: '#1f2937' },
   { key: 'orange', en: 'Orange', fr: 'Orange', hex: '#f97316' }, { key: 'purple', en: 'Purple', fr: 'Violet', hex: '#7c3aed' },
+  { key: 'pink', en: 'Pink', fr: 'Rose', hex: '#F5A9B8' }, { key: 'grey', en: 'Grey', fr: 'Gris', hex: '#9AA3AE' },
+  { key: 'brown', en: 'Brown', fr: 'Brun', hex: '#8B5A2B' },
 ]
 const FRANCHISE_PREVIEW = 14
 const PARAMS = ['type', 'franchise', 'source', 'entity', 'colors']

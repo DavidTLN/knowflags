@@ -10,7 +10,8 @@
 // the base, loaded in the browser after the first paint: regions, cities,
 // thematic and historical flags. Their colours come from public/data/flag-colors.json
 // (worked out from the images by scripts/games/build_flag_index.mjs); only countries
-// have symbols and shapes, so a symbol or shape filter keeps countries only.
+// have symbols (thematic flags too) and shapes, so a symbol filter keeps
+// countries and thematic flags, a shape filter keeps countries only.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
@@ -115,7 +116,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
         const [cols, sub, th, hi] = await Promise.all([
           fetch('/data/flag-colors.json').then(r => r.json()),
           sb.from('subnational_flags').select('slug, name_en, name_fr, flag_type, image_path').not('image_path', 'is', null),
-          sb.from('thematic_flags').select('slug, name_en, name_fr, umbrella, image_url, colors').eq('is_published', true).not('image_url', 'is', null),
+          sb.from('thematic_flags').select('slug, name_en, name_fr, umbrella, image_url, colors, symbols').eq('is_published', true).not('image_url', 'is', null),
           sb.from('country_flag_history').select('iso_code, image_url, date_start, date_end').not('image_url', 'is', null).not('image_url', 'like', 'https://flagcdn.com%'),
         ])
         const names = Object.fromEntries(rows.map(r => [r.iso_code, r]))
@@ -123,7 +124,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
         const list = []
         for (const s of sub.data || []) list.push({ key: s.image_path, kind: s.flag_type === 'city' ? 'city' : 'region', name_en: s.name_en, name_fr: s.name_fr, colors: split(cols[s.image_path]), symbols: null, shape: 'rectangle',
           href: `/${locale}/flags/${s.flag_type === 'city' ? 'cities' : 'regions'}/${s.slug}`, img: s.image_path, contentType: s.flag_type || 'region', contentId: s.slug })
-        for (const r of th.data || []) list.push({ key: r.image_url, kind: 'thematic', name_en: r.name_en, name_fr: r.name_fr, colors: r.colors?.length ? r.colors : split(cols[r.image_url]), symbols: null, shape: 'rectangle',
+        for (const r of th.data || []) list.push({ key: r.image_url, kind: 'thematic', name_en: r.name_en, name_fr: r.name_fr, colors: r.colors?.length ? r.colors : split(cols[r.image_url]), symbols: r.symbols?.length ? r.symbols : null, shape: 'rectangle',
           href: flagHref(locale, r), img: r.image_url, contentType: 'thematic', contentId: r.slug })
         for (const h of hi.data || []) {
           const c = names[h.iso_code]
@@ -270,7 +271,7 @@ export default function FlagFinder({ rows = [], locale = 'en' }) {
             </div>
 
             {(symbols.length > 0 || shapes.length > 0) && extra.length > 0 && (
-              <p style={{ margin: 0, fontSize: '13px', color: MUTED }}>{t('Symbols and shapes are only known for countries and territories.', 'Les symboles et les formes ne sont connus que pour les pays et territoires.')}</p>
+              <p style={{ margin: 0, fontSize: '13px', color: MUTED }}>{t('Symbols are known for countries, territories and thematic flags. Shapes for countries only.', 'Les symboles sont connus pour les pays, territoires et drapeaux thématiques. Les formes pour les pays seulement.')}</p>
             )}
             {results.length === 0 ? (
               <div style={{ padding: '40px 16px', textAlign: 'center', borderRadius: '14px', backgroundColor: SUNKEN, color: MUTED, fontSize: '15px' }}>

@@ -151,13 +151,29 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <span style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>{t('Colours', 'Couleurs')}</span>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                    {row.colors.map(c => (
-                      <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', height: '36px', padding: '0 12px 0 8px', borderRadius: '9999px', backgroundColor: SUNKEN, fontSize: '13px', fontWeight: 600, color: INK }}>
-                        <span style={{ width: '20px', height: '20px', borderRadius: '50%', backgroundColor: COLOR_HEX[c] || '#CCCCCC', boxShadow: 'inset 0 0 0 1px rgba(14,23,38,0.15)' }} />
-                        {pick(COLOR_NAME[c], locale) || c}
-                      </span>
-                    ))}
+                    {row.colors.map(c => {
+                      const d = (row.color_meanings || {})[c] || {}
+                      const rgb = Array.isArray(d.rgb) ? d.rgb.join(', ') : null
+                      return (
+                        <span key={c} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', minHeight: '44px', padding: '6px 14px 6px 8px', borderRadius: '12px', backgroundColor: SUNKEN, color: INK }}>
+                          <span style={{ width: '28px', height: '28px', flexShrink: 0, borderRadius: '8px', backgroundColor: d.hex || COLOR_HEX[c] || '#CCCCCC', boxShadow: 'inset 0 0 0 1px rgba(14,23,38,0.15)' }} />
+                          <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 600 }}>{pick(COLOR_NAME[c], locale) || c}</span>
+                            {d.hex && (
+                              <span style={{ fontSize: '11px', color: MUTED, fontVariantNumeric: 'tabular-nums' }}>
+                                {[d.hex, rgb && `RGB ${rgb}`, d.pantone && `Pantone ${d.pantone}`].filter(Boolean).join(' | ')}
+                              </span>
+                            )}
+                          </span>
+                        </span>
+                      )
+                    })}
                   </div>
+                  {Object.values(row.color_meanings || {}).some(d => d && d.pantone_approx) && (
+                    <span style={{ fontSize: '12px', color: MUTED }}>
+                      {t('Colours measured on the image. Pantone values are the nearest match, not an official specification.', 'Couleurs mesurées sur l’image. Les références Pantone sont la teinte la plus proche, pas une spécification officielle.')}
+                    </span>
+                  )}
                 </div>
               )}
               {row.website_url && (

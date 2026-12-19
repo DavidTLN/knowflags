@@ -322,16 +322,7 @@
        inkscape:vp_y="0 : 1000 : 0"
        inkscape:vp_x="0 : 329.38 : 1"
        sodipodi:type="inkscape:persp3d" />
-    <foreignObject
-       requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/"
-       x="0"
-       y="0"
-       width="1"
-       height="1"
-       id="foreignObject15194">
-      <i:pgfRef
-         xlink:href="#adobe_illustrator_pgf" />
-    </foreignObject>
+    
     <inkscape:perspective
        id="perspective19008"
        inkscape:persp3d-origin="250 : 275 : 1"
@@ -346,16 +337,7 @@
        inkscape:vp_y="0 : 1000 : 0"
        inkscape:vp_x="0 : 237.88 : 1"
        sodipodi:type="inkscape:persp3d" />
-    <foreignObject
-       requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/"
-       x="0"
-       y="0"
-       width="1"
-       height="1"
-       id="foreignObject20602">
-      <i:pgfRef
-         xlink:href="#adobe_illustrator_pgf" />
-    </foreignObject>
+    
     <metadata
        id="CorelCorpID_0Corel-Layer" />
     <inkscape:perspective
@@ -588,16 +570,7 @@
        sodipodi:type="inkscape:persp3d" />
     <metadata
        id="metadata9433" />
-    <foreignObject
-       id="foreignObject9431"
-       height="1"
-       width="1"
-       y="0"
-       x="0"
-       requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/">
-      <i:pgfRef
-         xlink:href="#adobe_illustrator_pgf" />
-    </foreignObject>
+    
     <inkscape:perspective
        sodipodi:type="inkscape:persp3d"
        inkscape:vp_x="0 : 237.88 : 1"
@@ -612,16 +585,7 @@
        inkscape:vp_z="500 : 412.5 : 1"
        inkscape:persp3d-origin="250 : 275 : 1"
        id="perspective9427" />
-    <foreignObject
-       id="foreignObject9425"
-       height="1"
-       width="1"
-       y="0"
-       x="0"
-       requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/">
-      <i:pgfRef
-         xlink:href="#adobe_illustrator_pgf" />
-    </foreignObject>
+    
     <inkscape:perspective
        sodipodi:type="inkscape:persp3d"
        inkscape:vp_x="0 : 329.38 : 1"

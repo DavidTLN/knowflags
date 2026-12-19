@@ -650,5 +650,305 @@
  "zaza-flag": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Flag_of_Zazaistan.svg",
   "local": "/flags/thematic/zaza-flag.svg"
+ },
+ "amestris": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Flag_of_Amestris.svg",
+  "local": "/flags/thematic/amestris.svg"
+ },
+ "andor-wot": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Flag_of_Andor.svg",
+  "local": "/flags/thematic/andor-wot.svg"
+ },
+ "archenland": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Flag_of_Archenland_%28Narnia%29.svg",
+  "local": "/flags/thematic/archenland.svg"
+ },
+ "belka": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_Principality_of_Belka.svg",
+  "local": "/flags/thematic/belka.svg"
+ },
+ "borduria": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Flag_of_Borduria.svg",
+  "local": "/flags/thematic/borduria.svg"
+ },
+ "caesars-legion": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Flag_of_Caesars_Legion.svg",
+  "local": "/flags/thematic/caesars-legion.svg"
+ },
+ "calormen": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Bandiera_calormen.png",
+  "local": "/flags/thematic/calormen.png"
+ },
+ "chernarus": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Flag_of_Chernarus.svg",
+  "local": "/flags/thematic/chernarus.svg"
+ },
+ "columbia-bioshock": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Flag_of_Columbia_%28BioShock_Infinite%29.svg",
+  "local": "/flags/thematic/columbia-bioshock.svg"
+ },
+ "confederacy-of-independent-systems": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_the_Confederacy_of_Independent_Systems.png",
+  "local": "/flags/thematic/confederacy-of-independent-systems.png"
+ },
+ "earth-federation-gundam": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Flag_of_the_Earth_Federation_%28Mobile_Suit_Gundam%29.svg",
+  "local": "/flags/thematic/earth-federation-gundam.svg"
+ },
+ "earth-futurama": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Futurama_Earth_Flag.svg",
+  "local": "/flags/thematic/earth-futurama.svg"
+ },
+ "east-india-trading-company": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Flag_of_the_East_India_Trading_Company.svg",
+  "local": "/flags/thematic/east-india-trading-company.svg"
+ },
+ "eastasia-1984": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Eastasia_1984_flag.svg",
+  "local": "/flags/thematic/eastasia-1984.svg"
+ },
+ "edens-gate": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Far_Cry_5_flag.svg",
+  "local": "/flags/thematic/edens-gate.svg"
+ },
+ "emmeria": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Flag_of_the_Republic_of_Emmeria.svg",
+  "local": "/flags/thematic/emmeria.svg"
+ },
+ "enclave": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_the_Enclave_%28Fallout%29.svg",
+  "local": "/flags/thematic/enclave.svg"
+ },
+ "erusea": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_the_Federal_Republic_of_Erusea.svg",
+  "local": "/flags/thematic/erusea.svg"
+ },
+ "eurasia-1984": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Eurasia_1984_flag.svg",
+  "local": "/flags/thematic/eurasia-1984.svg"
+ },
+ "firefly-alliance": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Flag_of_Alliance_%28Firefly%29.svg",
+  "local": "/flags/thematic/firefly-alliance.svg"
+ },
+ "first-order": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Flag_of_the_First_Order.svg",
+  "local": "/flags/thematic/first-order.svg"
+ },
+ "galactic-empire": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_the_First_Galactic_Empire.svg",
+  "local": "/flags/thematic/galactic-empire.svg"
+ },
+ "galactic-republic": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Flag_of_the_Galactic_Republic.svg",
+  "local": "/flags/thematic/galactic-republic.svg"
+ },
+ "genosha": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Flag_of_Genosha.png",
+  "local": "/flags/thematic/genosha.png"
+ },
+ "genovia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Flag_of_Genovia.svg",
+  "local": "/flags/thematic/genovia.svg"
+ },
+ "gondor": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Flag_of_the_Kings_of_Gondor.svg",
+  "local": "/flags/thematic/gondor.svg"
+ },
+ "holy-britannian-empire": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Holy_Britannian_Empire.svg",
+  "local": "/flags/thematic/holy-britannian-empire.svg"
+ },
+ "house-arryn": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Arryn_flag.png",
+  "local": "/flags/thematic/house-arryn.png"
+ },
+ "house-baratheon": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Baratheon_Flag.jpg",
+  "local": "/flags/thematic/house-baratheon.jpg"
+ },
+ "house-greyjoy": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Greyjoy_Flag.jpg",
+  "local": "/flags/thematic/house-greyjoy.jpg"
+ },
+ "house-lannister": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Lannister_flag.png",
+  "local": "/flags/thematic/house-lannister.png"
+ },
+ "house-martell": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Martell_Flag.jpg",
+  "local": "/flags/thematic/house-martell.jpg"
+ },
+ "house-stark": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Stark_flag.png",
+  "local": "/flags/thematic/house-stark.png"
+ },
+ "house-tully": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Tully_Flag.jpg",
+  "local": "/flags/thematic/house-tully.jpg"
+ },
+ "house-tyrell": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Tyrell_Flag.jpg",
+  "local": "/flags/thematic/house-tyrell.jpg"
+ },
+ "hyrule": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Hyrule_%28The_Wind_Waker%29.svg",
+  "local": "/flags/thematic/hyrule.svg"
+ },
+ "independent-planets": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Flag_of_Independent_Planets.svg",
+  "local": "/flags/thematic/independent-planets.svg"
+ },
+ "isengard": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Flag_of_Isengard.svg",
+  "local": "/flags/thematic/isengard.svg"
+ },
+ "japanese-pacific-states": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/JPS_flag.svg",
+  "local": "/flags/thematic/japanese-pacific-states.svg"
+ },
+ "kaiserreich-combined-syndicates": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Combined_Syndicates_Flag_for_Kaiserreich.webp",
+  "local": "/flags/thematic/kaiserreich-combined-syndicates.webp"
+ },
+ "kasnia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Kasnia_%28DC_Comics%29.svg",
+  "local": "/flags/thematic/kasnia.svg"
+ },
+ "khemed": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Flag_of_Khemed.svg",
+  "local": "/flags/thematic/khemed.svg"
+ },
+ "klingon-empire": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Klingon_Empire_Flag.svg",
+  "local": "/flags/thematic/klingon-empire.svg"
+ },
+ "land-of-oz": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Oz_flag.svg",
+  "local": "/flags/thematic/land-of-oz.svg"
+ },
+ "latveria": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Flag_of_Latveria.svg",
+  "local": "/flags/thematic/latveria.svg"
+ },
+ "martian-congressional-republic": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Flag_of_the_Martian_Congressional_Republic.svg",
+  "local": "/flags/thematic/martian-congressional-republic.svg"
+ },
+ "medici": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Drapeau_Medici.svg",
+  "local": "/flags/thematic/medici.svg"
+ },
+ "mordor": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Flag_of_Mordor.svg",
+  "local": "/flags/thematic/mordor.svg"
+ },
+ "narnia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Flag_of_Narnia.svg",
+  "local": "/flags/thematic/narnia.svg"
+ },
+ "new-california-republic": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Flag_of_the_New_California_Republic.svg",
+  "local": "/flags/thematic/new-california-republic.svg"
+ },
+ "new-republic": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/New_Republic_flag_from_The_Mandalorian_%282023%29.svg",
+  "local": "/flags/thematic/new-republic.svg"
+ },
+ "numenor": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Flag_of_N%C3%BAmenor.png",
+  "local": "/flags/thematic/numenor.png"
+ },
+ "oceania-1984": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Oceania_Flag.svg",
+  "local": "/flags/thematic/oceania-1984.svg"
+ },
+ "osea": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Flag_of_the_Osean_Federation.svg",
+  "local": "/flags/thematic/osea.svg"
+ },
+ "panau": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Flag_of_Panau.svg",
+  "local": "/flags/thematic/panau.svg"
+ },
+ "panem": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Flag_of_Panem.svg",
+  "local": "/flags/thematic/panem.svg"
+ },
+ "rebel-alliance": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Flag_of_the_Rebel_Alliance.svg",
+  "local": "/flags/thematic/rebel-alliance.svg"
+ },
+ "redania": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Redania_flag.svg",
+  "local": "/flags/thematic/redania.svg"
+ },
+ "republic-of-gilead": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Republic_of_Gilead_Flag.png",
+  "local": "/flags/thematic/republic-of-gilead.png"
+ },
+ "rohan": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Flag_of_the_Kingdom_of_Rohan.svg",
+  "local": "/flags/thematic/rohan.svg"
+ },
+ "san-theodoros": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Flag_of_San_Theodoros.svg",
+  "local": "/flags/thematic/san-theodoros.svg"
+ },
+ "seanchan": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Flag_of_Seanchan.svg",
+  "local": "/flags/thematic/seanchan.svg"
+ },
+ "springfield-simpsons": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Springfield_Flag.gif",
+  "local": "/flags/thematic/springfield-simpsons.gif"
+ },
+ "straw-hat-pirates": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Straw_Hat_Pirates%27_Jolly_Roger.jpg",
+  "local": "/flags/thematic/straw-hat-pirates.jpg"
+ },
+ "syldavia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Syldavia.webp",
+  "local": "/flags/thematic/syldavia.webp"
+ },
+ "tar-valon": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_Tar_Valon.svg",
+  "local": "/flags/thematic/tar-valon.svg"
+ },
+ "temeria": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Temeria_flag.svg",
+  "local": "/flags/thematic/temeria.svg"
+ },
+ "tropico": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Flag_of_Tropico.jpg",
+  "local": "/flags/thematic/tropico.jpg"
+ },
+ "united-earth": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Flag_of_United_Earth_%28Star_Trek_Enterprise%29.svg",
+  "local": "/flags/thematic/united-earth.svg"
+ },
+ "united-federation-of-planets": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/United_Federation_of_Planets_Flag.svg",
+  "local": "/flags/thematic/united-federation-of-planets.svg"
+ },
+ "united-nations-the-expanse": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Flag_of_the_United_Nations_%28The_Expanse%29.svg",
+  "local": "/flags/thematic/united-nations-the-expanse.svg"
+ },
+ "wadiya": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Flag_of_Wadiya.svg",
+  "local": "/flags/thematic/wadiya.svg"
+ },
+ "wakanda": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Flag_of_Wakanda.webp",
+  "local": "/flags/thematic/wakanda.webp"
+ },
+ "yara": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Flag_of_Yara_under_Gabriel_Castillo.webp",
+  "local": "/flags/thematic/yara.webp"
+ },
+ "yuktobania": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Flag_of_Yuktobania.svg",
+  "local": "/flags/thematic/yuktobania.svg"
  }
 }

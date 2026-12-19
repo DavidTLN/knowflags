@@ -82,12 +82,24 @@ Names never contain "flag" / "drapeau" (we are on a flag site; country names don
 either): use the people, movement or body itself ("Kurds (Ala Rengîn)" / "Kurdes
 (Ala Rengîn)", "Buddhism" / "Bouddhisme"). Only exceptions: flags whose name is the
 object itself (Chequered flag, White flag). The detail page title adds "flag".
-Never draw or upload copyrighted fictional artwork. Fictional flag images come only
-from Wikimedia Commons (free licences), hotlinked with `image_credit` (author |
-licence | Wikimedia Commons) and `image_source_url`; without one, a placeholder shows.
-The credit shows on the detail page only when the licence requires attribution
-(CC BY, CC BY-SA, GPL); public domain and CC0 images show none. Never remove it for
-those licences, even for self-hosted copies.
+Never draw or upload copyrighted fictional artwork on your own initiative. Fictional
+flag images come from Wikimedia Commons (free licences), or from a file DLN provides
+and asks to use (credit the maker and link the source he gives). Every image keeps
+`image_credit` (author | licence | source) and `image_source_url`; without an image, a
+placeholder shows. The credit shows on the detail page only when the licence requires
+attribution (CC BY, CC BY-SA, GPL); public domain and CC0 images show none. Never
+remove it for those licences.
+
+## Images are always self-hosted
+
+Never hotlink a flag image (Wikimedia, Reddit, fan wikis…): download it and serve it
+from the site. Thematic flags go in `public/flags/thematic/<slug>.<ext>` (the file is
+named exactly like the row's slug, keeping the original extension; organisations in
+`public/flags/organisations/`), and `image_url` is that local path. For Wikimedia
+Commons files, add `"<slug>": {"url": <original upload.wikimedia.org URL>, "local":
+"/flags/thematic/<slug>.<ext>"}` to `scripts/wikimedia-images.json` and push: the
+"Wikimedia images" workflow downloads them on GitHub and commits them (Wikimedia
+rate-limits the agent sandbox). Then set `image_url` once the files are on `main`.
 
 ## Country facts (quiz data)
 

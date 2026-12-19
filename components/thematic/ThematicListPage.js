@@ -239,16 +239,39 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
     </Link>
   )
 
+  // One franchise selected: split its flags by episode (first appearance), oldest first
+  const yearOf = (s) => { const m = String(s || '').match(/\((\d{4})\)/); return m ? Number(m[1]) : 9999 }
+  const episodes = (() => {
+    if (sel.franchise.length !== 1) return null
+    const m = new Map()
+    filtered.forEach(r => { const k = r.first_appearance || ''; if (!m.has(k)) m.set(k, []); m.get(k).push(r) })
+    if (m.size < 2) return null
+    return [...m.entries()].sort((a, b) => (yearOf(a[0]) - yearOf(b[0])) || a[0].localeCompare(b[0]))
+  })()
+  const cards = (list) => (
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${isMobile ? 2 : 4}, minmax(0, 1fr))`, gap: isMobile ? '12px' : '16px', alignItems: 'stretch', gridAutoRows: '1fr' }}>
+      {list.map(tile)}
+    </div>
+  )
+
   const grid = filtered.length === 0 ? (
     <div style={{ textAlign: 'center', padding: '56px 0', color: LIGHT }}>
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={LIGHT} strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" style={{ margin: '0 auto 12px', display: 'block' }}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
       <p style={{ fontSize: '15px', fontWeight: 600 }}>{t('No flag matches these filters', 'Aucun drapeau ne correspond à ces filtres')}</p>
     </div>
-  ) : (
-    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${isMobile ? 2 : 4}, minmax(0, 1fr))`, gap: isMobile ? '12px' : '16px', alignItems: 'stretch', gridAutoRows: '1fr' }}>
-      {filtered.map(tile)}
+  ) : episodes ? (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '24px' : '32px' }}>
+      {episodes.map(([ep, list]) => (
+        <section key={ep || 'other'}>
+          <h2 style={{ display: 'flex', alignItems: 'baseline', gap: '10px', margin: '0 0 12px', fontFamily: 'var(--font-display), Inter, sans-serif', fontSize: isMobile ? '18px' : '20px', fontWeight: 700, color: INK }}>
+            {ep || t('Other appearances', 'Autres apparitions')}
+            <span style={{ fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '12px', fontWeight: 500, color: MUTED }}>{list.length}</span>
+          </h2>
+          {cards(list)}
+        </section>
+      ))}
     </div>
-  )
+  ) : cards(filtered)
 
   return (
     <>

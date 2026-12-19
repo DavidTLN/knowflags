@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/)  but perfect by hand! -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="720"
+   height="379"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   version="1.0"
+   sodipodi:docbase="U:\Futurama"
+   sodipodi:docname="Earth_Flag.svg"
+   inkscape:export-filename="U:\Futurama\Earth_Flag.png"
+   inkscape:export-xdpi="90"
+   inkscape:export-ydpi="90"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape">
+  <defs
+     id="defs21">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 189.5 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="720 : 189.5 : 1"
+       inkscape:persp3d-origin="360 : 126.33333 : 1"
+       id="perspective23" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     gridtolerance="10000"
+     guidetolerance="10"
+     objecttolerance="6"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.04"
+     inkscape:cx="360"
+     inkscape:cy="214.41798"
+     inkscape:document-units="px"
+     inkscape:current-layer="g16"
+     width="720px"
+     height="379px"
+     borderlayer="true"
+     inkscape:window-width="1024"
+     inkscape:window-height="693"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     showgrid="true"
+     inkscape:grid-points="true"
+     inkscape:object-nodes="false"
+     inkscape:object-points="true">
+    <inkscape:grid
+       id="GridFromPre046Settings"
+       type="xygrid"
+       originx="0px"
+       originy="379px"
+       spacingx="14px"
+       spacingy="20px"
+       color="#0000ff"
+       empcolor="#0000ff"
+       opacity="0.2"
+       empopacity="0.4"
+       empspacing="5" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title>Earth Flag</dc:title>
+        <dc:date>20060906-2134</dc:date>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>JCRogers/Buddy13</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:rights>
+          <cc:Agent>
+            <dc:title>Fox Television, Rough Draft Studios, Matt Groening</dc:title>
+          </cc:Agent>
+        </dc:rights>
+        <dc:publisher>
+          <cc:Agent>
+            <dc:title>The Infosphere (http://futurama.overt-ops.com)</dc:title>
+          </cc:Agent>
+        </dc:publisher>
+        <dc:language>en-us</dc:language>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>Futurama</rdf:li>
+            <rdf:li>Earth Flag</rdf:li>
+            <rdf:li>Earthican</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+        <dc:description>Recreation of the Earth flag as seen in the animated series, Futurama.</dc:description>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Red"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="opacity: 1; fill: rgb(191, 10, 48); fill-opacity: 1; fill-rule: evenodd; stroke: none; stroke-width: 4; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; stroke-dashoffset: 0pt; stroke-opacity: 1;"
+       id="rect3117"
+       width="720"
+       height="379"
+       x="0"
+       y="0" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="White">
+    <rect
+       style="opacity: 1; fill: white; fill-opacity: 1; fill-rule: evenodd; stroke: none; stroke-width: 4; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; stroke-dashoffset: 0pt; stroke-opacity: 1;"
+       id="stripe1"
+       width="720"
+       height="29.153847"
+       x="0"
+       y="29.153847" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#stripe1"
+       id="stripe2"
+       transform="translate(0, 58.3077)"
+       width="720"
+       height="379" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#stripe1"
+       id="stripe3"
+       transform="translate(0, 116.615)"
+       width="720"
+       height="379" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#stripe1"
+       id="stripe4"
+       transform="translate(0, 174.923)"
+       width="720"
+       height="379" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#stripe1"
+       id="stripe5"
+       transform="translate(0, 233.231)"
+       width="720"
+       height="379" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#stripe1"
+       id="use14"
+       transform="translate(0, 291.539)"
+       width="720"
+       height="379" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer3"
+     inkscape:label="Blue" />
+  <g
+     inkscape:groupmode="layer"
+     id="g16"
+     inkscape:label="Earth"
+     style="opacity: 1; display: inline;">
+    <g
+       id="g1956"
+       transform="matrix(1.6265202,0,0,1.6265202,140.53682,22.116196)">
+      <path
+         d="M 209.72453,102.90385 A 74.901619,73.75 0 1 1 59.921288,102.90385 A 74.901619,73.75 0 1 1 209.72453,102.90385 z"
+         sodipodi:ry="73.75"
+         sodipodi:rx="74.901619"
+         sodipodi:cy="102.90385"
+         sodipodi:cx="134.82291"
+         id="path1917"
+         style="opacity:1;fill:#00ccff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc" />
+      <path
+         id="path1934"
+         d="M 134.82614,29.155231 C 118.09077,29.091994 101.40649,34.821311 88.26364,45.186481 C 90.954012,46.972318 93.257134,44.075099 95.13436,43.470105 C 98.386656,47.262639 92.626834,49.646828 91.123767,52.189585 C 93.493608,54.670307 97.571883,55.15318 99.401324,58.325591 C 102.31638,63.45508 100.05163,69.518381 99.113363,74.895202 C 97.671658,81.664348 96.416122,88.840302 98.831446,95.553521 C 99.547815,100.08212 103.2261,102.45405 106.71478,104.61707 C 108.26459,107.98395 111.39831,110.12387 114.48747,112.00001 C 122.33335,116.30975 130.54359,120.67408 136.33186,127.69561 C 139.6271,130.73668 135.0336,133.69321 135.39687,137.18357 C 134.70897,141.16484 137.14384,144.64711 140.13477,146.97472 C 142.98891,149.32031 146.48506,151.74725 146.83965,155.78292 C 147.24107,158.66025 146.40907,161.86847 144.217,163.85656 C 141.64199,162.51649 138.45564,167.25592 136.42031,169.14193 C 132.42708,172.76018 139.23067,174.58005 141.85028,172.96087 C 143.77396,169.86671 147.77295,168.88568 150.6341,166.81748 C 153.16573,164.96098 154.72729,162.2983 158.31397,163.76938 C 162.41107,163.23483 164.53964,159.1486 168.05069,157.41119 C 170.92701,155.26638 174.95202,154.37669 177.01364,151.31148 C 178.90663,147.82135 183.87126,147.48292 185.69322,143.8177 C 188.10658,139.85417 187.72404,134.86507 189.86622,130.84036 C 188.33936,127.84727 184.38442,127.17491 181.34508,126.554 C 175.84498,126.48775 170.34904,125.10213 165.67082,122.14749 C 158.99016,118.99138 151.36585,120.28637 144.22769,120.17246 C 140.06977,120.10426 134.79631,120.7688 132.1528,116.74169 C 129.72616,114.26096 129.57417,110.75807 129.56175,107.63941 C 126.51831,103.83663 124.43774,110.67024 121.72772,109.677 C 120.19631,106.79902 120.38847,102.53401 122.32793,99.876016 C 126.86444,97.168388 132.51991,99.624435 136.39746,102.45208 C 138.4265,104.66829 144.29306,105.38029 140.76112,101.04724 C 138.33578,97.379429 139.54001,92.436941 142.63528,89.561234 C 146.91357,85.80796 150.11968,80.995463 152.34618,75.785637 C 153.61116,72.890537 157.82027,71.66272 154.82152,68.208678 C 153.30869,64.6996 150.06675,61.835426 146.02509,62.290953 C 141.96803,62.1637 137.58155,63.074804 134.76012,66.213654 C 132.32474,68.444766 132.07513,65.638697 134.08835,64.254076 C 135.90085,62.44902 132.37288,61.722604 135.445,60.500335 C 136.50745,56.401268 130.80945,54.403109 127.72038,53.212498 C 124.61027,51.692015 119.00678,53.874899 118.08028,49.392078 C 116.57848,46.63422 113.13699,45.083931 112.16989,42.155231 C 117.84312,38.354005 124.63533,36.731625 131.4026,36.638844 C 138.80581,36.38988 146.51034,36.346483 153.52663,39.010394 C 155.74516,41.371494 158.11526,43.781867 161.53291,44.797516 C 164.92362,46.049779 166.59909,49.565253 169.55235,51.221742 C 172.64621,51.587382 177.6891,46.509185 178.67787,51.774776 C 179.03266,56.196001 184.9269,58.648739 182.91417,63.57866 C 182.11682,66.973525 185.04839,69.321812 187.06478,71.529017 C 191.4929,77.222753 193.92342,84.105344 195.76384,90.995454 C 198.36086,98.879874 202.19925,106.50297 208.09015,112.44159 C 210.12608,114.92696 209.104,107.63674 209.65939,106.2402 C 210.79081,84.263518 201.22368,62.122816 184.55634,47.765258 C 170.95496,35.782513 152.94464,29.081899 134.82614,29.155231 z M 63.826141,82.217728 C 61.119423,84.420769 61.551582,89.632515 60.58838,93.118005 C 59.177538,103.34334 60.010648,113.86532 62.98239,123.74898 C 64.473393,119.95737 68.880878,118.06962 69.05151,113.61301 C 70.547869,106.06334 70.387055,98.012131 67.496282,90.799263 C 66.016329,88.285165 66.83976,83.352132 63.826141,82.217728 z M 86.763641,142.99898 C 83.19892,143.54088 79.899884,145.79231 77.679995,148.59009 C 77.172991,152.22955 81.972823,154.37572 83.995659,157.03975 C 91.386702,163.77688 100.13525,169.04256 109.57614,172.34273 C 110.33849,169.69137 103.18512,167.97945 105.76364,165.34273 C 107.51609,161.89471 101.11785,159.3995 99.926557,156.13465 C 97.31176,152.54248 96.117222,147.89213 92.285986,145.24899 C 90.678792,144.12351 88.774229,143.04029 86.763641,142.99898 z"
+         style="opacity:1;fill:#339933;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;display:inline" />
+    </g>
+  </g>
+</svg>

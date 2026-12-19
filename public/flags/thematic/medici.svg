@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1105.9mm" height="736.51mm" version="1.1" viewBox="0 0 1105.9 736.51" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<metadata>
+<rdf:RDF>
+<cc:Work rdf:about="">
+<dc:format>image/svg+xml</dc:format>
+<dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+<dc:title/>
+</cc:Work>
+</rdf:RDF>
+</metadata>
+<g transform="translate(97.666 266.15)">
+<g transform="matrix(1.4506 0 0 1.4506 -1125.3 -149.91)">
+<rect x="708.42" y="-80.13" width="762.4" height="169.24" fill="#ce2b37"/>
+<rect x="708.42" y="89.111" width="762.4" height="169.24" fill="#fff"/>
+<rect x="708.42" y="258.35" width="762.4" height="169.24" fill="#009246"/>
+<path d="m927.8 219.62-29.877-21.072-29.877 21.072 10.869-34.939-28.798-22.628h36.398l11.408-34.667 12.493 34.667h36.384l-29.212 22.628z" fill="#fedf00"/>
+<path d="m1119 220.08-29.877-21.072-29.877 21.072 10.869-34.939-28.798-22.628h36.398l11.408-34.667 12.493 34.667h36.384l-29.212 22.628z" fill="#fedf00"/>
+<path d="m1310.1 220.08-29.877-21.072-29.877 21.072 10.869-34.939-28.798-22.628h36.398l11.408-34.667 12.493 34.667h36.384l-29.212 22.628z" fill="#fedf00"/>
+</g>
+</g>
+</svg>

@@ -180,7 +180,41 @@ export async function POST(request) {
       }
 
       // 2. Routage par type
-      if (sub.flag_type === 'country') {
+      if (sub.submission_subtype === 'info') {
+        // Correction d'information (pas d'image) : l'admin applique lui-même la correction
+        // avant d'accepter ; ici on ne touche à aucune donnée, on retrouve juste la page.
+        if (sub.flag_type === 'country') pagePath = `/countries/${entity}`
+        else if (sub.flag_type === 'region') pagePath = `/flags/regions/${entity}`
+        else if (sub.flag_type === 'city') pagePath = `/flags/cities/${entity}`
+        else if (sub.flag_type === 'thematic' || sub.flag_type === 'organisation') {
+          const { data: row } = await supabase.from('thematic_flags').select('umbrella').eq('slug', entity).maybeSingle()
+          const gk = { identity: 'beliefs', institutions: 'institutions', special: 'special', fictional: 'fictional' }[row?.umbrella]
+          if (gk) pagePath = `/flags/${gk}/${entity}`
+        }
+
+      } else if (sub.flag_type === 'historic' && (meta.history_level === 'region' || meta.history_level === 'city')) {
+        // Ancien drapeau d'une région ou d'une ville : metadata.flag_history de flag_taxonomy
+        const { data: row } = await supabase.from('flag_taxonomy').select('id, metadata')
+          .eq('slug', entity).eq('flag_type', meta.history_level).maybeSingle()
+        if (!row) throw new Error(`No ${meta.history_level} "${entity}" on Knowflags`)
+        const history = Array.isArray(row.metadata?.flag_history) ? row.metadata.flag_history : []
+        history.push({
+          id: `sub-${sub.id}`,
+          image_url: publicFileUrl,
+          date_start: sub.valid_from || null,
+          date_end: sub.is_permanent ? null : (sub.valid_to || null),
+          label_en: sub.label_en, label_fr: sub.label_fr || sub.label_en,
+          notes_en: sub.description || null, notes_fr: sub.description || null,
+          submission_id: sub.id,
+        })
+        check(await supabase.from('flag_taxonomy').update({
+          metadata: { ...(row.metadata || {}), flag_history: history }, updated_at: new Date().toISOString(),
+        }).eq('id', row.id), 'Taxonomy history update')
+        const listing = meta.history_level === 'city' ? 'cities' : 'regions'
+        pagePath = `/flags/${listing}/${entity}`
+        try { for (const l of ['en', 'fr']) revalidatePath(`/${l}/flags/${listing}/${entity}`) } catch { /* not fatal */ }
+
+      } else if (sub.flag_type === 'country') {
         const iso = isNew ? (meta.new_iso || entity).toLowerCase() : entity
         pagePath = `/countries/${iso}`
 
@@ -430,6 +464,7 @@ async function notifyAuthor(supabase, sub, action, adminNote, { pagePath, flagIm
       pageUrl: pagePath ? `${SITE}/${locale}${pagePath}` : null,
       profileUrl: `${SITE}/${locale}/profile`,
       flagImage,
+      correction: sub.submission_subtype === 'info',
     }
     const from = process.env.RESEND_FROM || 'Knowflags <notifications@knowflags.com>'
     const send = (payload) => fetch('https://api.resend.com/emails', {
@@ -441,8 +476,9 @@ async function notifyAuthor(supabase, sub, action, adminNote, { pagePath, flagIm
       body: JSON.stringify({ from, to: [author.email], subject: submissionSubject(vars), ...payload }),
     })
 
-    // 1. Modèle publié dans Resend (modifiable depuis le tableau de bord Resend)
-    let res = await send({
+    // 1. Modèle publié dans Resend (modifiable depuis le tableau de bord Resend).
+    //    Une correction acceptée a son propre texte : rendu directement ici.
+    let res = accepted && vars.correction ? { ok: false, text: async () => 'correction' } : await send({
       template: {
         id: submissionTemplateAlias(vars),
         variables: {
@@ -456,7 +492,7 @@ async function notifyAuthor(supabase, sub, action, adminNote, { pagePath, flagIm
     })
     // 2. Sinon, le même gabarit rendu ici
     if (!res.ok) {
-      console.warn('Resend template send failed, falling back to inline HTML:', res.status, await res.text())
+      if (!vars.correction || !accepted) console.warn('Resend template send failed, falling back to inline HTML:', res.status, await res.text())
       res = await send({ html: renderSubmissionEmail(vars) })
     }
     if (!res.ok) { console.error('Resend error:', res.status, await res.text()); return false }

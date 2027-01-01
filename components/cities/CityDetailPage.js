@@ -30,6 +30,8 @@
 //   description_en / description_fr
 //   flag_name_local
 //   facts_en[] / facts_fr[]
+//   flag_history[]      anciens drapeaux { id, image_url, date_start, date_end, label_en/fr, notes_en/fr }
+//                       (ajoutés depuis « Proposer un drapeau » > Ancien drapeau), affichés avec FlagTimeline
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
@@ -42,6 +44,7 @@ import DetailHero from '@/components/detail/DetailHero'
 import ChapterBar, { ChapterAnchor } from '@/components/detail/ChapterBar'
 import GamesCTA from '@/components/detail/GamesCTA'
 import ReportModal from '@/components/ReportModal'
+import FlagTimeline from '@/components/FlagTimeline'
 
 const DS = {
   navy: '#0E1726', navyLight: '#1F2B40', bg: '#F6F7F9', bgAlt: '#FAFBFC',
@@ -602,6 +605,14 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
 
   const didYouKnow = facts.length > 0 && <DidYouKnow facts={facts} locale={locale} />
 
+  // ── Anciens drapeaux (metadata.flag_history) + le drapeau actuel si son année est connue ──
+  const pastFlags = Array.isArray(meta.flag_history) ? meta.flag_history.filter(f => f && f.date_start) : []
+  const historyRows = pastFlags.length ? [
+    ...pastFlags,
+    ...(meta.adopted_year && city.image_path ? [{ id: 'current', image_url: city.image_path, date_start: `${meta.adopted_year}-01-01`, date_end: null, label_en: city.name_en, label_fr: city.name_fr }] : []),
+  ] : []
+  const historySection = historyRows.length > 0 && <FlagTimeline countryCode={null} countryName={name} initialFlags={historyRows} />
+
   // ── Région : ses villes, puis les autres régions du pays ───────────────────
   const citiesSection = isRegion && children.length > 0 && (
     <Section title={t(`Cities of ${name}`, `Villes de ${name}`)}
@@ -620,6 +631,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
   const chapters = [
     descriptionSection && { key: 'about', label: t('About', 'Présentation') },
     designSection && { key: 'design', label: t('Design', 'Design') },
+    historySection && { key: 'history', label: t('Flag evolution', 'Évolution du drapeau') },
     belonging && { key: 'belongs', label: t('Where it belongs', 'Rattachement') },
     citiesSection && { key: 'cities', label: t('Cities', 'Villes') },
     twinningSection && { key: 'twins', label: t('Twin towns', 'Jumelages') },
@@ -661,6 +673,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: isMobile ? '16px 16px 40px' : '28px 24px 56px', display: 'flex', flexDirection: 'column', gap: isMobile ? '14px' : '20px' }}>
           {descriptionSection && <ChapterAnchor id="about">{descriptionSection}</ChapterAnchor>}
           {designSection && <ChapterAnchor id="design">{designSection}</ChapterAnchor>}
+          {historySection && <ChapterAnchor id="history">{historySection}</ChapterAnchor>}
           {belonging && <ChapterAnchor id="belongs">{belonging}</ChapterAnchor>}
           {citiesSection && <ChapterAnchor id="cities">{citiesSection}</ChapterAnchor>}
           {twinningSection && <ChapterAnchor id="twins">{twinningSection}</ChapterAnchor>}

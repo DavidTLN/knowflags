@@ -70,6 +70,7 @@ const typeLabel = (flagType, thUmbrella, locale) => {
 const SUBTYPES = [
   { key: 'new_flag',   icon: 'sparkle', en: 'New official flag',        fr: 'Nouveau drapeau officiel',      desc_en: 'A new flag was officially adopted. The current one will be archived.',     desc_fr: 'Un nouveau drapeau a été adopté. L\'actuel sera archivé.' },
   { key: 'correction', icon: 'pencil', en: 'Correction / wrong image', fr: 'Correction / image incorrecte', desc_en: 'The current image is wrong or poor quality. The old will be kept in archive.', desc_fr: 'L\'image actuelle est incorrecte. L\'ancienne sera archivée.' },
+  { key: 'info',       icon: 'scroll', en: 'Correct information', fr: 'Corriger une information', desc_en: 'A name, date, description or fact is wrong. No image needed.', desc_fr: 'Un nom, une date, une description ou une anecdote est faux. Pas besoin d’image.' },
 ]
 
 const slugify = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -275,6 +276,8 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
   const [newRegionNameEn, setNewRegionNameEn] = useState('')
   const [newRegionNameFr, setNewRegionNameFr] = useState('')
   const [countryTaxo, setCountryTaxo] = useState(null)  // ligne « country » de flag_taxonomy
+  // Ancien drapeau : d'un pays, d'une région ou d'une ville
+  const [histLevel, setHistLevel] = useState('country')
 
   // Details
   const [labelEn,     setLabelEn]     = useState('')
@@ -292,6 +295,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
   const fileRef = useRef(null)
 
   const isNewEntity   = entitySlug === '__new__'
+  const isInfo        = subtype === 'info' && entitySlug !== '__new__'
   const isNewRegion   = regionSlug === '__new__'
   const noRegion      = regionSlug === '__none__'
   // Identifiants déduits des noms (plus de champ « slug » à remplir)
@@ -438,11 +442,16 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
         if (isNewEntity) return thCategory !== 'fictional' || thSubtype === 'micronation' || thSubtype === 'conceptual' || (th.fiction_media.length > 0 && !!th.fiction_universe.trim())
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
-      if (flagType === 'historic') return !!countryCode && !!validFrom
+      if (flagType === 'historic') {
+        if (!countryCode || countryCode === '__new__' || !validFrom) return false
+        if (histLevel === 'region') return !!entitySlug
+        if (histLevel === 'city') return !!regionSlug && !!entitySlug
+        return true
+      }
       return true
     }
-    if (step === 2) return !!labelEn
-    if (step === 3) return !!file
+    if (step === 2) return isInfo ? description.trim().length >= 10 : !!labelEn
+    if (step === 3) return !!file || isInfo
     return true
   }
 
@@ -451,16 +460,18 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
     setSubmitting(true); setError('')
     try {
       const supabase = createClient()
-      const ext = file.name.split('.').pop()
+      const ext = file ? file.name.split('.').pop() : null
       const entityKey = flagType === 'thematic'
         ? (isNewEntity ? (slugify(newIso) || slugify(labelEn)) : entitySlug)
         : flagType === 'region' && isNewEntity ? newRegionSlug
         : flagType === 'city' && isNewEntity ? newCitySlug
         : (isNewEntity ? (newIso || slugify(newNameEn)) : entitySlug)
-      const fileName = `${flagType}_${entityKey}_${Date.now()}.${ext}`
-
-      const { error: uploadError } = await supabase.storage.from('flag-submissions').upload(fileName, file)
-      if (uploadError) throw uploadError
+      // Correction d'information : pas d'image
+      const fileName = file ? `${flagType}_${entityKey || countryCode}_${Date.now()}.${ext}` : null
+      if (file) {
+        const { error: uploadError } = await supabase.storage.from('flag-submissions').upload(fileName, file)
+        if (uploadError) throw uploadError
+      }
 
       const { error: insertError } = await supabase.from('submissions').insert({
         user_id:            user.id,
@@ -495,6 +506,8 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
           region_slug:       flagType !== 'city' || noRegion ? null : isNewRegion ? newRegionSlug : (regionSlug || null),
           no_region:         flagType === 'city' && noRegion ? true : null,
           change_date:       changeDate  || null,
+          history_level:     flagType === 'historic' ? histLevel : null,
+          history_region:    flagType === 'historic' && histLevel === 'city' && regionSlug !== '__none__' ? regionSlug : null,
           new_iso:           newIso      || null,
           new_name_en:       newNameEn   || null,
           new_name_fr:       newNameFr   || null,
@@ -924,15 +937,53 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
               {/* ── HISTORIC ── */}
               {flagType === 'historic' && (<>
                 <div>
-                  <label style={LABEL}>{t('Country this flag belongs to', 'Pays auquel appartient ce drapeau')} *</label>
-                  <CountryPicker value={countryCode} onChange={setCountryCode}
+                  <label style={LABEL}>{t('Former flag of', 'Ancien drapeau de')} *</label>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {[['country', t('A country', 'Un pays')], ['region', t('A region', 'Une région')], ['city', t('A city', 'Une ville')]].map(([k, l]) => (
+                      <button key={k} type="button" onClick={() => { setHistLevel(k); setRegionSlug(''); setEntitySlug('') }}
+                        style={{ minHeight: '40px', padding: '0 14px', borderRadius: '9999px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: 600, backgroundColor: histLevel === k ? C.navy : '#EEF1F5', color: histLevel === k ? 'white' : C.navy }}>
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label style={LABEL}>{histLevel === 'country' ? t('Country this flag belongs to', 'Pays auquel appartient ce drapeau') : t('Country', 'Pays')} *</label>
+                  <CountryPicker value={countryCode} onChange={handleCountryChange}
                     countries={countries} locale={locale}
                     placeholder={t('Select country…', 'Sélectionner un pays…')} />
                 </div>
+                {histLevel === 'region' && countryCode && (
+                  <div>
+                    <label style={LABEL}>{t('Region', 'Région')} *</label>
+                    <EntityPicker value={entitySlug} onChange={setEntitySlug}
+                      items={regions} getLabel={r => locale === 'fr' ? r.name_fr : r.name_en} getKey={r => r.slug}
+                      locale={locale} placeholder={t('Search a region…', 'Chercher une région…')} />
+                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: C.muted }}>{t('The region must already be on Knowflags.', 'La région doit déjà exister sur Knowflags.')}</p>
+                  </div>
+                )}
+                {histLevel === 'city' && countryCode && (<>
+                  <div>
+                    <label style={LABEL}>{t('Region', 'Région')} *</label>
+                    <EntityPicker value={regionSlug} onChange={handleRegionChange}
+                      items={regions} getLabel={r => locale === 'fr' ? r.name_fr : r.name_en} getKey={r => r.slug}
+                      extra={{ key: '__none__', label: t('No region / I don’t know', 'Pas de région / je ne sais pas') }}
+                      locale={locale} placeholder={t('Search a region…', 'Chercher une région…')} />
+                  </div>
+                  {regionSlug && (
+                    <div>
+                      <label style={LABEL}>{t('City', 'Ville')} *</label>
+                      <EntityPicker value={entitySlug} onChange={setEntitySlug}
+                        items={cities} getLabel={c => locale === 'fr' ? c.name_fr : c.name_en} getKey={c => c.slug}
+                        locale={locale} placeholder={t('Search a city…', 'Chercher une ville…')} />
+                      <p style={{ margin: '4px 0 0', fontSize: '11px', color: C.muted }}>{t('The city must already be on Knowflags.', 'La ville doit déjà exister sur Knowflags.')}</p>
+                    </div>
+                  )}
+                </>)}
                 {countryCode && (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                    <div><label style={LABEL}>{t('Valid from', 'Valide depuis')} *</label><input type="date" value={validFrom} onChange={e => setValidFrom(e.target.value)} style={INPUT} /></div>
-                    <div><label style={LABEL}>{t('Valid until', "Valide jusqu'au")}</label><input type="date" value={validTo} onChange={e => setValidTo(e.target.value)} style={INPUT} /></div>
+                    <div><label style={LABEL}>{t('Used from', 'Utilisé depuis')} *</label><input type="date" value={validFrom} onChange={e => setValidFrom(e.target.value)} style={INPUT} /></div>
+                    <div><label style={LABEL}>{t('Used until', "Utilisé jusqu'au")}</label><input type="date" value={validTo} onChange={e => { setValidTo(e.target.value); setIsPermanent(!e.target.value) }} style={INPUT} /></div>
                   </div>
                 )}
               </>)}
@@ -942,7 +993,17 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
           {/* STEP 2 — Details */}
           {step === 2 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {isInfo ? (
+                <div>
+                  <label style={LABEL}>{t('What is wrong, and what is correct?', 'Qu’est-ce qui est faux, et quelle est la bonne information ?')} *</label>
+                  <textarea value={description} onChange={e => setDescription(e.target.value)} rows={5}
+                    placeholder={t('Example: the flag was adopted in 1989, not 1991.', 'Exemple : le drapeau a été adopté en 1989, pas en 1991.')} style={{ ...INPUT, resize: 'vertical' }} />
+                  <p style={{ margin: '4px 0 0', fontSize: '11px', color: C.muted }}>{t('Add a source below so we can check it quickly.', 'Ajoutez une source ci-dessous pour que nous puissions vérifier rapidement.')}</p>
+                </div>
+              ) : (
               <p style={{ margin: 0, fontSize: '12px', color: C.muted, lineHeight: 1.5 }}>{t('Name of the place, group or organisation, without the word "flag".', 'Nom du lieu, du groupe ou de l’organisation, sans le mot « drapeau ».')}</p>
+              )}
+              {!isInfo && (<>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label><input value={labelEn} onChange={e => setLabelEn(e.target.value)} placeholder="France" style={INPUT} /></div>
                 <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label><input value={labelFr} onChange={e => setLabelFr(e.target.value)} placeholder="France" style={INPUT} /></div>
@@ -959,10 +1020,12 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                     placeholder={t('Who created it, when, why, and how it spread…', 'Qui l’a créé, quand, pourquoi, et comment il s’est diffusé…')} style={{ ...INPUT, resize: 'vertical' }} />
                 </div>
               )}
+              </>)}
               <div>
                 <label style={LABEL}>{t('Source URL', 'URL source')}</label>
                 <input value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} placeholder="https://wikipedia.org/…" style={INPUT} />
               </div>
+              {!isInfo && (
               <div>
                 <label style={LABEL}>{t('Fun facts', 'Anecdotes')}</label>
                 {facts.map((f, i) => (
@@ -982,6 +1045,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                   </button>
                 )}
               </div>
+              )}
             </div>
           )}
 
@@ -1042,7 +1106,9 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                 [t('Category', 'Catégorie'), flagType === 'thematic' && thCategory ? t(CATEGORIES[thCategory].en, CATEGORIES[thCategory].fr) : null],
                 [t('Universe', 'Univers'), flagType === 'thematic' ? th.fiction_universe : null],
                 [t('Region', 'Région'),    flagType === 'city' ? (noRegion ? t('No region', 'Sans région') : isNewRegion ? `${newRegionNameEn} (${t('new', 'nouvelle')})` : (regions.find(r => r.slug === regionSlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || regionSlug)) : null],
-                ['Name EN',               labelEn],
+                ['Name EN',               isInfo ? null : labelEn],
+                [t('Correction', 'Correction'), isInfo ? description : null],
+                [t('Period', 'Période'),  flagType === 'historic' ? `${validFrom || '?'} | ${validTo || t('today', 'aujourd’hui')}` : null],
                 [t('File', 'Fichier'),    file?.name],
               ].filter(([, v]) => v).map(([label, value]) => (
                 <div key={label} style={{ display: 'flex', gap: '12px', padding: '9px 12px', backgroundColor: C.bg, borderRadius: '8px', border: `1px solid ${C.border}` }}>
@@ -1067,14 +1133,14 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
 
         {/* Footer */}
         <div style={{ padding: '16px 24px', paddingBottom: 'max(16px, env(safe-area-inset-bottom))', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-          <button onClick={() => step === 0 ? onClose() : setStep(s => s - 1)}
+          <button onClick={() => step === 0 ? onClose() : setStep(s => (s === 4 && isInfo ? 2 : s - 1))}
             style={{ padding: '10px 18px', backgroundColor: 'transparent', color: C.muted, border: `1px solid ${C.border}`, borderRadius: '10px', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}>
             {step === 0 ? t('Cancel', 'Annuler') : t('← Back', '← Retour')}
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ fontSize: '12px', color: C.muted }}>{t(`Step ${step + 1} of ${STEPS.length}`, `Étape ${step + 1} sur ${STEPS.length}`)}</span>
             {step < STEPS.length - 1 ? (
-              <button onClick={() => setStep(s => s + 1)} disabled={!canProceed()}
+              <button onClick={() => setStep(s => (s === 2 && isInfo ? 4 : s + 1))} disabled={!canProceed()}
                 style={{ padding: '10px 22px', backgroundColor: canProceed() ? C.navy : C.border, color: canProceed() ? 'white' : C.muted, border: 'none', borderRadius: '10px', fontSize: '13px', fontWeight: '700', cursor: canProceed() ? 'pointer' : 'not-allowed' }}>
                 {t('Next →', 'Suivant →')}
               </button>

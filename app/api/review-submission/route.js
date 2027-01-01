@@ -131,6 +131,8 @@ export async function POST(request) {
     const entity    = (sub.entity_code || '').toLowerCase()
     const countryIso = (sub.country_code || '').toLowerCase()
 
+    let pagePath = null      // page publique du drapeau, sans la langue
+    let flagImage = null
     if (action === 'accept') {
 
       // 1. Copie du fichier vers le bucket public flags
@@ -160,6 +162,7 @@ export async function POST(request) {
       // 2. Routage par type
       if (sub.flag_type === 'country') {
         const iso = isNew ? (meta.new_iso || entity).toLowerCase() : entity
+        pagePath = `/countries/${iso}`
 
         if (isNew) {
           await ensureCountry(supabase, iso, {
@@ -218,6 +221,7 @@ export async function POST(request) {
         }
 
       } else if (sub.flag_type === 'historic') {
+        pagePath = `/countries/${countryIso || entity}`
         check(await supabase.from('country_flag_history').insert({
           iso_code:      countryIso || entity,
           image_url:     publicFileUrl,
@@ -285,6 +289,7 @@ export async function POST(request) {
           sub, meta, type: sub.flag_type, entity, countryIso, regionSlug: regionSlugForTaxonomy, imageUrl: publicFileUrl,
         })
         const listing = sub.flag_type === 'city' ? 'cities' : 'regions'
+        if (pageSlug) pagePath = `/flags/${listing}/${pageSlug}`
         try {
           for (const l of ['en', 'fr']) {
             revalidatePath(`/${l}/flags/${listing}`)
@@ -350,9 +355,11 @@ export async function POST(request) {
         }
         // Make the new flag visible right away in its listing (pages are cached for an hour)
         const groupKey = { identity: 'beliefs', institutions: 'institutions', special: 'special', fictional: 'fictional' }[umbrella]
+        if (groupKey) pagePath = `/flags/${groupKey}/${slug}`
         try { for (const l of ['en', 'fr']) { revalidatePath(`/${l}/flags/${groupKey}`); revalidatePath(`/${l}/flags/${groupKey}/${slug}`) } } catch { /* not fatal */ }
       }
 
+      flagImage = publicFileUrl
       check(await supabase.from('submissions').update({
         status:      'accepted',
         admin_notes: adminNote || null,
@@ -370,7 +377,7 @@ export async function POST(request) {
     }
 
     // 3. E-mail a l'auteur. Un echec d'envoi ne bloque pas la moderation.
-    const emailSent = await notifyAuthor(supabase, sub, action, adminNote)
+    const emailSent = await notifyAuthor(supabase, sub, action, adminNote, { pagePath, flagImage })
 
     return NextResponse.json({ success: true, emailSent })
   } catch (e) {
@@ -382,7 +389,92 @@ export async function POST(request) {
 // ── Notification Resend ───────────────────────────────────────────────────────
 // Variables Vercel : RESEND_API_KEY (obligatoire pour envoyer),
 // RESEND_FROM (facultatif, adresse d'un domaine verifie dans Resend).
-async function notifyAuthor(supabase, sub, action, adminNote) {
+// Mise en page en tableaux et styles en ligne : c'est ce que Gmail, Outlook et
+// Apple Mail affichent de facon fiable. Pas de SVG (Gmail ne les affiche pas).
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+function renderSubmissionEmail({ fr, accepted, name, adminNote, pageUrl, profileUrl, flagImage }) {
+  const INK = '#0E1726', MUTED = '#566173', LINE = '#E3E7ED', CANVAS = '#F6F7F9', BLUE = '#2448D8', GOLD = '#F4B400'
+  const FONT = "Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+  const T = (en, frText) => (fr ? frText : en)
+
+  const badge = accepted
+    ? `<span style="display:inline-block;background:#E7F6EC;color:#157A3B;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px">${T('Accepted', 'Accepté')}</span>`
+    : `<span style="display:inline-block;background:#EEF1F5;color:${MUTED};font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px">${T('Not accepted', 'Non retenu')}</span>`
+
+  const title = accepted
+    ? T('Your flag is live on Knowflags', 'Votre drapeau est en ligne sur Knowflags')
+    : T('About your flag suggestion', 'À propos de votre proposition de drapeau')
+
+  const body = accepted
+    ? T('Thank you for your contribution. We reviewed your suggestion and published it: anyone can now find it on Knowflags.',
+        'Merci pour votre contribution. Nous avons examiné votre proposition et l’avons publiée : tout le monde peut maintenant la retrouver sur Knowflags.')
+    : T('Thank you for your contribution. After review, we cannot publish it for now. You can send a new version at any time.',
+        'Merci pour votre contribution. Après examen, nous ne pouvons pas la publier pour le moment. Vous pouvez envoyer une nouvelle version quand vous le souhaitez.')
+
+  const image = accepted && flagImage && !/\.svg(\?|$)/i.test(flagImage)
+    ? `<tr><td style="padding:0 32px 8px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${CANVAS};border:1px solid ${LINE};border-radius:12px"><tr><td align="center" style="padding:24px">
+        <img src="${esc(flagImage)}" alt="${esc(name)}" width="240" style="display:block;width:240px;max-width:100%;height:auto;border:1px solid ${LINE}">
+      </td></tr></table></td></tr>`
+    : ''
+
+  const note = adminNote
+    ? `<tr><td style="padding:8px 32px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${CANVAS};border-left:3px solid ${GOLD};border-radius:6px"><tr><td style="padding:14px 16px;font-family:${FONT};font-size:14px;line-height:1.6;color:${INK}">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${MUTED};margin-bottom:4px">${T('Message from the team', 'Message de l’équipe')}</div>
+        ${esc(adminNote).replace(/\n/g, '<br>')}
+      </td></tr></table></td></tr>`
+    : ''
+
+  const button = (href, label, dark) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:10px;background:${dark ? BLUE : '#FFFFFF'};${dark ? '' : `border:1px solid ${LINE};`}">
+      <a href="${href}" style="display:inline-block;padding:13px 22px;font-family:${FONT};font-size:15px;font-weight:700;color:${dark ? '#FFFFFF' : INK};text-decoration:none;border-radius:10px">${label}</a>
+    </td></tr></table>`
+
+  const mainCta = accepted && pageUrl
+    ? button(pageUrl, T('See my flag', 'Voir mon drapeau'), true)
+    : button(profileUrl, T('See my submissions', 'Voir mes soumissions'), !accepted || !pageUrl)
+  const secondary = accepted && pageUrl
+    ? `<p style="margin:16px 0 0;font-family:${FONT};font-size:13px;color:${MUTED}">${T('All your suggestions are in', 'Toutes vos propositions sont dans')} <a href="${profileUrl}" style="color:${BLUE};text-decoration:underline">${T('your profile', 'votre profil')}</a>.</p>`
+    : ''
+
+  return `<!DOCTYPE html>
+<html lang="${fr ? 'fr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(title)}</title></head>
+<body style="margin:0;padding:0;background:${CANVAS}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(name)} | ${esc(title)}</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${CANVAS}"><tr><td align="center" style="padding:32px 12px">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:560px;background:#FFFFFF;border:1px solid ${LINE};border-radius:16px;overflow:hidden">
+    <tr><td style="background:${INK};padding:20px 32px">
+      <a href="${SITE}/${fr ? 'fr' : 'en'}" style="text-decoration:none">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td style="vertical-align:middle"><img src="${SITE}/icons/icon-192.png" width="36" height="36" alt="" style="display:block;border-radius:9px"></td>
+          <td style="vertical-align:middle;padding-left:12px;font-family:${FONT};font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF">Knowflags</td>
+        </tr></table>
+      </a>
+    </td></tr>
+    <tr><td style="padding:32px 32px 8px;font-family:${FONT}">
+      ${badge}
+      <h1 style="margin:16px 0 6px;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-0.02em;color:${INK}">${title}</h1>
+      <p style="margin:0 0 20px;font-size:17px;font-weight:700;color:${BLUE}">${esc(name)}</p>
+    </td></tr>
+    ${image}
+    <tr><td style="padding:16px 32px 0;font-family:${FONT};font-size:15px;line-height:1.65;color:${INK}">${body}</td></tr>
+    ${note}
+    <tr><td style="padding:28px 32px 8px">${mainCta}${secondary}</td></tr>
+    <tr><td style="padding:28px 32px 32px;font-family:${FONT};font-size:15px;line-height:1.6;color:${INK}">
+      <div style="border-top:1px solid ${LINE};padding-top:20px">
+        ${T('Thanks again for helping us map the world’s flags,', 'Merci encore de nous aider à recenser les drapeaux du monde,')}<br>
+        <strong>${T('The Knowflags team', 'L’équipe Knowflags')}</strong>
+      </div>
+    </td></tr>
+  </table>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:560px"><tr><td style="padding:20px 32px;font-family:${FONT};font-size:12px;line-height:1.6;color:${MUTED};text-align:center">
+    ${T('You receive this email because you suggested a flag on Knowflags.', 'Vous recevez cet e-mail car vous avez proposé un drapeau sur Knowflags.')}<br>
+    <a href="${SITE}/${fr ? 'fr' : 'en'}" style="color:${MUTED};text-decoration:underline">knowflags.com</a>
+  </td></tr></table>
+</td></tr></table>
+</body></html>`
+}
+
+async function notifyAuthor(supabase, sub, action, adminNote, { pagePath, flagImage } = {}) {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) { console.warn('RESEND_API_KEY missing: no email sent'); return false }
 
@@ -392,38 +484,20 @@ async function notifyAuthor(supabase, sub, action, adminNote) {
     if (!author?.email) return false
 
     const fr = author.locale === 'fr'
+    const locale = fr ? 'fr' : 'en'
     const accepted = action === 'accept'
     const name = (fr ? sub.label_fr : sub.label_en) || sub.label_en || sub.name || ''
-    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
     const subject = accepted
-      ? (fr ? `Votre drapeau « ${name} » a été accepté` : `Your flag "${name}" was accepted`)
-      : (fr ? `Votre soumission « ${name} » n’a pas été retenue` : `Your submission "${name}" was not accepted`)
+      ? (fr ? `Votre drapeau « ${name} » est en ligne` : `Your flag "${name}" is live`)
+      : (fr ? `Votre proposition « ${name} » n’a pas été retenue` : `Your suggestion "${name}" was not accepted`)
 
-    const intro = accepted
-      ? (fr ? 'Merci pour votre contribution. Votre drapeau est maintenant publié sur Knowflags.'
-            : 'Thank you for your contribution. Your flag is now live on Knowflags.')
-      : (fr ? 'Merci pour votre contribution. Après examen, nous ne pouvons pas la publier pour le moment.'
-            : 'Thank you for your contribution. After review, we cannot publish it for now.')
-
-    const noteLabel = fr ? 'Message de l’équipe' : 'Message from the team'
-    const cta = fr ? 'Voir mes soumissions' : 'See my submissions'
-    const locale = fr ? 'fr' : 'en'
-
-    const html = `
-<div style="font-family:Inter,Arial,sans-serif;background:#F6F7F9;padding:32px 16px">
-  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid rgba(14,23,38,0.12)">
-    <div style="background:#0E1726;color:#FFFFFF;padding:20px 24px;font-size:18px;font-weight:800">Knowflags</div>
-    <div style="padding:24px;color:#0E1726;font-size:15px;line-height:1.6">
-      <p style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0E1726">${esc(name)}</p>
-      <p style="margin:0 0 16px">${intro}</p>
-      ${adminNote ? `<div style="background:#FAFBFC;border:1px solid #E3E7ED;border-radius:10px;padding:12px 14px;margin:0 0 16px">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#566173;margin-bottom:4px">${noteLabel}</div>
-        ${esc(adminNote)}</div>` : ''}
-      <a href="${SITE}/${locale}/profile" style="display:inline-block;background:#0E1726;color:#FFFFFF;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:10px">${cta}</a>
-    </div>
-  </div>
-</div>`
+    const html = renderSubmissionEmail({
+      fr, accepted, name, adminNote,
+      pageUrl: pagePath ? `${SITE}/${locale}${pagePath}` : null,
+      profileUrl: `${SITE}/${locale}/profile`,
+      flagImage,
+    })
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

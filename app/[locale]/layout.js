@@ -66,6 +66,11 @@ const GTM_CONSENT_JS = [
   '});',
   "gtag('set', 'ads_data_redaction', true);",
   "gtag('set', 'url_passthrough', true);",
+  // App installee (PWA / app Android) ou navigateur : lu par GTM comme user
+  // property GA4 "app_display_mode" (standalone | twa | browser).
+  "try{var kfm=(document.referrer||'').indexOf('android-app://')===0?'twa':",
+  "(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true)?'standalone':'browser';",
+  "dataLayer.push({app_display_mode:kfm});}catch(e){}",
 ].join('\n')
 
 const GTM_LOADER_JS =

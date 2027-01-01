@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { C, S } from '@/lib/ds'
+import { track } from '@/lib/track'
 
 const DISMISS_KEY = 'kf-install-dismissed'
 const DISMISS_DAYS = 30
@@ -80,6 +81,7 @@ export default function PWAProvider() {
       setCanInstall(true)
     }
     const onInstalled = () => {
+      track('pwa_installed', { install_platform: isIos() ? 'ios' : 'chromium' })
       deferredPrompt.current = null
       setCanInstall(false)
       setIosHint(false)
@@ -99,8 +101,8 @@ export default function PWAProvider() {
   useEffect(() => {
     if (isStandalone() || recentlyDismissed()) return
     const id = setTimeout(() => {
-      if (deferredPrompt.current) setBannerOpen(true)
-      else if (isIos()) { setIosHint(true); setBannerOpen(true) }
+      if (deferredPrompt.current) { setBannerOpen(true); track('pwa_install_banner_shown', { install_platform: 'chromium' }) }
+      else if (isIos()) { setIosHint(true); setBannerOpen(true); track('pwa_install_banner_shown', { install_platform: 'ios' }) }
     }, SHOW_DELAY_MS)
     return () => clearTimeout(id)
   }, [])
@@ -119,6 +121,7 @@ export default function PWAProvider() {
 
   function dismiss() {
     setBannerOpen(false)
+    track('pwa_install_banner_dismissed')
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())) } catch (e) {}
   }
 
@@ -126,7 +129,8 @@ export default function PWAProvider() {
     const evt = deferredPrompt.current
     if (!evt) return
     evt.prompt()
-    await evt.userChoice.catch(() => {})
+    const choice = await evt.userChoice.catch(() => null)
+    track('pwa_install_prompt_answer', { install_outcome: choice?.outcome || 'unknown' })
     deferredPrompt.current = null
     setCanInstall(false)
     setBannerOpen(false)

@@ -11,7 +11,7 @@ const BASE_URL = 'https://knowflags.com'
 export const revalidate = 3600
 
 const SELECT =
-  'id, slug, name_en, name_fr, image_path, sort_order, metadata, ' +
+  'id, slug, name_en, name_fr, image_path, sort_order, created_at, metadata, ' +
   'parent:parent_id(id, slug, name_en, name_fr), ' +
   'country:country_id(id, slug, name_en, name_fr, image_path, metadata)'
 

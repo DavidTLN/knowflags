@@ -5,6 +5,8 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import Footer from '@/components/Footer'
+import SortSelect from '@/components/SortSelect'
+import { sortChoices, makeComparator } from '@/lib/flagSort'
 
 // ── DS Tokens ─────────────────────────────────────────────────────────────────
 const DS = {
@@ -197,10 +199,7 @@ function CountryListingInner({ rows = [] }) {
     // A country matches if ANY of its official ratios is selected
     if (activeRatios.length > 0)     list = list.filter(c => getRatios(c).some(r => activeRatios.includes(r)))
     if (activeShapes.length > 0)     list = list.filter(c => activeShapes.includes(c.shape))
-    list.sort((a, b) => {
-      const na = getName(a), nb = getName(b)
-      return sortOrder === 'az' ? na.localeCompare(nb) : nb.localeCompare(na)
-    })
+    list.sort(makeComparator(sortOrder, { name: getName, adopted: c => c.adopted_year, locale }))
     return list
   }, [countries, entityView, search, activeContinents, activeRegions, activeColors, activeSymbols, activeRatios, activeShapes, sortOrder, locale])
 
@@ -444,10 +443,7 @@ function CountryListingInner({ rows = [] }) {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px' }}>
                 <span />
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  <button onClick={() => setSortOrder('az')} style={{ ...chipStyle(sortOrder === 'az'), padding: '5px 12px', fontSize: '12px' }}>A→Z</button>
-                  <button onClick={() => setSortOrder('za')} style={{ ...chipStyle(sortOrder === 'za'), padding: '5px 12px', fontSize: '12px' }}>Z→A</button>
-                </div>
+                <SortSelect value={sortOrder} onChange={setSortOrder} options={sortChoices(['adopted'], t)} label={t('Sort by', 'Trier par')} />
               </div>
             </div>
 
@@ -529,10 +525,7 @@ function CountryListingInner({ rows = [] }) {
               </div>
 
               {/* Sort */}
-              <div style={{ display: 'flex', gap: '6px', marginBottom: '16px' }}>
-                <button onClick={() => setSortOrder('az')} style={{ ...chipStyle(sortOrder === 'az'), padding: '6px 14px', fontSize: '12px', flex: 1, justifyContent: 'center' }}>A→Z</button>
-                <button onClick={() => setSortOrder('za')} style={{ ...chipStyle(sortOrder === 'za'), padding: '6px 14px', fontSize: '12px', flex: 1, justifyContent: 'center' }}>Z→A</button>
-              </div>
+              <div style={{ marginBottom: '16px' }}><SortSelect wide value={sortOrder} onChange={setSortOrder} options={sortChoices(['adopted'], t)} label={t('Sort by', 'Trier par')} /></div>
 
               <FilterContent />
             </div>

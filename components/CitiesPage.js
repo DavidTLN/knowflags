@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import FlagImage from '@/components/FlagImage'
 import Footer from '@/components/Footer'
+import SortSelect from '@/components/SortSelect'
+import { sortChoices, makeComparator } from '@/lib/flagSort'
 
 const CONTINENTS = ['Europe', 'North America', 'South America', 'Asia', 'Africa', 'Oceania']
 const CONTINENT_FR = { Europe: 'Europe', 'North America': 'Amerique du Nord', 'South America': 'Amerique du Sud', Asia: 'Asie', Africa: 'Afrique', Oceania: 'Oceanie' }
@@ -178,11 +180,7 @@ export default function CitiesPage({ flags = [] }) {
     if (activeSymbols.length > 0) list = list.filter(f => activeSymbols.every(s => ((f.metadata && f.metadata.symbols) || []).includes(s)))
     if (activeRatios.length > 0) list = list.filter(f => activeRatios.includes(f.metadata && f.metadata.ratio))
     if (activeShapes.length > 0) list = list.filter(f => activeShapes.includes(f.metadata && f.metadata.shape))
-    list.sort((a, b) => {
-      const na = (locale === 'fr' ? a.name_fr : a.name_en) || ''
-      const nb = (locale === 'fr' ? b.name_fr : b.name_en) || ''
-      return sortOrder === 'az' ? na.localeCompare(nb) : nb.localeCompare(na)
-    })
+    list.sort(makeComparator(sortOrder, { name: f => (locale === 'fr' ? f.name_fr : f.name_en) || '', added: f => f.created_at, locale }))
     return list
   }, [flags, search, activeContinent, activeCountry, activeRegion, activeColors, activeSymbols, activeRatios, activeShapes, sortOrder, locale])
 
@@ -367,10 +365,7 @@ export default function CitiesPage({ flags = [] }) {
                 <span style={{ fontSize: '13px', color: DS.muted, fontWeight: '500' }}>
                   {filtered.length} {t('cities', 'villes')}
                 </span>
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  <button onClick={() => setSortOrder('az')} style={{ ...chipStyle(sortOrder === 'az'), padding: '5px 12px', fontSize: '12px' }}>A→Z</button>
-                  <button onClick={() => setSortOrder('za')} style={{ ...chipStyle(sortOrder === 'za'), padding: '5px 12px', fontSize: '12px' }}>Z→A</button>
-                </div>
+                <SortSelect value={sortOrder} onChange={setSortOrder} options={sortChoices(['added'], t)} label={t('Sort by', 'Trier par')} />
               </div>
             </div>
 
@@ -441,10 +436,7 @@ export default function CitiesPage({ flags = [] }) {
                   style={{ width: '100%', padding: '10px 14px 10px 36px', borderRadius: '10px', border: '1px solid #C9D0DA', backgroundColor: '#FFFFFF', fontSize: '14px', color: '#0E1726', outline: 'none', boxSizing: 'border-box' }} />
               </div>
 
-              <div style={{ display: 'flex', gap: '6px', marginBottom: '16px' }}>
-                <button onClick={() => setSortOrder('az')} style={{ ...chipStyle(sortOrder === 'az'), padding: '6px 14px', fontSize: '12px', flex: 1, justifyContent: 'center' }}>A→Z</button>
-                <button onClick={() => setSortOrder('za')} style={{ ...chipStyle(sortOrder === 'za'), padding: '6px 14px', fontSize: '12px', flex: 1, justifyContent: 'center' }}>Z→A</button>
-              </div>
+              <div style={{ marginBottom: '16px' }}><SortSelect wide value={sortOrder} onChange={setSortOrder} options={sortChoices(['added'], t)} label={t('Sort by', 'Trier par')} /></div>
 
               <FilterContent />
             </div>

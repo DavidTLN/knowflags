@@ -15,6 +15,8 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 import { FlagPlaceholder } from '@/components/thematic/FlagThumb'
 import { GROUPS, CATEGORIES, SUBTYPES, MEDIA, ENTITIES, groupByKey, pick, subtypeLabel, flagHref } from '@/lib/thematicFlags'
+import SortSelect from '@/components/SortSelect'
+import { SORT_KEYS, sortChoices, makeComparator } from '@/lib/flagSort'
 
 const INK = '#0E1726', MUTED = '#566173', LINE = '#E3E7ED', SUNKEN = '#EEF1F5', BRAND = '#2448D8', LIGHT = '#8A94A6'
 
@@ -63,7 +65,7 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
     const p = new URLSearchParams(window.location.search)
     setCat(g.categories.includes(p.get('category')) ? p.get('category') : '')
     setSel(Object.fromEntries(PARAMS.map(k => [k, (p.get(k) || '').split(',').filter(Boolean)])))
-    setQ(p.get('q') || ''); setSort(p.get('sort') === 'za' ? 'za' : 'az')
+    setQ(p.get('q') || ''); setSort(SORT_KEYS.includes(p.get('sort')) ? p.get('sort') : 'az')
     setReady(true)
   }, [g.categories])
   useEffect(() => {
@@ -111,10 +113,7 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
       if (nq && !(norm(r.name_en).includes(nq) || norm(r.name_fr).includes(nq) || norm(r.fiction_universe).includes(nq))) return false
       return true
     })
-    list.sort((a, b) => {
-      const c = name(a).localeCompare(name(b), locale)
-      return sort === 'az' ? c : -c
-    })
+    list.sort(makeComparator(sort, { name, adopted: r => r.adopted_year, added: r => r.created_at, locale }))
     return list
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scope, sel, q, sort, locale])
@@ -195,11 +194,7 @@ export default function ThematicListPage({ groupKey, rows, locale }) {
     </div>
   )
   const sortButtons = (wide) => (
-    <div style={{ display: 'flex', gap: '6px' }}>
-      {[['az', 'A→Z'], ['za', 'Z→A']].map(([k, l]) => (
-        <button key={k} type="button" onClick={() => setSort(k)} style={{ ...chipStyle(sort === k), padding: wide ? '6px 14px' : '5px 12px', fontSize: '12px', flex: wide ? 1 : 'none', justifyContent: 'center' }}>{l}</button>
-      ))}
-    </div>
+    <SortSelect wide={wide} value={sort} onChange={setSort} options={sortChoices(['adopted', 'added'], t)} label={t('Sort by', 'Trier par')} />
   )
 
   const resultsBar = (

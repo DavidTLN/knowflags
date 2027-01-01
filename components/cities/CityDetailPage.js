@@ -30,6 +30,8 @@
 //   description_en / description_fr
 //   flag_name_local
 //   facts_en[] / facts_fr[]
+//   further { town: [...], flag: [...] }  « Pour aller plus loin » : chaque entrée
+//                       { en, fr, sources: [{ label, url }] } (liens externes, ouverts dans un nouvel onglet)
 //   flag_history[]      anciens drapeaux { id, image_url, date_start, date_end, label_en/fr, notes_en/fr }
 //                       (ajoutés depuis « Proposer un drapeau » > Ancien drapeau), affichés avec FlagTimeline
 
@@ -209,6 +211,43 @@ function DidYouKnow({ facts, locale }) {
         </button>
       )}
     </div>
+  )
+}
+
+// ── Pour aller plus loin : notes sourcées (metadata.further) ────────────────
+function FurtherReading({ further, locale }) {
+  const t = (en, fr) => locale === 'fr' ? fr : en
+  const groups = [
+    ['town', t('The town', 'La ville')],
+    ['flag', t('The flag', 'Le drapeau')],
+  ].map(([k, label]) => [label, Array.isArray(further?.[k]) ? further[k].filter(e => e && (e.en || e.fr)) : []]).filter(([, items]) => items.length > 0)
+  if (groups.length === 0) return null
+  return (
+    <Section title={t('Go further', 'Pour aller plus loin')}
+      subtitle={t('Notes with their sources, for those who want to read more.', 'Des notes avec leurs sources, pour ceux qui veulent en savoir plus.')}>
+      <div style={{ display: 'grid', gap: '20px' }}>
+        {groups.map(([label, items]) => (
+          <div key={label}>
+            <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: 700, color: DS.muted, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</p>
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '10px' }}>
+              {items.map((e, i) => (
+                <li key={i} style={{ paddingLeft: '14px', borderLeft: `2px solid ${DS.borderSolid}` }}>
+                  <span style={{ fontSize: '14px', color: DS.text, lineHeight: 1.65 }}>{(locale === 'fr' ? e.fr : e.en) || e.en || e.fr}</span>
+                  {Array.isArray(e.sources) && e.sources.length > 0 && (
+                    <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '4px 10px', marginLeft: '8px', verticalAlign: 'baseline' }}>
+                      {e.sources.filter(src => src && /^https?:\/\//.test(src.url)).map((src, j) => (
+                        <a key={j} href={src.url} target="_blank" rel="noopener noreferrer"
+                           style={{ fontSize: '12px', fontWeight: 600, color: '#2448D8', textDecoration: 'underline', textUnderlineOffset: '2px' }}>{src.label}</a>
+                      ))}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Section>
   )
 }
 
@@ -604,6 +643,9 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
     </Section>
   )
 
+  const furtherSection = meta.further && <FurtherReading further={meta.further} locale={locale} />
+  const hasFurther = !!furtherSection && (Array.isArray(meta.further.town) ? meta.further.town.length : 0) + (Array.isArray(meta.further.flag) ? meta.further.flag.length : 0) > 0
+
   const didYouKnow = facts.length > 0 && <DidYouKnow facts={facts} locale={locale} />
 
   // ── Anciens drapeaux (metadata.flag_history) + le drapeau actuel si son année est connue ──
@@ -637,6 +679,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
     citiesSection && { key: 'cities', label: t('Cities', 'Villes') },
     twinningSection && { key: 'twins', label: t('Twin towns', 'Jumelages') },
     didYouKnow && { key: 'facts', label: t('Facts', 'Anecdotes') },
+    hasFurther && { key: 'further', label: t('Go further', 'Aller plus loin') },
     siblingsSection && { key: 'more', label: t('Other regions', 'Autres régions') },
   ].filter(Boolean)
 
@@ -680,6 +723,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
           {citiesSection && <ChapterAnchor id="cities">{citiesSection}</ChapterAnchor>}
           {twinningSection && <ChapterAnchor id="twins">{twinningSection}</ChapterAnchor>}
           {didYouKnow && <ChapterAnchor id="facts">{didYouKnow}</ChapterAnchor>}
+          {hasFurther && <ChapterAnchor id="further">{furtherSection}</ChapterAnchor>}
           <GamesCTA locale={locale} isMobile={isMobile} />
           {siblingsSection && <ChapterAnchor id="more">{siblingsSection}</ChapterAnchor>}
         </div>

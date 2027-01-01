@@ -38,7 +38,7 @@ export default function SubmittedBy({ submissionId, locale, compact = false }) {
       </svg>
       <span>
         {fr ? 'Proposé par ' : 'Suggested by '}
-        <Link prefetch={false} href={`/${locale}/forum/u/${encodeURIComponent(credit.username)}`}
+        <Link prefetch={false} href={`/${locale}/members/${encodeURIComponent(credit.username)}`}
           style={{ color: BLUE, fontWeight: 700, textDecoration: 'none' }}>
           {credit.username}
         </Link>

@@ -3,7 +3,7 @@
 // Served at https://knowflags.com/robots.txt
 //
 // Le forum est desormais indexable : /forum, /forum/[cat] et /forum/[cat]/[topic]
-// sont ouverts au crawl. Seules les pages de profil membre (/forum/u/...) restent
+// sont ouverts au crawl. Seules les pages de profil membre (/members/..., ex /forum/u/...) restent
 // exclues — ce sont des pages de compte, sans valeur de recherche, et elles
 // exposeraient des pseudos dans l'index.
 
@@ -36,6 +36,8 @@ export default function robots() {
           '/fr/profile',
           '/en/forum/u/',
           '/fr/forum/u/',
+          '/en/members/',
+          '/fr/members/',
           '/en/flags/draw-test',
           '/fr/flags/draw-test',
         ],

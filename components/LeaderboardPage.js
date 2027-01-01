@@ -150,7 +150,9 @@ function LeaderboardRow({ entry, rank, isMe, locale }) {
       <UserAvatar name={displayName} country={entry.country} size={38} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>
+          {entry.username
+            ? <Link prefetch={false} href={`/${locale}/members/${encodeURIComponent(entry.username)}`} style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textDecoration: 'none' }}>{displayName}</Link>
+            : <span style={{ fontSize: '14px', fontWeight: '700', color: '#0E1726', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{displayName}</span>}
           {isMe && <span style={{ fontSize: '10px', backgroundColor: '#4a7fd4', color: 'white', padding: '1px 6px', borderRadius: '99px', fontWeight: '700', flexShrink: 0 }}>{t('You', 'Vous')}</span>}
         </div>
         {entry.played_at && <div style={{ fontSize: '11px', color: '#C9D0DA', marginTop: '1px' }}>{new Date(entry.played_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</div>}

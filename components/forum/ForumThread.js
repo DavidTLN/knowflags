@@ -109,7 +109,7 @@ function PostCard({ post, locale, currentUserId }) {
           <Avatar profile={post.author} size={52} />
           <p style={{ margin: '8px 0 2px', fontWeight: 700, fontSize: '13px' }}>
             {post.author?.username
-              ? <Link prefetch={false} href={`/${locale}/forum/u/${encodeURIComponent(post.author.username)}`} style={{ color: C.navy, textDecoration: 'none' }}>{post.author.username}</Link>
+              ? <Link prefetch={false} href={`/${locale}/members/${encodeURIComponent(post.author.username)}`} style={{ color: C.navy, textDecoration: 'none' }}>{post.author.username}</Link>
               : <span style={{ color: C.muted }}>{t('Deleted', 'Supprimé')}</span>}
           </p>
           <p style={{ margin: '0 0 8px', fontSize: '11px', color: role.color, fontWeight: 600 }}>{role.text}</p>
@@ -124,7 +124,7 @@ function PostCard({ post, locale, currentUserId }) {
           <div style={{ display: 'none', alignItems: 'center', gap: '8px', marginBottom: '10px' }} className="forum-profile-inline">
             <Avatar profile={post.author} size={30} />
             {post.author?.username
-              ? <Link prefetch={false} href={`/${locale}/forum/u/${encodeURIComponent(post.author.username)}`} style={{ fontWeight: 700, fontSize: '13px', color: C.navy, textDecoration: 'none' }}>{post.author.username}</Link>
+              ? <Link prefetch={false} href={`/${locale}/members/${encodeURIComponent(post.author.username)}`} style={{ fontWeight: 700, fontSize: '13px', color: C.navy, textDecoration: 'none' }}>{post.author.username}</Link>
               : <span style={{ fontWeight: 700, fontSize: '13px', color: C.muted }}>{t('Deleted', 'Supprimé')}</span>}
             <span style={{ fontSize: '11px', color: role.color, fontWeight: 600 }}>{role.text}</span>
           </div>
@@ -218,7 +218,7 @@ export default function ForumThread({ category, parent, topic, initialPosts, loc
             {starter?.username && (
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 <Avatar profile={starter} size={22} />
-                <Link prefetch={false} href={`/${locale}/forum/u/${encodeURIComponent(starter.username)}`} style={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600, textDecoration: 'none' }}>{starter.username}</Link>
+                <Link prefetch={false} href={`/${locale}/members/${encodeURIComponent(starter.username)}`} style={{ color: 'rgba(255,255,255,0.9)', fontWeight: 600, textDecoration: 'none' }}>{starter.username}</Link>
               </span>
             )}
             <MetaItem icon="calendar">{t('Started', 'Créé le')} {fmtShort(topic.created_at, locale)}</MetaItem>

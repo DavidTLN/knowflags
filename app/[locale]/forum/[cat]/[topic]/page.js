@@ -174,7 +174,7 @@ function buildJsonLd(data, locale, cat, topicSlug) {
   const person = (username) => ({
     '@type': 'Person',
     name: username || 'Knowflags',
-    ...(username ? { url: `${BASE_URL}/${locale}/forum/u/${username}` } : {}),
+    ...(username ? { url: `${BASE_URL}/${locale}/members/${username}` } : {}),
   })
 
   return {

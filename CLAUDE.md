@@ -131,3 +131,11 @@ an `ilike` query after inserting.
   with `FlagTimeline` on the region / city page).
 - Subtype `info`: information correction without an image. Approval changes no data
   (the admin applies the fix first) and sends the "correction" email.
+
+## Member profiles
+
+Public profile at `/members/[username]` (`components/members/MemberProfile.js`), fed by
+the `public_member_profile(username)` SQL function (counts, accepted flags, best
+scores, forum). `/forum/u/[username]` redirects there. Player badges live in
+`lib/badges.js` (shared with the private Profile page). "Suggested by" credits on flag
+pages use `flag_submission_credit(submission_id)` and `components/detail/SubmittedBy.js`.

@@ -46,17 +46,36 @@ const slugify = (v) => (v || '').toString().normalize('NFD').replace(/[\u0300-\u
 
 const looksFrench = (txt) => /\b(le|la|les|des|du|est|une|dans|sur|avec|depuis)\b/i.test(txt || '')
 
-async function upsertTaxonomy(supabase, { sub, meta, type, entity, countryIso, regionSlug, imageUrl }) {
-  const { data: country } = await supabase.from('flag_taxonomy')
+async function upsertTaxonomy(supabase, { sub, meta, type, entity, countryIso, regionSlug, imageUrl, isNew }) {
+  let { data: country } = await supabase.from('flag_taxonomy')
     .select('id').eq('flag_type', 'country').eq('iso_code', countryIso).maybeSingle()
-  if (!country) throw new Error(`flag_taxonomy: no country row for "${countryIso}"`)
+  if (!country) {
+    // Pays ajouté par une soumission : on crée aussi sa ligne dans flag_taxonomy
+    const { data: c } = await supabase.from('countries').select('name_en, name_fr').eq('iso_code', countryIso).maybeSingle()
+    if (!c) throw new Error(`flag_taxonomy: no country row for "${countryIso}"`)
+    const res = check(await supabase.from('flag_taxonomy').insert({
+      slug: slugify(c.name_en) || countryIso, flag_type: 'country', iso_code: countryIso,
+      name_en: c.name_en, name_fr: c.name_fr || c.name_en, metadata: { source: 'submission', submission_id: sub.id },
+    }).select('id').single(), 'Taxonomy country insert')
+    country = res.data
+  }
 
   let parentId = country.id
-  if (type === 'city') {
+  if (type === 'city' && !meta.no_region) {
     let region = null
     if (regionSlug) {
       ({ data: region } = await supabase.from('flag_taxonomy').select('id')
         .eq('flag_type', 'region').eq('slug', regionSlug).maybeSingle())
+    }
+    if (!region && meta.new_region_slug) {
+      // Nouvelle région saisie avec la ville : créée sans image
+      const res = check(await supabase.from('flag_taxonomy').insert({
+        slug: meta.new_region_slug, flag_type: 'region',
+        name_en: meta.new_region_name_en || meta.new_region_slug,
+        name_fr: meta.new_region_name_fr || meta.new_region_name_en || meta.new_region_slug,
+        parent_id: country.id, country_id: country.id, metadata: { source: 'submission', submission_id: sub.id },
+      }).select('id').single(), 'Taxonomy region insert')
+      region = res.data
     }
     if (!region) {
       // entity codes look like "ch-vaud-lucens": use the longest region slug it starts with
@@ -70,8 +89,9 @@ async function upsertTaxonomy(supabase, { sub, meta, type, entity, countryIso, r
   const nameEn = (meta.new_name_en || sub.label_en || sub.name || entity).trim()
   const nameFr = (meta.new_name_fr || sub.label_fr || nameEn).trim()
 
-  // Cities use plain slugs ("lausanne"), regions keep the prefixed code ("ch-vaud")
-  let slug = type === 'city' ? slugify(nameEn) || entity : entity
+  // Cities use plain slugs ("lausanne"), regions keep the prefixed code ("ch-vaud").
+  // An update of an existing city keeps its slug (the form sends the flag_taxonomy slug).
+  let slug = type === 'city' && isNew ? slugify(nameEn) || entity : entity
   const { data: same } = await supabase.from('flag_taxonomy').select('id, flag_type, country_id')
     .eq('slug', slug).maybeSingle()
   if (same && (same.flag_type !== type || same.country_id !== country.id)) slug = entity
@@ -286,7 +306,7 @@ export async function POST(request) {
         // Public pages read flag_taxonomy: write there too, then refresh the cached pages
         const regionSlugForTaxonomy = (meta.new_region_slug || meta.region_slug || '').toLowerCase()
         const pageSlug = await upsertTaxonomy(supabase, {
-          sub, meta, type: sub.flag_type, entity, countryIso, regionSlug: regionSlugForTaxonomy, imageUrl: publicFileUrl,
+          sub, meta, type: sub.flag_type, entity, countryIso, regionSlug: regionSlugForTaxonomy, imageUrl: publicFileUrl, isNew,
         })
         const listing = sub.flag_type === 'city' ? 'cities' : 'regions'
         if (pageSlug) pagePath = `/flags/${listing}/${pageSlug}`

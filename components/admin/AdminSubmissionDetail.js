@@ -504,7 +504,11 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
                 [t('Submitted by', 'Par'),        s.profiles?.username || 'Unknown'],
                 [t('Date', 'Date'),               new Date(s.created_at).toLocaleString()],
                 ['File',                          `${s.file_path} (${s.file_type})`],
-              ].map(([label, value]) => (
+                [t('Change', 'Changement'),       s.submission_subtype === 'new_entity' ? t('New place or group', 'Nouveau lieu ou groupe') : s.submission_subtype],
+                [t('New country', 'Nouveau pays'), s.metadata?.new_country_iso ? `${s.metadata.new_country_name_en || ''} (${s.metadata.new_country_iso})` : null],
+                [t('Region', 'Région'),           s.flag_type === 'city' ? (s.metadata?.no_region ? t('No region', 'Sans région') : s.metadata?.new_region_slug ? `${s.metadata.new_region_name_en} (${t('new', 'nouvelle')})` : s.metadata?.region_slug) : null],
+                [t('New name', 'Nouveau nom'),    s.metadata?.new_name_en ? `${s.metadata.new_name_en}${s.metadata.new_name_fr ? ` | ${s.metadata.new_name_fr}` : ''}` : null],
+              ].filter(([, v]) => v).map(([label, value]) => (
                 <div key={label} style={{ display: 'flex', gap: '12px', padding: '7px 0', borderBottom: `1px solid ${C.border}` }}>
                   <span style={{ fontSize: '11px', fontWeight: '700', color: C.muted, minWidth: '100px', flexShrink: 0 }}>{label}</span>
                   <span style={{ fontSize: '12px', color: C.navy }}>{value}</span>

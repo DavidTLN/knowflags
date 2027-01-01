@@ -16,6 +16,9 @@ const INPUT = { width: '100%', boxSizing: 'border-box', padding: '9px 13px', bor
 
 // ── Icones SVG (trait, pas d'emoji) ───────────────────────────────────────────
 const ICON_PATHS = {
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
   globe:    'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
   map:      'M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2zM9 3v16M15 5v16',
   city:     'M3 21h18M5 21V7l6-3v17M11 21V9l8 3v9M8 9v.01M8 12v.01M8 15v.01M15 14v.01M15 17v.01',
@@ -39,13 +42,30 @@ function Icon({ name, size = 18, color = 'currentColor', strokeWidth = 2, style 
   )
 }
 
+// Les 4 familles de drapeaux thématiques (lib/thematicFlags.js GROUPS) sont proposées
+// directement, pour que les drapeaux politiques, religieux, etc. soient visibles.
 const FLAG_TYPES = [
-  { key: 'country',      icon: 'globe', en: 'Country',      fr: 'Pays' },
-  { key: 'region',       icon: 'map', en: 'Region',       fr: 'Région' },
-  { key: 'city',         icon: 'city', en: 'City',         fr: 'Ville' },
-  { key: 'thematic',     icon: 'landmark', en: 'Movement, organisation or other theme', fr: 'Mouvement, organisation ou autre thème' },
-  { key: 'historic',     icon: 'scroll', en: 'Historic',     fr: 'Historique' },
+  { key: 'country',  icon: 'globe', en: 'Country or territory', fr: 'Pays ou territoire',
+    hintEn: 'Sovereign states, dependent and autonomous territories', hintFr: 'États, territoires dépendants et autonomes' },
+  { key: 'region',   icon: 'map', en: 'Region', fr: 'Région',
+    hintEn: 'States, provinces, cantons, departments…', hintFr: 'États fédérés, provinces, cantons, départements…' },
+  { key: 'city',     icon: 'city', en: 'City or municipality', fr: 'Ville ou commune',
+    hintEn: 'Cities, towns and villages', hintFr: 'Villes, communes et villages' },
+  { key: 'historic', icon: 'scroll', en: 'Former flag of a country', fr: 'Ancien drapeau d’un pays',
+    hintEn: 'A flag a country used in the past', hintFr: 'Un drapeau qu’un pays a utilisé par le passé' },
+  { key: 'thematic:beliefs', icon: 'users', en: 'Political, community or religious', fr: 'Politique, communauté ou religion',
+    hintEn: 'Parties, movements, peoples, LGBTQ+, faiths…', hintFr: 'Partis, mouvements, peuples, LGBTQ+, religions…' },
+  { key: 'thematic:institutions', icon: 'shield', en: 'Organisation, military or sport', fr: 'Organisation, armée ou sport',
+    hintEn: 'International bodies, ensigns, standards, clubs, companies…', hintFr: 'Organisations, pavillons, étendards, clubs, entreprises…' },
+  { key: 'thematic:special', icon: 'flag', en: 'Signal or ceremonial flag', fr: 'Signalisation ou cérémonie',
+    hintEn: 'Maritime signals, racing, heraldic and personal flags…', hintFr: 'Signaux maritimes, course, héraldique, drapeaux personnels…' },
+  { key: 'thematic:fictional', icon: 'book', en: 'Fiction or micronation', fr: 'Fiction ou micronation',
+    hintEn: 'Films, series, games, books, micronations, concepts', hintFr: 'Films, séries, jeux, livres, micronations, concepts' },
 ]
+const typeLabel = (flagType, thUmbrella, locale) => {
+  const ft = FLAG_TYPES.find(f => f.key === (flagType === 'thematic' ? `thematic:${thUmbrella}` : flagType))
+  return ft ? (locale === 'fr' ? ft.fr : ft.en) : flagType
+}
 
 const SUBTYPES = [
   { key: 'new_flag',   icon: 'sparkle', en: 'New official flag',        fr: 'Nouveau drapeau officiel',      desc_en: 'A new flag was officially adopted. The current one will be archived.',     desc_fr: 'Un nouveau drapeau a été adopté. L\'actuel sera archivé.' },
@@ -77,16 +97,19 @@ const MODAL_STYLE = `
 `
 
 // ── Reusable entity picker ────────────────────────────────────────────────────
-function EntityPicker({ value, onChange, items, getLabel, getKey, locale, placeholder, allowNew, newLabel }) {
+const fold = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+function EntityPicker({ value, onChange, items, getLabel, getKey, locale, placeholder, allowNew, newLabel, extra }) {
   const [search, setSearch] = useState('')
-  const filtered = items.filter(i => getLabel(i).toLowerCase().includes(search.toLowerCase())).slice(0, 8)
+  const [open, setOpen] = useState(false)
+  const filtered = items.filter(i => fold(getLabel(i)).includes(fold(search))).slice(0, 20)
   const selected = items.find(i => getKey(i) === value)
 
   if (value) return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 13px', backgroundColor: value === '__new__' ? '#f0f9ff' : '#f0fdf4', borderRadius: '8px', border: `1px solid ${value === '__new__' ? '#bae6fd' : '#bbf7d0'}` }}>
       {value === '__new__' ? <Icon name="plus" size={16} color={C.navy} /> : null}
       <span style={{ fontSize: '13px', fontWeight: '700', color: C.navy, flex: 1 }}>
-        {value === '__new__' ? newLabel : (selected ? getLabel(selected) : value)}
+        {value === '__new__' ? newLabel : extra && value === extra.key ? extra.label : (selected ? getLabel(selected) : value)}
       </span>
       <button onClick={() => { onChange(''); setSearch('') }} aria-label="Clear" style={{ background: 'none', border: 'none', cursor: 'pointer', color: C.muted, display: 'flex', minWidth: '28px', minHeight: '28px', alignItems: 'center', justifyContent: 'center' }}><Icon name="x" size={16} /></button>
     </div>
@@ -94,13 +117,20 @@ function EntityPicker({ value, onChange, items, getLabel, getKey, locale, placeh
 
   return (
     <div style={{ position: 'relative' }}>
-      <input value={search} onChange={e => setSearch(e.target.value)} placeholder={placeholder} style={INPUT} />
-      {search && (
+      <input value={search} onChange={e => setSearch(e.target.value)} placeholder={placeholder} style={INPUT}
+        onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+      {(search || open) && (
         <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, backgroundColor: 'white', border: `1px solid ${C.border}`, borderRadius: '10px', boxShadow: '0 8px 24px rgba(0,0,0,0.1)', zIndex: 20, overflow: 'hidden', marginTop: '4px', maxHeight: '220px', overflowY: 'auto' }}>
           {allowNew && (
             <button onMouseDown={e => { e.preventDefault(); onChange('__new__'); setSearch('') }}
               style={{ width: '100%', padding: '10px 14px', textAlign: 'left', border: 'none', borderBottom: `1px solid ${C.border}`, backgroundColor: '#f0f9ff', cursor: 'pointer', fontSize: '13px', fontWeight: '700', color: C.navy, display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="plus" size={16} /> {newLabel.replace(/^\+\s*/, '')}
+            </button>
+          )}
+          {extra && !search && (
+            <button onMouseDown={e => { e.preventDefault(); onChange(extra.key); setSearch('') }}
+              style={{ width: '100%', padding: '10px 14px', textAlign: 'left', border: 'none', borderBottom: `1px solid ${C.border}`, backgroundColor: '#F6F7F9', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: C.navy }}>
+              {extra.label}
             </button>
           )}
           {filtered.map(item => (
@@ -241,6 +271,11 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
   const [newCountryNameEn, setNewCountryNameEn] = useState('')
   const [newCountryNameFr, setNewCountryNameFr] = useState('')
 
+  // Région absente de la liste, pour une ville (séparée des champs de la ville)
+  const [newRegionNameEn, setNewRegionNameEn] = useState('')
+  const [newRegionNameFr, setNewRegionNameFr] = useState('')
+  const [countryTaxo, setCountryTaxo] = useState(null)  // ligne « country » de flag_taxonomy
+
   // Details
   const [labelEn,     setLabelEn]     = useState('')
   const [labelFr,     setLabelFr]     = useState('')
@@ -258,6 +293,15 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
 
   const isNewEntity   = entitySlug === '__new__'
   const isNewRegion   = regionSlug === '__new__'
+  const noRegion      = regionSlug === '__none__'
+  // Identifiants déduits des noms (plus de champ « slug » à remplir)
+  const countryKey    = countryCode === '__new__' ? slugify(newCountryIso) : (countryTaxo?.slug || String(countryCode || '').toLowerCase())
+  const newRegionSlug = flagType === 'city'
+    ? (isNewRegion && newRegionNameEn.trim() ? `${countryKey}-${slugify(newRegionNameEn)}` : '')
+    : (newNameEn.trim() ? `${countryKey}-${slugify(newNameEn)}` : '')
+  const parentKey     = isNewRegion ? newRegionSlug : (noRegion || !regionSlug ? countryKey : regionSlug)
+  const newCitySlug   = newNameEn.trim() ? `${parentKey}-${slugify(newNameEn)}` : ''
+  const sameName = (list) => newNameEn.trim() && list.find(i => fold(i.name_en) === fold(newNameEn) || fold(i.name_fr) === fold(newNameEn))
   const isNewCountry  = countryCode === '__new__' && (flagType === 'region' || flagType === 'city')
   const newCountryOk  = !isNewCountry || (newCountryIso.length >= 2 && !!newCountryNameEn.trim())
   const getName = c => locale === 'fr' ? c.name_fr : c.name_en
@@ -277,25 +321,35 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
       .then(({ data }) => setThItems(data || []))
   }, [thCategory])
 
-  // Load regions when country selected
+  // Régions et villes : flag_taxonomy, la table que lisent les pages publiques
+  // (subnational_flags n'en contient qu'une petite partie).
   useEffect(() => {
-    if (!countryCode || countryCode === '__new__') { setRegions([]); return }
+    setCountryTaxo(null); setRegions([])
+    if (!countryCode || countryCode === '__new__') return
     const supabase = createClient()
-    supabase.from('subnational_flags').select('slug, name_en, name_fr')
-      .eq('iso_code', countryCode.toLowerCase()).eq('type', 'region')
-      .order('name_en')
-      .then(({ data }) => { if (data) setRegions(data) })
+    let live = true
+    ;(async () => {
+      const { data: c } = await supabase.from('flag_taxonomy').select('id, slug')
+        .eq('flag_type', 'country').eq('iso_code', countryCode.toLowerCase()).maybeSingle()
+      if (!live || !c) return
+      setCountryTaxo(c)
+      const { data } = await supabase.from('flag_taxonomy').select('id, slug, name_en, name_fr')
+        .eq('flag_type', 'region').eq('parent_id', c.id).order('name_en').limit(2000)
+      if (live && data) setRegions(data)
+    })()
+    return () => { live = false }
   }, [countryCode])
 
-  // Load cities when region selected
   useEffect(() => {
-    if (!regionSlug || regionSlug === '__new__') { setCities([]); return }
+    setCities([])
+    if (!regionSlug || regionSlug === '__new__') return
+    const parentId = regionSlug === '__none__' ? countryTaxo?.id : regions.find(r => r.slug === regionSlug)?.id
+    if (!parentId) return
     const supabase = createClient()
-    supabase.from('subnational_flags').select('slug, name_en, name_fr')
-      .eq('iso_code', countryCode.toLowerCase()).eq('type', 'city')
-      .like('slug', `${regionSlug}%`)
+    supabase.from('flag_taxonomy').select('slug, name_en, name_fr')
+      .eq('flag_type', 'city').eq('parent_id', parentId).order('name_en').limit(2000)
       .then(({ data }) => { if (data) setCities(data) })
-  }, [regionSlug, countryCode])
+  }, [regionSlug, regions, countryTaxo])
 
   useEffect(() => {
     const handler = e => { if (e.key === 'Escape') onClose() }
@@ -315,14 +369,18 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
   }
 
   // ── Reset cascade when type changes ──
-  function handleTypeChange(type) {
+  function handleTypeChange(key) {
+    const [type, group] = key.split(':')
     setFlagType(type)
+    setNewNameEn(''); setNewNameFr(''); setNewIso(''); setNewRegionNameEn(''); setNewRegionNameFr('')
     setSubtype('')
     setEntitySlug('')
     setCountryCode(defaultCountry)
     setRegionSlug('')
     setChangeDate('')
-    setThUmbrella(''); setThCategory(''); setThSubtype('')
+    setThUmbrella(group || ''); setThSubtype('')
+    const cats = GROUPS.find(g => g.key === group)?.categories || []
+    setThCategory(cats.length === 1 ? cats[0] : '')
   }
 
   // ── Reset region/city cascade when country changes ──
@@ -335,31 +393,44 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
   function handleRegionChange(slug) {
     setRegionSlug(slug)
     setEntitySlug('')
+    setNewRegionNameEn(''); setNewRegionNameFr('')
   }
+
+  // Nom prérempli à l'étape des détails, à partir de l'entité choisie
+  useEffect(() => {
+    if (step !== 2 || labelEn) return
+    const find = (list, key) => list.find(i => (i.slug || i.iso_code) === key)
+    let en = '', fr = ''
+    if (isNewEntity) { en = newNameEn; fr = newNameFr }
+    else if (flagType === 'country') { const c = countries.find(x => x.iso_code === entitySlug); en = c?.name_en; fr = c?.name_fr }
+    else if (flagType === 'region') { const r = find(regions, entitySlug); en = r?.name_en; fr = r?.name_fr }
+    else if (flagType === 'city') { const c = find(cities, entitySlug); en = c?.name_en; fr = c?.name_fr }
+    else if (flagType === 'thematic') { const o = find(thItems, entitySlug); en = o?.name_en; fr = o?.name_fr }
+    if (en) { setLabelEn(en); if (!labelFr) setLabelFr(fr || '') }
+  }, [step]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function canProceed() {
     if (step === 0) return !!flagType
     if (step === 1) {
       if (flagType === 'country') {
         if (!entitySlug) return false
-        if (isNewEntity) return true
+        if (isNewEntity) return newIso.length >= 2 && !!newNameEn.trim() && !countries.some(c => c.iso_code === newIso)
+          && (!['constituent_country', 'dependent_territory', 'autonomous_region'].includes(newEntityType) || !!newParentIso)
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
       if (flagType === 'region') {
         if (!countryCode || !newCountryOk) return false
         if (!entitySlug) return false
-        if (entitySlug === '__new__') return !!newNameEn && !!newIso
+        if (entitySlug === '__new__') return !!newNameEn.trim() && !sameName(regions)
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
       if (flagType === 'city') {
         if (!countryCode || !newCountryOk) return false
-        // Region is mandatory
+        // Région existante, nouvelle région (nom), ou « pas de région »
         if (!regionSlug) return false
-        // If new region selected, need name + slug
-        if (regionSlug === '__new__' && (!newNameEn || !newIso)) return false
+        if (isNewRegion && !newRegionNameEn.trim()) return false
         if (!entitySlug) return false
-        // If new city, need name + slug
-        if (entitySlug === '__new__') return !!newNameEn && !!newIso
+        if (entitySlug === '__new__') return !!newNameEn.trim() && !sameName(cities)
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
       if (flagType === 'thematic') {
@@ -367,7 +438,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
         if (isNewEntity) return thCategory !== 'fictional' || thSubtype === 'micronation' || thSubtype === 'conceptual' || (th.fiction_media.length > 0 && !!th.fiction_universe.trim())
         return !!subtype && (subtype !== 'new_flag' || !!changeDate)
       }
-      if (flagType === 'historic') return !!countryCode
+      if (flagType === 'historic') return !!countryCode && !!validFrom
       return true
     }
     if (step === 2) return !!labelEn
@@ -383,7 +454,9 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
       const ext = file.name.split('.').pop()
       const entityKey = flagType === 'thematic'
         ? (isNewEntity ? (slugify(newIso) || slugify(labelEn)) : entitySlug)
-        : (isNewEntity ? (newIso || newNameEn?.toLowerCase().replace(/\s+/g, '-')) : entitySlug)
+        : flagType === 'region' && isNewEntity ? newRegionSlug
+        : flagType === 'city' && isNewEntity ? newCitySlug
+        : (isNewEntity ? (newIso || slugify(newNameEn)) : entitySlug)
       const fileName = `${flagType}_${entityKey}_${Date.now()}.${ext}`
 
       const { error: uploadError } = await supabase.storage.from('flag-submissions').upload(fileName, file)
@@ -419,7 +492,8 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
             canonicity: thCategory === 'fictional' && th.fiction_media.length ? th.canonicity : null,
             history: th.history || null,
           } : null,
-          region_slug:       regionSlug === '__new__' ? newIso : (regionSlug || null),
+          region_slug:       flagType !== 'city' || noRegion ? null : isNewRegion ? newRegionSlug : (regionSlug || null),
+          no_region:         flagType === 'city' && noRegion ? true : null,
           change_date:       changeDate  || null,
           new_iso:           newIso      || null,
           new_name_en:       newNameEn   || null,
@@ -435,9 +509,9 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
           new_country_name_en: isNewCountry ? newCountryNameEn.trim() : null,
           new_country_name_fr: isNewCountry ? (newCountryNameFr.trim() || null) : null,
           // If region is also new for a city submission
-          new_region_slug:   regionSlug === '__new__' ? newIso : null,
-          new_region_name_en: regionSlug === '__new__' ? newNameEn : null,
-          new_region_name_fr: regionSlug === '__new__' ? newNameFr : null,
+          new_region_slug:   flagType === 'city' && isNewRegion ? newRegionSlug : null,
+          new_region_name_en: flagType === 'city' && isNewRegion ? newRegionNameEn.trim() : null,
+          new_region_name_fr: flagType === 'city' && isNewRegion ? (newRegionNameFr.trim() || null) : null,
         },
       })
       if (insertError) throw insertError
@@ -504,14 +578,21 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
           {step === 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <p style={{ margin: '0 0 10px', fontSize: '13px', fontWeight: '700', color: C.navy }}>{t('What type of flag are you submitting?', 'Quel type de drapeau soumettez-vous ?')}</p>
-              {FLAG_TYPES.map(ft => (
-                <button key={ft.key} onClick={() => handleTypeChange(ft.key)}
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '13px 16px', borderRadius: '12px', border: `2px solid ${flagType === ft.key ? C.navy : C.border}`, backgroundColor: flagType === ft.key ? C.navy : 'white', cursor: 'pointer', textAlign: 'left' }}>
-                  <Icon name={ft.icon} size={22} color={flagType === ft.key ? 'white' : C.navy} />
-                  <span style={{ fontWeight: '700', fontSize: '14px', color: flagType === ft.key ? 'white' : C.navy }}>{t(ft.en, ft.fr)}</span>
-                  {flagType === ft.key && <Icon name="check" size={18} color="white" style={{ marginLeft: 'auto' }} />}
-                </button>
-              ))}
+              {FLAG_TYPES.map((ft, i) => {
+                const on = (flagType === 'thematic' ? `thematic:${thUmbrella}` : flagType) === ft.key
+                return (<div key={ft.key}>
+                  {i === 4 && <p style={{ margin: '10px 0 8px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: C.muted }}>{t('Other flags', 'Autres drapeaux')}</p>}
+                  <button onClick={() => handleTypeChange(ft.key)}
+                    style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '12px', padding: '11px 16px', minHeight: '56px', borderRadius: '12px', border: `2px solid ${on ? C.navy : C.border}`, backgroundColor: on ? C.navy : 'white', cursor: 'pointer', textAlign: 'left' }}>
+                    <Icon name={ft.icon} size={22} color={on ? 'white' : C.navy} />
+                    <span style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
+                      <span style={{ fontWeight: '700', fontSize: '14px', color: on ? 'white' : C.navy }}>{t(ft.en, ft.fr)}</span>
+                      <span style={{ fontSize: '12px', color: on ? 'rgba(255,255,255,0.75)' : C.muted }}>{t(ft.hintEn, ft.hintFr)}</span>
+                    </span>
+                    {on && <Icon name="check" size={18} color="white" style={{ marginLeft: 'auto' }} />}
+                  </button>
+                </div>)
+              })}
             </div>
           )}
 
@@ -604,24 +685,17 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
 
                 {/* New region inline form */}
                 {entitySlug === '__new__' && (
-                  <div style={{ padding: '14px', backgroundColor: '#f0f9ff', borderRadius: '12px', border: '1px solid #bae6fd', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: '#0369a1' }}>
-                      {t('New region details', 'Détails de la nouvelle région')}
-                    </p>
+                  <div style={{ padding: '14px', backgroundColor: '#F6F7F9', borderRadius: '12px', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: C.navy }}>{t('New region', 'Nouvelle région')}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                       <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label>
-                        <input value={newNameEn} onChange={e => setNewNameEn(e.target.value)} style={INPUT} /></div>
+                        <input value={newNameEn} onChange={e => setNewNameEn(e.target.value)} placeholder="Brittany" style={INPUT} /></div>
                       <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label>
-                        <input value={newNameFr} onChange={e => setNewNameFr(e.target.value)} style={INPUT} /></div>
+                        <input value={newNameFr} onChange={e => setNewNameFr(e.target.value)} placeholder="Bretagne" style={INPUT} /></div>
                     </div>
-                    <div>
-                      <label style={LABEL}>{t('Slug', 'Slug')} *</label>
-                      <input value={newIso} onChange={e => setNewIso(e.target.value.toLowerCase().replace(/\s+/g, '-'))}
-                        placeholder={`${isNewCountry ? (newCountryIso || "xx") : countryCode}-region-name`} style={INPUT} />
-                      <p style={{ margin: '4px 0 0', fontSize: '11px', color: C.muted }}>
-                        {t('Unique identifier, e.g. france-bretagne', 'Identifiant unique, ex. france-bretagne')}
-                      </p>
-                    </div>
+                    {sameName(regions) && (
+                      <p style={{ margin: 0, fontSize: '12px', color: C.red }}>{t('This region is already on Knowflags: pick it in the list above.', 'Cette région existe déjà sur Knowflags : choisissez-la dans la liste ci-dessus.')}</p>
+                    )}
                   </div>
                 )}
 
@@ -657,39 +731,34 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                   </div>
                 )}
 
-                {/* 2. Region — mandatory, from DB list */}
+                {/* 2. Région : existante, nouvelle, ou aucune */}
                 {countryCode && newCountryOk && (
                   <div>
                     <label style={LABEL}>{t('Region', 'Région')} *</label>
                     <EntityPicker value={regionSlug} onChange={handleRegionChange}
                       items={regions} getLabel={r => locale === 'fr' ? r.name_fr : r.name_en} getKey={r => r.slug}
                       locale={locale} placeholder={t('Search a region…', 'Chercher une région…')}
+                      extra={{ key: '__none__', label: t('No region / I don’t know', 'Pas de région / je ne sais pas') }}
                       allowNew newLabel={t('+ New region (not in list)', '+ Nouvelle région (absente de la liste)')} />
                   </div>
                 )}
 
-                {/* 2b. New region inline form */}
-                {regionSlug === '__new__' && (
-                  <div style={{ padding: '14px', backgroundColor: '#f0f9ff', borderRadius: '12px', border: '1px solid #bae6fd', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: '#0369a1' }}>
-                      {t('New region details', 'Détails de la nouvelle région')}
-                    </p>
+                {/* 2b. Nouvelle région */}
+                {isNewRegion && (
+                  <div style={{ padding: '14px', backgroundColor: '#F6F7F9', borderRadius: '12px', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: C.navy }}>{t('New region', 'Nouvelle région')}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                      <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label>
-                        <input value={newNameEn} onChange={e => setNewNameEn(e.target.value)} style={INPUT} /></div>
-                      <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label>
-                        <input value={newNameFr} onChange={e => setNewNameFr(e.target.value)} style={INPUT} /></div>
+                      <div><label style={LABEL}>{t('Region name EN', 'Nom de la région EN')} *</label>
+                        <input value={newRegionNameEn} onChange={e => setNewRegionNameEn(e.target.value)} placeholder="Brittany" style={INPUT} /></div>
+                      <div><label style={LABEL}>{t('Region name FR', 'Nom de la région FR')}</label>
+                        <input value={newRegionNameFr} onChange={e => setNewRegionNameFr(e.target.value)} placeholder="Bretagne" style={INPUT} /></div>
                     </div>
-                    <div>
-                      <label style={LABEL}>{t('Region slug', 'Slug région')} *</label>
-                      <input value={newIso} onChange={e => setNewIso(e.target.value.toLowerCase().replace(/\s+/g, '-'))}
-                        placeholder={`${isNewCountry ? (newCountryIso || "xx") : countryCode}-region-name`} style={INPUT} />
-                    </div>
+                    <p style={{ margin: 0, fontSize: '11px', color: C.muted }}>{t('The region is created without a flag; you can suggest its flag afterwards.', 'La région est créée sans drapeau ; vous pourrez proposer son drapeau ensuite.')}</p>
                   </div>
                 )}
 
-                {/* 3. City — show once region is chosen or new region name+slug filled */}
-                {countryCode && regionSlug && (regionSlug !== '__new__' || (newNameEn && newIso)) && (
+                {/* 3. Ville */}
+                {countryCode && regionSlug && (!isNewRegion || newRegionNameEn.trim()) && (
                   <div>
                     <label style={LABEL}>{t('City', 'Ville')} *</label>
                     <EntityPicker value={entitySlug} onChange={v => { setEntitySlug(v); setSubtype(''); setChangeDate('') }}
@@ -699,24 +768,19 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                   </div>
                 )}
 
-                {/* 3b. New city inline form */}
+                {/* 3b. Nouvelle ville */}
                 {entitySlug === '__new__' && (
-                  <div style={{ padding: '14px', backgroundColor: '#f0f9ff', borderRadius: '12px', border: '1px solid #bae6fd', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: '#0369a1' }}>
-                      {t('New city details', 'Détails de la nouvelle ville')}
-                    </p>
+                  <div style={{ padding: '14px', backgroundColor: '#F6F7F9', borderRadius: '12px', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: C.navy }}>{t('New city', 'Nouvelle ville')}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                      <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label>
-                        <input value={newNameEn} onChange={e => setNewNameEn(e.target.value)} style={INPUT} /></div>
-                      <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label>
-                        <input value={newNameFr} onChange={e => setNewNameFr(e.target.value)} style={INPUT} /></div>
+                      <div><label style={LABEL}>{t('City name EN', 'Nom de la ville EN')} *</label>
+                        <input value={newNameEn} onChange={e => setNewNameEn(e.target.value)} placeholder="Geneva" style={INPUT} /></div>
+                      <div><label style={LABEL}>{t('City name FR', 'Nom de la ville FR')}</label>
+                        <input value={newNameFr} onChange={e => setNewNameFr(e.target.value)} placeholder="Genève" style={INPUT} /></div>
                     </div>
-                    <div>
-                      <label style={LABEL}>{t('City slug', 'Slug ville')} *</label>
-                      <input value={newIso} onChange={e => setNewIso(e.target.value.toLowerCase().replace(/\s+/g, '-'))}
-                        placeholder={regionSlug !== '__new__' && regionSlug ? `${regionSlug}-city-name` : `${isNewCountry ? (newCountryIso || "xx") : countryCode}-city-name`}
-                        style={INPUT} />
-                    </div>
+                    {sameName(cities) && (
+                      <p style={{ margin: 0, fontSize: '12px', color: C.red }}>{t('This city is already on Knowflags: pick it in the list above.', 'Cette ville existe déjà sur Knowflags : choisissez-la dans la liste ci-dessus.')}</p>
+                    )}
                   </div>
                 )}
 
@@ -731,7 +795,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
 
               {/* ── THEMATIC (movements, communities, organisations, fiction...) ── */}
               {flagType === 'thematic' && (<>
-                <div>
+                {!thUmbrella && <div>
                   <label style={LABEL}>{t('Family', 'Famille')} *</label>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {GROUPS.map(g => {
@@ -745,7 +809,7 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                       )
                     })}
                   </div>
-                </div>
+                </div>}
                 {thUmbrella && (
                   <div>
                     <label style={LABEL}>{t('Category', 'Catégorie')} *</label>
@@ -853,7 +917,6 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                           placeholder={t('Search a country…', 'Chercher un pays…')} />
                       </div>
                     </>)}
-                    <div><label style={LABEL}>{t('Web address (slug)', 'Adresse web (slug)')}</label><input value={newIso} onChange={e => setNewIso(slugify(e.target.value))} placeholder={t('filled from the name if empty', 'déduite du nom si vide')} style={INPUT} /></div>
                   </div>
                 )}
               </>)}
@@ -879,9 +942,10 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
           {/* STEP 2 — Details */}
           {step === 2 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <p style={{ margin: 0, fontSize: '12px', color: C.muted, lineHeight: 1.5 }}>{t('Name of the place, group or organisation, without the word "flag".', 'Nom du lieu, du groupe ou de l’organisation, sans le mot « drapeau ».')}</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label><input value={labelEn} onChange={e => setLabelEn(e.target.value)} placeholder="Flag of France" style={INPUT} /></div>
-                <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label><input value={labelFr} onChange={e => setLabelFr(e.target.value)} placeholder="Drapeau de la France" style={INPUT} /></div>
+                <div><label style={LABEL}>{t('Name EN', 'Nom EN')} *</label><input value={labelEn} onChange={e => setLabelEn(e.target.value)} placeholder="France" style={INPUT} /></div>
+                <div><label style={LABEL}>{t('Name FR', 'Nom FR')}</label><input value={labelFr} onChange={e => setLabelFr(e.target.value)} placeholder="France" style={INPUT} /></div>
               </div>
               <div>
                 <label style={LABEL}>{t('Description', 'Description')}</label>
@@ -967,13 +1031,17 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <p style={{ margin: '0 0 8px', fontSize: '13px', color: C.muted }}>{t('Review before submitting.', 'Vérifiez avant d\'envoyer.')}</p>
               {[
-                [t('Type', 'Type'),        FLAG_TYPES.find(f => f.key === flagType)?.[locale === 'fr' ? 'fr' : 'en']],
+                [t('Type', 'Type'),        typeLabel(flagType, thUmbrella, locale)],
                 [t('Subtype', 'Sous-type'), isNewEntity ? t('New entity', 'Nouvelle entité') : (subtype || '-')],
-                [t('Entity', 'Entité'),    flagType === 'thematic' ? (isNewEntity ? (slugify(newIso) || slugify(labelEn) || t('New', 'Nouveau')) : entitySlug) : (isNewEntity ? `${newNameEn} (${newIso})` : entitySlug)],
+                [t('Entity', 'Entité'),    flagType === 'thematic' ? (isNewEntity ? (newNameEn || labelEn || t('New', 'Nouveau')) : (thItems.find(o => o.slug === entitySlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || entitySlug))
+                  : flagType === 'region' ? (isNewEntity ? `${newNameEn} (${t('new', 'nouvelle')})` : (regions.find(r => r.slug === entitySlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || entitySlug))
+                  : flagType === 'city' ? (isNewEntity ? `${newNameEn} (${t('new', 'nouvelle')})` : (cities.find(c => c.slug === entitySlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || entitySlug))
+                  : flagType === 'historic' ? null
+                  : (isNewEntity ? `${newNameEn} (${newIso})` : entitySlug)],
                 [t('Country', 'Pays'),     flagType !== 'country' ? (isNewCountry ? `${newCountryNameEn} (${newCountryIso})` : countries.find(c => c.iso_code === countryCode)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || countryCode) : null],
                 [t('Category', 'Catégorie'), flagType === 'thematic' && thCategory ? t(CATEGORIES[thCategory].en, CATEGORIES[thCategory].fr) : null],
                 [t('Universe', 'Univers'), flagType === 'thematic' ? th.fiction_universe : null],
-                [t('Region', 'Région'),    flagType === 'city' ? (regions.find(r => r.slug === regionSlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || regionSlug) : null],
+                [t('Region', 'Région'),    flagType === 'city' ? (noRegion ? t('No region', 'Sans région') : isNewRegion ? `${newRegionNameEn} (${t('new', 'nouvelle')})` : (regions.find(r => r.slug === regionSlug)?.[locale === 'fr' ? 'name_fr' : 'name_en'] || regionSlug)) : null],
                 ['Name EN',               labelEn],
                 [t('File', 'Fichier'),    file?.name],
               ].filter(([, v]) => v).map(([label, value]) => (

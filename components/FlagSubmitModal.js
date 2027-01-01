@@ -285,6 +285,10 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
   const [description, setDescription] = useState('')
   const [sourceUrl,   setSourceUrl]   = useState('')
   const [facts,       setFacts]       = useState([''])
+  // City / region extras (published on the flag page, 'Go further')
+  const [ci, setCi] = useState({ adopted_year: '', designer: '', town_notes: '', source2: '', source3: '' })
+  const setCiF = (k, v) => setCi(p => ({ ...p, [k]: v }))
+  const isPlace = flagType === 'city' || flagType === 'region'
   const [validFrom,   setValidFrom]   = useState('')
   const [validTo,     setValidTo]     = useState('')
   const [isPermanent, setIsPermanent] = useState(true)
@@ -505,6 +509,12 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
           } : null,
           region_slug:       flagType !== 'city' || noRegion ? null : isNewRegion ? newRegionSlug : (regionSlug || null),
           no_region:         flagType === 'city' && noRegion ? true : null,
+          city_info: isPlace && subtype !== 'info' ? {
+            adopted_year: ci.adopted_year && /^\d{4}$/.test(ci.adopted_year.trim()) ? parseInt(ci.adopted_year, 10) : null,
+            designer:     ci.designer.trim() || null,
+            town_notes:   ci.town_notes.trim() || null,
+            extra_sources: [ci.source2, ci.source3].map(u => u.trim()).filter(u => /^https?:\/\//i.test(u)),
+          } : null,
           change_date:       changeDate  || null,
           history_level:     flagType === 'historic' ? histLevel : null,
           history_region:    flagType === 'historic' && histLevel === 'city' && regionSlug !== '__none__' ? regionSlug : null,
@@ -1046,7 +1056,26 @@ export default function FlagSubmitModal({ onClose, defaultCountry = '', initialF
                 )}
               </div>
               )}
-            </div>
+              {!isInfo && isPlace && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: '14px', borderRadius: '12px', backgroundColor: C.secondary }}>
+                <p style={{ margin: 0, fontSize: '12px', fontWeight: 700, color: C.navy }}>{t('More about this place and its flag (optional)', 'Plus sur ce lieu et son drapeau (facultatif)')}</p>
+                <p style={{ margin: 0, fontSize: '12px', color: C.muted, lineHeight: 1.5 }}>{t('These details are shown on the page with their sources. The more you add, the less we have to look up.', 'Ces informations sont affichées sur la page avec leurs sources. Plus vous en ajoutez, moins nous aurons à les chercher.')}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px' }}>
+                  <div><label style={LABEL}>{t('Year adopted', 'Année d’adoption')}</label><input inputMode="numeric" maxLength={4} value={ci.adopted_year} onChange={e => setCiF('adopted_year', e.target.value.replace(/\D/g, ''))} placeholder="2021" style={INPUT} /></div>
+                  <div><label style={LABEL}>{t('Designed by', 'Conçu par')}</label><input value={ci.designer} onChange={e => setCiF('designer', e.target.value)} placeholder={t('Person, committee or contest', 'Personne, comité ou concours')} style={INPUT} /></div>
+                </div>
+                <div>
+                  <label style={LABEL}>{t('About the place', 'À propos du lieu')}</label>
+                  <textarea value={ci.town_notes} onChange={e => setCiF('town_notes', e.target.value)} rows={3}
+                    placeholder={t('History, population, landmarks…', 'Histoire, population, lieux marquants…')} style={{ ...INPUT, resize: 'vertical' }} />
+                </div>
+                <div>
+                  <label style={LABEL}>{t('More sources', 'Autres sources')}</label>
+                  <input value={ci.source2} onChange={e => setCiF('source2', e.target.value)} placeholder="https://…" style={{ ...INPUT, marginBottom: '8px' }} />
+                  <input value={ci.source3} onChange={e => setCiF('source3', e.target.value)} placeholder="https://…" style={INPUT} />
+                </div>
+              </div>
+              )}            </div>
           )}
 
           {/* STEP 3 — File */}

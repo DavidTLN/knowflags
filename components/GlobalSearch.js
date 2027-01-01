@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { track } from '@/lib/track'
 import { flagHref } from '@/lib/thematicFlags'
+import FlagImage from '@/components/FlagImage'
 import { openPhotoId, CameraIcon } from '@/components/photo/FlagPhotoIdentify'
 
 const C = {
@@ -35,7 +36,7 @@ export default function GlobalSearch() {
   const t = (en, fr) => (locale === 'fr' ? fr : en)
 
   const [q, setQ]           = useState('')
-  const [res, setRes]       = useState({ countries: [], thematic: [], posts: [] })
+  const [res, setRes]       = useState({ countries: [], places: [], thematic: [], posts: [] })
   const [open, setOpen]     = useState(false)
   const [loading, setLoad]  = useState(false)
   const [active, setActive] = useState(-1)
@@ -58,6 +59,7 @@ export default function GlobalSearch() {
   // Flattened items for keyboard navigation
   const items = [
     ...res.countries.map(c => ({ kind: 'country', href: `/${locale}/countries/${c.iso}`, data: c })),
+    ...res.places.map(f => ({ kind: 'place', href: `/${locale}/flags/${f.type === 'city' ? 'cities' : 'regions'}/${f.slug}`, data: f })),
     ...res.thematic.map(f => ({ kind: 'thematic', href: flagHref(locale, f), data: f })),
     ...res.posts.map(p => ({ kind: 'post', href: `/${locale}/blog/${p.slug}`, data: p })),
   ]
@@ -65,7 +67,7 @@ export default function GlobalSearch() {
   // Debounced fetch
   useEffect(() => {
     const query = q.trim()
-    if (query.length < 2) { setRes({ countries: [], thematic: [], posts: [] }); setLoad(false); return }
+    if (query.length < 2) { setRes({ countries: [], places: [], thematic: [], posts: [] }); setLoad(false); return }
     setLoad(true)
     const id = setTimeout(async () => {
       try {
@@ -73,15 +75,15 @@ export default function GlobalSearch() {
         const ctrl = new AbortController(); abortRef.current = ctrl
         const r = await fetch(`/api/search?q=${encodeURIComponent(query)}&locale=${locale}`, { signal: ctrl.signal })
         const data = await r.json()
-        setRes({ countries: data.countries || [], thematic: data.thematic || [], posts: data.posts || [] })
+        setRes({ countries: data.countries || [], places: data.places || [], thematic: data.thematic || [], posts: data.posts || [] })
         setActive(-1)
         // Un search par terme distinct, apres la pause de saisie (plan de mesure).
         const term = query.toLowerCase().slice(0, 100)
         if (lastTrackedRef.current !== term) {
           lastTrackedRef.current = term
-          track('search', { search_term: term, surface: 'header', results_count: (data.countries || []).length + (data.thematic || []).length + (data.posts || []).length })
+          track('search', { search_term: term, surface: 'header', results_count: (data.countries || []).length + (data.places || []).length + (data.thematic || []).length + (data.posts || []).length })
         }
-      } catch (e) { if (e.name !== 'AbortError') setRes({ countries: [], thematic: [], posts: [] }) }
+      } catch (e) { if (e.name !== 'AbortError') setRes({ countries: [], places: [], thematic: [], posts: [] }) }
       finally { setLoad(false) }
     }, 250)
     return () => clearTimeout(id)
@@ -95,7 +97,7 @@ export default function GlobalSearch() {
   }, [])
 
   const reset = useCallback(() => {
-    setQ(''); setRes({ countries: [], thematic: [], posts: [] }); setOpen(false); setMobileOpen(false); setActive(-1)
+    setQ(''); setRes({ countries: [], places: [], thematic: [], posts: [] }); setOpen(false); setMobileOpen(false); setActive(-1)
   }, [])
 
   const go = useCallback((href) => { router.push(href); reset() }, [router, reset])
@@ -135,6 +137,22 @@ export default function GlobalSearch() {
                style={{ borderRadius: '3px', border: `1px solid ${C.border}`, objectFit: 'cover', flexShrink: 0 }} />
           <span style={{ fontSize: '14px', fontWeight: 600, color: C.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</span>
           <Chip>{t('Country', 'Pays')}</Chip>
+        </button>
+      )
+    }
+    if (item.kind === 'place') {
+      const f = item.data
+      return (
+        <button style={base} onMouseEnter={() => setActive(idx)} onMouseDown={(e) => e.preventDefault()} onClick={() => go(item.href)}>
+          <span style={{ width: 28, height: 20, flexShrink: 0, display: 'flex' }}>
+            <FlagImage slug={f.slug} imagePath={f.image_path} prefix={f.type === 'city' ? '/flags/cities' : '/flags/regions'} name={f.name} color="#0E1726"
+                       style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '3px' }} />
+          </span>
+          <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: C.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.name}</span>
+            {f.place && <span style={{ fontSize: '12px', color: C.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.place}</span>}
+          </span>
+          <Chip>{f.type === 'city' ? t('City', 'Ville') : t('Region', 'Région')}</Chip>
         </button>
       )
     }
@@ -183,11 +201,20 @@ export default function GlobalSearch() {
           {res.countries.map((c, i) => <Row key={`c-${c.iso}`} item={items[i]} idx={i} />)}
         </>
       )}
+      {res.places.length > 0 && (
+        <>
+          <CatLabel>{t('Cities and regions', 'Villes et régions')}</CatLabel>
+          {res.places.map((f, i) => {
+            const idx = res.countries.length + i
+            return <Row key={`l-${f.type}-${f.slug}`} item={items[idx]} idx={idx} />
+          })}
+        </>
+      )}
       {res.thematic.length > 0 && (
         <>
           <CatLabel>{t('Themed flags', 'Drapeaux thématiques')}</CatLabel>
           {res.thematic.map((f, i) => {
-            const idx = res.countries.length + i
+            const idx = res.countries.length + res.places.length + i
             return <Row key={`t-${f.slug}`} item={items[idx]} idx={idx} />
           })}
         </>
@@ -196,7 +223,7 @@ export default function GlobalSearch() {
         <>
           <CatLabel>{t('Blog', 'Blog')}</CatLabel>
           {res.posts.map((p, i) => {
-            const idx = res.countries.length + res.thematic.length + i
+            const idx = res.countries.length + res.places.length + res.thematic.length + i
             return <Row key={`p-${p.slug}`} item={items[idx]} idx={idx} />
           })}
         </>

@@ -97,9 +97,22 @@ async function upsertTaxonomy(supabase, { sub, meta, type, entity, countryIso, r
   if (same && (same.flag_type !== type || same.country_id !== country.id)) slug = entity
 
   const facts = (sub.facts || []).map(f => (f || '').trim()).filter(Boolean)
+  // Optional extras from the city / region form (metadata.city_info): year, designer,
+  // notes about the place and extra source links, published under "Go further".
+  const info = meta.city_info || {}
+  const hostLabel = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
+  const sources = [sub.source_url, ...(Array.isArray(info.extra_sources) ? info.extra_sources : [])]
+    .map(u => (u || '').trim()).filter(u => /^https?:\/\//i.test(u))
+    .filter((u, i, a) => a.indexOf(u) === i).slice(0, 3)
+    .map(url => ({ label: hostLabel(url), url }))
+  const townNotes = (info.town_notes || '').trim()
+  const designer = (info.designer || '').trim()
   const metadata = {
     source: 'submission',
     submission_id: sub.id,
+    ...(Number.isInteger(info.adopted_year) && info.adopted_year > 1000 && info.adopted_year <= new Date().getFullYear() ? { adopted_year: info.adopted_year } : {}),
+    ...(designer ? { [looksFrench(designer) ? 'designer_fr' : 'designer_en']: designer } : {}),
+    ...(townNotes ? { further: { town: [{ [looksFrench(townNotes) ? 'fr' : 'en']: townNotes, sources }] } } : {}),
     ...(sub.source_url ? { source_url: sub.source_url } : {}),
     ...(sub.description ? { [looksFrench(sub.description) ? 'description_fr' : 'description_en']: sub.description } : {}),
     ...(facts.length ? { [looksFrench(facts.join(' ')) ? 'facts_fr' : 'facts_en']: facts } : {}),
@@ -110,7 +123,10 @@ async function upsertTaxonomy(supabase, { sub, meta, type, entity, countryIso, r
   if (existing) {
     check(await supabase.from('flag_taxonomy').update({
       image_path: imageUrl, updated_at: new Date().toISOString(),
-      metadata: { ...(existing.metadata || {}), ...metadata },
+      metadata: {
+        ...(existing.metadata || {}), ...metadata,
+        ...(metadata.further ? { further: { ...(existing.metadata?.further || {}), town: [...(existing.metadata?.further?.town || []), ...metadata.further.town] } } : {}),
+      },
     }).eq('id', existing.id), 'Taxonomy update')
   } else {
     check(await supabase.from('flag_taxonomy').insert({

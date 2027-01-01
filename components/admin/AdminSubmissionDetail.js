@@ -295,6 +295,16 @@ export default function AdminSubmissionDetail({ submission: s, locale }) {
                   placeholder="https://wikipedia.org/…" style={INPUT} />
               </div>
 
+              {s.metadata?.city_info && (s.metadata.city_info.adopted_year || s.metadata.city_info.designer || s.metadata.city_info.town_notes || s.metadata.city_info.extra_sources?.length > 0) && (
+                <div style={{ padding: '12px', borderRadius: '10px', backgroundColor: '#EEF1F5', fontSize: '13px', color: '#0E1726', lineHeight: 1.6 }}>
+                  <label style={LABEL}>{t('Extra details (published on approval)', 'Infos complémentaires (publiées à l’approbation)')}</label>
+                  {s.metadata.city_info.adopted_year && <div>{t('Year adopted', 'Année d’adoption')}: <strong>{s.metadata.city_info.adopted_year}</strong></div>}
+                  {s.metadata.city_info.designer && <div>{t('Designed by', 'Conçu par')}: <strong>{s.metadata.city_info.designer}</strong></div>}
+                  {s.metadata.city_info.town_notes && <div style={{ marginTop: '6px' }}>{s.metadata.city_info.town_notes}</div>}
+                  {(s.metadata.city_info.extra_sources || []).map((u, i) => <div key={i} style={{ wordBreak: 'break-all' }}><a href={u} target="_blank" rel="noopener noreferrer" style={{ color: '#2448D8' }}>{u}</a></div>)}
+                </div>
+              )}
+
               {/* Validity */}
               <div>
                 <label style={LABEL}>{t('Validity', 'Validité')}</label>

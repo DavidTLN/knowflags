@@ -13,6 +13,7 @@ import dynamic from 'next/dynamic'
 import { useLocale } from 'next-intl'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
+import SubmittedBy from '@/components/detail/SubmittedBy'
 
 const FlagSubmitModal = dynamic(() => import('@/components/FlagSubmitModal'), { ssr: false })
 
@@ -514,6 +515,7 @@ export default function FlagTimeline({ countryCode, countryName, initialFlags = 
           {f.lane > 0 && chip(C.blueLight, C.blueText, t('In parallel', 'En parallèle'))}
         </div>
         {notes(f) && <p className="kft-notes">{notes(f)}</p>}
+        {f.submission_id && <div style={{ marginTop: '10px' }}><SubmittedBy key={f.submission_id} submissionId={f.submission_id} locale={locale} compact /></div>}
       </div>
     </div>
   )

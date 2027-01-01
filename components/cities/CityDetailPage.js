@@ -45,6 +45,7 @@ import ChapterBar, { ChapterAnchor } from '@/components/detail/ChapterBar'
 import GamesCTA from '@/components/detail/GamesCTA'
 import ReportModal from '@/components/ReportModal'
 import FlagTimeline from '@/components/FlagTimeline'
+import SubmittedBy from '@/components/detail/SubmittedBy'
 
 const DS = {
   navy: '#0E1726', navyLight: '#1F2B40', bg: '#F6F7F9', bgAlt: '#FAFBFC',
@@ -667,6 +668,7 @@ export default function CityDetailPage({ slug, kind = 'city' }) {
           facts={quickFactItems.filter(f => !(f.label === t('ISO 3166-2 code', 'Code ISO 3166-2')))}
           onReport={() => setReportOpen(true)}
           reportLabel={t('Report an issue', 'Signaler un problème')}
+          credit={meta.source === 'submission' && meta.submission_id ? <SubmittedBy submissionId={meta.submission_id} locale={locale} /> : null}
         />
         <ChapterBar chapters={chapters} title={name} page={isRegion ? 'region' : 'city'} />
 

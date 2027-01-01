@@ -11,6 +11,7 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 import ReportModal from '@/components/ReportModal'
 import DetailHero from '@/components/detail/DetailHero'
+import SubmittedBy from '@/components/detail/SubmittedBy'
 import ChapterBar, { ChapterAnchor } from '@/components/detail/ChapterBar'
 import GamesCTA from '@/components/detail/GamesCTA'
 import FlagThumb, { FlagPlaceholder } from '@/components/thematic/FlagThumb'
@@ -140,6 +141,7 @@ export default function ThematicDetailPage({ row, related = [], locale }) {
           facts={facts}
           onReport={() => setReportOpen(true)}
           reportLabel={t('Report an issue', 'Signaler un problème')}
+          credit={row.submission_id ? <SubmittedBy submissionId={row.submission_id} locale={locale} /> : null}
         />
         <ChapterBar chapters={chapters} title={name} flagSrc={row.image_url || null} page={`thematic_${row.category}`} />
 

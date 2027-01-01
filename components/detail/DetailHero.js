@@ -35,7 +35,7 @@ export function ReportButton({ onClick, label, compact = false }) {
   )
 }
 
-export default function DetailHero({ isMobile, breadcrumb = [], meta = [], name, badge = null, lead = null, flag, facts = [], onReport, reportLabel }) {
+export default function DetailHero({ isMobile, breadcrumb = [], meta = [], name, badge = null, lead = null, flag, facts = [], onReport, reportLabel, credit = null }) {
   const metaLine = (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', minHeight: '40px' }}>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', fontFamily: 'var(--font-mono), ui-monospace, monospace', fontSize: '13px', color: MUTED }}>
@@ -89,6 +89,7 @@ export default function DetailHero({ isMobile, breadcrumb = [], meta = [], name,
             {flagFrame}
             {lead && <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: MUTED }}>{lead}</p>}
             {factsGrid}
+            {credit}
           </>
         ) : (
           <>
@@ -104,6 +105,7 @@ export default function DetailHero({ isMobile, breadcrumb = [], meta = [], name,
               </div>
               {lead && <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.6, color: MUTED }}>{lead}</p>}
               {factsGrid}
+              {credit}
             </div>
           </>
         )}

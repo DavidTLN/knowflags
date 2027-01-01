@@ -13,6 +13,7 @@ import CountryRelatedPosts from '@/components/blog/CountryRelatedPosts'
 import ReportModal from '@/components/ReportModal'
 import ColorBreakdown from '@/components/country/ColorBreakdown'
 import DetailHero from '@/components/detail/DetailHero'
+import SubmittedBy from '@/components/detail/SubmittedBy'
 import ChapterBar, { ChapterAnchor } from '@/components/detail/ChapterBar'
 import GamesCTA from '@/components/detail/GamesCTA'
 
@@ -1213,6 +1214,7 @@ export default function CountryDetailPage({ country, facts = [], relatedCountrie
         facts={quickFacts.map(f => ({ label: f.label, value: renderFactValue(f) }))}
         onReport={() => setReportOpen(true)}
         reportLabel={t('Report an issue', 'Signaler un problème')}
+        credit={(() => { const cur = (history || []).find(r => !r.date_end && r.submission_id); return cur ? <SubmittedBy submissionId={cur.submission_id} locale={locale} /> : null })()}
       />
       <ChapterBar chapters={chapters} title={name} flagSrc={`https://flagcdn.com/w80/${country.code}.png`} page="country" />
 

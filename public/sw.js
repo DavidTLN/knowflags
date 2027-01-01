@@ -9,7 +9,7 @@
  *
  * Bump VERSION to drop the old shell and page caches on the next activation.
  */
-const VERSION = 'v1'
+const VERSION = 'v2'
 const SHELL = 'kf-shell-' + VERSION
 const PAGES = 'kf-pages-' + VERSION
 const STATIC = 'kf-static' // hashed assets: never need versioning
@@ -239,3 +239,35 @@ async function handleRsc(req, url) {
     throw e // Next.js then falls back to a full page load, handled above
   }
 }
+
+// ── Daily streak reminder (Web Push, sent by the Supabase function daily-reminder) ──
+self.addEventListener('push', (event) => {
+  let data = {}
+  try { data = event.data ? event.data.json() : {} } catch (e) { data = {} }
+  const title = data.title || 'Knowflags'
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || '',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    tag: data.tag || 'kf-daily',
+    renotify: false,
+    data: { url: data.url || '/en/games/today' },
+  }))
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const path = (event.notification.data && event.notification.data.url) || '/en/games/today'
+  const target = new URL(path, self.location.origin).href
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    for (const w of wins) {
+      if (w.url.startsWith(self.location.origin) && 'focus' in w) {
+        await w.focus()
+        if ('navigate' in w) { try { await w.navigate(target) } catch (e) { /* cross-origin or not controlled */ } }
+        return
+      }
+    }
+    await self.clients.openWindow(target)
+  })())
+})

@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocale } from 'next-intl'
+import DailyNudge from '@/components/games/DailyNudge'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
 import PageLoader from '@/components/PageLoader'
@@ -62,6 +63,14 @@ export default function CamembertDaily() {
     const id = setTimeout(() => setState(saved?.iso === target ? saved : { iso: target, guesses: [], done: false, won: false, late: dayKey !== zurichDayKey() }), 0)
     return () => clearTimeout(id)
   }, [target, dayKey])
+
+  // Partie terminée sur un autre appareil (membre) : lib/dailySync.js la ramène ici
+  useEffect(() => {
+    if (!dayKey) return
+    const onSync = () => { const saved = readDaily(CAM_STORE)[dayKey]; if (saved?.done) setState(saved) }
+    window.addEventListener('kf:daily-sync', onSync)
+    return () => window.removeEventListener('kf:daily-sync', onSync)
+  }, [dayKey])
 
   const twins = useMemo(() => target && countries ? Object.keys(countries).filter(i => i !== target && sameSlices(PALETTES[target], PALETTES[i])) : [], [target, countries])
 
@@ -157,6 +166,7 @@ export default function CamembertDaily() {
               </button>
               <Link prefetch={false} href={`/${locale}/games/today`} style={{ ...bigBtnStyle('ghostDark'), flex: 1, width: 'auto', textDecoration: 'none' }}>{t('Daily challenges', 'Défis du jour')}</Link>
             </div>
+            {!state.late && <DailyNudge dark />}
           </div>
         ) : (
           <div style={{ display: 'flex', gap: '8px', position: 'relative' }}>

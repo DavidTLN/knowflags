@@ -8,6 +8,7 @@ import Header from '@/components/Header'
 import AnalyticsPageView from '@/components/AnalyticsPageView'
 import LocaleSync from '@/components/LocaleSync'
 import PWAProvider from '@/components/PWAProvider'
+import DailySyncProvider from '@/components/DailySyncProvider'
 import Script from 'next/script'
 import '../globals.css'
 
@@ -214,6 +215,7 @@ export default async function RootLayout({ children, params }) {
           <AnalyticsPageView />
           {/* Service worker, install prompt, offline notice. Renders nothing by default. */}
           <PWAProvider />
+          <DailySyncProvider />
         </NextIntlClientProvider>
       </body>
     </html>

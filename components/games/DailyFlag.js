@@ -13,6 +13,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
+import DailyNudge from '@/components/games/DailyNudge'
 import { createClient } from '@/lib/supabase-client'
 import { trackGameStart, trackGameComplete } from '@/lib/trackGame'
 import PageLoader from '@/components/PageLoader'
@@ -560,6 +561,7 @@ export default function DailyFlag() {
             {t('Next flag in', 'Prochain drapeau dans')} <strong style={{ color: C.navy }}>{formatCountdown(countdown)}</strong>
           </p>
         )}
+        {!isArchive && <DailyNudge />}
 
         {board.length > 0 && (
           <section style={{ ...card, padding: '14px 16px' }}>

@@ -10,7 +10,9 @@ import Link from 'next/link'
 import GameIcon from '@/components/games/GameIcon'
 import { GameArtMini } from '@/components/games/GameArt'
 import { zurichDayKey, secondsToNextDay, DAILY_EPOCH } from '@/lib/dailyFlag'
-import { challengesStatus, challengesStreak, doneCount, dayFromUrl } from '@/lib/dailyChallenges'
+import { challengesStatus, challengesStreak, doneCount, dayFromUrl, challengesShareText } from '@/lib/dailyChallenges'
+import DailyNudge from '@/components/games/DailyNudge'
+import { track } from '@/lib/track'
 
 const C = { ink: '#0E1726', muted: '#566173', line: '#E3E7ED', sunken: '#EEF1F5', bg: '#F6F7F9', brand: '#2448D8', gold: '#F4B400', green: '#12804A' }
 // Couleur d'un jour selon le nombre de défis faits (0 à 3)
@@ -70,7 +72,7 @@ function Calendar({ locale, selected, today, onPick }) {
             <span style={{ width: '12px', height: '12px', borderRadius: '3px', backgroundColor: DAY_BG[n] }} />{t(`${n} of 3 done`, `${n} sur 3 fait${n > 1 ? 's' : ''}`)}
           </span>
         ))}
-        <span>{t('Progress stays in this browser.', 'La progression reste dans ce navigateur.')}</span>
+        <span>{t('Without an account, progress stays in this browser.', 'Sans compte, la progression reste dans ce navigateur.')}</span>
       </div>
     </section>
   )
@@ -85,6 +87,8 @@ export default function DailyChallenges() {
   const [todayDone, setTodayDone] = useState(0)
   const [streak, setStreak] = useState(0)
   const [secs, setSecs] = useState(0)
+  const [copied, setCopied] = useState(false)
+  const [syncTick, setSyncTick] = useState(0)
 
   useEffect(() => {
     const first = setTimeout(() => {
@@ -93,8 +97,26 @@ export default function DailyChallenges() {
       setStreak(challengesStreak(k)); setSecs(secondsToNextDay())
     }, 0)
     const id = setInterval(() => setSecs(secondsToNextDay()), 1000)
-    return () => { clearTimeout(first); clearInterval(id) }
+    // Résultats arrivés d'un autre appareil (lib/dailySync.js) : on relit tout
+    const onSync = () => {
+      const k = zurichDayKey()
+      setTodayDone(doneCount(challengesStatus(k))); setStreak(challengesStreak(k))
+      setSelected(sel => { if (sel) setStatus(challengesStatus(sel)); return sel })
+      setSyncTick(n => n + 1)
+    }
+    window.addEventListener('kf:daily-sync', onSync)
+    return () => { clearTimeout(first); clearInterval(id); window.removeEventListener('kf:daily-sync', onSync) }
   }, [])
+
+  async function shareAll() {
+    const text = challengesShareText(today, locale)
+    track('daily_share', { share_scope: 'all' })
+    try {
+      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) { await navigator.share({ text }); return }
+      await navigator.clipboard.writeText(text)
+      setCopied(true); setTimeout(() => setCopied(false), 2000)
+    } catch { /* partage annulé */ }
+  }
 
   function pick(key) {
     setSelected(key); setStatus(challengesStatus(key))
@@ -135,6 +157,12 @@ export default function DailyChallenges() {
               </div>
             ))}
           </div>
+          {todayDone > 0 && (
+            <button type="button" onClick={shareAll}
+              style={{ marginTop: '12px', minHeight: '44px', padding: '10px 18px', borderRadius: '10px', border: 'none', backgroundColor: C.gold, color: '#3A2A05', fontSize: '14px', fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px', transition: 'opacity 0.12s ease' }}>
+              <GameIcon name="upload" size={18} color="#3A2A05" />{copied ? t('Copied', 'Copié') : t(`Share my ${todayDone}/3`, `Partager mon ${todayDone}/3`)}
+            </button>
+          )}
         </div>
       </div>
 
@@ -166,8 +194,9 @@ export default function DailyChallenges() {
             )
           })}
           {!isToday && <p style={{ margin: 0, fontSize: '12px', color: C.muted }}>{t('Days played later do not count in the streak.', 'Les jours rattrapés plus tard ne comptent pas dans la série.')}</p>}
+          {todayDone > 0 && <DailyNudge />}
         </div>
-        {today && selected && <Calendar locale={locale} selected={selected} today={today} onPick={pick} />}
+        {today && selected && <Calendar key={syncTick} locale={locale} selected={selected} today={today} onPick={pick} />}
       </div>
       <style>{`@media (min-width: 900px) { .kf-dc-main { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }`}</style>
     </div>

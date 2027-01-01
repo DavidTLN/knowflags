@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { useLocale } from 'next-intl'
+import DailyNudge from '@/components/games/DailyNudge'
 import Link from 'next/link'
 import PageLoader from '@/components/PageLoader'
 import GameIcon from '@/components/games/GameIcon'
@@ -46,6 +47,14 @@ export default function FlagCrossDaily() {
     const id = setTimeout(() => setState(saved && saved.placed ? saved : { placed: {}, attempts: {}, hints: 0, hintText: {}, done: false, late: dayKey !== zurichDayKey() }), 0)
     return () => clearTimeout(id)
   }, [puzzle, dayKey])
+
+  // Partie terminée sur un autre appareil (membre) : lib/dailySync.js la ramène ici
+  useEffect(() => {
+    if (!dayKey) return
+    const onSync = () => { const saved = readDaily(FC_STORE)[dayKey]; if (saved?.done) setState(saved) }
+    window.addEventListener('kf:daily-sync', onSync)
+    return () => window.removeEventListener('kf:daily-sync', onSync)
+  }, [dayKey])
 
   function save(next) { setState(next); writeDaily(FC_STORE, dayKey, next) }
 
@@ -143,6 +152,7 @@ export default function FlagCrossDaily() {
               ))}
             </div>
             <p style={{ margin: 0, fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>{state.late ? t('A grid from the archive: it does not count in the streak.', 'Grille des archives : elle ne compte pas dans la série.') : t('A new grid tomorrow at midnight (Zurich time).', 'Nouvelle grille demain à minuit (heure de Zurich).')}</p>
+            {!state.late && <DailyNudge dark />}
           </div>
         ) : (
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>

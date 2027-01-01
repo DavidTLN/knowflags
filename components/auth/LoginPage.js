@@ -48,7 +48,7 @@ export default function LoginPage() {
   const rawNext = params.get('next') || ''
   const next    = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : null
 
-  const [mode, setMode]         = useState('signin')
+  const [mode, setMode]         = useState(params.get('mode') === 'signup' ? 'signup' : 'signin')
   const [email, setEmail]       = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading]   = useState(false)

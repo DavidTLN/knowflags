@@ -139,3 +139,18 @@ the `public_member_profile(username)` SQL function (counts, accepted flags, best
 scores, forum). `/forum/u/[username]` redirects there. Player badges live in
 `lib/badges.js` (shared with the private Profile page). "Suggested by" credits on flag
 pages use `flag_submission_credit(submission_id)` and `components/detail/SubmittedBy.js`.
+
+## Daily loop (sync, share, reminder)
+
+- Members: finished Daily Flag Crossword / Camembert days are copied to
+  `daily_challenge_state` (lib/dailySync.js, mounted by `components/DailySyncProvider.js`);
+  Flag of the day results stay in `daily_flag_results` and are mirrored locally in
+  `kf-daily-remote-v1` for the hub and the streak. Views re-read on the `kf:daily-sync` event.
+- Combined share text (no answer revealed): `challengesShareText()` in lib/dailyChallenges.js.
+- `components/games/DailyNudge.js` after a challenge: "Create an account" (login `?mode=signup&next=`)
+  and the reminder opt-in. Emoji are allowed in share text only, never in the UI.
+- Streak reminder = Web Push, no third party. Client: lib/push.js (VAPID public key), handlers in
+  public/sw.js. Server: Supabase function `daily-reminder` (supabase/functions/), called hourly by
+  pg_cron job `kf-daily-reminder`; sends at 18:00 Zurich, max one a day, only to subscriptions that
+  played in the last 7 days but not today. VAPID private key and cron secret live in
+  `private.app_secrets` (read through `push_worker_config()`, service role only).

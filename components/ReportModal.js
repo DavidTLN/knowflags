@@ -42,6 +42,9 @@ const CSS = `
   }
 `
 
+const MIN_DESC = 15
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
 export default function ReportModal({ countryCode, countryName, pageType = 'country', onClose }) {
   const locale = useLocale()
   const t = (en, fr) => (locale === 'fr' ? fr : en)
@@ -51,6 +54,12 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
+  const [isGuest, setIsGuest] = useState(false)
+  const [contactEmail, setContactEmail] = useState('')
+
+  useEffect(() => {
+    createClient().auth.getSession().then(({ data: { session } }) => setIsGuest(!session?.user))
+  }, [])
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -62,7 +71,9 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
 
   async function submit() {
     if (!reason) { setError(t('Please choose a reason.', 'Veuillez choisir une raison.')); return }
-    if (!description.trim()) { setError(t('Please add a description.', 'Veuillez ajouter une description.')); return }
+    if (description.trim().length < MIN_DESC) { setError(t(`Please describe the issue in at least ${MIN_DESC} characters.`, `Veuillez décrire le problème en au moins ${MIN_DESC} caractères.`)); return }
+    const contact = contactEmail.trim()
+    if (isGuest && contact && !EMAIL_RE.test(contact)) { setError(t('This email address looks invalid.', 'Cette adresse email semble invalide.')); return }
     setError('')
     setSubmitting(true)
     try {
@@ -73,7 +84,7 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
         reason,
         description: description.trim(),
         reporter_user_id: session?.user?.id ?? null,
-        reporter_email: session?.user?.email ?? null,
+        reporter_email: session?.user?.email ?? (contact || null),
         locale,
         page_type: pageType,
         page_path: typeof window !== 'undefined' ? window.location.pathname : null,
@@ -89,7 +100,7 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
     }
   }
 
-  const canSubmit = reason && description.trim() && !submitting
+  const canSubmit = reason && description.trim().length >= MIN_DESC && !submitting
 
   return (
     <div className="kf-report-overlay" onMouseDown={onClose}>
@@ -184,6 +195,34 @@ export default function ReportModal({ countryCode, countryName, pageType = 'coun
                   fontFamily: 'inherit', lineHeight: 1.5, minHeight: '96px',
                 }}
               />
+
+              <p style={{ margin: '6px 0 0', fontSize: '12px', color: description.trim().length >= MIN_DESC ? C.muted : C.light }}>
+                {description.trim().length < MIN_DESC
+                  ? t(`${MIN_DESC - description.trim().length} more characters needed`, `Encore ${MIN_DESC - description.trim().length} caractères minimum`)
+                  : t('Thank you, the more precise, the faster we can fix it.', 'Merci, plus c’est précis, plus vite nous pouvons corriger.')}
+              </p>
+
+              {isGuest && (
+                <div style={{ marginTop: '16px' }}>
+                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 800, color: C.muted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px' }}>
+                    {t('Contact email', 'Email de contact')} <span style={{ fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>({t('optional', 'facultatif')})</span>
+                  </label>
+                  <input
+                    type="email" inputMode="email" autoComplete="email"
+                    value={contactEmail}
+                    onChange={(e) => { setContactEmail(e.target.value); if (error) setError('') }}
+                    placeholder={t('you@example.com', 'vous@exemple.com')}
+                    style={{
+                      width: '100%', boxSizing: 'border-box', padding: '11px 14px', borderRadius: '10px',
+                      border: `1.5px solid ${C.borderSolid}`, backgroundColor: C.surface,
+                      fontSize: '16px', color: C.text, outline: 'none', fontFamily: 'inherit', minHeight: '44px',
+                    }}
+                  />
+                  <p style={{ margin: '6px 0 0', fontSize: '12px', color: C.muted, lineHeight: 1.4 }}>
+                    {t('Only used to ask you a question or confirm the fix. Never shared.', 'Uniquement pour vous poser une question ou confirmer la correction. Jamais partagé.')}
+                  </p>
+                </div>
+              )}
 
               {error && (
                 <p style={{ margin: '10px 0 0', fontSize: '13px', color: C.red, fontWeight: 600 }}>{error}</p>
